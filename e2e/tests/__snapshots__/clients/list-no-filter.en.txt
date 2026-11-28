@@ -1,0 +1,6 @@
+TABLE 1
+HEADER: Status | Company Name | Short Code | List Name All | Primary Contact | Primary Email | Primary Mobile | Payment Method | Payment Cycle | Actions View • Edit
+ROW: Inactive | Prairie Test Foods Client | PF | Prairie Foods | Pat Prairie | pat.prairie@example.test | +15555550124 | Cheque | Weekly - 1 week hold | 
+ROW: Active | Pacific Test Warehousing Client | PW | Pacific Warehousing | Paige Pacific | paige.pacific@example.test | +15555550123 | e-Transfer | Weekly - 2 week hold | 
+ROW: Active | Quebec Test Logistics Client | QL | Quebec Logistics | Quentin Quebec | quentin.quebec@example.test | +15555550122 | Direct Deposit | Biweekly - 2 week hold | 
+ROW: Active | Northwind Test Staffing Client | NW | Northwind | Nora North | nora.north@example.test | +15555550121 | Cheque | Weekly - 1 week hold | 

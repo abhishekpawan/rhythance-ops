@@ -1,0 +1,115 @@
+Back to Clients
+Edit Client
+Quebec Test Logistics Client
+Quebec Test Logistics Client
+Billing Name:
+Quebec Test Billing
+Short Code:
+QL
+Created:
+2026-06-15
+Last Updated:
+2026-06-15
+Company Information
+Company Name:
+Quebec Test Logistics Client
+Billing Name:
+Quebec Test Billing
+Short Code:
+QL
+List Name:
+Quebec Logistics
+Website:
+N/A
+Client Manager:
+Test Recruiter Manager
+Sales Person:
+Test Sales
+Accounting Person:
+Test Bookkeeper
+Accounting Manager:
+N/A
+Client Representative:
+N/A
+Merge Invoice:
+No
+Currency:
+CAD
+Work Province:
+QC
+WSIB Code:
+N/A
+Primary Contact
+Contact Person:
+Quentin Quebec
+Email Address:
+quentin.quebec@example.test
+Mobile:
++15555550122
+Address:
+2 Test Avenue
+City:
+Montreal
+Province:
+QC
+Postal Code:
+H2Y 1A1
+Secondary Contact
+Contact Person:
+N/A
+Email Address:
+N/A
+Mobile:
+N/A
+CC on Invoices:
+N/A
+Address:
+N/A
+City:
+N/A
+Province:
+N/A
+Postal Code:
+N/A
+Tertiary Contact
+Contact Person:
+N/A
+Email Address:
+N/A
+Mobile:
+N/A
+CC on Invoices:
+N/A
+Address:
+N/A
+City:
+N/A
+Province:
+N/A
+Postal Code:
+N/A
+Department Information
+Dispatch Department Email:
+N/A
+CC Dispatch on Invoices:
+N/A
+Accounts Department Email:
+N/A
+CC Accounts on Invoices:
+N/A
+Invoice Language:
+English
+Payment & Billing
+Preferred Payment Method:
+Direct Deposit
+Terms:
+Net 15
+Pay Cycle:
+Biweekly - 2 week hold
+Credit Limit:
+75000
+Notes:
+N/A
+Digital Consent Records for Quebec Test Logistics Client
+No Consent Records Found
+No digital consent documents have been sent to this client yet.

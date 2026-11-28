@@ -1,0 +1,115 @@
+Back to Clients
+Edit Client
+Prairie Test Foods Client
+Prairie Test Foods ClientInactive
+Billing Name:
+Prairie Test Billing
+Short Code:
+PF
+Created:
+2026-08-01
+Last Updated:
+2026-08-01
+Company Information
+Company Name:
+Prairie Test Foods Client
+Billing Name:
+Prairie Test Billing
+Short Code:
+PF
+List Name:
+Prairie Foods
+Website:
+N/A
+Client Manager:
+Test Recruiter Manager
+Sales Person:
+Test Sales
+Accounting Person:
+Test Bookkeeper
+Accounting Manager:
+N/A
+Client Representative:
+N/A
+Merge Invoice:
+No
+Currency:
+USD
+Work Province:
+AB
+WSIB Code:
+N/A
+Primary Contact
+Contact Person:
+Pat Prairie
+Email Address:
+pat.prairie@example.test
+Mobile:
++15555550124
+Address:
+4 Test Lane
+City:
+Calgary
+Province:
+AB
+Postal Code:
+T2P 1A1
+Secondary Contact
+Contact Person:
+N/A
+Email Address:
+N/A
+Mobile:
+N/A
+CC on Invoices:
+N/A
+Address:
+N/A
+City:
+N/A
+Province:
+N/A
+Postal Code:
+N/A
+Tertiary Contact
+Contact Person:
+N/A
+Email Address:
+N/A
+Mobile:
+N/A
+CC on Invoices:
+N/A
+Address:
+N/A
+City:
+N/A
+Province:
+N/A
+Postal Code:
+N/A
+Department Information
+Dispatch Department Email:
+N/A
+CC Dispatch on Invoices:
+N/A
+Accounts Department Email:
+N/A
+CC Accounts on Invoices:
+N/A
+Invoice Language:
+English
+Payment & Billing
+Preferred Payment Method:
+Cheque
+Terms:
+Net 45
+Pay Cycle:
+Weekly - 1 week hold
+Credit Limit:
+20000
+Notes:
+N/A
+Digital Consent Records for Prairie Test Foods Client
+No Consent Records Found
+No digital consent documents have been sent to this client yet.

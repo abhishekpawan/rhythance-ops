@@ -59,3 +59,21 @@ export function putBackInvoiceWrites(dbUrl, invoicesWhere) {
   if (r.status !== 0)
     throw new Error(`could not put the test database back: ${r.stderr}`);
 }
+
+/**
+ * The same for clients (R-6): the clients and client drafts the pins and journeys made, the activity rows the server
+ * logged for them, and the last-activity dates of the seeded clients and profiles.
+ * @param clientsWhere SQL condition (on public.clients) for the rows to delete
+ * @param draftsWhere SQL condition (on public.client_drafts) for the rows to delete
+ */
+export function putBackClientWrites(dbUrl, clientsWhere, draftsWhere) {
+  const sql = `
+    DELETE FROM public.clients WHERE ${clientsWhere};
+    DELETE FROM public.client_drafts WHERE ${draftsWhere};
+    DELETE FROM public.recent_activities
+      WHERE action_type IN ('create_client', 'update_client', 'delete_client',
+        'create_client_draft', 'update_client_draft', 'delete_client_draft');${putBackDates}`;
+  const r = psql(dbUrl, { sql, singleTransaction: false });
+  if (r.status !== 0)
+    throw new Error(`could not put the test database back: ${r.stderr}`);
+}

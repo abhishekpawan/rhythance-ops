@@ -1,0 +1,6 @@
+list: /client-management -> /dashboard
+view: /client-management/view/<id> -> /dashboard
+create: /client-management/create -> /dashboard
+edit: /client-management/edit/<id> -> /dashboard
+drafts: /client-management/drafts -> /dashboard
+draft edit: /client-management/drafts/edit/<id> -> /dashboard

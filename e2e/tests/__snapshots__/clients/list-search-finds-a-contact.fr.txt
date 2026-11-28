@@ -1,0 +1,3 @@
+TABLE 1
+HEADER: Status | Company Name | Short Code | List Name All | Primary Contact | Primary Email | Primary Mobile | Payment Method | Payment Cycle | Actions View • Edit
+ROW: Inactive | Prairie Test Foods Client | PF | Prairie Foods | Pat Prairie | pat.prairie@example.test | +15555550124 | Cheque | Weekly - 1 week hold | 

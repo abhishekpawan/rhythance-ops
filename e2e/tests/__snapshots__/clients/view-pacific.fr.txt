@@ -1,0 +1,115 @@
+Back to Clients
+Edit Client
+Pacific Test Warehousing Client
+Pacific Test Warehousing Client
+Billing Name:
+Pacific Test Billing
+Short Code:
+PW
+Created:
+2026-07-01
+Last Updated:
+2026-07-01
+Company Information
+Company Name:
+Pacific Test Warehousing Client
+Billing Name:
+Pacific Test Billing
+Short Code:
+PW
+List Name:
+Pacific Warehousing
+Website:
+N/A
+Client Manager:
+Test Recruiter Manager
+Sales Person:
+Test Sales
+Accounting Person:
+Test Bookkeeper
+Accounting Manager:
+N/A
+Client Representative:
+N/A
+Merge Invoice:
+No
+Currency:
+CAD
+Work Province:
+BC
+WSIB Code:
+N/A
+Primary Contact
+Contact Person:
+Paige Pacific
+Email Address:
+paige.pacific@example.test
+Mobile:
++15555550123
+Address:
+3 Test Road
+City:
+Vancouver
+Province:
+BC
+Postal Code:
+V6B 1A1
+Secondary Contact
+Contact Person:
+N/A
+Email Address:
+N/A
+Mobile:
+N/A
+CC on Invoices:
+N/A
+Address:
+N/A
+City:
+N/A
+Province:
+N/A
+Postal Code:
+N/A
+Tertiary Contact
+Contact Person:
+N/A
+Email Address:
+N/A
+Mobile:
+N/A
+CC on Invoices:
+N/A
+Address:
+N/A
+City:
+N/A
+Province:
+N/A
+Postal Code:
+N/A
+Department Information
+Dispatch Department Email:
+N/A
+CC Dispatch on Invoices:
+N/A
+Accounts Department Email:
+N/A
+CC Accounts on Invoices:
+N/A
+Invoice Language:
+English
+Payment & Billing
+Preferred Payment Method:
+e-Transfer
+Terms:
+Net 30
+Pay Cycle:
+Weekly - 2 week hold
+Credit Limit:
+40000
+Notes:
+N/A
+Digital Consent Records for Pacific Test Warehousing Client
+No Consent Records Found
+No digital consent documents have been sent to this client yet.

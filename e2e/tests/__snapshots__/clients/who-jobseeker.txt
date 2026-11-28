@@ -1,0 +1,6 @@
+list: /client-management -> /onboarding-consent
+view: /client-management/view/<id> -> /onboarding-consent
+create: /client-management/create -> /onboarding-consent
+edit: /client-management/edit/<id> -> /onboarding-consent
+drafts: /client-management/drafts -> /onboarding-consent
+draft edit: /client-management/drafts/edit/<id> -> /onboarding-consent

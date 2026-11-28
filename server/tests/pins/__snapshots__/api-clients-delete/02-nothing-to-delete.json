@@ -1,0 +1,26 @@
+{
+  "the same client again": {
+    "status": 404,
+    "answer": {
+      "error": "Client not found"
+    }
+  },
+  "an id nobody has": {
+    "status": 404,
+    "answer": {
+      "error": "Client not found"
+    }
+  },
+  "not an id": {
+    "status": 404,
+    "answer": {
+      "error": "Client not found"
+    }
+  },
+  "the word draft": {
+    "status": 404,
+    "answer": {
+      "error": "Client not found"
+    }
+  }
+}

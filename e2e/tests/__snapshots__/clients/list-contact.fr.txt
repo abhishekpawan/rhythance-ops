@@ -1,0 +1,3 @@
+TABLE 1
+HEADER: Status | Company Name | Short Code | List Name All | Primary Contact | Primary Email | Primary Mobile | Payment Method | Payment Cycle | Actions View • Edit
+ROW: Active | Northwind Test Staffing Client | NW | Northwind | Nora North | nora.north@example.test | +15555550121 | Cheque | Weekly - 1 week hold | 

@@ -1,0 +1,81 @@
+{
+  "admin": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "message": "Client deleted successfully",
+      "deletedId": "<id>"
+    }
+  },
+  "superadmin": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "message": "Client deleted successfully",
+      "deletedId": "<id>"
+    }
+  },
+  "recruiter": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin, recruiter_manager, recruiter_director"
+    }
+  },
+  "bookkeeper": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin, recruiter_manager, recruiter_director"
+    }
+  },
+  "recruiter_manager": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "message": "Client deleted successfully",
+      "deletedId": "<id>"
+    }
+  },
+  "accountant_manager": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin, recruiter_manager, recruiter_director"
+    }
+  },
+  "sales": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin, recruiter_manager, recruiter_director"
+    }
+  },
+  "recruiter_director": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "message": "Client deleted successfully",
+      "deletedId": "<id>"
+    }
+  },
+  "jobseeker": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin, recruiter_manager, recruiter_director"
+    }
+  },
+  "noToken": {
+    "status": 401,
+    "answer": {
+      "error": "Missing authentication token"
+    }
+  },
+  "badToken": {
+    "status": 403,
+    "answer": {
+      "error": "Invalid or expired token"
+    }
+  }
+}

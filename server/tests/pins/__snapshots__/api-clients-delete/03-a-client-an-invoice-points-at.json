@@ -1,0 +1,6 @@
+{
+  "status": 500,
+  "answer": {
+    "error": "Failed to delete client"
+  }
+}

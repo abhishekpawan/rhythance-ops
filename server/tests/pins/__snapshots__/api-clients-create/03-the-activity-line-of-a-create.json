@@ -1,0 +1,20 @@
+[
+  {
+    "action_type": "create_client",
+    "action_verb": "created",
+    "display_message": "Created client \"R6 log 0012\"",
+    "primary_entity_type": "client",
+    "primary_entity_id": "<id>",
+    "primary_entity_name": "R6 log 0012",
+    "category": "client_management",
+    "priority": "normal",
+    "status": "completed",
+    "metadata": {
+      "website": "https://example.test/log",
+      "shortCode": "lg",
+      "clientManager": "Test Manager"
+    },
+    "actor_id": "00000000-0000-4000-8000-000000000005",
+    "actor_name": "Test Recruiter Manager"
+  }
+]

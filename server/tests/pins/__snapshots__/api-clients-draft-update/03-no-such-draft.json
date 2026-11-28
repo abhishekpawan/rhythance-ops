@@ -1,0 +1,26 @@
+{
+  "an id nobody has": {
+    "status": 404,
+    "answer": {
+      "error": "Draft not found"
+    }
+  },
+  "not an id": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to check draft status"
+    }
+  },
+  "no id": {
+    "status": 404,
+    "answer": {
+      "error": "Client not found"
+    }
+  },
+  "no id, a slash after": {
+    "status": 404,
+    "answer": {
+      "error": "Client not found"
+    }
+  }
+}

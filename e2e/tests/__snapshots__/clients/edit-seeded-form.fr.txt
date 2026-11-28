@@ -1,0 +1,47 @@
+companyName: Northwind Test Staffing Client
+billingName: Northwind Test Billing
+shortCode: NW
+website: 
+mergeInvoice: [ ]
+wsibCode: 
+contactPersonName1: Nora North
+emailAddress1: nora.north@example.test
+mobile1: +15555550121
+contactPersonName2: 
+emailAddress2: 
+mobile2: 
+invoiceCC2: [ ]
+contactPersonName3: 
+emailAddress3: 
+mobile3: 
+invoiceCC3: [ ]
+dispatchDeptEmail: 
+invoiceCCDispatch: [ ]
+accountsDeptEmail: 
+invoiceCCAccounts: [ ]
+streetAddress1: 1 Test Street
+city1: Toronto
+postalCode1: M5V 0A1
+streetAddress2: 
+city2: 
+postalCode2: 
+streetAddress3: 
+city3: 
+postalCode3: 
+creditLimit: 50000
+notes: 
+listName: Select a list name
+clientManager: Select a client manager
+clientRep: Select a client representative
+salesPerson: Select a sales person
+accountingPerson: Select an accounting person
+accountingManager: Select an accounting manager
+currency: CAD
+workProvince: Ontario (ON)
+invoiceLanguage: English
+province1: Ontario (ON)
+province2: Select a province
+province3: Select a province
+preferredPaymentMethod: Cheque
+terms: Net 30
+payCycle: Select pay cycle

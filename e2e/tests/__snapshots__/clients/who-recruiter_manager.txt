@@ -1,0 +1,6 @@
+list: /client-management -> /client-management (delete buttons: 4)
+view: /client-management/view/<id> -> /client-management/view/<id>
+create: /client-management/create -> /client-management/create
+edit: /client-management/edit/<id> -> /client-management/edit/<id>
+drafts: /client-management/drafts -> /client-management/drafts
+draft edit: /client-management/drafts/edit/<id> -> /client-management/drafts/edit/<id>

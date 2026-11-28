@@ -1,0 +1,285 @@
+{
+  "companyName missing": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: companyName"
+    }
+  },
+  "companyName empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: companyName"
+    }
+  },
+  "companyName null": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: companyName"
+    }
+  },
+  "billingName missing": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: billingName"
+    }
+  },
+  "billingName empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: billingName"
+    }
+  },
+  "billingName null": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: billingName"
+    }
+  },
+  "contactPersonName1 missing": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: contactPersonName1"
+    }
+  },
+  "contactPersonName1 empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: contactPersonName1"
+    }
+  },
+  "contactPersonName1 null": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: contactPersonName1"
+    }
+  },
+  "emailAddress1 missing": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: emailAddress1"
+    }
+  },
+  "emailAddress1 empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: emailAddress1"
+    }
+  },
+  "emailAddress1 null": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: emailAddress1"
+    }
+  },
+  "mobile1 missing": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: mobile1"
+    }
+  },
+  "mobile1 empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: mobile1"
+    }
+  },
+  "mobile1 null": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: mobile1"
+    }
+  },
+  "streetAddress1 missing": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: streetAddress1"
+    }
+  },
+  "streetAddress1 empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: streetAddress1"
+    }
+  },
+  "streetAddress1 null": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: streetAddress1"
+    }
+  },
+  "city1 missing": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: city1"
+    }
+  },
+  "city1 empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: city1"
+    }
+  },
+  "city1 null": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: city1"
+    }
+  },
+  "province1 missing": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: province1"
+    }
+  },
+  "province1 empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: province1"
+    }
+  },
+  "province1 null": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: province1"
+    }
+  },
+  "postalCode1 missing": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: postalCode1"
+    }
+  },
+  "postalCode1 empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: postalCode1"
+    }
+  },
+  "postalCode1 null": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: postalCode1"
+    }
+  },
+  "only spaces count as filled in": {
+    "status": 201,
+    "answer": {
+      "id": "<id>",
+      "companyName": "R6 req 0040",
+      "billingName": "   ",
+      "shortCode": null,
+      "listName": null,
+      "website": null,
+      "clientManager": null,
+      "salesPerson": null,
+      "accountingPerson": null,
+      "accountingManager": null,
+      "clientRep": null,
+      "mergeInvoice": null,
+      "currency": "CAD",
+      "workProvince": "ON",
+      "contactPersonName1": "Rita Pin",
+      "emailAddress1": "rita.pin@example.test",
+      "mobile1": "+15555550199",
+      "contactPersonName2": null,
+      "emailAddress2": null,
+      "invoiceCc2": false,
+      "mobile2": null,
+      "contactPersonName3": null,
+      "emailAddress3": null,
+      "invoiceCc3": false,
+      "mobile3": null,
+      "dispatchDeptEmail": null,
+      "invoiceCcDispatch": false,
+      "accountsDeptEmail": null,
+      "invoiceCcAccounts": false,
+      "invoiceLanguage": "English",
+      "streetAddress1": "9 Pin Street",
+      "city1": "Toronto",
+      "province1": "ON",
+      "postalCode1": "M5V 0A9",
+      "streetAddress2": null,
+      "city2": null,
+      "province2": null,
+      "postalCode2": null,
+      "streetAddress3": null,
+      "city3": null,
+      "province3": null,
+      "postalCode3": null,
+      "preferredPaymentMethod": "Cheque",
+      "terms": "Net 30",
+      "payCycle": "Weekly - 1 week hold",
+      "creditLimit": "10000",
+      "notes": "R6-PIN",
+      "isDraft": false,
+      "createdAt": "<timestamp>",
+      "createdByUserId": "<who>",
+      "updatedAt": "<timestamp>",
+      "updatedByUserId": "<who>",
+      "wsibCode": null,
+      "lastActivityAt": "<timestamp>"
+    },
+    "row": {
+      "id": "<id>",
+      "company_name": "R6 req 0040",
+      "billing_name": "   ",
+      "short_code": null,
+      "list_name": null,
+      "website": null,
+      "client_manager": null,
+      "sales_person": null,
+      "accounting_person": null,
+      "accounting_manager": null,
+      "client_rep": null,
+      "merge_invoice": null,
+      "currency": "CAD",
+      "work_province": "ON",
+      "contact_person_name1": "Rita Pin",
+      "email_address1": "rita.pin@example.test",
+      "mobile1": "+15555550199",
+      "contact_person_name2": null,
+      "email_address2": null,
+      "invoice_cc2": false,
+      "mobile2": null,
+      "contact_person_name3": null,
+      "email_address3": null,
+      "invoice_cc3": false,
+      "mobile3": null,
+      "dispatch_dept_email": null,
+      "invoice_cc_dispatch": false,
+      "accounts_dept_email": null,
+      "invoice_cc_accounts": false,
+      "invoice_language": "English",
+      "street_address1": "9 Pin Street",
+      "city1": "Toronto",
+      "province1": "ON",
+      "postal_code1": "M5V 0A9",
+      "street_address2": null,
+      "city2": null,
+      "province2": null,
+      "postal_code2": null,
+      "street_address3": null,
+      "city3": null,
+      "province3": null,
+      "postal_code3": null,
+      "preferred_payment_method": "Cheque",
+      "terms": "Net 30",
+      "pay_cycle": "Weekly - 1 week hold",
+      "credit_limit": "10000",
+      "notes": "R6-PIN",
+      "is_draft": false,
+      "created_at": "<timestamp>",
+      "created_by_user_id": "<who>",
+      "updated_at": "<timestamp>",
+      "updated_by_user_id": "<who>",
+      "wsib_code": null,
+      "last_activity_at": "<timestamp>"
+    }
+  },
+  "several missing: the first in the server's order is named": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: companyName"
+    }
+  }
+}

@@ -1,0 +1,115 @@
+Back to Clients
+Edit Client
+Northwind Test Staffing Client
+Northwind Test Staffing Client
+Billing Name:
+Northwind Test Billing
+Short Code:
+NW
+Created:
+2026-06-01
+Last Updated:
+2026-06-01
+Company Information
+Company Name:
+Northwind Test Staffing Client
+Billing Name:
+Northwind Test Billing
+Short Code:
+NW
+List Name:
+Northwind
+Website:
+N/A
+Client Manager:
+Test Recruiter Manager
+Sales Person:
+Test Sales
+Accounting Person:
+Test Bookkeeper
+Accounting Manager:
+N/A
+Client Representative:
+N/A
+Merge Invoice:
+No
+Currency:
+CAD
+Work Province:
+ON
+WSIB Code:
+N/A
+Primary Contact
+Contact Person:
+Nora North
+Email Address:
+nora.north@example.test
+Mobile:
++15555550121
+Address:
+1 Test Street
+City:
+Toronto
+Province:
+ON
+Postal Code:
+M5V 0A1
+Secondary Contact
+Contact Person:
+N/A
+Email Address:
+N/A
+Mobile:
+N/A
+CC on Invoices:
+N/A
+Address:
+N/A
+City:
+N/A
+Province:
+N/A
+Postal Code:
+N/A
+Tertiary Contact
+Contact Person:
+N/A
+Email Address:
+N/A
+Mobile:
+N/A
+CC on Invoices:
+N/A
+Address:
+N/A
+City:
+N/A
+Province:
+N/A
+Postal Code:
+N/A
+Department Information
+Dispatch Department Email:
+N/A
+CC Dispatch on Invoices:
+N/A
+Accounts Department Email:
+N/A
+CC Accounts on Invoices:
+N/A
+Invoice Language:
+English
+Payment & Billing
+Preferred Payment Method:
+Cheque
+Terms:
+Net 30
+Pay Cycle:
+Weekly - 1 week hold
+Credit Limit:
+50000
+Notes:
+N/A
+Digital Consent Records for Northwind Test Staffing Client
+No Consent Records Found
+No digital consent documents have been sent to this client yet.

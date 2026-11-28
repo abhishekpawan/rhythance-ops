@@ -1,0 +1,3 @@
+TABLE 1
+HEADER: Status | Company Name | Short Code | List Name All | Primary Contact | Primary Email | Primary Mobile | Payment Method | Payment Cycle | Actions View • Edit
+ROW: Active | Pacific Test Warehousing Client | PW | Pacific Warehousing | Paige Pacific | paige.pacific@example.test | +15555550123 | e-Transfer | Weekly - 2 week hold | 

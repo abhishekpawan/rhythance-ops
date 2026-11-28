@@ -1,0 +1,47 @@
+companyName: R6 Journey Edit
+billingName: R6 Journey Full Billing
+shortCode: RF
+website: https://example.test/journey
+mergeInvoice: [x]
+wsibCode: B2
+contactPersonName1: Fran First
+emailAddress1: fran.first@example.test
+mobile1: +15555550211
+contactPersonName2: Sam Second
+emailAddress2: sam.second@example.test
+mobile2: +15555550212
+invoiceCC2: [ ]
+contactPersonName3: Tia Third
+emailAddress3: tia.third@example.test
+mobile3: +15555550213
+invoiceCC3: [ ]
+dispatchDeptEmail: dispatch@example.test
+invoiceCCDispatch: [ ]
+accountsDeptEmail: accounts@example.test
+invoiceCCAccounts: [ ]
+streetAddress1: 11 First Street
+city1: Montreal
+postalCode1: H2Y 1A1
+streetAddress2: 22 Second Avenue
+city2: Toronto
+postalCode2: M5V 0A2
+streetAddress3: 33 Third Road
+city3: Vancouver
+postalCode3: V6B 1A3
+creditLimit: 25000
+notes: R6 journey notes
+listName: Select a list name
+clientManager: Ajay
+clientRep: Amandeep Kaur
+salesPerson: Abrar Syed
+accountingPerson: Ankit
+accountingManager: Hiral Patel
+currency: USD
+workProvince: Quebec (QC)
+invoiceLanguage: French
+province1: Quebec (QC)
+province2: Ontario (ON)
+province3: British Columbia (BC)
+preferredPaymentMethod: e-Transfer
+terms: Net 45
+payCycle: 2 Week Hold - Biweekly Pay

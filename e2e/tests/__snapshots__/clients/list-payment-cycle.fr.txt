@@ -1,0 +1,3 @@
+TABLE 1
+HEADER: Status | Company Name | Short Code | List Name All | Primary Contact | Primary Email | Primary Mobile | Payment Method | Payment Cycle | Actions View • Edit
+ROW: Active | Quebec Test Logistics Client | QL | Quebec Logistics | Quentin Quebec | quentin.quebec@example.test | +15555550122 | Direct Deposit | Biweekly - 2 week hold | 

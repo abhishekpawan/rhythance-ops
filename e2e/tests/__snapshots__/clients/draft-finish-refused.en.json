@@ -1,0 +1,10 @@
+[
+  "List Name: Expected string, received null",
+  "Client Manager: Expected string, received null",
+  "Client Representative: Expected string, received null",
+  "Sales Person: Expected string, received null",
+  "Accounting Person: Expected string, received null",
+  "Accounting Manager: Expected string, received null",
+  "Province 2: Expected string, received null",
+  "Province 3: Expected string, received null"
+]

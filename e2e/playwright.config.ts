@@ -23,6 +23,7 @@ export default defineConfig({
         /auth\.setup\.ts/,
         /timesheets-.*\.spec\.ts/,
         /invoices-.*\.spec\.ts/,
+        /clients-.*\.spec\.ts/,
       ],
       dependencies: ["setup"],
     },
@@ -57,6 +58,19 @@ export default defineConfig({
       name: "invoices-list-view",
       testMatch: /invoices-list-view\.spec\.ts/,
       dependencies: ["invoices-create"],
+    },
+    // The Clients journeys write clients and drafts (removed after each test, with the dates they move) and the list reads
+    // all of them: each file is a project that waits for the one before, the first for the Invoices journeys (the Reports
+    // journeys read the clients too, and they run before everything here).
+    {
+      name: "clients-create",
+      testMatch: /clients-create\.spec\.ts/,
+      dependencies: ["invoices-list-view"],
+    },
+    {
+      name: "clients-list-view",
+      testMatch: /clients-list-view\.spec\.ts/,
+      dependencies: ["clients-create"],
     },
   ],
   // a missing snapshot is a failure on CI, never a silent write
