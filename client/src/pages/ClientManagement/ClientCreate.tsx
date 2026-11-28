@@ -32,6 +32,7 @@ import {
 import "../../styles/pages/ClientManagement.css";
 import "../../styles/components/form.css";
 import "../../styles/components/header.css";
+import { prepareClientDataForForm } from "./clientFormData";
 import { DemoAutoFillWidget } from "../../components/DemoAutoFillWidget/DemoAutoFillWidget";
 import {
   CLIENT_PRESETS,
@@ -445,25 +446,6 @@ export function ClientCreate({
     setHasUnsavedChanges(true);
   };
 
-  // Function to decode HTML entities for website field
-  const decodeHtmlEntities = (text: string): string => {
-    const textArea = document.createElement("textarea");
-    textArea.innerHTML = text;
-    return textArea.value;
-  };
-
-  // Function to prepare client data for form (handle website decoding)
-  const prepareClientDataForForm = (data: ClientData): ClientFormData => {
-    const result = { ...data } as ClientFormData;
-
-    // Decode HTML entities for website field
-    if (result.website && typeof result.website === "string") {
-      result.website = decodeHtmlEntities(result.website);
-    }
-
-    return result;
-  };
-
   // Watch for form changes
   useEffect(() => {
     if (isDirty) {
@@ -493,7 +475,7 @@ export function ClientCreate({
 
           if (client) {
             // Prepare client data for form (decode HTML entities, etc.)
-            const formattedClient = prepareClientDataForForm(client);
+            const formattedClient = prepareClientDataForForm(client) as ClientFormData;
 
             setClientId(id);
 
@@ -529,7 +511,7 @@ export function ClientCreate({
 
           if (draft) {
             // Prepare draft data for form (decode HTML entities, etc.)
-            const formattedDraft = prepareClientDataForForm(draft);
+            const formattedDraft = prepareClientDataForForm(draft) as ClientFormData;
 
             setDraftId(draft.id as string);
             setLastSaved(lastUpdated);

@@ -10,13 +10,13 @@ mobile1: +15555550211
 contactPersonName2: Sam Second
 emailAddress2: sam.second@example.test
 mobile2: +15555550212
-invoiceCC2: [ ]
+invoiceCC2: [x]
 contactPersonName3: Tia Third
 emailAddress3: tia.third@example.test
 mobile3: +15555550213
 invoiceCC3: [ ]
 dispatchDeptEmail: dispatch@example.test
-invoiceCCDispatch: [ ]
+invoiceCCDispatch: [x]
 accountsDeptEmail: accounts@example.test
 invoiceCCAccounts: [ ]
 streetAddress1: 11 First Street

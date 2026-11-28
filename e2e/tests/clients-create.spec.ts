@@ -457,9 +457,9 @@ for (const language of ["en", "fr"] as const) {
           contactPersonName1: "Gil Finish",
           emailAddress1: "gil.finish@example.test",
           mobile1: "+15555550231",
-          // the draft holds invoice_cc2 true, but a draft comes back as `invoiceCc2` and the form's field is `invoiceCC2`:
-          // the copy flag is not on the screen, and the client is made with it off (inbox 95)
-          invoiceCC2: false,
+          // the draft holds the copy flag of contact 2 (true): the form shows it ticked and the client is made with it on
+          // (inbox 95; the answer names it `invoiceCc2` and the form `invoiceCC2`)
+          invoiceCC2: true,
           streetAddress1: "6 Finish Street",
           city1: "Ottawa",
           province1: "ON",
@@ -492,9 +492,9 @@ for (const language of ["en", "fr"] as const) {
           contactPersonName1: "Gil Finish",
           emailAddress1: "gil.finish@example.test",
           mobile1: "+15555550231",
-          // the draft holds invoice_cc2 true, but a draft comes back as `invoiceCc2` and the form's field is `invoiceCC2`:
-          // the copy flag is not on the screen, and the client is made with it off (inbox 95)
-          invoiceCC2: false,
+          // the draft holds the copy flag of contact 2 (true): the form shows it ticked and the client is made with it on
+          // (inbox 95; the answer names it `invoiceCc2` and the form `invoiceCC2`)
+          invoiceCC2: true,
           streetAddress1: "6 Finish Street",
           city1: "Ottawa",
           province1: "ON",
@@ -518,7 +518,7 @@ for (const language of ["en", "fr"] as const) {
         expect(rows.length).toBe(1);
         expect(rows[0]).toMatchObject({
           company_name: "R6 Journey Finish",
-          invoice_cc2: false,
+          invoice_cc2: true,
           terms: "Net 60",
         });
       }
@@ -543,16 +543,17 @@ for (const language of ["en", "fr"] as const) {
       await submit(page);
       const sent = await answered(calls.updates);
       expect(new URL(sent.url()).pathname).toBe(`/api/clients/${made.id}`);
-      // The client holds the copy flags of contact 2 and of the dispatch address (true), but the answer carries them as
-      // `invoiceCc2` and `invoiceCcDispatch` and the form's fields are `invoiceCC2` and `invoiceCCDispatch`: the screen
-      // shows them off, and the save sends them off (inbox 95). The short code comes back in capitals.
+      // The client holds the copy flags of contact 2 and of the dispatch address (true): the form shows them ticked and
+      // the save keeps them (inbox 95; the answer names them `invoiceCc2` and `invoiceCcDispatch`, the form
+      // `invoiceCC2` and `invoiceCCDispatch`). The short code comes back in capitals.
+      await expect(page.locator("#invoiceCC2")).toBeChecked();
+      await expect(page.locator("#invoiceCCDispatch")).toBeChecked();
+      await expect(page.locator("#invoiceCC3")).not.toBeChecked();
       expect(bodyOf(sent)).toEqual({
         ...FULL_BODY,
         listName: "",
         companyName: "R6 Journey Edit",
         shortCode: "RF",
-        invoiceCC2: false,
-        invoiceCCDispatch: false,
         city1: "Laval",
       });
       await expect(page).toHaveURL(/\/client-management$/, { timeout: 15_000 });
@@ -560,8 +561,8 @@ for (const language of ["en", "fr"] as const) {
       expect(rows.length).toBe(1);
       expect(rows[0]).toMatchObject({
         city1: "Laval",
-        invoice_cc2: false,
-        invoice_cc_dispatch: false,
+        invoice_cc2: true,
+        invoice_cc_dispatch: true,
         invoice_language: "French",
       });
     });
