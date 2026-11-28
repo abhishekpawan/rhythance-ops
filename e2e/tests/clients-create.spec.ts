@@ -18,7 +18,6 @@ import {
   createClientThroughServer,
   CLIENT,
   createDraftThroughServer,
-  fieldErrors,
   fillForm,
   formText,
   savedClients,
@@ -70,6 +69,18 @@ const BLANK = {
   postalCode3: "",
   creditLimit: "",
   notes: "",
+};
+
+/** The dropdowns nobody chose: the create form leaves them out, so the table holds null (inbox 96). */
+const NULL_DROPDOWNS = {
+  listName: null,
+  clientManager: null,
+  clientRep: null,
+  salesPerson: null,
+  accountingPerson: null,
+  accountingManager: null,
+  province2: null,
+  province3: null,
 };
 
 /** The required fields only, as a person types them. */
@@ -405,7 +416,7 @@ for (const language of ["en", "fr"] as const) {
         expect(drafts[0].city1).toBe("Ottawa");
 
         // finish it from the drafts list: the draft opens with what was saved. Its dropdowns nobody chose are null in the
-        // table, and the form refuses a null ("Expected string, received null") under each of them: it cannot be saved
+        // table: they show empty (inbox 96) and the client is made with them null, as the create form leaves them out
         await page.goto("/client-management/drafts");
         await expect(page.locator(".common-table tbody tr")).toHaveCount(1);
         await page.getByRole("button", { name: "Edit draft" }).click();
@@ -427,14 +438,44 @@ for (const language of ["en", "fr"] as const) {
           creditLimit: "5000",
         });
         await submit(page);
-        await expect(page.locator(".form-error").first()).toBeVisible();
-        expect(await fieldErrors(page)).toMatchSnapshot([
-          "clients",
-          `draft-finish-refused.${language}.json`,
-        ]);
-        expect(calls.creates.length).toBe(0);
-        expect((await savedDrafts()).length).toBe(1);
-        expect((await savedClients()).length).toBe(0);
+        const created = await answered(calls.creates);
+        expect(bodyOf(created)).toEqual({
+          ...BLANK,
+          ...NULL_DROPDOWNS,
+          companyName: "R6 Journey Draft",
+          billingName: "R6 Journey Draft Billing",
+          // the draft keeps the short code in capitals
+          shortCode: "RD",
+          workProvince: "ON",
+          contactPersonName1: "Dana Draft",
+          emailAddress1: "dana.draft@example.test",
+          mobile1: "+15555550221",
+          invoiceCC2: true,
+          streetAddress1: "5 Draft Street",
+          city1: "Ottawa",
+          province1: "ON",
+          postalCode1: "K1A 0B1",
+          preferredPaymentMethod: "Cheque",
+          terms: "Due on Receipt",
+          payCycle: "1 Week Hold - Biweekly Pay",
+          creditLimit: "5000",
+        });
+        await answered(calls.draftDeletes);
+        await expect(page).toHaveURL(/\/client-management$/, {
+          timeout: 15_000,
+        });
+        expect((await savedDrafts()).length).toBe(0);
+        const rows = await savedClients();
+        expect(rows.length).toBe(1);
+        expect(rows[0]).toMatchObject({
+          company_name: "R6 Journey Draft",
+          list_name: null,
+          client_manager: null,
+          province2: null,
+          province3: null,
+          website: "",
+          invoice_cc2: true,
+        });
       }
     );
 
@@ -568,11 +609,10 @@ for (const language of ["en", "fr"] as const) {
     });
 
     base(
-      "a client with a null field cannot be saved again by the form",
+      "a client with null fields opens with those fields empty",
       async ({ page }) => {
         // the seeded Northwind client has no website, second or third contact, client rep or accounting manager: null in the
-        // table, and the form's check wants text there
-        const calls = watchClientCalls(page);
+        // table, and the form shows them empty (inbox 96)
         await page.goto(`/client-management/edit/${CLIENT.northwind}`);
         await expect(page.locator("#companyName")).toHaveValue(
           "Northwind Test Staffing Client"
@@ -581,13 +621,52 @@ for (const language of ["en", "fr"] as const) {
           "clients",
           `edit-seeded-form.${language}.txt`,
         ]);
+        await expect(page.locator("#website")).toHaveValue("");
+      }
+    );
+
+    base(
+      "a client with null fields is saved again: what was null stays null, a field that is emptied is sent empty",
+      async ({ page }) => {
+        // made the way the create form makes a client: the dropdowns nobody chose are null in the table, the text boxes ""
+        const made = await createClientThroughServer({
+          ...MINIMAL_BODY,
+          companyName: "R6 Journey Null",
+          shortCode: "rn",
+          website: "https://example.test/old",
+        });
+        expect(made.listName).toBeNull();
+        const calls = watchClientCalls(page);
+        await page.goto(`/client-management/edit/${made.id}`);
+        await expect(page.locator("#website")).toHaveValue(
+          "https://example.test/old"
+        );
+        await fillForm(page, { website: "", city1: "Laval" });
         await submit(page);
-        await expect(page.locator(".form-error").first()).toBeVisible();
-        expect(await fieldErrors(page)).toMatchSnapshot([
-          "clients",
-          `edit-seeded-refused.${language}.json`,
-        ]);
-        expect(calls.updates.length).toBe(0);
+        const sent = await answered(calls.updates);
+        expect(bodyOf(sent)).toEqual({
+          ...MINIMAL_BODY,
+          ...NULL_DROPDOWNS,
+          companyName: "R6 Journey Null",
+          shortCode: "RN",
+          website: "",
+          city1: "Laval",
+        });
+        await expect(page).toHaveURL(/\/client-management$/, {
+          timeout: 15_000,
+        });
+        const rows = await savedClients();
+        expect(rows.length).toBe(1);
+        expect(rows[0]).toMatchObject({
+          city1: "Laval",
+          website: "",
+          list_name: null,
+          client_manager: null,
+          client_rep: null,
+          province2: null,
+          province3: null,
+          contact_person_name2: "",
+        });
       }
     );
 

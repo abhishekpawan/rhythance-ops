@@ -32,7 +32,7 @@ import {
 import "../../styles/pages/ClientManagement.css";
 import "../../styles/components/form.css";
 import "../../styles/components/header.css";
-import { prepareClientDataForForm } from "./clientFormData";
+import { createNullTracker, prepareClientDataForForm } from "./clientFormData";
 import { DemoAutoFillWidget } from "../../components/DemoAutoFillWidget/DemoAutoFillWidget";
 import {
   CLIENT_PRESETS,
@@ -230,6 +230,7 @@ export function ClientCreate({
     DropdownOption[]
   >([]);
   const [listNameOptions, setListNameOptions] = useState<DropdownOption[]>([]);
+  const [nulls] = useState(createNullTracker); // text fields the saved row holds as null
 
   // Get ID from URL params or location state
   const idFromParams = params.id;
@@ -467,7 +468,6 @@ export function ClientCreate({
   // Load client data if in edit mode
   useEffect(() => {
     if (isEditMode && id) {
-      console.log("Loading client for editing with ID:", id);
       const loadClient = async () => {
         setLoading(true);
         try {
@@ -476,6 +476,7 @@ export function ClientCreate({
           if (client) {
             // Prepare client data for form (decode HTML entities, etc.)
             const formattedClient = prepareClientDataForForm(client) as ClientFormData;
+            nulls.remember(client);
 
             setClientId(id);
 
@@ -503,7 +504,6 @@ export function ClientCreate({
   // Load draft if in edit draft mode
   useEffect(() => {
     if (isEditDraftMode && id) {
-      console.log("Loading draft for editing with ID:", id);
       const loadDraft = async () => {
         setLoading(true);
         try {
@@ -512,6 +512,7 @@ export function ClientCreate({
           if (draft) {
             // Prepare draft data for form (decode HTML entities, etc.)
             const formattedDraft = prepareClientDataForForm(draft) as ClientFormData;
+            nulls.remember(draft);
 
             setDraftId(draft.id as string);
             setLastSaved(lastUpdated);
@@ -577,7 +578,7 @@ export function ClientCreate({
 
       // Prepare draft data with ID if available
       const draftData = {
-        ...formData,
+        ...nulls.restore(formData),
         id: draftId || (isEditDraftMode ? id : undefined),
         isDraft: true,
       };
@@ -609,7 +610,7 @@ export function ClientCreate({
       if (isEditMode && (clientId || id)) {
         // Update existing client
         const clientIdToUse = clientId || id;
-        await updateClient(clientIdToUse, data as ClientData);
+        await updateClient(clientIdToUse, nulls.restore(data) as ClientData);
         setSuccess("Client updated successfully");
 
         // Navigate back to client management after short delay
@@ -620,7 +621,7 @@ export function ClientCreate({
         }, 2000);
       } else {
         // Create new client
-        await createClient(data as ClientData);
+        await createClient(nulls.restore(data) as ClientData);
         setSuccess("Client created successfully");
         setHasUnsavedChanges(false);
 
@@ -629,9 +630,6 @@ export function ClientCreate({
           try {
             const draftIdToDelete = draftId || id;
             await deleteClientDraft(draftIdToDelete);
-            console.log(
-              `Draft ${draftIdToDelete} deleted after successful client creation`
-            );
           } catch (err) {
             console.error("Error deleting draft after client creation:", err);
             // Don't return error to user since client was created successfully
