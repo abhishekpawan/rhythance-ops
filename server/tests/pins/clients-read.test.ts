@@ -160,7 +160,7 @@ describe("the draft reads", () => {
       shortCode: "DB",
       contactPersonName1: "Ben Beta",
     });
-    made.gamma = await makeDraft("sales", "Draft Gamma", {
+    made.gamma = await makeDraft("accountant_manager", "Draft Gamma", {
       shortCode: "DG",
       listName: "Prairie",
       contactPersonName1: "Gus Gamma",
@@ -195,7 +195,7 @@ describe("the draft reads", () => {
       ["short code", { shortCodeFilter: "DG" }],
       ["list name", { listNameFilter: "north" }],
       ["contact", { contactPersonFilter: "ben" }],
-      ["maker, by name", { creatorFilter: "test sales" }],
+      ["maker, by name", { creatorFilter: "test accountant" }],
       ["maker, by email", { creatorFilter: "recruiter.manager@" }],
       ["last editor, by name", { updaterFilter: "test admin" }],
       ["maker nobody has", { creatorFilter: "nobody" }],

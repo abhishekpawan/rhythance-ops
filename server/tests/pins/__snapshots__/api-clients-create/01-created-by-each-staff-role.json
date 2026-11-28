@@ -2,11 +2,8 @@
   "roles": [
     "admin",
     "superadmin",
-    "recruiter",
-    "bookkeeper",
     "recruiter_manager",
     "accountant_manager",
-    "sales",
     "recruiter_director"
   ],
   "status": 201,
@@ -123,11 +120,34 @@
     "wsib_code": null,
     "last_activity_at": "<timestamp>"
   },
-  "jobseeker": {
-    "status": 403,
-    "answer": {
-      "error": "Access denied",
-      "message": "This resource is only accessible to: admin, recruiter"
+  "refused": {
+    "recruiter": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter_manager, accountant_manager, recruiter_director"
+      }
+    },
+    "bookkeeper": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter_manager, accountant_manager, recruiter_director"
+      }
+    },
+    "sales": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter_manager, accountant_manager, recruiter_director"
+      }
+    },
+    "jobseeker": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter_manager, accountant_manager, recruiter_director"
+      }
     }
   },
   "noToken": {

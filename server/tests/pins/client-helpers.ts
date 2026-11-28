@@ -1,9 +1,13 @@
 // Helpers for the R-6 client pins (tests/pins/clients-*.test.ts): the eleven endpoints of server/src/routes/clients.ts,
 // asked as the eight staff accounts and a jobseeker.
 //
-// Who may call what, worked out from the route file (`authorizeRoles`, then `hasAccessRole`: the six recruiter-type
-// roles all count as "recruiter", so every staff account passes a ["admin", "recruiter"] route):
-//   every endpoint but DELETE /:id: admin + recruiter, so all eight staff accounts; a jobseeker gets 403.
+// Who may call what, worked out from the route file:
+//   the five writes (POST /, PUT /:id, POST /draft, PUT /draft/:id, DELETE /draft/:id), since DEV-8 (inbox 93):
+//   `authorizeExactRoles` with the four roles the screens offer them to (admin, recruiter_manager, accountant_manager,
+//   recruiter_director), so five of the eight staff accounts (the super admin is an admin); recruiter, bookkeeper,
+//   sales and a jobseeker get 403.
+//   the reads (`authorizeRoles(["admin", "recruiter"])`, then `hasAccessRole`: the six recruiter-type roles all count as
+//   "recruiter"): all eight staff accounts; a jobseeker gets 403.
 //   DELETE /:id: `authorizeExactRoles(["admin", "recruiter_manager", "recruiter_director"])`: the three roles that
 //   have the Delete Client button (and the super admin, who is an admin); the other five staff accounts get 403.
 //
@@ -36,6 +40,16 @@ export const CLIENT = {
   pacific: uid(23),
   prairie: uid(24),
 } as const;
+/** The accounts that may create or change a client or a draft, and the staff accounts that may not. */
+export const WRITERS = [
+  "admin",
+  "superadmin",
+  "recruiter_manager",
+  "accountant_manager",
+  "recruiter_director",
+] as const;
+export const NOT_WRITERS = ["recruiter", "bookkeeper", "sales"] as const;
+
 export const SEEDED_IDS = Object.values(CLIENT);
 export const NO_SUCH_ID = "00000000-0000-4000-8000-0000000000ee";
 
@@ -44,6 +58,24 @@ let counter = 0;
 /** A company name nobody else in the run uses, e.g. "R6 a 0001"; the tag keeps two files from meeting. */
 export const nextName = (tag: string) =>
   `R6 ${tag} ${String(++counter).padStart(4, "0")}`;
+
+/**
+ * The same write as each account that may not make it (the other staff accounts and a jobseeker): all must be a 403
+ * and `unchanged()` must still be true afterwards. Returns the answers, one per account, for the pin.
+ */
+export async function refusedWrites(
+  send: (who: Who) => ReturnType<typeof call>,
+  unchanged: () => Promise<boolean>
+) {
+  const out: Record<string, unknown> = {};
+  for (const who of [...NOT_WRITERS, "jobseeker"] as const) {
+    const r = await send(who);
+    expect(r.status, `${who}: ${r.text}`).toBe(403);
+    expect(await unchanged(), `${who} changed something`).toBe(true);
+    out[who] = answerOfRun(r);
+  }
+  return out;
+}
 
 export interface Body {
   [k: string]: unknown;

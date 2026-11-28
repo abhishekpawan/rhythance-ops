@@ -1,14 +1,15 @@
 // API pins for POST /api/clients (R-6, recorded on the code as it is, before the split).
 //
-// `authorizeRoles(["admin", "recruiter"])`: all eight staff accounts create a client (the Create Client screen is
-// offered to four of them; inbox 93), a jobseeker is refused with a 403. The server checks nine fields are not empty,
+// `authorizeExactRoles` with the four roles the Create Client screen is offered to (admin, recruiter_manager,
+// accountant_manager, recruiter_director; the super admin is an admin): those five accounts create a client, the
+// recruiter, the bookkeeper, sales and a jobseeker are refused with a 403 (since DEV-8, inbox 93). The server checks nine fields are not empty,
 // that the company name is new, and that a short code has 2 to 5 letters; everything else the table refuses comes
 // back as a bare 500. The writes it makes are pinned as stored rows (service key), with the activity line it logs.
 //
 // Writes only on clients this file makes (name "R6 ..."), removed in `beforeAll` and `afterAll`.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { STAFF } from "../support/api";
-import { noTokenAnswers, pin, STAFF_ROLES } from "./module-helpers";
+import { noTokenAnswers, pin } from "./module-helpers";
 import {
   activityLines,
   answerOfRun,
@@ -22,7 +23,9 @@ import {
   nameless,
   nextName,
   NOTE,
+  refusedWrites,
   sweepClients,
+  WRITERS,
   type Body,
 } from "./client-helpers";
 
@@ -47,9 +50,9 @@ async function made(r: Awaited<ReturnType<typeof post>>) {
 }
 
 describe("POST /api/clients, who may", () => {
-  it("each staff account creates a client: 201, the same stored row, the maker is the caller; a jobseeker, no token and a bad token are refused", async () => {
+  it("the four roles of the screen (and the super admin) create a client: 201, the same stored row, the maker is the caller; the other staff accounts, a jobseeker, no token and a bad token are refused", async () => {
     const out: Record<string, unknown> = {};
-    for (const role of STAFF_ROLES) {
+    for (const role of WRITERS) {
       const name = nextName("role");
       const r = await post(role, clientBody(name));
       expect(r.status, `${role}: ${r.text}`).toBe(201);
@@ -64,15 +67,16 @@ describe("POST /api/clients, who may", () => {
         row: nameless(generic(row)),
       };
     }
-    for (const role of STAFF_ROLES) expect(out[role], role).toEqual(out.admin);
+    for (const role of WRITERS) expect(out[role], role).toEqual(out.admin);
     const before = await clientCount();
-    const jobseeker = await post("jobseeker", clientBody(nextName("js")));
-    expect(jobseeker.status).toBe(403);
-    expect(await clientCount()).toBe(before);
+    const refused = await refusedWrites(
+      (who) => post(who, clientBody(nextName("refused"))),
+      async () => (await clientCount()) === before
+    );
     await pin(DIR, 1, "created by each staff role", {
-      roles: [...STAFF_ROLES],
+      roles: [...WRITERS],
       ...(out.admin as object),
-      jobseeker: answerOfRun(jobseeker),
+      refused,
       ...(await noTokenAnswers("/api/clients", {
         method: "POST",
         body: clientBody(nextName("anon")),

@@ -6,6 +6,7 @@ import dotenv from 'dotenv';
 import { ClientData, DbClientData } from '../types.js';
 import { v4 as uuidv4 } from 'uuid';
 import { activityLogger } from '../middleware/activityLogger.js';
+import { CLIENT_WRITE_ROLES } from '../config/clientRoles.js';
 
 dotenv.config();
 
@@ -586,11 +587,11 @@ router.get('/:id',
 /**
  * Create a new client
  * POST /api/clients
- * @access Private (Admin, Recruiter)
+ * @access Private (Admin, Recruiter Manager, Accountant Manager, Recruiter Director)
  */
 router.post('/', 
   authenticateToken, 
-  authorizeRoles(['admin', 'recruiter']),
+  authorizeExactRoles(CLIENT_WRITE_ROLES),
   sanitizeInputs,
   activityLogger({
     onSuccess: (req, res) => ({
@@ -755,11 +756,11 @@ router.post('/',
 /**
  * Update an existing client
  * PUT /api/clients/:id
- * @access Private (Admin, Recruiter)
+ * @access Private (Admin, Recruiter Manager, Accountant Manager, Recruiter Director)
  */
 router.put('/:id', 
   authenticateToken, 
-  authorizeRoles(['admin', 'recruiter']),
+  authorizeExactRoles(CLIENT_WRITE_ROLES),
   sanitizeInputs,
   activityLogger({
     onSuccess: (req, res) => ({
@@ -936,11 +937,11 @@ router.put('/:id',
 /**
  * Save client draft
  * PUT /api/clients/draft/:id
- * @access Private (Admin, Recruiter)
+ * @access Private (Admin, Recruiter Manager, Accountant Manager, Recruiter Director)
  */
 router.put('/draft/:id?', 
   authenticateToken, 
-  authorizeRoles(['admin', 'recruiter']),
+  authorizeExactRoles(CLIENT_WRITE_ROLES),
   sanitizeInputs,
   activityLogger({
     onSuccess: (req, res) => ({
@@ -1207,11 +1208,11 @@ router.delete('/:id',
 /**
  * Create a new client draft
  * POST /api/clients/draft
- * @access Private (Admin, Recruiter)
+ * @access Private (Admin, Recruiter Manager, Accountant Manager, Recruiter Director)
  */
 router.post('/draft', 
   authenticateToken, 
-  authorizeRoles(['admin', 'recruiter']),
+  authorizeExactRoles(CLIENT_WRITE_ROLES),
   sanitizeInputs,
   activityLogger({
     onSuccess: (req, res) => ({
@@ -1292,7 +1293,6 @@ router.post('/draft',
   }
 );
 
-
 /**
  * Get client draft by ID
  * GET /api/clients/draft/:id
@@ -1349,11 +1349,11 @@ router.get('/draft/:id',
 /**
  * Delete a client draft
  * DELETE /api/clients/draft/:id
- * @access Private (Admin, Recruiter)
+ * @access Private (Admin, Recruiter Manager, Accountant Manager, Recruiter Director)
  */
 router.delete('/draft/:id', 
   authenticateToken, 
-  authorizeRoles(['admin', 'recruiter']),
+  authorizeExactRoles(CLIENT_WRITE_ROLES),
   activityLogger({
     onSuccess: (req, res) => ({
       actionType: 'delete_client_draft',

@@ -1,7 +1,8 @@
 // API pins for PUT /api/clients/:id and DELETE /api/clients/:id (R-6, recorded on the code as it is, before the split).
 //
-// PUT is `authorizeRoles(["admin", "recruiter"])`: all eight staff accounts change a client (the Edit Client screen is
-// offered to four of them; inbox 93), a jobseeker gets 403. It checks the client exists, then the same nine fields and
+// PUT is `authorizeExactRoles` with the four roles the Edit Client screen is offered to (admin, recruiter_manager,
+// accountant_manager, recruiter_director; the super admin is an admin): those five accounts change a client, the
+// recruiter, the bookkeeper, sales and a jobseeker get 403 (since DEV-8, inbox 93). It checks the client exists, then the same nine fields and
 // short code as the create, and replaces every column the body names (a key the body leaves out is not written).
 // DELETE is `authorizeExactRoles(["admin", "recruiter_manager", "recruiter_director"])`: the other five staff accounts
 // get 403. The table refuses a client an invoice or a position points at.
@@ -26,7 +27,9 @@ import {
   nameless,
   nextName,
   NO_SUCH_ID,
+  refusedWrites,
   sweepClients,
+  WRITERS,
   type Body,
 } from "./client-helpers";
 
@@ -57,11 +60,11 @@ async function after(r: Awaited<ReturnType<typeof put>>, id: string) {
 }
 
 describe("PUT /api/clients/:id", () => {
-  it("each staff account changes a client it did not make: 200, the same stored row, the editor is the caller, the maker stays", async () => {
+  it("the four roles of the screen (and the super admin) change a client they did not make: 200, the same stored row, the editor is the caller, the maker stays; the other staff accounts and a jobseeker are refused", async () => {
     const out: Record<string, unknown> = {};
-    for (const role of STAFF_ROLES) {
+    for (const role of WRITERS) {
       const made = await makeClient(
-        role === "admin" ? "recruiter" : "admin",
+        role === "admin" ? "recruiter_manager" : "admin",
         "role"
       );
       const r = await put(
@@ -84,19 +87,21 @@ describe("PUT /api/clients/:id", () => {
         row: nameless(generic(row)),
       };
     }
-    for (const role of STAFF_ROLES) expect(out[role], role).toEqual(out.admin);
+    for (const role of WRITERS) expect(out[role], role).toEqual(out.admin);
     const target = await makeClient("admin", "js");
-    const jobseeker = await put(
-      "jobseeker",
-      target.id,
-      clientBody(target.companyName, { city1: "Hacked" })
+    const refused = await refusedWrites(
+      (who) =>
+        put(
+          who,
+          target.id,
+          clientBody(target.companyName, { city1: "Hacked" })
+        ),
+      async () => (await clientRow(target.id)).city1 === "Toronto"
     );
-    expect(jobseeker.status).toBe(403);
-    expect((await clientRow(target.id)).city1).toBe("Toronto");
     await pin(PUT_DIR, 1, "changed by each staff role", {
-      roles: [...STAFF_ROLES],
+      roles: [...WRITERS],
       ...(out.admin as object),
-      jobseeker: answerOfRun(jobseeker),
+      refused,
       ...(await noTokenAnswers(`/api/clients/${target.id}`, {
         method: "PUT",
         body: clientBody(target.companyName),
@@ -216,7 +221,7 @@ describe("PUT /api/clients/:id", () => {
     await sweepClients();
     const again = await makeClient("admin", "log");
     const r = await put(
-      "sales",
+      "accountant_manager",
       again.id,
       clientBody(again.companyName, {
         shortCode: "ab",
@@ -225,7 +230,7 @@ describe("PUT /api/clients/:id", () => {
     );
     expect(r.status, r.text).toBe(200);
     const bad = await put(
-      "sales",
+      "accountant_manager",
       again.id,
       clientBody(again.companyName, { city1: "" })
     );

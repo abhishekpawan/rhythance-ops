@@ -3,8 +3,9 @@
 //   PUT /api/clients/draft/:id     change a draft (the route is `/draft/:id?`: with no id it is taken by PUT /:id)
 //   DELETE /api/clients/draft/:id  delete a draft, the maker's own only
 //
-// All three are `authorizeRoles(["admin", "recruiter"])`: all eight staff accounts, a jobseeker gets 403 (the Draft
-// Clients screens are offered to four of them; inbox 93). The create and the update turn every key of the body into a
+// All three are `authorizeExactRoles` with the four roles the Draft Clients screens are offered to (admin,
+// recruiter_manager, accountant_manager, recruiter_director; the super admin is an admin): those five accounts, the
+// recruiter, the bookkeeper, sales and a jobseeker get 403 (since DEV-8, inbox 93). The create and the update turn every key of the body into a
 // column name (camelCase to snake_case), so a key that is not a column is a 500. The update does not look at whose
 // draft it is (inbox 94); the read by id and the delete refuse another person's draft with a 403.
 //
@@ -12,7 +13,7 @@
 // none of its own).
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { STAFF } from "../support/api";
-import { noTokenAnswers, pin, STAFF_ROLES } from "./module-helpers";
+import { noTokenAnswers, pin } from "./module-helpers";
 import {
   activityLines,
   answerOfRun,
@@ -27,8 +28,10 @@ import {
   nextName,
   NO_SUCH_ID,
   NOTE,
+  refusedWrites,
   stampless,
   sweepClients,
+  WRITERS,
   type Body,
 } from "./client-helpers";
 
@@ -63,9 +66,9 @@ async function after(r: Awaited<ReturnType<typeof post>>) {
 }
 
 describe("POST /api/clients/draft", () => {
-  it("each staff account makes a draft: 201, the same stored row, the maker is the caller; a jobseeker, no token and a bad token are refused", async () => {
+  it("the four roles of the screen (and the super admin) make a draft: 201, the same stored row, the maker is the caller; the other staff accounts, a jobseeker, no token and a bad token are refused", async () => {
     const out: Record<string, unknown> = {};
-    for (const role of STAFF_ROLES) {
+    for (const role of WRITERS) {
       const r = await post(role, {
         companyName: nextName("role"),
         notes: NOTE,
@@ -78,15 +81,16 @@ describe("POST /api/clients/draft", () => {
       expect(row.updated_by_user_id, role).toBe(STAFF[role].id);
       out[role] = await after(r);
     }
-    for (const role of STAFF_ROLES) expect(out[role], role).toEqual(out.admin);
+    for (const role of WRITERS) expect(out[role], role).toEqual(out.admin);
     const before = await draftCount();
-    const jobseeker = await post("jobseeker", { companyName: nextName("js") });
-    expect(jobseeker.status).toBe(403);
-    expect(await draftCount()).toBe(before);
+    const refused = await refusedWrites(
+      (who) => post(who, { companyName: nextName("refused") }),
+      async () => (await draftCount()) === before
+    );
     await pin(POST_DIR, 1, "made by each staff role", {
-      roles: [...STAFF_ROLES],
+      roles: [...WRITERS],
       ...(out.admin as object),
-      jobseeker: answerOfRun(jobseeker),
+      refused,
       ...(await noTokenAnswers("/api/clients/draft", {
         method: "POST",
         body: { companyName: nextName("anon") },
@@ -172,11 +176,11 @@ describe("POST /api/clients/draft", () => {
 });
 
 describe("PUT /api/clients/draft/:id", () => {
-  it("each staff account changes a draft someone else made: 200, the changer is the caller, the maker stays", async () => {
+  it("the four roles of the screen (and the super admin) change a draft someone else made: 200, the changer is the caller, the maker stays; the other staff accounts and a jobseeker are refused", async () => {
     const out: Record<string, unknown> = {};
-    for (const role of STAFF_ROLES) {
+    for (const role of WRITERS) {
       const made = await makeDraft(
-        role === "admin" ? "recruiter" : "admin",
+        role === "admin" ? "recruiter_manager" : "admin",
         "role"
       );
       const r = await put(role, made.id, {
@@ -190,15 +194,16 @@ describe("PUT /api/clients/draft/:id", () => {
       expect(row.created_by_user_id, role).not.toBe(STAFF[role].id);
       out[role] = await after(r);
     }
-    for (const role of STAFF_ROLES) expect(out[role], role).toEqual(out.admin);
+    for (const role of WRITERS) expect(out[role], role).toEqual(out.admin);
     const target = await makeDraft("admin", "js");
-    const jobseeker = await put("jobseeker", target.id, { city1: "Hacked" });
-    expect(jobseeker.status).toBe(403);
-    expect((await draftRow(target.id)).city1).toBeNull();
+    const refused = await refusedWrites(
+      (who) => put(who, target.id, { city1: "Hacked" }),
+      async () => (await draftRow(target.id)).city1 === null
+    );
     await pin(PUT_DIR, 1, "changed by each staff role", {
-      roles: [...STAFF_ROLES],
+      roles: [...WRITERS],
       ...(out.admin as object),
-      jobseeker: answerOfRun(jobseeker),
+      refused,
       ...(await noTokenAnswers(`/api/clients/draft/${target.id}`, {
         method: "PUT",
         body: { city1: "x" },
@@ -257,7 +262,7 @@ describe("PUT /api/clients/draft/:id", () => {
     const again = await makeDraft("admin", "log");
     expect(
       (
-        await put("sales", again.id, {
+        await put("accountant_manager", again.id, {
           companyName: again.companyName,
           city1: "x",
         })
@@ -273,9 +278,9 @@ describe("PUT /api/clients/draft/:id", () => {
 });
 
 describe("DELETE /api/clients/draft/:id", () => {
-  it("the maker deletes their draft; anybody else is refused with a 403 and the draft stays; a jobseeker too", async () => {
+  it("the maker deletes their draft; anybody else is refused with a 403 and the draft stays; so are the staff accounts without the role, and a jobseeker", async () => {
     const out: Record<string, unknown> = {};
-    for (const role of STAFF_ROLES) {
+    for (const role of WRITERS) {
       const mine = await makeDraft(role, "mine");
       const before = await draftCount();
       const r = await del(role, mine.id);
@@ -283,7 +288,7 @@ describe("DELETE /api/clients/draft/:id", () => {
       expect(await draftRow(mine.id), role).toBeNull();
       expect(await draftCount()).toBe(before - 1);
       const theirs = await makeDraft(
-        role === "admin" ? "recruiter" : "admin",
+        role === "admin" ? "recruiter_manager" : "admin",
         "theirs"
       );
       const refused = await del(role, theirs.id);
@@ -294,14 +299,16 @@ describe("DELETE /api/clients/draft/:id", () => {
         another: answerOfRun(refused),
       };
     }
-    for (const role of STAFF_ROLES) expect(out[role], role).toEqual(out.admin);
+    for (const role of WRITERS) expect(out[role], role).toEqual(out.admin);
     const target = await makeDraft("admin", "js");
-    const jobseeker = await del("jobseeker", target.id);
-    expect(jobseeker.status).toBe(403);
+    const refusedByRole = await refusedWrites(
+      (who) => del(who, target.id),
+      async () => (await draftRow(target.id)) !== null
+    );
     await pin(DEL_DIR, 1, "deleted by who", {
-      roles: [...STAFF_ROLES],
+      roles: [...WRITERS],
       ...(out.admin as object),
-      jobseeker: answerOfRun(jobseeker),
+      refused: refusedByRole,
       ...(await noTokenAnswers(`/api/clients/draft/${target.id}`, {
         method: "DELETE",
       })),
