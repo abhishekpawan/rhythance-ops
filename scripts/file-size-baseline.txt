@@ -63,7 +63,6 @@
 393 client/src/styles/pages/userProfile.css
 448 server/src/middleware/activityLogger.ts
 850 server/src/routes/auth.ts
-1428 server/src/routes/clients.ts
 2108 server/src/routes/consent.ts
 2766 server/src/routes/jobseekers.ts
 998 server/src/routes/positionDrafts.ts
