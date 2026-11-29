@@ -167,3 +167,7 @@
     gap: 1rem;
   }
 } 
+/* The client list card no longer repeats the top bar's title (layout standard 3, R-6b): its search box stays at the right */
+.card-header > .filter-container:only-child {
+  margin-left: auto;
+}

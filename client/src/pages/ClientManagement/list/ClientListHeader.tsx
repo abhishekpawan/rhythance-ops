@@ -15,7 +15,6 @@ export function ClientListHeader(
   return (
     <>
       <div className="card-header">
-        <h2>{t("clientManagement.list.heading")}</h2>
         <div className="filter-container">
           <div className="search-box">
             <Search size={14} className="search-icon" />

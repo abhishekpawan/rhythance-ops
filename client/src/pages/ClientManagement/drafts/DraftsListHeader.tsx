@@ -15,7 +15,6 @@ export function DraftsListHeader(
   return (
     <>
       <div className="card-header">
-        <h2>{t("clientManagement.drafts.heading")}</h2>
         <p>{t("clientManagement.drafts.intro")}</p>
         <div className="filter-container">
           <div className="search-box">

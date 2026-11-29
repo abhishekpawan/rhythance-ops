@@ -3,7 +3,6 @@
     "list": {
       "viewDrafts": "Voir les brouillons",
       "newClient": "Nouveau client",
-      "heading": "Liste des clients",
       "globalSearch": "Recherche globale...",
       "resetFilters": "Réinitialiser les filtres",
       "columns": {
@@ -54,7 +53,6 @@
     "drafts": {
       "title": "Brouillons des clients",
       "back": "Retour à la gestion des clients",
-      "heading": "Brouillons enregistrés",
       "intro": "Continuez à travailler sur les brouillons de clients déjà enregistrés.",
       "placeholders": {
         "searchCompanyName": "Rechercher un nom d'entreprise...",

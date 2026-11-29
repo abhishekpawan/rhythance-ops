@@ -3,7 +3,6 @@
     "list": {
       "viewDrafts": "View Drafts",
       "newClient": "New Client",
-      "heading": "Client List",
       "globalSearch": "Global search...",
       "resetFilters": "Reset Filters",
       "columns": {
@@ -54,7 +53,6 @@
     "drafts": {
       "title": "Client Drafts",
       "back": "Back to Client Management",
-      "heading": "Saved Drafts",
       "intro": "Continue working on previously saved client drafts.",
       "placeholders": {
         "searchCompanyName": "Search company name...",
