@@ -22,6 +22,7 @@ export function createListActions(
     setIsDeleting,
     setIsEditModalOpen,
     setMessage,
+    t,
   } = ctx;
   // Event handlers
   const handleCreateClient = () => {
@@ -71,10 +72,9 @@ export function createListActions(
 
       setClients(clients.filter((c) => c.id !== clientToDelete.id));
       setMessage(
-        `Client "${getFieldValue(
-          clientToDelete,
-          "companyName"
-        )}" deleted successfully.`
+        t("clientManagement.list.messages.deleted", {
+          name: getFieldValue(clientToDelete, "companyName"),
+        })
       );
 
       setTimeout(() => {
@@ -86,7 +86,9 @@ export function createListActions(
     } catch (err) {
       console.error("Error deleting client:", err);
       const errorMessage =
-        err instanceof Error ? err.message : "Failed to delete client";
+        err instanceof Error
+          ? err.message
+          : t("clientManagement.list.messages.deleteFailed");
       setDeleteError(errorMessage);
     } finally {
       setIsDeleting(false);

@@ -5,6 +5,7 @@ import type { useClientListState } from "./useClientListState";
 import type { createListActions } from "./createListActions";
 import type { createListFilters } from "./createListFilters";
 import type { useClientListHooks } from "./useClientListHooks";
+import { useLanguage } from "../../../contexts/language/language-provider";
 
 export function ClientTableBody(
   props: Pick<
@@ -28,6 +29,7 @@ export function ClientTableBody(
     loading,
     pagination,
   } = props;
+  const { t } = useLanguage();
   return (
     <>
       <tbody>
@@ -82,7 +84,7 @@ export function ClientTableBody(
             <td colSpan={10} className="empty-state-cell">
               <EmptyState
                 className="empty-state"
-                description="No clients match your search criteria."
+                description={t("clientManagement.list.noClients")}
               />
             </td>
           </tr>
@@ -97,9 +99,9 @@ export function ClientTableBody(
             >
               <td className="status-cell">
                 {client.isInactive ? (
-                  <span className="inactive-badge">Inactive</span>
+                  <span className="inactive-badge">{t("status.inactive")}</span>
                 ) : (
-                  <span className="active-badge">Active</span>
+                  <span className="active-badge">{t("status.active")}</span>
                 )}
               </td>
               <td className="name-cell">
@@ -134,8 +136,8 @@ export function ClientTableBody(
                       e.stopPropagation();
                       handleViewClient(String(client.id));
                     }}
-                    title="View client details"
-                    aria-label="View client"
+                    title={t("clientManagement.list.actions.viewTitle")}
+                    aria-label={t("clientManagement.list.actions.view")}
                   >
                     <Eye size={16} />
                   </button>
@@ -145,8 +147,8 @@ export function ClientTableBody(
                       e.stopPropagation();
                       handleEditClick(client);
                     }}
-                    title="Edit this client"
-                    aria-label="Edit client"
+                    title={t("clientManagement.list.actions.editTitle")}
+                    aria-label={t("clientManagement.list.actions.edit")}
                   >
                     <Pencil size={16} />
                   </button>
@@ -157,8 +159,8 @@ export function ClientTableBody(
                         e.stopPropagation();
                         handleDeleteClick(client);
                       }}
-                      title="Delete this client"
-                      aria-label="Delete client"
+                      title={t("clientManagement.list.actions.deleteTitle")}
+                      aria-label={t("clientManagement.list.actions.delete")}
                     >
                       <Trash2 size={16} />
                     </button>

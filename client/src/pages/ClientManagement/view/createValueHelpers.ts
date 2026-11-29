@@ -1,7 +1,7 @@
 import { clientFieldValue } from "../clientFieldValue";
 import { decodeHtmlEntities } from "../clientFormData";
 
-export function createValueHelpers() {
+export function createValueHelpers(t: (key: string) => string) {
   // The value of a field, with proper type handling (one function for the list and the view)
   const getFieldValue = clientFieldValue;
 
@@ -9,7 +9,8 @@ export function createValueHelpers() {
   const formatDate = (
     dateString?: string | number | boolean | null | undefined
   ) => {
-    if (!dateString || typeof dateString !== "string") return "N/A";
+    if (!dateString || typeof dateString !== "string")
+      return t("common.notAvailable");
     try {
       const date = new Date(dateString);
       return date.toLocaleDateString();
@@ -20,7 +21,7 @@ export function createValueHelpers() {
 
   // Format date for consent records
   const formatConsentDate = (dateString?: string) => {
-    if (!dateString) return "N/A";
+    if (!dateString) return t("common.notAvailable");
     try {
       const date = new Date(dateString);
       return date.toLocaleString("en-CA", {

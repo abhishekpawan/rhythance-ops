@@ -1,115 +1,115 @@
-Back to Clients
-Edit Client
+Retour aux clients
+Modifier le client
 Prairie Test Foods Client
-Prairie Test Foods ClientInactive
-Billing Name:
+Prairie Test Foods ClientInactif
+Nom de facturation:
 Prairie Test Billing
-Short Code:
+Code court:
 PF
-Created:
+Créé le:
 2026-08-01
-Last Updated:
+Dernière modification:
 2026-08-01
-Company Information
-Company Name:
+Informations sur l'entreprise
+Nom de l'entreprise:
 Prairie Test Foods Client
-Billing Name:
+Nom de facturation:
 Prairie Test Billing
-Short Code:
+Code court:
 PF
-List Name:
+Nom de la liste:
 Prairie Foods
-Website:
-N/A
-Client Manager:
+Site web:
+N/D
+Gestionnaire client:
 Test Recruiter Manager
-Sales Person:
+Représentant des ventes:
 Test Sales
-Accounting Person:
+Responsable de la comptabilité:
 Test Bookkeeper
-Accounting Manager:
-N/A
-Client Representative:
-N/A
-Merge Invoice:
-No
-Currency:
+Gestionnaire de la comptabilité:
+N/D
+Représentant du client:
+N/D
+Fusionner les factures:
+Non
+Devise:
 USD
-Work Province:
+Province de travail:
 AB
-WSIB Code:
-N/A
-Primary Contact
-Contact Person:
+Code WSIB:
+N/D
+Contact principal
+Personne-ressource:
 Pat Prairie
-Email Address:
+Adresse courriel:
 pat.prairie@example.test
 Mobile:
 +15555550124
-Address:
+Adresse:
 4 Test Lane
-City:
+Ville:
 Calgary
 Province:
 AB
-Postal Code:
+Code postal:
 T2P 1A1
-Secondary Contact
-Contact Person:
-N/A
-Email Address:
-N/A
+Contact secondaire
+Personne-ressource:
+N/D
+Adresse courriel:
+N/D
 Mobile:
-N/A
-CC on Invoices:
-N/A
-Address:
-N/A
-City:
-N/A
+N/D
+Copie des factures:
+Non
+Adresse:
+N/D
+Ville:
+N/D
 Province:
-N/A
-Postal Code:
-N/A
-Tertiary Contact
-Contact Person:
-N/A
-Email Address:
-N/A
+N/D
+Code postal:
+N/D
+Contact tertiaire
+Personne-ressource:
+N/D
+Adresse courriel:
+N/D
 Mobile:
-N/A
-CC on Invoices:
-N/A
-Address:
-N/A
-City:
-N/A
+N/D
+Copie des factures:
+Non
+Adresse:
+N/D
+Ville:
+N/D
 Province:
-N/A
-Postal Code:
-N/A
-Department Information
-Dispatch Department Email:
-N/A
-CC Dispatch on Invoices:
-N/A
-Accounts Department Email:
-N/A
-CC Accounts on Invoices:
-N/A
-Invoice Language:
+N/D
+Code postal:
+N/D
+Informations sur les départements
+Courriel du service de répartition:
+N/D
+Copie des factures au service de répartition:
+Non
+Courriel du service de comptabilité:
+N/D
+Copie des factures au service de comptabilité:
+Non
+Langue de la facture:
 English
-Payment & Billing
-Preferred Payment Method:
+Paiement et facturation
+Méthode de paiement préférée:
 Cheque
-Terms:
+Conditions:
 Net 45
-Pay Cycle:
+Cycle de paie:
 Weekly - 1 week hold
-Credit Limit:
+Limite de crédit:
 20000
 Notes:
-N/A
-Digital Consent Records for Prairie Test Foods Client
-No Consent Records Found
-No digital consent documents have been sent to this client yet.
+N/D
+Dossiers de consentement numérique pour Prairie Test Foods Client
+Aucun dossier de consentement trouvé
+Aucun document de consentement numérique n'a encore été envoyé à ce client.

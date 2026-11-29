@@ -1,6 +1,7 @@
 import { ConfirmationModal } from "../../../components/ConfirmationModal";
 import type { useClientDraftsState } from "./useClientDraftsState";
 import type { createDraftActions } from "./createDraftActions";
+import { useLanguage } from "../../../contexts/language/language-provider";
 
 export function DraftsDeleteModal(
   props: Pick<
@@ -21,19 +22,26 @@ export function DraftsDeleteModal(
     setDraftToDelete,
     setIsDeleteModalOpen,
   } = props;
+  const { t } = useLanguage();
   return (
     <>
       {/* Delete Confirmation Modal */}
       <ConfirmationModal
         isOpen={isDeleteModalOpen}
-        title="Delete Draft"
-        message={`Are you sure you want to delete this draft${
+        title={t("clientManagement.drafts.modal.title")}
+        message={
           draftToDelete?.companyName
-            ? ` for "${draftToDelete.companyName}"`
-            : ""
-        }? This action cannot be undone.`}
-        confirmText={isDeleting ? "Deleting..." : "Delete Draft"}
-        cancelText="Cancel"
+            ? t("clientManagement.drafts.modal.messageFor", {
+                name: draftToDelete.companyName,
+              })
+            : t("clientManagement.drafts.modal.message")
+        }
+        confirmText={
+          isDeleting
+            ? t("buttons.deleting")
+            : t("clientManagement.drafts.modal.title")
+        }
+        cancelText={t("buttons.cancel")}
         onConfirm={handleConfirmDelete}
         onCancel={() => {
           setIsDeleteModalOpen(false);

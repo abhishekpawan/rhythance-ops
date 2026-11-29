@@ -1,1 +1,170 @@
-{ "clientManagement": {} }
+{
+  "clientManagement": {
+    "list": {
+      "viewDrafts": "View Drafts",
+      "newClient": "New Client",
+      "heading": "Client List",
+      "globalSearch": "Global search...",
+      "resetFilters": "Reset Filters",
+      "columns": {
+        "status": "Status",
+        "companyName": "Company Name",
+        "shortCode": "Short Code",
+        "listName": "List Name",
+        "primaryContact": "Primary Contact",
+        "primaryEmail": "Primary Email",
+        "primaryMobile": "Primary Mobile",
+        "paymentMethod": "Payment Method",
+        "paymentCycle": "Payment Cycle",
+        "actions": "Actions",
+        "actionsHelp": "View • Edit"
+      },
+      "placeholders": {
+        "searchCompany": "Search company...",
+        "searchCode": "Search code...",
+        "searchContact": "Search contact...",
+        "searchEmail": "Search email...",
+        "searchMobile": "Search mobile...",
+        "searchMethod": "Search method...",
+        "searchCycle": "Search cycle..."
+      },
+      "noClients": "No clients match your search criteria.",
+      "actions": {
+        "viewTitle": "View client details",
+        "view": "View client",
+        "editTitle": "Edit this client",
+        "edit": "Edit client",
+        "deleteTitle": "Delete this client",
+        "delete": "Delete client"
+      },
+      "modals": {
+        "deleteTitle": "Delete Client",
+        "deleteMessage": "Are you sure you want to delete the client \"{{name}}\"? This action cannot be undone.",
+        "error": "Error: {{error}}",
+        "editTitle": "Edit Client",
+        "editMessage": "Are you sure you want to edit the client \"{{name}}\"? You will be redirected to the client editor.",
+        "unknown": "Unknown"
+      },
+      "messages": {
+        "deleted": "Client \"{{name}}\" deleted successfully.",
+        "deleteFailed": "Failed to delete client",
+        "fetchFailed": "Failed to fetch clients. Please try again."
+      }
+    },
+    "drafts": {
+      "title": "Client Drafts",
+      "back": "Back to Client Management",
+      "heading": "Saved Drafts",
+      "intro": "Continue working on previously saved client drafts.",
+      "placeholders": {
+        "searchCompanyName": "Search company name...",
+        "searchShortCode": "Search short code...",
+        "searchListName": "Search list name...",
+        "searchContactPerson": "Search contact person..."
+      },
+      "columns": {
+        "contactPerson": "Contact Person",
+        "createdAt": "Created at",
+        "lastUpdated": "Last Updated",
+        "actionsHelp": "Edit • Delete"
+      },
+      "unnamedCompany": "Unnamed Company",
+      "empty": {
+        "none": "No saved drafts found.",
+        "createNew": "Create New Client",
+        "noMatch": "No drafts found matching your filters.",
+        "clearFilters": "Clear Filters"
+      },
+      "actions": {
+        "editTitle": "Edit this draft",
+        "edit": "Edit draft",
+        "deleteTitle": "Delete this draft",
+        "delete": "Delete draft"
+      },
+      "modal": {
+        "title": "Delete Draft",
+        "message": "Are you sure you want to delete this draft? This action cannot be undone.",
+        "messageFor": "Are you sure you want to delete this draft for \"{{name}}\"? This action cannot be undone."
+      },
+      "messages": {
+        "missingId": "Cannot edit draft: Missing ID",
+        "deleted": "Draft deleted successfully",
+        "deleteFailed": "Failed to delete draft",
+        "fetchFailed": "Failed to fetch client drafts"
+      }
+    },
+    "view": {
+      "title": "Client Details",
+      "back": "Back to Clients",
+      "edit": "Edit Client",
+      "unnamed": "Unnamed Client",
+      "loadFailed": "Failed to load client",
+      "fetchFailed": "An error occurred while fetching the client",
+      "missingId": "Client ID is missing",
+      "sections": {
+        "companyInformation": "Company Information",
+        "primaryContact": "Primary Contact",
+        "secondaryContact": "Secondary Contact",
+        "tertiaryContact": "Tertiary Contact",
+        "departmentInformation": "Department Information",
+        "paymentBilling": "Payment & Billing"
+      },
+      "labels": {
+        "companyName": "Company Name",
+        "billingName": "Billing Name",
+        "shortCode": "Short Code",
+        "listName": "List Name",
+        "website": "Website",
+        "clientManager": "Client Manager",
+        "salesPerson": "Sales Person",
+        "accountingPerson": "Accounting Person",
+        "accountingManager": "Accounting Manager",
+        "clientRepresentative": "Client Representative",
+        "mergeInvoice": "Merge Invoice",
+        "currency": "Currency",
+        "workProvince": "Work Province",
+        "wsibCode": "WSIB Code",
+        "contactPerson": "Contact Person",
+        "emailAddress": "Email Address",
+        "mobile": "Mobile",
+        "ccOnInvoices": "CC on Invoices",
+        "address": "Address",
+        "city": "City",
+        "province": "Province",
+        "postalCode": "Postal Code",
+        "dispatchDeptEmail": "Dispatch Department Email",
+        "ccDispatch": "CC Dispatch on Invoices",
+        "accountsDeptEmail": "Accounts Department Email",
+        "ccAccounts": "CC Accounts on Invoices",
+        "invoiceLanguage": "Invoice Language",
+        "preferredPaymentMethod": "Preferred Payment Method",
+        "terms": "Terms",
+        "payCycle": "Pay Cycle",
+        "creditLimit": "Credit Limit",
+        "notes": "Notes",
+        "created": "Created",
+        "lastUpdated": "Last Updated"
+      },
+      "consent": {
+        "heading": "Digital Consent Records for {{name}}",
+        "noneTitle": "No Consent Records Found",
+        "noneText": "No digital consent documents have been sent to this client yet.",
+        "version": "Version {{version}}",
+        "sent": "Sent: {{date}}",
+        "completed": "Completed: {{date}}",
+        "consentedName": "Consented Name: {{name}}",
+        "status": "Status: {{status}}",
+        "statuses": {
+          "pending": "pending",
+          "completed": "completed",
+          "expired": "expired"
+        },
+        "viewRecord": "View Consent Record",
+        "pageOf": "Page {{page}} of {{total}}",
+        "previousPage": "Previous Page",
+        "nextPage": "Next Page",
+        "fetchFailed": "Failed to fetch consent records"
+      }
+    }
+  }
+}

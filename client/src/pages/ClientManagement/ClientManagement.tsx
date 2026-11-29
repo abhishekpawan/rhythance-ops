@@ -20,7 +20,10 @@ import { ClientListModals } from "./list/ClientListModals";
 export function ClientManagement() {
   const r_useClientListHooks = useClientListHooks();
   const r_useClientListState = useClientListState();
-  const r_createListFilters = createListFilters({ ...r_useClientListState });
+  const r_createListFilters = createListFilters({
+    ...r_useClientListState,
+    t: r_useClientListHooks.t,
+  });
   const r_useClientFetch = useClientFetch({ ...r_useClientListState });
   const r_useClientListEffects = useClientListEffects({
     ...r_useClientListState,
@@ -40,9 +43,10 @@ export function ClientManagement() {
     ...r_useClientListEffects,
     ...r_createListActions,
   };
-  const { error, handleCreateClient, handleViewDrafts, message } = view1;
+  const { error, handleCreateClient, handleViewDrafts, message, t } = view1;
   const view = view1;
   const paginationLabels = clientPaginationLabels(
+    t,
     view.pagination,
     view.pagination.total
   );
@@ -50,7 +54,7 @@ export function ClientManagement() {
   return (
     <div className="page-container">
       <AppHeader
-        title="Client Management"
+        title={t("navigation.clientManagement")}
         actions={
           <>
             <button
@@ -58,14 +62,14 @@ export function ClientManagement() {
               onClick={handleViewDrafts}
             >
               <FileText size={16} />
-              <span>View Drafts</span>
+              <span>{t("clientManagement.list.viewDrafts")}</span>
             </button>
             <button
               className="button primary button-icon"
               onClick={handleCreateClient}
             >
               <Plus size={16} />
-              <span>New Client</span>
+              <span>{t("clientManagement.list.newClient")}</span>
             </button>
           </>
         }
@@ -131,6 +135,7 @@ export function ClientManagement() {
               pagination={view.pagination}
               labels={paginationLabels}
               onPageChange={view.handlePageChange}
+              pageLabel={(page) => t("pagination.goToPage", { page })}
             />
           )}
         </div>

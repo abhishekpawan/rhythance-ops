@@ -1,12 +1,12 @@
 TABLE 1
-HEADER: Status | Company Name | Short Code | List Name All | Primary Contact | Primary Email | Primary Mobile | Payment Method | Payment Cycle | Actions View • Edit
-ROW: Active | R6 Page 08 | N/A | N/A | Pia Page | pia.page@example.test | +15555550301 | Cheque | 1 Week Hold - Weekly Pay | 
-ROW: Active | R6 Page 07 | N/A | N/A | Pia Page | pia.page@example.test | +15555550301 | Cheque | 1 Week Hold - Weekly Pay | 
-ROW: Active | R6 Page 06 | N/A | N/A | Pia Page | pia.page@example.test | +15555550301 | Cheque | 1 Week Hold - Weekly Pay | 
-ROW: Active | R6 Page 05 | N/A | N/A | Pia Page | pia.page@example.test | +15555550301 | Cheque | 1 Week Hold - Weekly Pay | 
-ROW: Active | R6 Page 04 | N/A | N/A | Pia Page | pia.page@example.test | +15555550301 | Cheque | 1 Week Hold - Weekly Pay | 
-ROW: Active | R6 Page 03 | N/A | N/A | Pia Page | pia.page@example.test | +15555550301 | Cheque | 1 Week Hold - Weekly Pay | 
-ROW: Active | R6 Page 02 | N/A | N/A | Pia Page | pia.page@example.test | +15555550301 | Cheque | 1 Week Hold - Weekly Pay | 
-ROW: Active | R6 Page 01 | N/A | N/A | Pia Page | pia.page@example.test | +15555550301 | Cheque | 1 Week Hold - Weekly Pay | 
-ROW: Inactive | Prairie Test Foods Client | PF | Prairie Foods | Pat Prairie | pat.prairie@example.test | +15555550124 | Cheque | Weekly - 1 week hold | 
-ROW: Active | Pacific Test Warehousing Client | PW | Pacific Warehousing | Paige Pacific | paige.pacific@example.test | +15555550123 | e-Transfer | Weekly - 2 week hold | 
+HEADER: Statut | Nom de l'entreprise | Code court | Nom de la liste Tous | Contact principal | Courriel principal | Mobile principal | Méthode de paiement | Cycle de paie | Actions Voir • Modifier
+ROW: Actif | R6 Page 08 | N/D | N/D | Pia Page | pia.page@example.test | +15555550301 | Cheque | 1 Week Hold - Weekly Pay | 
+ROW: Actif | R6 Page 07 | N/D | N/D | Pia Page | pia.page@example.test | +15555550301 | Cheque | 1 Week Hold - Weekly Pay | 
+ROW: Actif | R6 Page 06 | N/D | N/D | Pia Page | pia.page@example.test | +15555550301 | Cheque | 1 Week Hold - Weekly Pay | 
+ROW: Actif | R6 Page 05 | N/D | N/D | Pia Page | pia.page@example.test | +15555550301 | Cheque | 1 Week Hold - Weekly Pay | 
+ROW: Actif | R6 Page 04 | N/D | N/D | Pia Page | pia.page@example.test | +15555550301 | Cheque | 1 Week Hold - Weekly Pay | 
+ROW: Actif | R6 Page 03 | N/D | N/D | Pia Page | pia.page@example.test | +15555550301 | Cheque | 1 Week Hold - Weekly Pay | 
+ROW: Actif | R6 Page 02 | N/D | N/D | Pia Page | pia.page@example.test | +15555550301 | Cheque | 1 Week Hold - Weekly Pay | 
+ROW: Actif | R6 Page 01 | N/D | N/D | Pia Page | pia.page@example.test | +15555550301 | Cheque | 1 Week Hold - Weekly Pay | 
+ROW: Inactif | Prairie Test Foods Client | PF | Prairie Foods | Pat Prairie | pat.prairie@example.test | +15555550124 | Cheque | Weekly - 1 week hold | 
+ROW: Actif | Pacific Test Warehousing Client | PW | Pacific Warehousing | Paige Pacific | paige.pacific@example.test | +15555550123 | e-Transfer | Weekly - 2 week hold | 

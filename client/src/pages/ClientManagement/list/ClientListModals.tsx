@@ -2,6 +2,7 @@ import { ConfirmationModal } from "../../../components/ConfirmationModal";
 import type { useClientListState } from "./useClientListState";
 import type { createListFilters } from "./createListFilters";
 import type { createListActions } from "./createListActions";
+import { useLanguage } from "../../../contexts/language/language-provider";
 
 export function ClientListModals(
   props: Pick<
@@ -35,21 +36,28 @@ export function ClientListModals(
     isDeleting,
     isEditModalOpen,
   } = props;
+  const { t } = useLanguage();
   return (
     <>
       {/* Delete Confirmation Modal */}
       <ConfirmationModal
         isOpen={isDeleteModalOpen}
-        title="Delete Client"
-        message={`Are you sure you want to delete the client "${
-          clientToDelete
+        title={t("clientManagement.list.modals.deleteTitle")}
+        message={`${t("clientManagement.list.modals.deleteMessage", {
+          name: clientToDelete
             ? getFieldValue(clientToDelete, "companyName")
-            : "Unknown"
-        }"? This action cannot be undone.${
-          deleteError ? `\n\nError: ${deleteError}` : ""
+            : t("clientManagement.list.modals.unknown"),
+        })}${
+          deleteError
+            ? `\n\n${t("clientManagement.list.modals.error", { error: deleteError })}`
+            : ""
         }`}
-        confirmText={isDeleting ? "Deleting..." : "Delete Client"}
-        cancelText="Cancel"
+        confirmText={
+          isDeleting
+            ? t("buttons.deleting")
+            : t("clientManagement.list.modals.deleteTitle")
+        }
+        cancelText={t("buttons.cancel")}
         confirmButtonClass="danger"
         onConfirm={handleConfirmDelete}
         onCancel={handleCancelDelete}
@@ -58,12 +66,14 @@ export function ClientListModals(
       {/* Edit Confirmation Modal */}
       <ConfirmationModal
         isOpen={isEditModalOpen}
-        title="Edit Client"
-        message={`Are you sure you want to edit the client "${
-          clientToEdit ? getFieldValue(clientToEdit, "companyName") : "Unknown"
-        }"? You will be redirected to the client editor.`}
-        confirmText="Edit Client"
-        cancelText="Cancel"
+        title={t("clientManagement.list.modals.editTitle")}
+        message={t("clientManagement.list.modals.editMessage", {
+          name: clientToEdit
+            ? getFieldValue(clientToEdit, "companyName")
+            : t("clientManagement.list.modals.unknown"),
+        })}
+        confirmText={t("clientManagement.list.modals.editTitle")}
+        cancelText={t("buttons.cancel")}
         confirmButtonClass="primary"
         onConfirm={handleConfirmEdit}
         onCancel={handleCancelEdit}

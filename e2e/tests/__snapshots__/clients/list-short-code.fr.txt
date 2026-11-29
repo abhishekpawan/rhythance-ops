@@ -1,3 +1,3 @@
 TABLE 1
-HEADER: Status | Company Name | Short Code | List Name All | Primary Contact | Primary Email | Primary Mobile | Payment Method | Payment Cycle | Actions View • Edit
-ROW: Active | Pacific Test Warehousing Client | PW | Pacific Warehousing | Paige Pacific | paige.pacific@example.test | +15555550123 | e-Transfer | Weekly - 2 week hold | 
+HEADER: Statut | Nom de l'entreprise | Code court | Nom de la liste Tous | Contact principal | Courriel principal | Mobile principal | Méthode de paiement | Cycle de paie | Actions Voir • Modifier
+ROW: Actif | Pacific Test Warehousing Client | PW | Pacific Warehousing | Paige Pacific | paige.pacific@example.test | +15555550123 | e-Transfer | Weekly - 2 week hold | 

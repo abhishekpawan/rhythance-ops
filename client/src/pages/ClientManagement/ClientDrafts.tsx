@@ -43,9 +43,10 @@ export function ClientDrafts() {
     ...r_createDraftActions,
     ...r_createDraftFilters,
   };
-  const { error, navigate, successMessage } = view1;
+  const { error, navigate, successMessage, t } = view1;
   const view = view1;
   const paginationLabels = clientPaginationLabels(
+    t,
     view.pagination,
     view.pagination.totalFiltered
   );
@@ -53,14 +54,14 @@ export function ClientDrafts() {
   return (
     <div className="page-container">
       <AppHeader
-        title="Client Drafts"
+        title={t("clientManagement.drafts.title")}
         actions={
           <button
             className="button button-icon"
             onClick={() => navigate("/client-management")}
           >
             <ArrowLeft size={16} />
-            <span>Back to Client Management</span>
+            <span>{t("clientManagement.drafts.back")}</span>
           </button>
         }
         statusMessage={error || successMessage}
@@ -117,6 +118,7 @@ export function ClientDrafts() {
               pagination={view.pagination}
               labels={paginationLabels}
               onPageChange={view.handlePageChange}
+              pageLabel={(page) => t("pagination.goToPage", { page })}
             />
           )}
         </div>

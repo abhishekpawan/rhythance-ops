@@ -1,16 +1,18 @@
 import { AppHeader } from "../../../components/AppHeader";
 import { ArrowLeft } from "lucide-react";
+import { useLanguage } from "../../../contexts/language/language-provider";
 
 export function ClientViewSkeleton() {
+  const { t } = useLanguage();
   return (
     <>
       <div className="client-view-container">
         <AppHeader
-          title="Client Details"
+          title={t("clientManagement.view.title")}
           actions={
             <button className="button" disabled>
               <ArrowLeft size={16} className="icon" />
-              <span>Back to Clients</span>
+              <span>{t("clientManagement.view.back")}</span>
             </button>
           }
         />

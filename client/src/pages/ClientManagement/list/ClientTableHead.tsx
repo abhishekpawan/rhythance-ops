@@ -1,4 +1,5 @@
 import type { useClientListState } from "./useClientListState";
+import { useLanguage } from "../../../contexts/language/language-provider";
 
 export function ClientTableHead(
   props: Pick<
@@ -41,22 +42,29 @@ export function ClientTableHead(
     setShortCodeFilter,
     shortCodeFilter,
   } = props;
+  const { t } = useLanguage();
   return (
     <>
       <thead>
         <tr>
           <th className="status-th">
             <div className="column-filter">
-              <div className="column-title">Status</div>
+              <div className="column-title">
+                {t("clientManagement.list.columns.status")}
+              </div>
             </div>
           </th>
           <th>
             <div className="column-filter">
-              <div className="column-title">Company Name</div>
+              <div className="column-title">
+                {t("clientManagement.list.columns.companyName")}
+              </div>
               <div className="column-search">
                 <input
                   type="text"
-                  placeholder="Search company..."
+                  placeholder={t(
+                    "clientManagement.list.placeholders.searchCompany"
+                  )}
                   value={companyNameFilter}
                   onChange={(e) => setCompanyNameFilter(e.target.value)}
                   className="column-search-input"
@@ -66,11 +74,15 @@ export function ClientTableHead(
           </th>
           <th>
             <div className="column-filter">
-              <div className="column-title">Short Code</div>
+              <div className="column-title">
+                {t("clientManagement.list.columns.shortCode")}
+              </div>
               <div className="column-search">
                 <input
                   type="text"
-                  placeholder="Search code..."
+                  placeholder={t(
+                    "clientManagement.list.placeholders.searchCode"
+                  )}
                   value={shortCodeFilter}
                   onChange={(e) => setShortCodeFilter(e.target.value)}
                   className="column-search-input"
@@ -80,14 +92,16 @@ export function ClientTableHead(
           </th>
           <th>
             <div className="column-filter">
-              <div className="column-title">List Name</div>
+              <div className="column-title">
+                {t("clientManagement.list.columns.listName")}
+              </div>
               <div className="column-search">
                 <select
                   value={listNameFilter}
                   onChange={(e) => setListNameFilter(e.target.value)}
                   className="column-search-input"
                 >
-                  <option value="">All</option>
+                  <option value="">{t("common.all")}</option>
                   {listNameFilterOptions.map((name) => (
                     <option key={name} value={name}>
                       {name}
@@ -99,11 +113,15 @@ export function ClientTableHead(
           </th>
           <th>
             <div className="column-filter">
-              <div className="column-title">Primary Contact</div>
+              <div className="column-title">
+                {t("clientManagement.list.columns.primaryContact")}
+              </div>
               <div className="column-search">
                 <input
                   type="text"
-                  placeholder="Search contact..."
+                  placeholder={t(
+                    "clientManagement.list.placeholders.searchContact"
+                  )}
                   value={contactFilter}
                   onChange={(e) => setContactFilter(e.target.value)}
                   className="column-search-input"
@@ -113,11 +131,15 @@ export function ClientTableHead(
           </th>
           <th>
             <div className="column-filter">
-              <div className="column-title">Primary Email</div>
+              <div className="column-title">
+                {t("clientManagement.list.columns.primaryEmail")}
+              </div>
               <div className="column-search">
                 <input
                   type="text"
-                  placeholder="Search email..."
+                  placeholder={t(
+                    "clientManagement.list.placeholders.searchEmail"
+                  )}
                   value={emailFilter}
                   onChange={(e) => setEmailFilter(e.target.value)}
                   className="column-search-input"
@@ -127,11 +149,15 @@ export function ClientTableHead(
           </th>
           <th>
             <div className="column-filter">
-              <div className="column-title">Primary Mobile</div>
+              <div className="column-title">
+                {t("clientManagement.list.columns.primaryMobile")}
+              </div>
               <div className="column-search">
                 <input
                   type="text"
-                  placeholder="Search mobile..."
+                  placeholder={t(
+                    "clientManagement.list.placeholders.searchMobile"
+                  )}
                   value={mobileFilter}
                   onChange={(e) => setMobileFilter(e.target.value)}
                   className="column-search-input"
@@ -141,11 +167,15 @@ export function ClientTableHead(
           </th>
           <th>
             <div className="column-filter">
-              <div className="column-title">Payment Method</div>
+              <div className="column-title">
+                {t("clientManagement.list.columns.paymentMethod")}
+              </div>
               <div className="column-search">
                 <input
                   type="text"
-                  placeholder="Search method..."
+                  placeholder={t(
+                    "clientManagement.list.placeholders.searchMethod"
+                  )}
                   value={paymentMethodFilter}
                   onChange={(e) => setPaymentMethodFilter(e.target.value)}
                   className="column-search-input"
@@ -155,11 +185,15 @@ export function ClientTableHead(
           </th>
           <th>
             <div className="column-filter">
-              <div className="column-title">Payment Cycle</div>
+              <div className="column-title">
+                {t("clientManagement.list.columns.paymentCycle")}
+              </div>
               <div className="column-search">
                 <input
                   type="text"
-                  placeholder="Search cycle..."
+                  placeholder={t(
+                    "clientManagement.list.placeholders.searchCycle"
+                  )}
                   value={paymentCycleFilter}
                   onChange={(e) => setPaymentCycleFilter(e.target.value)}
                   className="column-search-input"
@@ -169,10 +203,14 @@ export function ClientTableHead(
           </th>
           <th>
             <div className="column-filter">
-              <div className="column-title">Actions</div>
+              <div className="column-title">
+                {t("clientManagement.list.columns.actions")}
+              </div>
               <div className="column-search">
                 <div className="actions-info">
-                  <span className="actions-help-text">View • Edit</span>
+                  <span className="actions-help-text">
+                    {t("clientManagement.list.columns.actionsHelp")}
+                  </span>
                 </div>
               </div>
             </div>

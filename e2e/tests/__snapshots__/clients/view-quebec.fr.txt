@@ -1,115 +1,115 @@
-Back to Clients
-Edit Client
+Retour aux clients
+Modifier le client
 Quebec Test Logistics Client
 Quebec Test Logistics Client
-Billing Name:
+Nom de facturation:
 Quebec Test Billing
-Short Code:
+Code court:
 QL
-Created:
+Créé le:
 2026-06-15
-Last Updated:
+Dernière modification:
 2026-06-15
-Company Information
-Company Name:
+Informations sur l'entreprise
+Nom de l'entreprise:
 Quebec Test Logistics Client
-Billing Name:
+Nom de facturation:
 Quebec Test Billing
-Short Code:
+Code court:
 QL
-List Name:
+Nom de la liste:
 Quebec Logistics
-Website:
-N/A
-Client Manager:
+Site web:
+N/D
+Gestionnaire client:
 Test Recruiter Manager
-Sales Person:
+Représentant des ventes:
 Test Sales
-Accounting Person:
+Responsable de la comptabilité:
 Test Bookkeeper
-Accounting Manager:
-N/A
-Client Representative:
-N/A
-Merge Invoice:
-No
-Currency:
+Gestionnaire de la comptabilité:
+N/D
+Représentant du client:
+N/D
+Fusionner les factures:
+Non
+Devise:
 CAD
-Work Province:
+Province de travail:
 QC
-WSIB Code:
-N/A
-Primary Contact
-Contact Person:
+Code WSIB:
+N/D
+Contact principal
+Personne-ressource:
 Quentin Quebec
-Email Address:
+Adresse courriel:
 quentin.quebec@example.test
 Mobile:
 +15555550122
-Address:
+Adresse:
 2 Test Avenue
-City:
+Ville:
 Montreal
 Province:
 QC
-Postal Code:
+Code postal:
 H2Y 1A1
-Secondary Contact
-Contact Person:
-N/A
-Email Address:
-N/A
+Contact secondaire
+Personne-ressource:
+N/D
+Adresse courriel:
+N/D
 Mobile:
-N/A
-CC on Invoices:
-N/A
-Address:
-N/A
-City:
-N/A
+N/D
+Copie des factures:
+Non
+Adresse:
+N/D
+Ville:
+N/D
 Province:
-N/A
-Postal Code:
-N/A
-Tertiary Contact
-Contact Person:
-N/A
-Email Address:
-N/A
+N/D
+Code postal:
+N/D
+Contact tertiaire
+Personne-ressource:
+N/D
+Adresse courriel:
+N/D
 Mobile:
-N/A
-CC on Invoices:
-N/A
-Address:
-N/A
-City:
-N/A
+N/D
+Copie des factures:
+Non
+Adresse:
+N/D
+Ville:
+N/D
 Province:
-N/A
-Postal Code:
-N/A
-Department Information
-Dispatch Department Email:
-N/A
-CC Dispatch on Invoices:
-N/A
-Accounts Department Email:
-N/A
-CC Accounts on Invoices:
-N/A
-Invoice Language:
+N/D
+Code postal:
+N/D
+Informations sur les départements
+Courriel du service de répartition:
+N/D
+Copie des factures au service de répartition:
+Non
+Courriel du service de comptabilité:
+N/D
+Copie des factures au service de comptabilité:
+Non
+Langue de la facture:
 English
-Payment & Billing
-Preferred Payment Method:
+Paiement et facturation
+Méthode de paiement préférée:
 Direct Deposit
-Terms:
+Conditions:
 Net 15
-Pay Cycle:
+Cycle de paie:
 Biweekly - 2 week hold
-Credit Limit:
+Limite de crédit:
 75000
 Notes:
-N/A
-Digital Consent Records for Quebec Test Logistics Client
-No Consent Records Found
-No digital consent documents have been sent to this client yet.
+N/D
+Dossiers de consentement numérique pour Quebec Test Logistics Client
+Aucun dossier de consentement trouvé
+Aucun document de consentement numérique n'a encore été envoyé à ce client.

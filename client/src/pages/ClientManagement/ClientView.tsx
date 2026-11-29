@@ -21,7 +21,7 @@ import { ClientConsentSection } from "./view/ClientConsentSection";
 export function ClientView() {
   const r_useClientViewHooks = useClientViewHooks();
   const r_useClientViewState = useClientViewState();
-  const r_createValueHelpers = createValueHelpers();
+  const r_createValueHelpers = createValueHelpers(r_useClientViewHooks.t);
   const r_useClientViewEffects = useClientViewEffects({
     ...r_useClientViewState,
     ...r_useClientViewHooks,
@@ -32,6 +32,7 @@ export function ClientView() {
   });
   const r_createViewRenderers = createViewRenderers({
     ...r_createValueHelpers,
+    t: r_useClientViewHooks.t,
   });
   const view1 = {
     ...r_useClientViewHooks,
@@ -41,7 +42,7 @@ export function ClientView() {
     ...r_createViewActions,
     ...r_createViewRenderers,
   };
-  const { client, error, handleEditClient, loading, navigate } = view1;
+  const { client, error, handleEditClient, loading, navigate, t } = view1;
 
   if (loading) {
     // Skeleton loader modeled after JobSeekerProfile/PositionView
@@ -54,6 +55,7 @@ export function ClientView() {
 
   const r_createViewData = createViewData({
     ...r_createValueHelpers,
+    t,
     ...r_useClientViewState,
     client,
   });
@@ -63,7 +65,11 @@ export function ClientView() {
   return (
     <div className="client-view-container">
       <AppHeader
-        title={typeof companyName === "string" ? companyName : "Client Details"}
+        title={
+          typeof companyName === "string"
+            ? companyName
+            : t("clientManagement.view.title")
+        }
         actions={
           <>
             <button
@@ -71,11 +77,11 @@ export function ClientView() {
               onClick={() => navigate("/client-management")}
             >
               <ArrowLeft size={16} />
-              <span>Back to Clients</span>
+              <span>{t("clientManagement.view.back")}</span>
             </button>
             <button className="button primary" onClick={handleEditClient}>
               <Edit size={16} />
-              Edit Client
+              {t("clientManagement.view.edit")}
             </button>
           </>
         }

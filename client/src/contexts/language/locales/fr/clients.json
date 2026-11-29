@@ -1,1 +1,170 @@
-{ "clientManagement": {} }
+{
+  "clientManagement": {
+    "list": {
+      "viewDrafts": "Voir les brouillons",
+      "newClient": "Nouveau client",
+      "heading": "Liste des clients",
+      "globalSearch": "Recherche globale...",
+      "resetFilters": "Réinitialiser les filtres",
+      "columns": {
+        "status": "Statut",
+        "companyName": "Nom de l'entreprise",
+        "shortCode": "Code court",
+        "listName": "Nom de la liste",
+        "primaryContact": "Contact principal",
+        "primaryEmail": "Courriel principal",
+        "primaryMobile": "Mobile principal",
+        "paymentMethod": "Méthode de paiement",
+        "paymentCycle": "Cycle de paie",
+        "actions": "Actions",
+        "actionsHelp": "Voir • Modifier"
+      },
+      "placeholders": {
+        "searchCompany": "Rechercher une entreprise...",
+        "searchCode": "Rechercher un code...",
+        "searchContact": "Rechercher un contact...",
+        "searchEmail": "Rechercher un courriel...",
+        "searchMobile": "Rechercher un mobile...",
+        "searchMethod": "Rechercher une méthode...",
+        "searchCycle": "Rechercher un cycle..."
+      },
+      "noClients": "Aucun client ne correspond à vos critères de recherche.",
+      "actions": {
+        "viewTitle": "Voir les détails du client",
+        "view": "Voir le client",
+        "editTitle": "Modifier ce client",
+        "edit": "Modifier le client",
+        "deleteTitle": "Supprimer ce client",
+        "delete": "Supprimer le client"
+      },
+      "modals": {
+        "deleteTitle": "Supprimer le client",
+        "deleteMessage": "Voulez-vous vraiment supprimer le client « {{name}} » ? Cette action est irréversible.",
+        "error": "Erreur : {{error}}",
+        "editTitle": "Modifier le client",
+        "editMessage": "Voulez-vous vraiment modifier le client « {{name}} » ? Vous serez redirigé vers l'éditeur de client.",
+        "unknown": "Inconnu"
+      },
+      "messages": {
+        "deleted": "Client « {{name}} » supprimé avec succès.",
+        "deleteFailed": "Échec de la suppression du client",
+        "fetchFailed": "Échec du chargement des clients. Veuillez réessayer."
+      }
+    },
+    "drafts": {
+      "title": "Brouillons des clients",
+      "back": "Retour à la gestion des clients",
+      "heading": "Brouillons enregistrés",
+      "intro": "Continuez à travailler sur les brouillons de clients déjà enregistrés.",
+      "placeholders": {
+        "searchCompanyName": "Rechercher un nom d'entreprise...",
+        "searchShortCode": "Rechercher un code court...",
+        "searchListName": "Rechercher un nom de liste...",
+        "searchContactPerson": "Rechercher une personne-ressource..."
+      },
+      "columns": {
+        "contactPerson": "Personne-ressource",
+        "createdAt": "Créé le",
+        "lastUpdated": "Dernière modification",
+        "actionsHelp": "Modifier • Supprimer"
+      },
+      "unnamedCompany": "Entreprise sans nom",
+      "empty": {
+        "none": "Aucun brouillon enregistré.",
+        "createNew": "Créer un nouveau client",
+        "noMatch": "Aucun brouillon ne correspond à vos filtres.",
+        "clearFilters": "Effacer les filtres"
+      },
+      "actions": {
+        "editTitle": "Modifier ce brouillon",
+        "edit": "Modifier le brouillon",
+        "deleteTitle": "Supprimer ce brouillon",
+        "delete": "Supprimer le brouillon"
+      },
+      "modal": {
+        "title": "Supprimer le brouillon",
+        "message": "Voulez-vous vraiment supprimer ce brouillon ? Cette action est irréversible.",
+        "messageFor": "Voulez-vous vraiment supprimer ce brouillon pour « {{name}} » ? Cette action est irréversible."
+      },
+      "messages": {
+        "missingId": "Impossible de modifier le brouillon : ID manquant",
+        "deleted": "Brouillon supprimé avec succès",
+        "deleteFailed": "Échec de la suppression du brouillon",
+        "fetchFailed": "Échec du chargement des brouillons de clients"
+      }
+    },
+    "view": {
+      "title": "Détails du client",
+      "back": "Retour aux clients",
+      "edit": "Modifier le client",
+      "unnamed": "Client sans nom",
+      "loadFailed": "Échec du chargement du client",
+      "fetchFailed": "Une erreur est survenue lors du chargement du client",
+      "missingId": "L'ID du client est manquant",
+      "sections": {
+        "companyInformation": "Informations sur l'entreprise",
+        "primaryContact": "Contact principal",
+        "secondaryContact": "Contact secondaire",
+        "tertiaryContact": "Contact tertiaire",
+        "departmentInformation": "Informations sur les départements",
+        "paymentBilling": "Paiement et facturation"
+      },
+      "labels": {
+        "companyName": "Nom de l'entreprise",
+        "billingName": "Nom de facturation",
+        "shortCode": "Code court",
+        "listName": "Nom de la liste",
+        "website": "Site web",
+        "clientManager": "Gestionnaire client",
+        "salesPerson": "Représentant des ventes",
+        "accountingPerson": "Responsable de la comptabilité",
+        "accountingManager": "Gestionnaire de la comptabilité",
+        "clientRepresentative": "Représentant du client",
+        "mergeInvoice": "Fusionner les factures",
+        "currency": "Devise",
+        "workProvince": "Province de travail",
+        "wsibCode": "Code WSIB",
+        "contactPerson": "Personne-ressource",
+        "emailAddress": "Adresse courriel",
+        "mobile": "Mobile",
+        "ccOnInvoices": "Copie des factures",
+        "address": "Adresse",
+        "city": "Ville",
+        "province": "Province",
+        "postalCode": "Code postal",
+        "dispatchDeptEmail": "Courriel du service de répartition",
+        "ccDispatch": "Copie des factures au service de répartition",
+        "accountsDeptEmail": "Courriel du service de comptabilité",
+        "ccAccounts": "Copie des factures au service de comptabilité",
+        "invoiceLanguage": "Langue de la facture",
+        "preferredPaymentMethod": "Méthode de paiement préférée",
+        "terms": "Conditions",
+        "payCycle": "Cycle de paie",
+        "creditLimit": "Limite de crédit",
+        "notes": "Notes",
+        "created": "Créé le",
+        "lastUpdated": "Dernière modification"
+      },
+      "consent": {
+        "heading": "Dossiers de consentement numérique pour {{name}}",
+        "noneTitle": "Aucun dossier de consentement trouvé",
+        "noneText": "Aucun document de consentement numérique n'a encore été envoyé à ce client.",
+        "version": "Version {{version}}",
+        "sent": "Envoyé : {{date}}",
+        "completed": "Terminé : {{date}}",
+        "consentedName": "Nom du signataire : {{name}}",
+        "status": "Statut : {{status}}",
+        "statuses": {
+          "pending": "en attente",
+          "completed": "terminé",
+          "expired": "expiré"
+        },
+        "viewRecord": "Voir le dossier de consentement",
+        "pageOf": "Page {{page}} sur {{total}}",
+        "previousPage": "Page précédente",
+        "nextPage": "Page suivante",
+        "fetchFailed": "Échec du chargement des dossiers de consentement"
+      }
+    }
+  }
+}

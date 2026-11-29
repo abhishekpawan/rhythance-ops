@@ -2,8 +2,12 @@ import { ClientData } from "../../../services/api/client";
 import { clientFieldValue } from "../clientFieldValue";
 import { createPagingHandlers } from "../clientPaging";
 import type { useClientListState } from "./useClientListState";
+import type { useClientListHooks } from "./useClientListHooks";
 
-export function createListFilters(ctx: ReturnType<typeof useClientListState>) {
+export function createListFilters(
+  ctx: ReturnType<typeof useClientListState> &
+    Pick<ReturnType<typeof useClientListHooks>, "t">
+) {
   const {
     setCompanyNameFilter,
     setContactFilter,
@@ -15,6 +19,7 @@ export function createListFilters(ctx: ReturnType<typeof useClientListState>) {
     setPaymentMethodFilter,
     setSearchTerm,
     setShortCodeFilter,
+    t,
   } = ctx;
   const getFieldValue = (
     client: ClientData,
@@ -23,7 +28,7 @@ export function createListFilters(ctx: ReturnType<typeof useClientListState>) {
     const value = clientFieldValue(client, field);
 
     if (value === null || value === undefined) {
-      return "N/A";
+      return t("common.notAvailable");
     }
 
     return String(value);

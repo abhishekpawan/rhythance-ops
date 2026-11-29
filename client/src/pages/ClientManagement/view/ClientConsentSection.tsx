@@ -14,6 +14,7 @@ import type { createViewRenderers } from "./createViewRenderers";
 import type { createViewActions } from "./createViewActions";
 import type { createValueHelpers } from "./createValueHelpers";
 import type { useClientViewHooks } from "./useClientViewHooks";
+import { useLanguage } from "../../../contexts/language/language-provider";
 
 export function ClientConsentSection(
   props: Pick<ReturnType<typeof createViewData>, "companyName"> &
@@ -37,12 +38,20 @@ export function ClientConsentSection(
     handleConsentPageChange,
     navigate,
   } = props;
+  const { t } = useLanguage();
+  // the status as a word in the person's language (the three the server uses); anything else is shown as it came
+  const statusWord = (status: string) =>
+    ["pending", "completed", "expired"].includes(status)
+      ? t(`clientManagement.view.consent.statuses.${status}`)
+      : status;
   return (
     <>
       {/* Consent Records Section */}
       <section className="" style={{ marginTop: 40 }}>
         <h2 className="section-title">
-          Digital Consent Records for {companyName}
+          {t("clientManagement.view.consent.heading", {
+            name: String(companyName),
+          })}
         </h2>
         <div className="jsp-consent-content">
           {consentLoading ? (
@@ -61,7 +70,7 @@ export function ClientConsentSection(
                 className="button primary"
                 onClick={() => handleConsentPageChange(1)}
               >
-                Try Again
+                {t("buttons.tryAgain")}
               </button>
             </div>
           ) : (
@@ -69,11 +78,8 @@ export function ClientConsentSection(
               {consentRecords.length === 0 ? (
                 <div className="jsp-empty-state">
                   <FileCheck size={48} className="jsp-empty-icon" />
-                  <h3>No Consent Records Found</h3>
-                  <p>
-                    No digital consent documents have been sent to this client
-                    yet.
-                  </p>
+                  <h3>{t("clientManagement.view.consent.noneTitle")}</h3>
+                  <p>{t("clientManagement.view.consent.noneText")}</p>
                 </div>
               ) : (
                 consentRecords.map((record) => (
@@ -88,36 +94,52 @@ export function ClientConsentSection(
                           {record.consent_documents.file_name}
                         </h3>
                         <div className="jsp-consent-code">
-                          Version {record.consent_documents.version}
+                          {t("clientManagement.view.consent.version", {
+                            version: record.consent_documents.version,
+                          })}
                         </div>
                       </div>
                       <div className={`jsp-status-badge ${record.status}`}>
-                        {record.status.charAt(0).toUpperCase() +
-                          record.status.slice(1)}
+                        {statusWord(record.status).charAt(0).toUpperCase() +
+                          statusWord(record.status).slice(1)}
                       </div>
                     </div>
                     <div className="jsp-consent-details">
                       <div className="jsp-detail-row">
                         <Calendar size={16} />
-                        <span>Sent: {formatConsentDate(record.sent_at)}</span>
+                        <span>
+                          {t("clientManagement.view.consent.sent", {
+                            date: formatConsentDate(record.sent_at),
+                          })}
+                        </span>
                       </div>
                       {record.completed_at && (
                         <div className="jsp-detail-row">
                           <CheckCircle size={16} />
                           <span>
-                            Completed: {formatConsentDate(record.completed_at)}
+                            {t("clientManagement.view.consent.completed", {
+                              date: formatConsentDate(record.completed_at),
+                            })}
                           </span>
                         </div>
                       )}
                       {record.consented_name && (
                         <div className="jsp-detail-row">
                           <User size={16} />
-                          <span>Consented Name: {record.consented_name}</span>
+                          <span>
+                            {t("clientManagement.view.consent.consentedName", {
+                              name: record.consented_name,
+                            })}
+                          </span>
                         </div>
                       )}
                       <div className="jsp-detail-row">
                         <Clock size={16} />
-                        <span>Status: {record.status}</span>
+                        <span>
+                          {t("clientManagement.view.consent.status", {
+                            status: statusWord(record.status),
+                          })}
+                        </span>
                       </div>
                     </div>
                     <div className="jsp-consent-actions">
@@ -128,7 +150,7 @@ export function ClientConsentSection(
                         }
                       >
                         <Eye size={16} />
-                        View Consent Record
+                        {t("clientManagement.view.consent.viewRecord")}
                       </button>
                     </div>
                   </div>
@@ -141,8 +163,10 @@ export function ClientConsentSection(
             <div className="jsp-pagination-controls bottom">
               <div className="jsp-pagination-info">
                 <span className="jsp-pagination-text">
-                  Page {consentPagination.currentPage} of{" "}
-                  {consentPagination.totalPages}
+                  {t("clientManagement.view.consent.pageOf", {
+                    page: consentPagination.currentPage,
+                    total: consentPagination.totalPages,
+                  })}
                 </span>
               </div>
               <div className="jsp-pagination-buttons">
@@ -152,11 +176,11 @@ export function ClientConsentSection(
                     handleConsentPageChange(consentPagination.currentPage - 1)
                   }
                   disabled={consentPagination.currentPage === 1}
-                  title="Previous Page"
-                  aria-label="Previous Page"
+                  title={t("clientManagement.view.consent.previousPage")}
+                  aria-label={t("clientManagement.view.consent.previousPage")}
                 >
                   <ChevronLeft size={16} />
-                  <span>Previous</span>
+                  <span>{t("pagination.previous")}</span>
                 </button>
                 <div className="jsp-page-numbers">
                   {Array.from(
@@ -180,7 +204,9 @@ export function ClientConsentSection(
                           key={pageNum}
                           className={`jsp-page-number-btn ${pageNum === consentPagination.currentPage ? "active" : ""}`}
                           onClick={() => handleConsentPageChange(pageNum)}
-                          aria-label={`Go to page ${pageNum}`}
+                          aria-label={t("pagination.goToPage", {
+                            page: pageNum,
+                          })}
                         >
                           {pageNum}
                         </button>
@@ -197,10 +223,10 @@ export function ClientConsentSection(
                     consentPagination.currentPage ===
                     consentPagination.totalPages
                   }
-                  title="Next Page"
-                  aria-label="Next Page"
+                  title={t("clientManagement.view.consent.nextPage")}
+                  aria-label={t("clientManagement.view.consent.nextPage")}
                 >
-                  <span>Next</span>
+                  <span>{t("pagination.next")}</span>
                   <ChevronRight size={16} />
                 </button>
               </div>

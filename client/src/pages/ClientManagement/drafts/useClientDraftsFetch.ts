@@ -5,10 +5,12 @@ import {
   getAllClientDrafts,
 } from "../../../services/api/client";
 import type { useClientDraftsState } from "./useClientDraftsState";
+import { useLanguage } from "../../../contexts/language/language-provider";
 
 export function useClientDraftsFetch(
   ctx: ReturnType<typeof useClientDraftsState>
 ) {
+  const { t } = useLanguage();
   const {
     companyNameFilter,
     contactPersonFilter,
@@ -46,7 +48,7 @@ export function useClientDraftsFetch(
       setDrafts(response.drafts);
       setPagination(response.pagination);
     } catch (err) {
-      setError("Failed to fetch client drafts");
+      setError(t("clientManagement.drafts.messages.fetchFailed"));
       console.error("Error fetching client drafts:", err);
     } finally {
       setLoading(false);

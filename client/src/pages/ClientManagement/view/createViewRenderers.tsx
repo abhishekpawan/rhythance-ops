@@ -1,9 +1,11 @@
 import type { createValueHelpers } from "./createValueHelpers";
+import type { useClientViewHooks } from "./useClientViewHooks";
 
 export function createViewRenderers(
-  ctx: ReturnType<typeof createValueHelpers>
+  ctx: ReturnType<typeof createValueHelpers> &
+    Pick<ReturnType<typeof useClientViewHooks>, "t">
 ) {
-  const { decodeHtmlEntities } = ctx;
+  const { decodeHtmlEntities, t } = ctx;
   // Skeleton card component for consent records
   const SkeletonCard = () => (
     <div className="jsp-consent-card">
@@ -52,11 +54,11 @@ export function createViewRenderers(
   ) => {
     const displayValue =
       value === null || value === undefined || value === ""
-        ? "N/A"
+        ? t("common.notAvailable")
         : typeof value === "boolean"
           ? value
-            ? "Yes"
-            : "No"
+            ? t("common.yes")
+            : t("common.no")
           : value;
 
     return (
@@ -76,7 +78,7 @@ export function createViewRenderers(
       return (
         <div className="detail-item">
           <p className="detail-label">{label}:</p>
-          <p className="detail-value">N/A</p>
+          <p className="detail-value">{t("common.notAvailable")}</p>
         </div>
       );
     }

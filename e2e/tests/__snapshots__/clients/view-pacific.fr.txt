@@ -1,115 +1,115 @@
-Back to Clients
-Edit Client
+Retour aux clients
+Modifier le client
 Pacific Test Warehousing Client
 Pacific Test Warehousing Client
-Billing Name:
+Nom de facturation:
 Pacific Test Billing
-Short Code:
+Code court:
 PW
-Created:
+Créé le:
 2026-07-01
-Last Updated:
+Dernière modification:
 2026-07-01
-Company Information
-Company Name:
+Informations sur l'entreprise
+Nom de l'entreprise:
 Pacific Test Warehousing Client
-Billing Name:
+Nom de facturation:
 Pacific Test Billing
-Short Code:
+Code court:
 PW
-List Name:
+Nom de la liste:
 Pacific Warehousing
-Website:
-N/A
-Client Manager:
+Site web:
+N/D
+Gestionnaire client:
 Test Recruiter Manager
-Sales Person:
+Représentant des ventes:
 Test Sales
-Accounting Person:
+Responsable de la comptabilité:
 Test Bookkeeper
-Accounting Manager:
-N/A
-Client Representative:
-N/A
-Merge Invoice:
-No
-Currency:
+Gestionnaire de la comptabilité:
+N/D
+Représentant du client:
+N/D
+Fusionner les factures:
+Non
+Devise:
 CAD
-Work Province:
+Province de travail:
 BC
-WSIB Code:
-N/A
-Primary Contact
-Contact Person:
+Code WSIB:
+N/D
+Contact principal
+Personne-ressource:
 Paige Pacific
-Email Address:
+Adresse courriel:
 paige.pacific@example.test
 Mobile:
 +15555550123
-Address:
+Adresse:
 3 Test Road
-City:
+Ville:
 Vancouver
 Province:
 BC
-Postal Code:
+Code postal:
 V6B 1A1
-Secondary Contact
-Contact Person:
-N/A
-Email Address:
-N/A
+Contact secondaire
+Personne-ressource:
+N/D
+Adresse courriel:
+N/D
 Mobile:
-N/A
-CC on Invoices:
-N/A
-Address:
-N/A
-City:
-N/A
+N/D
+Copie des factures:
+Non
+Adresse:
+N/D
+Ville:
+N/D
 Province:
-N/A
-Postal Code:
-N/A
-Tertiary Contact
-Contact Person:
-N/A
-Email Address:
-N/A
+N/D
+Code postal:
+N/D
+Contact tertiaire
+Personne-ressource:
+N/D
+Adresse courriel:
+N/D
 Mobile:
-N/A
-CC on Invoices:
-N/A
-Address:
-N/A
-City:
-N/A
+N/D
+Copie des factures:
+Non
+Adresse:
+N/D
+Ville:
+N/D
 Province:
-N/A
-Postal Code:
-N/A
-Department Information
-Dispatch Department Email:
-N/A
-CC Dispatch on Invoices:
-N/A
-Accounts Department Email:
-N/A
-CC Accounts on Invoices:
-N/A
-Invoice Language:
+N/D
+Code postal:
+N/D
+Informations sur les départements
+Courriel du service de répartition:
+N/D
+Copie des factures au service de répartition:
+Non
+Courriel du service de comptabilité:
+N/D
+Copie des factures au service de comptabilité:
+Non
+Langue de la facture:
 English
-Payment & Billing
-Preferred Payment Method:
+Paiement et facturation
+Méthode de paiement préférée:
 e-Transfer
-Terms:
+Conditions:
 Net 30
-Pay Cycle:
+Cycle de paie:
 Weekly - 2 week hold
-Credit Limit:
+Limite de crédit:
 40000
 Notes:
-N/A
-Digital Consent Records for Pacific Test Warehousing Client
-No Consent Records Found
-No digital consent documents have been sent to this client yet.
+N/D
+Dossiers de consentement numérique pour Pacific Test Warehousing Client
+Aucun dossier de consentement trouvé
+Aucun document de consentement numérique n'a encore été envoyé à ce client.

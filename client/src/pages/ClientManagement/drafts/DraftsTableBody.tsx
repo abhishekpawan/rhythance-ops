@@ -5,6 +5,7 @@ import type { useClientDraftsState } from "./useClientDraftsState";
 import type { useClientDraftsHooks } from "./useClientDraftsHooks";
 import type { createDraftFilters } from "./createDraftFilters";
 import type { createDraftActions } from "./createDraftActions";
+import { useLanguage } from "../../../contexts/language/language-provider";
 
 export function DraftsTableBody(
   props: Pick<
@@ -31,6 +32,8 @@ export function DraftsTableBody(
     pagination,
     resetFilters,
   } = props;
+  const { t } = useLanguage();
+  const notAvailable = t("common.notAvailable");
   return (
     <>
       <tbody>
@@ -79,13 +82,13 @@ export function DraftsTableBody(
             <td colSpan={7} className="empty-state-cell">
               <EmptyState
                 className="empty-state"
-                description="No saved drafts found."
+                description={t("clientManagement.drafts.empty.none")}
                 action={
                   <button
                     className="button primary"
                     onClick={() => navigate("/client-management/create")}
                   >
-                    Create New Client
+                    {t("clientManagement.drafts.empty.createNew")}
                   </button>
                 }
               />
@@ -96,10 +99,10 @@ export function DraftsTableBody(
             <td colSpan={7} className="empty-state-cell">
               <EmptyState
                 className="empty-state"
-                description="No drafts found matching your filters."
+                description={t("clientManagement.drafts.empty.noMatch")}
                 action={
                   <button className="button primary" onClick={resetFilters}>
-                    Clear Filters
+                    {t("clientManagement.drafts.empty.clearFilters")}
                   </button>
                 }
               />
@@ -108,20 +111,25 @@ export function DraftsTableBody(
         ) : (
           drafts.map((draft) => (
             <tr key={draft.id}>
-              <td>{draft.companyName || "Unnamed Company"}</td>
-              <td>{draft.shortCode || "N/A"}</td>
-              <td>{draft.listName || "N/A"}</td>
-              <td>{draft.contactPersonName1 || "N/A"}</td>
+              <td>
+                {draft.companyName ||
+                  t("clientManagement.drafts.unnamedCompany")}
+              </td>
+              <td>{draft.shortCode || notAvailable}</td>
+              <td>{draft.listName || notAvailable}</td>
+              <td>{draft.contactPersonName1 || notAvailable}</td>
               <td>
                 <div className="date-with-icon">
                   <Clock size={12} />
-                  <span>{formatDate(draft.createdAt)}</span>
+                  <span>{formatDate(draft.createdAt, notAvailable)}</span>
                 </div>
               </td>
               <td>
                 <div className="date-with-icon">
                   <Clock size={12} />
-                  <span>{formatDate(getLastUpdatedDate(draft))}</span>
+                  <span>
+                    {formatDate(getLastUpdatedDate(draft), notAvailable)}
+                  </span>
                 </div>
               </td>
 
@@ -130,16 +138,16 @@ export function DraftsTableBody(
                   <button
                     className="action-icon-btn edit-btn"
                     onClick={() => handleEditDraft(draft)}
-                    title="Edit this draft"
-                    aria-label="Edit draft"
+                    title={t("clientManagement.drafts.actions.editTitle")}
+                    aria-label={t("clientManagement.drafts.actions.edit")}
                   >
                     <Pencil size={16} />
                   </button>
                   <button
                     className="action-icon-btn delete-btn"
                     onClick={() => handleDeleteDraft(draft)}
-                    title="Delete this draft"
-                    aria-label="Delete draft"
+                    title={t("clientManagement.drafts.actions.deleteTitle")}
+                    aria-label={t("clientManagement.drafts.actions.delete")}
                   >
                     <Trash2 size={16} />
                   </button>

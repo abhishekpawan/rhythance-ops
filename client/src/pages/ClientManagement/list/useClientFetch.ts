@@ -1,8 +1,10 @@
 import { useCallback } from "react";
 import { getClients } from "../../../services/api/client";
 import type { useClientListState } from "./useClientListState";
+import { useLanguage } from "../../../contexts/language/language-provider";
 
 export function useClientFetch(ctx: ReturnType<typeof useClientListState>) {
+  const { t } = useLanguage();
   const {
     companyNameFilter,
     contactFilter,
@@ -45,7 +47,7 @@ export function useClientFetch(ctx: ReturnType<typeof useClientListState>) {
       setPagination(response.pagination);
     } catch (err) {
       console.error("Error fetching clients:", err);
-      setError("Failed to fetch clients. Please try again.");
+      setError(t("clientManagement.list.messages.fetchFailed"));
     } finally {
       setLoading(false);
     }

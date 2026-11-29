@@ -19,19 +19,20 @@ export function useClientViewEffects(
     setConsentRecords,
     setError,
     setLoading,
+    t,
   } = ctx;
   useEffect(() => {
     const fetchClient = async () => {
       try {
         setLoading(true);
-        if (!id) throw new Error("Client ID is missing");
+        if (!id) throw new Error(t("clientManagement.view.missingId"));
         const data = await getClient(id);
         setClient(data);
       } catch (err) {
         setError(
           err instanceof Error
             ? err.message
-            : "An error occurred while fetching the client"
+            : t("clientManagement.view.fetchFailed")
         );
         console.error("Error fetching client:", err);
       } finally {
@@ -67,7 +68,9 @@ export function useClientViewEffects(
         }));
       } catch (err) {
         setConsentError(
-          err instanceof Error ? err.message : "Failed to fetch consent records"
+          err instanceof Error
+            ? err.message
+            : t("clientManagement.view.consent.fetchFailed")
         );
         setConsentRecords([]);
         setConsentPagination((prev) => ({
@@ -112,7 +115,7 @@ export function useClientViewEffects(
           setConsentError(
             err instanceof Error
               ? err.message
-              : "Failed to fetch consent records"
+              : t("clientManagement.view.consent.fetchFailed")
           );
           setConsentRecords([]);
           setConsentPagination((prev) => ({

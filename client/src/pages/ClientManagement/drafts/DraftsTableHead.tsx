@@ -1,4 +1,5 @@
 import type { useClientDraftsState } from "./useClientDraftsState";
+import { useLanguage } from "../../../contexts/language/language-provider";
 
 export function DraftsTableHead(
   props: Pick<
@@ -31,17 +32,22 @@ export function DraftsTableHead(
     setShortCodeFilter,
     shortCodeFilter,
   } = props;
+  const { t } = useLanguage();
   return (
     <>
       <thead>
         <tr>
           <th>
             <div className="column-filter">
-              <div className="column-title">Company Name</div>
+              <div className="column-title">
+                {t("clientManagement.list.columns.companyName")}
+              </div>
               <div className="column-search">
                 <input
                   type="text"
-                  placeholder="Search company name..."
+                  placeholder={t(
+                    "clientManagement.drafts.placeholders.searchCompanyName"
+                  )}
                   value={companyNameFilter}
                   onChange={(e) => setCompanyNameFilter(e.target.value)}
                   className="column-search-input"
@@ -51,11 +57,15 @@ export function DraftsTableHead(
           </th>
           <th>
             <div className="column-filter">
-              <div className="column-title">Short Code</div>
+              <div className="column-title">
+                {t("clientManagement.list.columns.shortCode")}
+              </div>
               <div className="column-search">
                 <input
                   type="text"
-                  placeholder="Search short code..."
+                  placeholder={t(
+                    "clientManagement.drafts.placeholders.searchShortCode"
+                  )}
                   value={shortCodeFilter}
                   onChange={(e) => setShortCodeFilter(e.target.value)}
                   className="column-search-input"
@@ -65,11 +75,15 @@ export function DraftsTableHead(
           </th>
           <th>
             <div className="column-filter">
-              <div className="column-title">List Name</div>
+              <div className="column-title">
+                {t("clientManagement.list.columns.listName")}
+              </div>
               <div className="column-search">
                 <input
                   type="text"
-                  placeholder="Search list name..."
+                  placeholder={t(
+                    "clientManagement.drafts.placeholders.searchListName"
+                  )}
                   value={listNameFilter}
                   onChange={(e) => setListNameFilter(e.target.value)}
                   className="column-search-input"
@@ -79,11 +93,15 @@ export function DraftsTableHead(
           </th>
           <th>
             <div className="column-filter">
-              <div className="column-title">Contact Person</div>
+              <div className="column-title">
+                {t("clientManagement.drafts.columns.contactPerson")}
+              </div>
               <div className="column-search">
                 <input
                   type="text"
-                  placeholder="Search contact person..."
+                  placeholder={t(
+                    "clientManagement.drafts.placeholders.searchContactPerson"
+                  )}
                   value={contactPersonFilter}
                   onChange={(e) => setContactPersonFilter(e.target.value)}
                   className="column-search-input"
@@ -93,7 +111,9 @@ export function DraftsTableHead(
           </th>
           <th>
             <div className="column-filter">
-              <div className="column-title">Created at</div>
+              <div className="column-title">
+                {t("clientManagement.drafts.columns.createdAt")}
+              </div>
               <div className="column-search">
                 <div className="date-picker-wrapper">
                   <input
@@ -109,7 +129,9 @@ export function DraftsTableHead(
           </th>
           <th>
             <div className="column-filter">
-              <div className="column-title">Last Updated</div>
+              <div className="column-title">
+                {t("clientManagement.drafts.columns.lastUpdated")}
+              </div>
               <div className="column-search">
                 <div className="date-picker-wrapper">
                   <input
@@ -127,10 +149,14 @@ export function DraftsTableHead(
           <th>
             {" "}
             <div className="column-filter">
-              <div className="column-title">Actions</div>
+              <div className="column-title">
+                {t("clientManagement.list.columns.actions")}
+              </div>
               <div className="column-search">
                 <div className="actions-info">
-                  <span className="actions-help-text">Edit • Delete</span>
+                  <span className="actions-help-text">
+                    {t("clientManagement.drafts.columns.actionsHelp")}
+                  </span>
                 </div>
               </div>
             </div>
