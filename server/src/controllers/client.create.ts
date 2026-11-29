@@ -61,6 +61,13 @@ export const createClient = async (req: Request, res: Response) => {
       clientData.shortCode !== null &&
       clientData.shortCode !== ""
     ) {
+      // a number, a flag or a list is not a short code (it was a 500: the text functions below need text)
+      if (typeof clientData.shortCode !== "string") {
+        return res.status(400).json({
+          error: "Short code must be text",
+          field: "shortCode",
+        });
+      }
       const trimmedShortCode = clientData.shortCode.trim();
       if (trimmedShortCode.length < 2 || trimmedShortCode.length > 5) {
         return res.status(400).json({

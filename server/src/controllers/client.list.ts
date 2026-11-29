@@ -1,56 +1,35 @@
 import { Request, Response } from "express";
 import { supabase } from "../services/client.client.js";
 import { convertObjectToCamelCase } from "../services/client.case.js";
-import { applyClientFilters } from "../services/client.filters.js";
+import { applyClientFilters, queryText } from "../services/client.filters.js";
+import { positiveWhole } from "../services/client.paging.js";
 
 export const getClients = async (req: Request, res: Response) => {
   try {
-    // Extract pagination and filter parameters from query
-    const {
-      page = "1",
-      limit = "10",
-      searchTerm = "",
-      companyNameFilter = "",
-      shortCodeFilter = "",
-      listNameFilter = "",
-      contactFilter = "",
-      emailFilter = "",
-      mobileFilter = "",
-      paymentMethodFilter = "",
-      paymentCycleFilter = "",
-    } = req.query as {
-      page?: string;
-      limit?: string;
-      searchTerm?: string;
-      companyNameFilter?: string;
-      shortCodeFilter?: string;
-      listNameFilter?: string;
-      contactFilter?: string;
-      emailFilter?: string;
-      mobileFilter?: string;
-      paymentMethodFilter?: string;
-      paymentCycleFilter?: string;
+    // Extract pagination and filter parameters from query. A text that is not text (sent twice) counts as empty, and
+    // a page or size that is not a whole number of 1 or more is the default.
+    const text = (name: string) => queryText(req.query[name]);
+    const filters = {
+      searchTerm: text("searchTerm"),
+      companyNameFilter: text("companyNameFilter"),
+      shortCodeFilter: text("shortCodeFilter"),
+      listNameFilter: text("listNameFilter"),
+      contactFilter: text("contactFilter"),
+      emailFilter: text("emailFilter"),
+      mobileFilter: text("mobileFilter"),
+      paymentMethodFilter: text("paymentMethodFilter"),
+      paymentCycleFilter: text("paymentCycleFilter"),
     };
 
-    const pageNum = parseInt(page);
-    const limitNum = parseInt(limit);
+    const pageNum = positiveWhole(req.query.page, 1);
+    const limitNum = positiveWhole(req.query.limit, 10);
     const offset = (pageNum - 1) * limitNum;
 
     // Build the base query
     let baseQuery = supabase.from("clients").select("*");
 
     // Apply all filters at database level
-    baseQuery = applyClientFilters(baseQuery, {
-      searchTerm,
-      companyNameFilter,
-      shortCodeFilter,
-      listNameFilter,
-      contactFilter,
-      emailFilter,
-      mobileFilter,
-      paymentMethodFilter,
-      paymentCycleFilter,
-    });
+    baseQuery = applyClientFilters(baseQuery, filters);
 
     // Get total count (unfiltered)
     const { count: totalCount, error: countError } = await supabase
@@ -69,17 +48,7 @@ export const getClients = async (req: Request, res: Response) => {
       .from("clients")
       .select("*", { count: "exact", head: true });
 
-    countQuery = applyClientFilters(countQuery, {
-      searchTerm,
-      companyNameFilter,
-      shortCodeFilter,
-      listNameFilter,
-      contactFilter,
-      emailFilter,
-      mobileFilter,
-      paymentMethodFilter,
-      paymentCycleFilter,
-    });
+    countQuery = applyClientFilters(countQuery, filters);
 
     const { count: filteredCount, error: filteredCountError } =
       await countQuery;

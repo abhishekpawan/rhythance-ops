@@ -1,0 +1,44 @@
+{
+  "a number": {
+    "status": 400,
+    "answer": {
+      "error": "Short code must be text",
+      "field": "shortCode"
+    }
+  },
+  "zero": {
+    "status": 400,
+    "answer": {
+      "error": "Short code must be text",
+      "field": "shortCode"
+    }
+  },
+  "true": {
+    "status": 400,
+    "answer": {
+      "error": "Short code must be text",
+      "field": "shortCode"
+    }
+  },
+  "false": {
+    "status": 400,
+    "answer": {
+      "error": "Short code must be text",
+      "field": "shortCode"
+    }
+  },
+  "a list": {
+    "status": 400,
+    "answer": {
+      "error": "Short code must be text",
+      "field": "shortCode"
+    }
+  },
+  "an object": {
+    "status": 400,
+    "answer": {
+      "error": "Short code must be text",
+      "field": "shortCode"
+    }
+  }
+}

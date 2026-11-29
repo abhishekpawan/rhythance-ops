@@ -1,0 +1,422 @@
+{
+  ",": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt , End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt , End"
+      ]
+    }
+  },
+  "(": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt ( End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt ( End"
+      ]
+    }
+  },
+  ")": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt ) End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt ) End"
+      ]
+    }
+  },
+  "[": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt [ End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt [ End"
+      ]
+    }
+  },
+  "]": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt ] End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt ] End"
+      ]
+    }
+  },
+  "{": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt { End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt { End"
+      ]
+    }
+  },
+  "}": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt } End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt } End"
+      ]
+    }
+  },
+  "\"": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt \" End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt \" End"
+      ]
+    }
+  },
+  "'": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt ' End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt ' End"
+      ]
+    }
+  },
+  "\\": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt \\ End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt \\ End"
+      ]
+    }
+  },
+  "%": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt % End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt % End"
+      ]
+    }
+  },
+  "_": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt _ End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt _ End"
+      ]
+    }
+  },
+  "*": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt * End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt * End"
+      ]
+    }
+  },
+  ".": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt . End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt . End"
+      ]
+    }
+  },
+  ":": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt : End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt : End"
+      ]
+    }
+  },
+  ";": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt ; End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt ; End"
+      ]
+    }
+  },
+  "&": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt & End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt & End"
+      ]
+    }
+  },
+  "#": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt # End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt # End"
+      ]
+    }
+  },
+  "+": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt + End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt + End"
+      ]
+    }
+  },
+  "|": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt | End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt | End"
+      ]
+    }
+  },
+  "^": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt ^ End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt ^ End"
+      ]
+    }
+  },
+  "$": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt $ End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt $ End"
+      ]
+    }
+  },
+  "?": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt ? End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt ? End"
+      ]
+    }
+  },
+  "~": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt ~ End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt ~ End"
+      ]
+    }
+  },
+  "!": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt ! End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt ! End"
+      ]
+    }
+  },
+  "=": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt = End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt = End"
+      ]
+    }
+  },
+  "<": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt < End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt < End"
+      ]
+    }
+  },
+  ">": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt > End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt > End"
+      ]
+    }
+  },
+  "/": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt / End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt / End"
+      ]
+    }
+  },
+  "-": {
+    "search": {
+      "status": 200,
+      "names": [
+        "R6 Txt - End"
+      ]
+    },
+    "column": {
+      "status": 200,
+      "names": [
+        "R6 Txt - End"
+      ]
+    }
+  }
+}

@@ -1,0 +1,466 @@
+{
+  "zzz,short_code.not.is.null,short_code.ilike.zzz": {
+    "searchTerm": {
+      "status": 200,
+      "rows": 0
+    },
+    "companyNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "shortCodeFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "listNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "contactFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "emailFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "mobileFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "paymentMethodFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "paymentCycleFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts search": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts companyNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts shortCodeFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts listNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts contactPersonFilter": {
+      "status": 200,
+      "rows": 0
+    }
+  },
+  "zzz),(short_code.not.is.null": {
+    "searchTerm": {
+      "status": 200,
+      "rows": 0
+    },
+    "companyNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "shortCodeFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "listNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "contactFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "emailFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "mobileFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "paymentMethodFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "paymentCycleFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts search": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts companyNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts shortCodeFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts listNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts contactPersonFilter": {
+      "status": 200,
+      "rows": 0
+    }
+  },
+  "zzz\",\"company_name.not.is.null,x.eq.\"": {
+    "searchTerm": {
+      "status": 200,
+      "rows": 0
+    },
+    "companyNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "shortCodeFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "listNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "contactFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "emailFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "mobileFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "paymentMethodFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "paymentCycleFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts search": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts companyNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts shortCodeFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts listNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts contactPersonFilter": {
+      "status": 200,
+      "rows": 0
+    }
+  },
+  "**": {
+    "searchTerm": {
+      "status": 200,
+      "rows": 0
+    },
+    "companyNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "shortCodeFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "listNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "contactFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "emailFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "mobileFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "paymentMethodFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "paymentCycleFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts search": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts companyNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts shortCodeFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts listNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts contactPersonFilter": {
+      "status": 200,
+      "rows": 0
+    }
+  },
+  "%%": {
+    "searchTerm": {
+      "status": 200,
+      "rows": 0
+    },
+    "companyNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "shortCodeFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "listNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "contactFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "emailFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "mobileFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "paymentMethodFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "paymentCycleFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts search": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts companyNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts shortCodeFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts listNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts contactPersonFilter": {
+      "status": 200,
+      "rows": 0
+    }
+  },
+  "__": {
+    "searchTerm": {
+      "status": 200,
+      "rows": 0
+    },
+    "companyNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "shortCodeFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "listNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "contactFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "emailFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "mobileFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "paymentMethodFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "paymentCycleFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts search": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts companyNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts shortCodeFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts listNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts contactPersonFilter": {
+      "status": 200,
+      "rows": 0
+    }
+  },
+  ".*": {
+    "searchTerm": {
+      "status": 200,
+      "rows": 0
+    },
+    "companyNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "shortCodeFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "listNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "contactFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "emailFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "mobileFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "paymentMethodFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "paymentCycleFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts search": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts companyNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts shortCodeFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts listNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts contactPersonFilter": {
+      "status": 200,
+      "rows": 0
+    }
+  },
+  "R6 Txt": {
+    "searchTerm": {
+      "status": 200,
+      "rows": 30
+    },
+    "companyNameFilter": {
+      "status": 200,
+      "rows": 30
+    },
+    "shortCodeFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "listNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "contactFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "emailFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "mobileFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "paymentMethodFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "paymentCycleFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts search": {
+      "status": 200,
+      "rows": 30
+    },
+    "drafts companyNameFilter": {
+      "status": 200,
+      "rows": 30
+    },
+    "drafts shortCodeFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts listNameFilter": {
+      "status": 200,
+      "rows": 0
+    },
+    "drafts contactPersonFilter": {
+      "status": 200,
+      "rows": 0
+    }
+  }
+}

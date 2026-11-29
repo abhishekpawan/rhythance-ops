@@ -961,9 +961,10 @@
     }
   },
   "short code: a number": {
-    "status": 500,
+    "status": 400,
     "answer": {
-      "error": "An unexpected error occurred",
+      "error": "Short code must be text",
+      "field": "shortCode",
       "id": "<id>"
     },
     "row": null

@@ -1,73 +1,74 @@
 import { Request, Response } from "express";
 import { supabase } from "../services/client.client.js";
 import { convertObjectToCamelCase } from "../services/client.case.js";
+import {
+  anyContainsText,
+  containsText,
+  queryText,
+} from "../services/client.filters.js";
+import { positiveWhole } from "../services/client.paging.js";
 
 export const getClientDrafts = async (req: Request, res: Response) => {
   try {
-    // Extract pagination and filter parameters from query
-    const {
-      page = "1",
-      limit = "10",
-      search = "",
-      companyNameFilter = "",
-      shortCodeFilter = "",
-      listNameFilter = "",
-      contactPersonFilter = "",
-      creatorFilter = "",
-      updaterFilter = "",
-      dateFilter = "",
-      createdDateFilter = "",
-    } = req.query as {
-      page?: string;
-      limit?: string;
-      search?: string;
-      companyNameFilter?: string;
-      shortCodeFilter?: string;
-      listNameFilter?: string;
-      contactPersonFilter?: string;
-      creatorFilter?: string;
-      updaterFilter?: string;
-      dateFilter?: string;
-      createdDateFilter?: string;
-    };
+    // Extract pagination and filter parameters from query. A text that is not text (sent twice) counts as empty, and
+    // a page or size that is not a whole number of 1 or more is the default (R-6b, inbox 97 b).
+    const text = (name: string) => queryText(req.query[name]);
+    const search = text("search");
+    const companyNameFilter = text("companyNameFilter");
+    const shortCodeFilter = text("shortCodeFilter");
+    const listNameFilter = text("listNameFilter");
+    const contactPersonFilter = text("contactPersonFilter");
+    const creatorFilter = text("creatorFilter");
+    const updaterFilter = text("updaterFilter");
+    const dateFilter = text("dateFilter");
+    const createdDateFilter = text("createdDateFilter");
 
-    const pageNum = parseInt(page);
-    const limitNum = parseInt(limit);
+    const pageNum = positiveWhole(req.query.page, 1);
+    const limitNum = positiveWhole(req.query.limit, 10);
     const offset = (pageNum - 1) * limitNum;
+
+    // The day a date filter names: a date filter that is not a date is ignored (R-6b, inbox 97 b; it was a 500)
+    const dayOf = (filter: string) => {
+      if (!filter) return null;
+      const day = new Date(filter);
+      return Number.isNaN(day.getTime()) ? null : day;
+    };
 
     // Helper function to apply filters to a query
     const applyDraftFilters = (query: any) => {
       // Global search across multiple fields
       if (search && search.trim().length > 0) {
-        const searchTerm = search.trim();
-        query = query.or(
-          `company_name.ilike.%${searchTerm}%,short_code.ilike.%${searchTerm}%,list_name.ilike.%${searchTerm}%,contact_person_name1.ilike.%${searchTerm}%`
+        query = anyContainsText(
+          query,
+          ["company_name", "short_code", "list_name", "contact_person_name1"],
+          search.trim()
         );
       }
 
       // Individual column filters
       if (companyNameFilter && companyNameFilter.trim().length > 0) {
-        query = query.ilike("company_name", `%${companyNameFilter.trim()}%`);
+        query = containsText(query, "company_name", companyNameFilter.trim());
       }
 
       if (shortCodeFilter && shortCodeFilter.trim().length > 0) {
-        query = query.ilike("short_code", `%${shortCodeFilter.trim()}%`);
+        query = containsText(query, "short_code", shortCodeFilter.trim());
       }
 
       if (listNameFilter && listNameFilter.trim().length > 0) {
-        query = query.ilike("list_name", `%${listNameFilter.trim()}%`);
+        query = containsText(query, "list_name", listNameFilter.trim());
       }
 
       if (contactPersonFilter && contactPersonFilter.trim().length > 0) {
-        query = query.ilike(
+        query = containsText(
+          query,
           "contact_person_name1",
-          `%${contactPersonFilter.trim()}%`
+          contactPersonFilter.trim()
         );
       }
 
       // Date filters
-      if (dateFilter) {
-        const filterDate = new Date(dateFilter);
+      const filterDate = dayOf(dateFilter);
+      if (filterDate) {
         const nextDay = new Date(filterDate);
         nextDay.setDate(nextDay.getDate() + 1);
         query = query
@@ -75,12 +76,12 @@ export const getClientDrafts = async (req: Request, res: Response) => {
           .lt("updated_at", nextDay.toISOString());
       }
 
-      if (createdDateFilter) {
-        const filterDate = new Date(createdDateFilter);
-        const nextDay = new Date(filterDate);
+      const createdDate = dayOf(createdDateFilter);
+      if (createdDate) {
+        const nextDay = new Date(createdDate);
         nextDay.setDate(nextDay.getDate() + 1);
         query = query
-          .gte("created_at", filterDate.toISOString())
+          .gte("created_at", createdDate.toISOString())
           .lt("created_at", nextDay.toISOString());
       }
 

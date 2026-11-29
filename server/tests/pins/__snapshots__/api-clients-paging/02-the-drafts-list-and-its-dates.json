@@ -1,0 +1,178 @@
+{
+  "page 0": {
+    "status": 200,
+    "rows": 2,
+    "pagination": {
+      "page": 1,
+      "limit": 2,
+      "totalPages": 15,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "a negative page": {
+    "status": 200,
+    "rows": 2,
+    "pagination": {
+      "page": 1,
+      "limit": 2,
+      "totalPages": 15,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "page not a number": {
+    "status": 200,
+    "rows": 2,
+    "pagination": {
+      "page": 1,
+      "limit": 2,
+      "totalPages": 15,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "page empty": {
+    "status": 200,
+    "rows": 2,
+    "pagination": {
+      "page": 1,
+      "limit": 2,
+      "totalPages": 15,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "a decimal page": {
+    "status": 200,
+    "rows": 2,
+    "pagination": {
+      "page": 2,
+      "limit": 2,
+      "totalPages": 15,
+      "hasNextPage": true,
+      "hasPrevPage": true
+    }
+  },
+  "limit 0": {
+    "status": 200,
+    "rows": 10,
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "totalPages": 3,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "a negative limit": {
+    "status": 200,
+    "rows": 10,
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "totalPages": 3,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "limit not a number": {
+    "status": 200,
+    "rows": 10,
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "totalPages": 3,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "limit empty": {
+    "status": 200,
+    "rows": 10,
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "totalPages": 3,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "a decimal limit": {
+    "status": 200,
+    "rows": 2,
+    "pagination": {
+      "page": 1,
+      "limit": 2,
+      "totalPages": 15,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "both wrong": {
+    "status": 200,
+    "rows": 10,
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "totalPages": 3,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "updated date not a date": {
+    "status": 200,
+    "rows": 30,
+    "pagination": {
+      "page": 1,
+      "limit": 100,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "created date not a date": {
+    "status": 200,
+    "rows": 30,
+    "pagination": {
+      "page": 1,
+      "limit": 100,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "an impossible date": {
+    "status": 200,
+    "rows": 30,
+    "pagination": {
+      "page": 1,
+      "limit": 100,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "a date long ago": {
+    "status": 200,
+    "rows": 0,
+    "pagination": {
+      "page": 1,
+      "limit": 100,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "a created date long ago": {
+    "status": 200,
+    "rows": 0,
+    "pagination": {
+      "page": 1,
+      "limit": 100,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  }
+}

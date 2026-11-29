@@ -1,0 +1,134 @@
+{
+  "page 0": {
+    "status": 200,
+    "rows": 2,
+    "pagination": {
+      "page": 1,
+      "limit": 2,
+      "totalPages": 17,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "a negative page": {
+    "status": 200,
+    "rows": 2,
+    "pagination": {
+      "page": 1,
+      "limit": 2,
+      "totalPages": 17,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "page not a number": {
+    "status": 200,
+    "rows": 2,
+    "pagination": {
+      "page": 1,
+      "limit": 2,
+      "totalPages": 17,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "page empty": {
+    "status": 200,
+    "rows": 2,
+    "pagination": {
+      "page": 1,
+      "limit": 2,
+      "totalPages": 17,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "a decimal page": {
+    "status": 200,
+    "rows": 2,
+    "pagination": {
+      "page": 2,
+      "limit": 2,
+      "totalPages": 17,
+      "hasNextPage": true,
+      "hasPrevPage": true
+    }
+  },
+  "limit 0": {
+    "status": 200,
+    "rows": 10,
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "totalPages": 4,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "a negative limit": {
+    "status": 200,
+    "rows": 10,
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "totalPages": 4,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "limit not a number": {
+    "status": 200,
+    "rows": 10,
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "totalPages": 4,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "limit empty": {
+    "status": 200,
+    "rows": 10,
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "totalPages": 4,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "a decimal limit": {
+    "status": 200,
+    "rows": 2,
+    "pagination": {
+      "page": 1,
+      "limit": 2,
+      "totalPages": 17,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "both wrong": {
+    "status": 200,
+    "rows": 10,
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "totalPages": 4,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "page twice": {
+    "status": 200,
+    "rows": 2,
+    "pagination": {
+      "page": 1,
+      "limit": 2,
+      "totalPages": 17,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  }
+}
