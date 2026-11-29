@@ -1,5 +1,6 @@
 import { getClickableRowProps } from "../../../hooks/useClickableTableRow";
 import { Eye, Pencil, Trash2 } from "lucide-react";
+import { EmptyState } from "../../../components/EmptyState";
 import type { useClientListState } from "./useClientListState";
 import type { createListActions } from "./createListActions";
 import type { createListFilters } from "./createListFilters";
@@ -79,9 +80,10 @@ export function ClientTableBody(
         ) : clients.length === 0 ? (
           <tr>
             <td colSpan={10} className="empty-state-cell">
-              <div className="empty-state">
-                <p>No clients match your search criteria.</p>
-              </div>
+              <EmptyState
+                className="empty-state"
+                description="No clients match your search criteria."
+              />
             </td>
           </tr>
         ) : (

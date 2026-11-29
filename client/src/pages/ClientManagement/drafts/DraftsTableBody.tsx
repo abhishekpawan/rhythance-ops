@@ -1,4 +1,5 @@
 import { Clock, Pencil, Trash2 } from "lucide-react";
+import { EmptyState } from "../../../components/EmptyState";
 import { formatDate } from "./draftsHelpers";
 import type { useClientDraftsState } from "./useClientDraftsState";
 import type { useClientDraftsHooks } from "./useClientDraftsHooks";
@@ -76,26 +77,32 @@ export function DraftsTableBody(
         ) : drafts.length === 0 && pagination.total === 0 ? (
           <tr>
             <td colSpan={7} className="empty-state-cell">
-              <div className="empty-state">
-                <p>No saved drafts found.</p>
-                <button
-                  className="button primary"
-                  onClick={() => navigate("/client-management/create")}
-                >
-                  Create New Client
-                </button>
-              </div>
+              <EmptyState
+                className="empty-state"
+                description="No saved drafts found."
+                action={
+                  <button
+                    className="button primary"
+                    onClick={() => navigate("/client-management/create")}
+                  >
+                    Create New Client
+                  </button>
+                }
+              />
             </td>
           </tr>
         ) : drafts.length === 0 ? (
           <tr>
             <td colSpan={7} className="empty-state-cell">
-              <div className="empty-state">
-                <p>No drafts found matching your filters.</p>
-                <button className="button primary" onClick={resetFilters}>
-                  Clear Filters
-                </button>
-              </div>
+              <EmptyState
+                className="empty-state"
+                description="No drafts found matching your filters."
+                action={
+                  <button className="button primary" onClick={resetFilters}>
+                    Clear Filters
+                  </button>
+                }
+              />
             </td>
           </tr>
         ) : (
