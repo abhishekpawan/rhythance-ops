@@ -10,6 +10,10 @@
 /* Client Form Styles */
 .client-form {
   width: 100%;
+  /* a form is a centred 1,200 px column (layout standard 1, R-6b); the lists stay full width */
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .form-section {
