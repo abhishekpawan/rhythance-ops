@@ -1,0 +1,89 @@
+{
+  "records": {
+    "status": 200,
+    "answer": {
+      "document": {
+        "id": "<id>",
+        "fileName": "R7 gone.pdf",
+        "filePath": "originals/test-consent.pdf",
+        "consentMode": "standard",
+        "autofillFields": [],
+        "templateId": null,
+        "uploadedBy": "00000000-0000-4000-8000-000000000003",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>",
+        "version": 1,
+        "isActive": true,
+        "isJobseekerOnboarding": false
+      },
+      "records": [
+        {
+          "id": "<id>",
+          "documentId": "<id>",
+          "consentableId": "00000000-0000-4000-8000-000000000023",
+          "consentableType": "client",
+          "status": "pending",
+          "consentToken": "<token>",
+          "sentAt": "<timestamp>",
+          "completedAt": null,
+          "consentedName": null,
+          "ipAddress": null,
+          "filledDocumentFilePath": null,
+          "filledDocumentFileName": null,
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "isJobseekerOnboarding": false,
+          "entityName": "Pacific Test Warehousing Client",
+          "entityEmail": "paige.pacific@example.test"
+        },
+        {
+          "id": "<id>",
+          "documentId": "<id>",
+          "consentableId": "<uuid>",
+          "consentableType": "jobseeker_profile",
+          "status": "pending",
+          "consentToken": "<token>",
+          "sentAt": "<timestamp>",
+          "completedAt": null,
+          "consentedName": null,
+          "ipAddress": null,
+          "filledDocumentFilePath": null,
+          "filledDocumentFileName": null,
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "isJobseekerOnboarding": false,
+          "entityName": "Unknown",
+          "entityEmail": ""
+        },
+        {
+          "id": "<id>",
+          "documentId": "<id>",
+          "consentableId": "00000000-0000-4000-8000-000000000011",
+          "consentableType": "user",
+          "status": "pending",
+          "consentToken": "<token>",
+          "sentAt": "<timestamp>",
+          "completedAt": null,
+          "consentedName": null,
+          "ipAddress": null,
+          "filledDocumentFilePath": null,
+          "filledDocumentFileName": null,
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "isJobseekerOnboarding": false,
+          "entityName": "Unknown",
+          "entityEmail": ""
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 3,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "one person who is not there": {
+    "answer": {
+      "status": 201,
+      "answer": {
+        "success": true,
+        "message": "Consent request created successfully",
+        "document": {
+          "id": "<uuid>",
+          "fileName": "R7 gone person",
+          "filePath": "originals/test-consent.pdf",
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "uploadedBy": "00000000-0000-4000-8000-000000000002",
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false
+        },
+        "recordCount": 2
+      }
+    },
+    "emails": [
+      {
+        "to": [
+          "jobseeker.sin@example.test"
+        ],
+        "subject": "Digital Consent Request: R7 gone person",
+        "hasHtml": true,
+        "hasText": true,
+        "from": "Test Portal Ops Portal <no-reply@example.test>",
+        "cc": [],
+        "bcc": []
+      }
+    ],
+    "records": 2
+  },
+  "the same person twice": {
+    "answer": {
+      "status": 500,
+      "answer": {
+        "error": "Failed to create consent records"
+      }
+    },
+    "emails": [],
+    "documentsLeftBehind": 0
+  },
+  "an id that is not an id": {
+    "answer": {
+      "status": 500,
+      "answer": {
+        "error": "Failed to create consent records"
+      }
+    },
+    "emails": [],
+    "documentsLeftBehind": 0
+  },
+  "a number": {
+    "answer": {
+      "status": 500,
+      "answer": {
+        "error": "Failed to create consent records"
+      }
+    },
+    "emails": [],
+    "documentsLeftBehind": 0
+  },
+  "an id with a letter too many": {
+    "answer": {
+      "status": 500,
+      "answer": {
+        "error": "Failed to create consent records"
+      }
+    },
+    "emails": [],
+    "documentsLeftBehind": 0
+  }
+}

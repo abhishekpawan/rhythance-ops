@@ -1,0 +1,169 @@
+{
+  "answer": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent request created successfully",
+      "document": {
+        "id": "<uuid>",
+        "fileName": "R7 who request",
+        "filePath": "originals/test-consent.pdf",
+        "consentMode": "standard",
+        "autofillFields": [],
+        "templateId": null,
+        "uploadedBy": "00000000-0000-4000-8000-000000000002",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>",
+        "version": 1,
+        "isActive": true,
+        "isJobseekerOnboarding": false
+      },
+      "recordCount": 2
+    }
+  },
+  "document": {
+    "id": "<id>",
+    "file_name": "R7 who request",
+    "file_path": "originals/test-consent.pdf",
+    "consent_mode": "standard",
+    "autofill_fields": [],
+    "template_id": null,
+    "uploaded_by": "<who>",
+    "created_at": "<timestamp>",
+    "updated_at": "<timestamp>",
+    "version": 1,
+    "is_active": true,
+    "is_jobseeker_onboarding": false
+  },
+  "uploadedBy": true,
+  "records": [
+    {
+      "id": "<id>",
+      "document_id": "<id>",
+      "consentable_id": "00000000-0000-4000-8000-000000000041",
+      "consentable_type": "jobseeker_profile",
+      "status": "pending",
+      "consent_token": "<token of 64 hex characters>",
+      "sent_at": "<timestamp>",
+      "completed_at": null,
+      "consented_name": null,
+      "ip_address": null,
+      "filled_document_file_path": null,
+      "filled_document_file_name": null,
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>",
+      "is_jobseeker_onboarding": false
+    },
+    {
+      "id": "<id>",
+      "document_id": "<id>",
+      "consentable_id": "00000000-0000-4000-8000-000000000042",
+      "consentable_type": "jobseeker_profile",
+      "status": "pending",
+      "consent_token": "<token of 64 hex characters>",
+      "sent_at": "<timestamp>",
+      "completed_at": null,
+      "consented_name": null,
+      "ip_address": null,
+      "filled_document_file_path": null,
+      "filled_document_file_name": null,
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>",
+      "is_jobseeker_onboarding": false
+    }
+  ],
+  "emails": [
+    {
+      "to": [
+        "jobseeker.cash@example.test"
+      ],
+      "subject": "Digital Consent Request: R7 who request",
+      "hasHtml": true,
+      "hasText": true,
+      "from": "Test Portal Ops Portal <no-reply@example.test>",
+      "cc": [],
+      "bcc": []
+    },
+    {
+      "to": [
+        "jobseeker.sin@example.test"
+      ],
+      "subject": "Digital Consent Request: R7 who request",
+      "hasHtml": true,
+      "hasText": true,
+      "from": "Test Portal Ops Portal <no-reply@example.test>",
+      "cc": [],
+      "bcc": []
+    }
+  ],
+  "refused": {
+    "admin": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "Only super admins can create consent requests"
+      }
+    },
+    "recruiter": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "Only super admins can create consent requests"
+      }
+    },
+    "bookkeeper": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "Only super admins can create consent requests"
+      }
+    },
+    "recruiter_manager": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "Only super admins can create consent requests"
+      }
+    },
+    "accountant_manager": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "Only super admins can create consent requests"
+      }
+    },
+    "sales": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "Only super admins can create consent requests"
+      }
+    },
+    "recruiter_director": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "Only super admins can create consent requests"
+      }
+    },
+    "jobseeker": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "Only super admins can create consent requests"
+      }
+    }
+  },
+  "noToken": {
+    "status": 401,
+    "answer": {
+      "error": "Missing authentication token"
+    }
+  },
+  "badToken": {
+    "status": 403,
+    "answer": {
+      "error": "Invalid or expired token"
+    }
+  }
+}

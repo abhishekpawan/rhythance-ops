@@ -1,0 +1,43 @@
+{
+  "an id nobody has": {
+    "status": 404,
+    "answer": {
+      "error": "Consent document not found"
+    }
+  },
+  "not an id": {
+    "status": 404,
+    "answer": {
+      "error": "Consent document not found"
+    }
+  },
+  "a document with no record": {
+    "status": 200,
+    "answer": {
+      "document": {
+        "id": "<id>",
+        "fileName": "R7 empty.pdf",
+        "filePath": "originals/test-consent.pdf",
+        "consentMode": "standard",
+        "autofillFields": [],
+        "templateId": null,
+        "uploadedBy": "00000000-0000-4000-8000-000000000003",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>",
+        "version": 1,
+        "isActive": true,
+        "isJobseekerOnboarding": false
+      },
+      "records": [],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 0,
+        "totalFiltered": 0,
+        "totalPages": 0,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  }
+}

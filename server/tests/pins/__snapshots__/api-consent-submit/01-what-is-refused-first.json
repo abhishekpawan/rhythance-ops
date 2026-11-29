@@ -1,0 +1,57 @@
+{
+  "nothing": {
+    "status": 400,
+    "answer": {
+      "error": "Token and consented name are required"
+    }
+  },
+  "no token": {
+    "status": 400,
+    "answer": {
+      "error": "Token and consented name are required"
+    }
+  },
+  "no name": {
+    "status": 400,
+    "answer": {
+      "error": "Token and consented name are required"
+    }
+  },
+  "an empty name": {
+    "status": 400,
+    "answer": {
+      "error": "Token and consented name are required"
+    }
+  },
+  "a name that is a number": {
+    "status": 400,
+    "answer": {
+      "error": "Please provide a valid full name"
+    }
+  },
+  "a name that is a list": {
+    "status": 400,
+    "answer": {
+      "error": "Please provide a valid full name"
+    }
+  },
+  "a name of one character": {
+    "status": 400,
+    "answer": {
+      "error": "Please provide a valid full name"
+    }
+  },
+  "a name of only spaces": {
+    "status": 400,
+    "answer": {
+      "error": "Please provide a valid full name"
+    }
+  },
+  "a name of two characters": {
+    "status": 404,
+    "answer": {
+      "error": "Invalid or expired consent token"
+    }
+  },
+  "the seeded record is untouched": "pending"
+}

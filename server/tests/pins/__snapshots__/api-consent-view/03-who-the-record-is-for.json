@@ -1,0 +1,89 @@
+{
+  "a person who is not there": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "data": {
+        "recordId": "<uuid>",
+        "status": "pending",
+        "completedAt": null,
+        "consentedName": null,
+        "document": {
+          "id": "<uuid>",
+          "fileName": "R7 view people.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "templateFilePath": "originals/test-consent.pdf",
+          "filledFilePath": null,
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "version": 1,
+          "createdAt": "<timestamp>"
+        },
+        "entity": {
+          "name": "Unknown",
+          "email": "",
+          "type": "jobseeker_profile"
+        }
+      }
+    }
+  },
+  "a user": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "data": {
+        "recordId": "<uuid>",
+        "status": "pending",
+        "completedAt": null,
+        "consentedName": null,
+        "document": {
+          "id": "<uuid>",
+          "fileName": "R7 view people.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "templateFilePath": "originals/test-consent.pdf",
+          "filledFilePath": null,
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "version": 1,
+          "createdAt": "<timestamp>"
+        },
+        "entity": {
+          "name": "Sunny Signup",
+          "email": "jobseeker.signup@example.test",
+          "type": "user"
+        }
+      }
+    }
+  },
+  "a client": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "data": {
+        "recordId": "<uuid>",
+        "status": "pending",
+        "completedAt": null,
+        "consentedName": null,
+        "document": {
+          "id": "<uuid>",
+          "fileName": "R7 view people.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "templateFilePath": "originals/test-consent.pdf",
+          "filledFilePath": null,
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "version": 1,
+          "createdAt": "<timestamp>"
+        },
+        "entity": {
+          "name": "Northwind Test Staffing Client",
+          "email": "nora.north@example.test",
+          "type": "client"
+        }
+      }
+    }
+  }
+}

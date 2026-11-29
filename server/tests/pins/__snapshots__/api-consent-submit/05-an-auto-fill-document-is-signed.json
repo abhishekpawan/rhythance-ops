@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "message": "Consent recorded successfully",
+      "data": {
+        "recordId": "<id>",
+        "completedAt": "<timestamp>",
+        "consentedName": "Casey Cashman",
+        "consentMode": "autofill",
+        "templateId": "00000000-0000-4000-8000-000000002001",
+        "filledDocument": {
+          "filePath": "filled-consents/<uuid>/<ms>_autofill-agreement_consent_<8>.pdf",
+          "fileName": "autofill-agreement_consent_<8>.pdf"
+        }
+      }
+    }
+  },
+  "storedPaths": {
+    "path": "filled-consents/<record id>/<ms>_autofill-agreement_consent_<8>.pdf",
+    "name": "autofill-agreement_consent_<8>.pdf",
+    "status": "completed",
+    "consentedName": "Casey Cashman"
+  },
+  "fileIsAPdfAndLongerThanTheBlankOne": true,
+  "viewUsesTheFilledCopy": "filled-consents/<record id>/<ms>_autofill-agreement_consent_<8>.pdf",
+  "viewTemplatePath": "originals/autofill-agreement.pdf"
+}

@@ -1,0 +1,133 @@
+{
+  "a record that is already signed": {
+    "answer": {
+      "status": 200,
+      "answer": {
+        "success": true,
+        "message": "Successfully resent 1 consent emails",
+        "resentCount": 1
+      }
+    },
+    "emails": [
+      {
+        "to": [
+          "jobseeker.hybrid@example.test"
+        ],
+        "subject": "Digital Consent Request: R7 resend.pdf",
+        "hasHtml": true,
+        "hasText": true,
+        "from": "Test Portal Ops Portal <no-reply@example.test>",
+        "cc": [],
+        "bcc": []
+      }
+    ]
+  },
+  "one that exists and one nobody has": {
+    "answer": {
+      "status": 200,
+      "answer": {
+        "success": true,
+        "message": "Successfully resent 1 consent emails",
+        "resentCount": 1
+      }
+    },
+    "emails": [
+      {
+        "to": [
+          "jobseeker.sin@example.test"
+        ],
+        "subject": "Digital Consent Request: R7 resend.pdf",
+        "hasHtml": true,
+        "hasText": true,
+        "from": "Test Portal Ops Portal <no-reply@example.test>",
+        "cc": [],
+        "bcc": []
+      }
+    ]
+  },
+  "only an id nobody has": {
+    "answer": {
+      "status": 404,
+      "answer": {
+        "error": "No consent records found"
+      }
+    },
+    "emails": []
+  },
+  "a person who is not there": {
+    "answer": {
+      "status": 200,
+      "answer": {
+        "success": true,
+        "message": "Successfully resent 1 consent emails",
+        "resentCount": 1
+      }
+    },
+    "emails": []
+  },
+  "the same id twice": {
+    "answer": {
+      "status": 200,
+      "answer": {
+        "success": true,
+        "message": "Successfully resent 1 consent emails",
+        "resentCount": 1
+      }
+    },
+    "emails": [
+      {
+        "to": [
+          "jobseeker.sin@example.test"
+        ],
+        "subject": "Digital Consent Request: R7 resend.pdf",
+        "hasHtml": true,
+        "hasText": true,
+        "from": "Test Portal Ops Portal <no-reply@example.test>",
+        "cc": [],
+        "bcc": []
+      }
+    ]
+  },
+  "an id that is not an id": {
+    "answer": {
+      "status": 500,
+      "answer": {
+        "error": "Failed to fetch consent records"
+      }
+    },
+    "emails": []
+  },
+  "no ids": {
+    "answer": {
+      "status": 400,
+      "answer": {
+        "error": "Record IDs must be a non-empty array"
+      }
+    },
+    "emails": []
+  },
+  "an empty list": {
+    "answer": {
+      "status": 400,
+      "answer": {
+        "error": "Record IDs must be a non-empty array"
+      }
+    },
+    "emails": []
+  },
+  "ids that are not a list": {
+    "answer": {
+      "status": 400,
+      "answer": {
+        "error": "Record IDs must be a non-empty array"
+      }
+    },
+    "emails": []
+  },
+  "the signed record after the resend": {
+    "status": "completed",
+    "completed_at": "2026-11-01T15:00:00+00:00",
+    "consented_name": "Hana Hybrid",
+    "sentAtMoved": true
+  }
+}

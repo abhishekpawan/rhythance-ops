@@ -1,0 +1,607 @@
+{
+  "status: completed": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000002021",
+          "document_id": "00000000-0000-4000-8000-000000000081",
+          "consentable_id": "00000000-0000-4000-8000-000000000041",
+          "consentable_type": "jobseeker_profile",
+          "status": "completed",
+          "consent_token": "seed-token-test-consent-sin-completed",
+          "sent_at": "2026-10-02T14:00:00+00:00",
+          "completed_at": "2026-10-03T15:30:00+00:00",
+          "consented_name": "Sam Sinclair",
+          "ip_address": "203.0.113.11",
+          "filled_document_file_path": "filled-consents/consent-00000000-0000-4000-8000-000000000011.pdf",
+          "filled_document_file_name": "test-consent_consent_2021.pdf",
+          "created_at": "2026-10-02T14:00:00+00:00",
+          "updated_at": "2026-10-03T15:30:00+00:00",
+          "is_jobseeker_onboarding": false,
+          "consent_documents": {
+            "id": "00000000-0000-4000-8000-000000000081",
+            "version": 1,
+            "file_name": "test-consent.pdf",
+            "file_path": "originals/test-consent.pdf",
+            "is_active": true,
+            "created_at": "2026-10-01T14:00:00+00:00",
+            "updated_at": "<timestamp>",
+            "template_id": null,
+            "uploaded_by": "00000000-0000-4000-8000-000000000003",
+            "consent_mode": "standard",
+            "autofill_fields": []
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 2,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "status: pending": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "records": [],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 2,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "status: expired": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000002025",
+          "document_id": "00000000-0000-4000-8000-000000002012",
+          "consentable_id": "00000000-0000-4000-8000-000000000041",
+          "consentable_type": "jobseeker_profile",
+          "status": "expired",
+          "consent_token": "seed-token-autofill-sin-expired",
+          "sent_at": "2026-10-11T14:10:00+00:00",
+          "completed_at": null,
+          "consented_name": null,
+          "ip_address": null,
+          "filled_document_file_path": null,
+          "filled_document_file_name": null,
+          "created_at": "2026-10-11T14:10:00+00:00",
+          "updated_at": "2026-10-11T14:10:00+00:00",
+          "is_jobseeker_onboarding": false,
+          "consent_documents": {
+            "id": "00000000-0000-4000-8000-000000002012",
+            "version": 1,
+            "file_name": "autofill-agreement.pdf",
+            "file_path": "originals/autofill-agreement.pdf",
+            "is_active": true,
+            "created_at": "2026-10-10T14:00:00+00:00",
+            "updated_at": "2026-10-10T14:00:00+00:00",
+            "template_id": "00000000-0000-4000-8000-000000002001",
+            "uploaded_by": "00000000-0000-4000-8000-000000000002",
+            "consent_mode": "autofill",
+            "autofill_fields": [
+              {
+                "id": "field_1",
+                "page": 1,
+                "size": 14,
+                "xPct": 0.2,
+                "yPct": 0.3,
+                "label": "Full name",
+                "fieldType": "consentedName"
+              },
+              {
+                "id": "field_2",
+                "page": 1,
+                "size": 12,
+                "xPct": 0.2,
+                "yPct": 0.4,
+                "label": "Consent date",
+                "fieldType": "consentDate"
+              }
+            ]
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 2,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "status: a word nobody has": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "records": [],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 2,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "search: a document name": {
+    "status": 500,
+    "answer": {
+      "success": false,
+      "message": "Failed to fetch consent records",
+      "error": "\"failed to parse logic tree ((consent_documents.file_name.ilike.%agreement%,consented_name.ilike.%agreement%))\" (line 1, column 22)"
+    }
+  },
+  "search: the name signed": {
+    "status": 500,
+    "answer": {
+      "success": false,
+      "message": "Failed to fetch consent records",
+      "error": "\"failed to parse logic tree ((consent_documents.file_name.ilike.%Sinclair%,consented_name.ilike.%Sinclair%))\" (line 1, column 22)"
+    }
+  },
+  "search: capitals": {
+    "status": 500,
+    "answer": {
+      "success": false,
+      "message": "Failed to fetch consent records",
+      "error": "\"failed to parse logic tree ((consent_documents.file_name.ilike.%SAM%,consented_name.ilike.%SAM%))\" (line 1, column 22)"
+    }
+  },
+  "search: nothing": {
+    "status": 500,
+    "answer": {
+      "success": false,
+      "message": "Failed to fetch consent records",
+      "error": "\"failed to parse logic tree ((consent_documents.file_name.ilike.%no-such-thing%,consented_name.ilike.%no-such-thing%))\" (line 1, column 22)"
+    }
+  },
+  "search: a comma": {
+    "status": 500,
+    "answer": {
+      "success": false,
+      "message": "Failed to fetch consent records",
+      "error": "\"failed to parse logic tree ((consent_documents.file_name.ilike.%a, b%,consented_name.ilike.%a, b%))\" (line 1, column 22)"
+    }
+  },
+  "search: a comma and a filter written into the text": {
+    "status": 500,
+    "answer": {
+      "success": false,
+      "message": "Failed to fetch consent records",
+      "error": "\"failed to parse logic tree ((consent_documents.file_name.ilike.%zzz,id.not.is.null%,consented_name.ilike.%zzz,id.not.is.null%))\" (line 1, column 22)"
+    }
+  },
+  "search: a percent sign": {
+    "status": 500,
+    "answer": {
+      "success": false,
+      "message": "Failed to fetch consent records",
+      "error": "\"failed to parse logic tree ((consent_documents.file_name.ilike.%%%,consented_name.ilike.%%%))\" (line 1, column 22)"
+    }
+  },
+  "search: an underscore": {
+    "status": 500,
+    "answer": {
+      "success": false,
+      "message": "Failed to fetch consent records",
+      "error": "\"failed to parse logic tree ((consent_documents.file_name.ilike.%_%,consented_name.ilike.%_%))\" (line 1, column 22)"
+    }
+  },
+  "search: a bracket": {
+    "status": 500,
+    "answer": {
+      "success": false,
+      "message": "Failed to fetch consent records",
+      "error": "\"failed to parse logic tree ((consent_documents.file_name.ilike.%(%,consented_name.ilike.%(%))\" (line 1, column 22)"
+    }
+  },
+  "search: a quote": {
+    "status": 500,
+    "answer": {
+      "success": false,
+      "message": "Failed to fetch consent records",
+      "error": "\"failed to parse logic tree ((consent_documents.file_name.ilike.%\"%,consented_name.ilike.%\"%))\" (line 1, column 22)"
+    }
+  },
+  "search and status together": {
+    "status": 500,
+    "answer": {
+      "success": false,
+      "message": "Failed to fetch consent records",
+      "error": "\"failed to parse logic tree ((consent_documents.file_name.ilike.%consent%,consented_name.ilike.%consent%))\" (line 1, column 22)"
+    }
+  },
+  "page 1 of 2": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000002025",
+          "document_id": "00000000-0000-4000-8000-000000002012",
+          "consentable_id": "00000000-0000-4000-8000-000000000041",
+          "consentable_type": "jobseeker_profile",
+          "status": "expired",
+          "consent_token": "seed-token-autofill-sin-expired",
+          "sent_at": "2026-10-11T14:10:00+00:00",
+          "completed_at": null,
+          "consented_name": null,
+          "ip_address": null,
+          "filled_document_file_path": null,
+          "filled_document_file_name": null,
+          "created_at": "2026-10-11T14:10:00+00:00",
+          "updated_at": "2026-10-11T14:10:00+00:00",
+          "is_jobseeker_onboarding": false,
+          "consent_documents": {
+            "id": "00000000-0000-4000-8000-000000002012",
+            "version": 1,
+            "file_name": "autofill-agreement.pdf",
+            "file_path": "originals/autofill-agreement.pdf",
+            "is_active": true,
+            "created_at": "2026-10-10T14:00:00+00:00",
+            "updated_at": "2026-10-10T14:00:00+00:00",
+            "template_id": "00000000-0000-4000-8000-000000002001",
+            "uploaded_by": "00000000-0000-4000-8000-000000000002",
+            "consent_mode": "autofill",
+            "autofill_fields": [
+              {
+                "id": "field_1",
+                "page": 1,
+                "size": 14,
+                "xPct": 0.2,
+                "yPct": 0.3,
+                "label": "Full name",
+                "fieldType": "consentedName"
+              },
+              {
+                "id": "field_2",
+                "page": 1,
+                "size": 12,
+                "xPct": 0.2,
+                "yPct": 0.4,
+                "label": "Consent date",
+                "fieldType": "consentDate"
+              }
+            ]
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000002021",
+          "document_id": "00000000-0000-4000-8000-000000000081",
+          "consentable_id": "00000000-0000-4000-8000-000000000041",
+          "consentable_type": "jobseeker_profile",
+          "status": "completed",
+          "consent_token": "seed-token-test-consent-sin-completed",
+          "sent_at": "2026-10-02T14:00:00+00:00",
+          "completed_at": "2026-10-03T15:30:00+00:00",
+          "consented_name": "Sam Sinclair",
+          "ip_address": "203.0.113.11",
+          "filled_document_file_path": "filled-consents/consent-00000000-0000-4000-8000-000000000011.pdf",
+          "filled_document_file_name": "test-consent_consent_2021.pdf",
+          "created_at": "2026-10-02T14:00:00+00:00",
+          "updated_at": "2026-10-03T15:30:00+00:00",
+          "is_jobseeker_onboarding": false,
+          "consent_documents": {
+            "id": "00000000-0000-4000-8000-000000000081",
+            "version": 1,
+            "file_name": "test-consent.pdf",
+            "file_path": "originals/test-consent.pdf",
+            "is_active": true,
+            "created_at": "2026-10-01T14:00:00+00:00",
+            "updated_at": "<timestamp>",
+            "template_id": null,
+            "uploaded_by": "00000000-0000-4000-8000-000000000003",
+            "consent_mode": "standard",
+            "autofill_fields": []
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 2,
+        "total": 2,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "page 2 of 2": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "records": [],
+      "pagination": {
+        "page": 2,
+        "limit": 2,
+        "total": 2,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": true
+      }
+    }
+  },
+  "page 3, past the end": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "records": [],
+      "pagination": {
+        "page": 3,
+        "limit": 2,
+        "total": 2,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": true
+      }
+    }
+  },
+  "limit 1": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000002025",
+          "document_id": "00000000-0000-4000-8000-000000002012",
+          "consentable_id": "00000000-0000-4000-8000-000000000041",
+          "consentable_type": "jobseeker_profile",
+          "status": "expired",
+          "consent_token": "seed-token-autofill-sin-expired",
+          "sent_at": "2026-10-11T14:10:00+00:00",
+          "completed_at": null,
+          "consented_name": null,
+          "ip_address": null,
+          "filled_document_file_path": null,
+          "filled_document_file_name": null,
+          "created_at": "2026-10-11T14:10:00+00:00",
+          "updated_at": "2026-10-11T14:10:00+00:00",
+          "is_jobseeker_onboarding": false,
+          "consent_documents": {
+            "id": "00000000-0000-4000-8000-000000002012",
+            "version": 1,
+            "file_name": "autofill-agreement.pdf",
+            "file_path": "originals/autofill-agreement.pdf",
+            "is_active": true,
+            "created_at": "2026-10-10T14:00:00+00:00",
+            "updated_at": "2026-10-10T14:00:00+00:00",
+            "template_id": "00000000-0000-4000-8000-000000002001",
+            "uploaded_by": "00000000-0000-4000-8000-000000000002",
+            "consent_mode": "autofill",
+            "autofill_fields": [
+              {
+                "id": "field_1",
+                "page": 1,
+                "size": 14,
+                "xPct": 0.2,
+                "yPct": 0.3,
+                "label": "Full name",
+                "fieldType": "consentedName"
+              },
+              {
+                "id": "field_2",
+                "page": 1,
+                "size": 12,
+                "xPct": 0.2,
+                "yPct": 0.4,
+                "label": "Consent date",
+                "fieldType": "consentDate"
+              }
+            ]
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 1,
+        "total": 2,
+        "totalPages": 2,
+        "hasNextPage": true,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "a limit larger than the table": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000002025",
+          "document_id": "00000000-0000-4000-8000-000000002012",
+          "consentable_id": "00000000-0000-4000-8000-000000000041",
+          "consentable_type": "jobseeker_profile",
+          "status": "expired",
+          "consent_token": "seed-token-autofill-sin-expired",
+          "sent_at": "2026-10-11T14:10:00+00:00",
+          "completed_at": null,
+          "consented_name": null,
+          "ip_address": null,
+          "filled_document_file_path": null,
+          "filled_document_file_name": null,
+          "created_at": "2026-10-11T14:10:00+00:00",
+          "updated_at": "2026-10-11T14:10:00+00:00",
+          "is_jobseeker_onboarding": false,
+          "consent_documents": {
+            "id": "00000000-0000-4000-8000-000000002012",
+            "version": 1,
+            "file_name": "autofill-agreement.pdf",
+            "file_path": "originals/autofill-agreement.pdf",
+            "is_active": true,
+            "created_at": "2026-10-10T14:00:00+00:00",
+            "updated_at": "2026-10-10T14:00:00+00:00",
+            "template_id": "00000000-0000-4000-8000-000000002001",
+            "uploaded_by": "00000000-0000-4000-8000-000000000002",
+            "consent_mode": "autofill",
+            "autofill_fields": [
+              {
+                "id": "field_1",
+                "page": 1,
+                "size": 14,
+                "xPct": 0.2,
+                "yPct": 0.3,
+                "label": "Full name",
+                "fieldType": "consentedName"
+              },
+              {
+                "id": "field_2",
+                "page": 1,
+                "size": 12,
+                "xPct": 0.2,
+                "yPct": 0.4,
+                "label": "Consent date",
+                "fieldType": "consentDate"
+              }
+            ]
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000002021",
+          "document_id": "00000000-0000-4000-8000-000000000081",
+          "consentable_id": "00000000-0000-4000-8000-000000000041",
+          "consentable_type": "jobseeker_profile",
+          "status": "completed",
+          "consent_token": "seed-token-test-consent-sin-completed",
+          "sent_at": "2026-10-02T14:00:00+00:00",
+          "completed_at": "2026-10-03T15:30:00+00:00",
+          "consented_name": "Sam Sinclair",
+          "ip_address": "203.0.113.11",
+          "filled_document_file_path": "filled-consents/consent-00000000-0000-4000-8000-000000000011.pdf",
+          "filled_document_file_name": "test-consent_consent_2021.pdf",
+          "created_at": "2026-10-02T14:00:00+00:00",
+          "updated_at": "2026-10-03T15:30:00+00:00",
+          "is_jobseeker_onboarding": false,
+          "consent_documents": {
+            "id": "00000000-0000-4000-8000-000000000081",
+            "version": 1,
+            "file_name": "test-consent.pdf",
+            "file_path": "originals/test-consent.pdf",
+            "is_active": true,
+            "created_at": "2026-10-01T14:00:00+00:00",
+            "updated_at": "<timestamp>",
+            "template_id": null,
+            "uploaded_by": "00000000-0000-4000-8000-000000000003",
+            "consent_mode": "standard",
+            "autofill_fields": []
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 500,
+        "total": 2,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "page 0": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "records": [],
+      "pagination": {
+        "page": 0,
+        "limit": 2,
+        "total": 2,
+        "totalPages": 1,
+        "hasNextPage": true,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "a negative page": {
+    "status": 500,
+    "answer": {
+      "success": false,
+      "message": "Failed to fetch consent records",
+      "error": "Requested range not satisfiable"
+    }
+  },
+  "limit 0": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "records": [],
+      "pagination": {
+        "page": 1,
+        "limit": 0,
+        "total": 2,
+        "totalPages": null,
+        "hasNextPage": true,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "a negative limit": {
+    "status": 500,
+    "answer": {
+      "success": false,
+      "message": "Failed to fetch consent records",
+      "error": "Requested range not satisfiable"
+    }
+  },
+  "limit not a number": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "records": [],
+      "pagination": {
+        "page": 1,
+        "limit": null,
+        "total": 2,
+        "totalPages": null,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "page not a number": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "records": [],
+      "pagination": {
+        "page": null,
+        "limit": 10,
+        "total": 2,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "a decimal limit": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "records": [],
+      "pagination": {
+        "page": 1,
+        "limit": 2.9,
+        "total": 2,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  }
+}

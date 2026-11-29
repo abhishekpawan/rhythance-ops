@@ -1,0 +1,26 @@
+{
+  "a signed record": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "data": {
+        "status": "completed",
+        "token": "<token>",
+        "completedAt": "2026-11-01T15:00:00+00:00",
+        "consentedName": "Sunny Signup",
+        "document": {
+          "id": "<uuid>",
+          "fileName": "employment-agreement.pdf",
+          "filePath": "originals/autofill-agreement.pdf",
+          "consentMode": "autofill",
+          "version": 1,
+          "createdAt": "<timestamp>"
+        }
+      }
+    }
+  },
+  "the next jobseeker after the document was switched off": {
+    "sameDocumentAsBefore": false,
+    "onboardingDocuments": 2
+  }
+}

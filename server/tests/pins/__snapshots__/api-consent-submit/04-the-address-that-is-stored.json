@@ -1,0 +1,9 @@
+{
+  "X-Forwarded-For with three addresses": "203.0.113.5",
+  "X-Real-IP": "203.0.113.6",
+  "CF-Connecting-IP": "203.0.113.7",
+  "all three: the forwarded one wins": "203.0.113.8",
+  "text that is not an address": "not an address at all",
+  "a very long value": "<2000 characters>",
+  "none: the connection": "<the connection's address>"
+}

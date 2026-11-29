@@ -1,0 +1,28 @@
+{
+  "a token nobody has": {
+    "status": 404,
+    "answer": {
+      "error": "Invalid or expired consent token"
+    }
+  },
+  "the document is inactive": {
+    "status": 400,
+    "answer": {
+      "error": "This consent document is no longer active"
+    }
+  },
+  "already signed": {
+    "status": 400,
+    "answer": {
+      "error": "Consent has already been provided for this document",
+      "alreadyCompleted": true
+    }
+  },
+  "already signed, an auto-fill document": {
+    "status": 400,
+    "answer": {
+      "error": "Consent has already been provided for this document",
+      "alreadyCompleted": true
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "no template": {
+    "status": 404,
+    "answer": {
+      "error": "Employment agreement template not configured. Please contact your administrator."
+    }
+  },
+  "an inactive template": {
+    "status": 404,
+    "answer": {
+      "error": "Employment agreement template not configured. Please contact your administrator."
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "templateId": null,
+  "consentMode": "autofill",
+  "autofillFields": [
+    {
+      "id": "f1",
+      "page": 1,
+      "size": 14,
+      "xPct": 0.25,
+      "yPct": 0.5,
+      "label": "Full name",
+      "fieldType": "consentedName"
+    },
+    {
+      "id": "f2",
+      "page": 1,
+      "size": 12,
+      "xPct": 0.25,
+      "yPct": 0.6,
+      "label": "Date",
+      "fieldType": "consentDate"
+    }
+  ]
+}

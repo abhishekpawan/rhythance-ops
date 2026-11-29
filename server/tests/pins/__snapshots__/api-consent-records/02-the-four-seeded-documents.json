@@ -1,0 +1,278 @@
+{
+  "testConsent": {
+    "status": 200,
+    "answer": {
+      "document": {
+        "id": "00000000-0000-4000-8000-000000000081",
+        "fileName": "test-consent.pdf",
+        "filePath": "originals/test-consent.pdf",
+        "consentMode": "standard",
+        "autofillFields": [],
+        "templateId": null,
+        "uploadedBy": "00000000-0000-4000-8000-000000000003",
+        "createdAt": "2026-10-01T14:00:00+00:00",
+        "updatedAt": "<timestamp>",
+        "version": 1,
+        "isActive": true,
+        "isJobseekerOnboarding": false
+      },
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000002021",
+          "documentId": "00000000-0000-4000-8000-000000000081",
+          "consentableId": "00000000-0000-4000-8000-000000000041",
+          "consentableType": "jobseeker_profile",
+          "status": "completed",
+          "consentToken": "seed-token-test-consent-sin-completed",
+          "sentAt": "2026-10-02T14:00:00+00:00",
+          "completedAt": "2026-10-03T15:30:00+00:00",
+          "consentedName": "Sam Sinclair",
+          "ipAddress": "203.0.113.11",
+          "filledDocumentFilePath": "filled-consents/consent-00000000-0000-4000-8000-000000000011.pdf",
+          "filledDocumentFileName": "test-consent_consent_2021.pdf",
+          "createdAt": "2026-10-02T14:00:00+00:00",
+          "updatedAt": "2026-10-03T15:30:00+00:00",
+          "isJobseekerOnboarding": false,
+          "entityName": "Sam Sinclair",
+          "entityEmail": "jobseeker.sin@example.test"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000002022",
+          "documentId": "00000000-0000-4000-8000-000000000081",
+          "consentableId": "00000000-0000-4000-8000-000000000042",
+          "consentableType": "jobseeker_profile",
+          "status": "pending",
+          "consentToken": "seed-token-test-consent-cash-pending",
+          "sentAt": "2026-10-02T14:00:00+00:00",
+          "completedAt": null,
+          "consentedName": null,
+          "ipAddress": null,
+          "filledDocumentFilePath": null,
+          "filledDocumentFileName": null,
+          "createdAt": "2026-10-02T14:00:00+00:00",
+          "updatedAt": "2026-10-02T14:00:00+00:00",
+          "isJobseekerOnboarding": false,
+          "entityName": "Casey Cashman",
+          "entityEmail": "jobseeker.cash@example.test"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 2,
+        "totalFiltered": 2,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "clientTerms": {
+    "status": 200,
+    "answer": {
+      "document": {
+        "id": "00000000-0000-4000-8000-000000002011",
+        "fileName": "client-terms.pdf",
+        "filePath": "originals/test-consent.pdf",
+        "consentMode": "standard",
+        "autofillFields": [],
+        "templateId": null,
+        "uploadedBy": "00000000-0000-4000-8000-000000000002",
+        "createdAt": "2026-10-05T14:00:00+00:00",
+        "updatedAt": "2026-10-05T14:00:00+00:00",
+        "version": 1,
+        "isActive": true,
+        "isJobseekerOnboarding": false
+      },
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000002023",
+          "documentId": "00000000-0000-4000-8000-000000002011",
+          "consentableId": "00000000-0000-4000-8000-000000000023",
+          "consentableType": "client",
+          "status": "pending",
+          "consentToken": "seed-token-client-terms-pacific-pending",
+          "sentAt": "2026-10-06T14:00:00+00:00",
+          "completedAt": null,
+          "consentedName": null,
+          "ipAddress": null,
+          "filledDocumentFilePath": null,
+          "filledDocumentFileName": null,
+          "createdAt": "2026-10-06T14:00:00+00:00",
+          "updatedAt": "2026-10-06T14:00:00+00:00",
+          "isJobseekerOnboarding": false,
+          "entityName": "Pacific Test Warehousing Client",
+          "entityEmail": "paige.pacific@example.test"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 1,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "autofill": {
+    "status": 200,
+    "answer": {
+      "document": {
+        "id": "00000000-0000-4000-8000-000000002012",
+        "fileName": "autofill-agreement.pdf",
+        "filePath": "originals/autofill-agreement.pdf",
+        "consentMode": "autofill",
+        "autofillFields": [
+          {
+            "id": "field_1",
+            "page": 1,
+            "size": 14,
+            "xPct": 0.2,
+            "yPct": 0.3,
+            "label": "Full name",
+            "fieldType": "consentedName"
+          },
+          {
+            "id": "field_2",
+            "page": 1,
+            "size": 12,
+            "xPct": 0.2,
+            "yPct": 0.4,
+            "label": "Consent date",
+            "fieldType": "consentDate"
+          }
+        ],
+        "templateId": "00000000-0000-4000-8000-000000002001",
+        "uploadedBy": "00000000-0000-4000-8000-000000000002",
+        "createdAt": "2026-10-10T14:00:00+00:00",
+        "updatedAt": "2026-10-10T14:00:00+00:00",
+        "version": 1,
+        "isActive": true,
+        "isJobseekerOnboarding": false,
+        "consentTemplate": {
+          "id": "00000000-0000-4000-8000-000000002001",
+          "templateName": "Seed Waiver Template"
+        }
+      },
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000002026",
+          "documentId": "00000000-0000-4000-8000-000000002012",
+          "consentableId": "00000000-0000-4000-8000-000000000043",
+          "consentableType": "jobseeker_profile",
+          "status": "pending",
+          "consentToken": "seed-token-autofill-hybrid-pending",
+          "sentAt": "2026-10-11T14:20:00+00:00",
+          "completedAt": null,
+          "consentedName": null,
+          "ipAddress": null,
+          "filledDocumentFilePath": null,
+          "filledDocumentFileName": null,
+          "createdAt": "2026-10-11T14:20:00+00:00",
+          "updatedAt": "2026-10-11T14:20:00+00:00",
+          "isJobseekerOnboarding": false,
+          "entityName": "Hana Hybrid",
+          "entityEmail": "jobseeker.hybrid@example.test"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000002025",
+          "documentId": "00000000-0000-4000-8000-000000002012",
+          "consentableId": "00000000-0000-4000-8000-000000000041",
+          "consentableType": "jobseeker_profile",
+          "status": "expired",
+          "consentToken": "seed-token-autofill-sin-expired",
+          "sentAt": "2026-10-11T14:10:00+00:00",
+          "completedAt": null,
+          "consentedName": null,
+          "ipAddress": null,
+          "filledDocumentFilePath": null,
+          "filledDocumentFileName": null,
+          "createdAt": "2026-10-11T14:10:00+00:00",
+          "updatedAt": "2026-10-11T14:10:00+00:00",
+          "isJobseekerOnboarding": false,
+          "entityName": "Sam Sinclair",
+          "entityEmail": "jobseeker.sin@example.test"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000002024",
+          "documentId": "00000000-0000-4000-8000-000000002012",
+          "consentableId": "00000000-0000-4000-8000-000000000045",
+          "consentableType": "jobseeker_profile",
+          "status": "completed",
+          "consentToken": "seed-token-autofill-et-completed",
+          "sentAt": "2026-10-11T14:00:00+00:00",
+          "completedAt": "2026-10-12T16:00:00+00:00",
+          "consentedName": "Ely Etransfer",
+          "ipAddress": "203.0.113.12",
+          "filledDocumentFilePath": "filled-consents/consent-00000000-0000-4000-8000-000000000011.pdf",
+          "filledDocumentFileName": "autofill-agreement_consent_2024.pdf",
+          "createdAt": "2026-10-11T14:00:00+00:00",
+          "updatedAt": "2026-10-12T16:00:00+00:00",
+          "isJobseekerOnboarding": false,
+          "entityName": "Ely Etransfer",
+          "entityEmail": "jobseeker.hybrid.et@example.test"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 3,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "retired": {
+    "status": 200,
+    "answer": {
+      "document": {
+        "id": "00000000-0000-4000-8000-000000002013",
+        "fileName": "retired-consent.pdf",
+        "filePath": "originals/test-consent.pdf",
+        "consentMode": "standard",
+        "autofillFields": [],
+        "templateId": null,
+        "uploadedBy": "00000000-0000-4000-8000-000000000003",
+        "createdAt": "2026-09-15T14:00:00+00:00",
+        "updatedAt": "2026-09-15T14:00:00+00:00",
+        "version": 1,
+        "isActive": false,
+        "isJobseekerOnboarding": false
+      },
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000002027",
+          "documentId": "00000000-0000-4000-8000-000000002013",
+          "consentableId": "00000000-0000-4000-8000-000000000044",
+          "consentableType": "jobseeker_profile",
+          "status": "pending",
+          "consentToken": "seed-token-retired-corp-pending",
+          "sentAt": "2026-09-16T14:00:00+00:00",
+          "completedAt": null,
+          "consentedName": null,
+          "ipAddress": null,
+          "filledDocumentFilePath": null,
+          "filledDocumentFileName": null,
+          "createdAt": "2026-09-16T14:00:00+00:00",
+          "updatedAt": "2026-09-16T14:00:00+00:00",
+          "isJobseekerOnboarding": false,
+          "entityName": "Corey Corporate",
+          "entityEmail": "jobseeker.corp@example.test"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 1,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "answer": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "message": "Consent recorded successfully",
+      "data": {
+        "recordId": "<uuid>",
+        "completedAt": "<timestamp>",
+        "consentedName": "Sam  Sinclair",
+        "consentMode": "standard",
+        "templateId": null,
+        "filledDocument": null
+      }
+    }
+  },
+  "stored": {
+    "id": "<id>",
+    "document_id": "<id>",
+    "consentable_id": "00000000-0000-4000-8000-000000000041",
+    "consentable_type": "jobseeker_profile",
+    "status": "completed",
+    "consent_token": "<token>",
+    "sent_at": "<timestamp>",
+    "completed_at": "<timestamp>",
+    "consented_name": "Sam  Sinclair",
+    "ip_address": "<the connection's address>",
+    "filled_document_file_path": null,
+    "filled_document_file_name": null,
+    "created_at": "<timestamp>",
+    "updated_at": "<timestamp>",
+    "is_jobseeker_onboarding": false
+  },
+  "ipLooksLikeLoopback": true,
+  "again": {
+    "status": 400,
+    "answer": {
+      "error": "Consent has already been provided for this document",
+      "alreadyCompleted": true
+    }
+  },
+  "view": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "data": {
+        "recordId": "<id>",
+        "status": "completed",
+        "completedAt": "<timestamp>",
+        "consentedName": "Sam  Sinclair",
+        "document": {
+          "id": "<id>",
+          "fileName": "R7 sign standard.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "templateFilePath": "originals/test-consent.pdf",
+          "filledFilePath": null,
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "version": 1,
+          "createdAt": "<timestamp>"
+        },
+        "entity": {
+          "name": "Sam Sinclair",
+          "email": "jobseeker.sin@example.test",
+          "type": "jobseeker_profile"
+        }
+      }
+    }
+  }
+}

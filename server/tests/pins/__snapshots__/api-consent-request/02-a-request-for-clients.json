@@ -1,0 +1,60 @@
+{
+  "answer": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent request created successfully",
+      "document": {
+        "id": "<uuid>",
+        "fileName": "R7 clients request",
+        "filePath": "originals/test-consent.pdf",
+        "consentMode": "standard",
+        "autofillFields": [],
+        "templateId": null,
+        "uploadedBy": "00000000-0000-4000-8000-000000000002",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>",
+        "version": 1,
+        "isActive": true,
+        "isJobseekerOnboarding": false
+      },
+      "recordCount": 2
+    }
+  },
+  "records": [
+    {
+      "consentable_id": "00000000-0000-4000-8000-000000000021",
+      "consentable_type": "client",
+      "status": "pending"
+    },
+    {
+      "consentable_id": "00000000-0000-4000-8000-000000000023",
+      "consentable_type": "client",
+      "status": "pending"
+    }
+  ],
+  "emails": [
+    {
+      "to": [
+        "nora.north@example.test"
+      ],
+      "subject": "Digital Consent Request: R7 clients request",
+      "hasHtml": true,
+      "hasText": true,
+      "from": "Test Portal Ops Portal <no-reply@example.test>",
+      "cc": [],
+      "bcc": []
+    },
+    {
+      "to": [
+        "paige.pacific@example.test"
+      ],
+      "subject": "Digital Consent Request: R7 clients request",
+      "hasHtml": true,
+      "hasText": true,
+      "from": "Test Portal Ops Portal <no-reply@example.test>",
+      "cc": [],
+      "bcc": []
+    }
+  ]
+}

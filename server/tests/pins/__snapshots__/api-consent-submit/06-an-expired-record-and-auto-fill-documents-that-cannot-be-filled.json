@@ -1,0 +1,70 @@
+{
+  "an expired record": {
+    "answer": {
+      "status": 200,
+      "answer": {
+        "success": true,
+        "message": "Consent recorded successfully",
+        "data": {
+          "recordId": "<id>",
+          "completedAt": "<timestamp>",
+          "consentedName": "Corey Corporate",
+          "consentMode": "autofill",
+          "templateId": "00000000-0000-4000-8000-000000002001",
+          "filledDocument": "<copy>"
+        }
+      }
+    },
+    "statusAfter": "completed"
+  },
+  "a field on a page the PDF does not have": {
+    "answer": {
+      "status": 500,
+      "answer": {
+        "error": "Failed to generate the completed consent document"
+      }
+    },
+    "statusAfter": "pending",
+    "copyStored": null
+  },
+  "a field setup that is empty": {
+    "answer": {
+      "status": 500,
+      "answer": {
+        "error": "Consent template setup is invalid. Please contact the recruiter."
+      }
+    },
+    "statusAfter": "pending",
+    "copyStored": null
+  },
+  "a field setup with only a name": {
+    "answer": {
+      "status": 500,
+      "answer": {
+        "error": "Consent template setup is invalid. Please contact the recruiter."
+      }
+    },
+    "statusAfter": "pending",
+    "copyStored": null
+  },
+  "a PDF that is not in the bucket": {
+    "answer": {
+      "status": 500,
+      "answer": {
+        "error": "Failed to generate the completed consent document"
+      }
+    },
+    "statusAfter": "pending",
+    "copyStored": null
+  },
+  "a file that is not a PDF": {
+    "answer": {
+      "status": 500,
+      "answer": {
+        "error": "Failed to generate the completed consent document"
+      }
+    },
+    "statusAfter": "pending",
+    "copyStored": null
+  }
+}

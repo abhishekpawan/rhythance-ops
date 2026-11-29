@@ -1,0 +1,1232 @@
+{
+  "a name of one character": {
+    "status": 400,
+    "answer": {
+      "error": "Template name must be at least 2 characters"
+    }
+  },
+  "a name of two characters": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent template created successfully",
+      "template": {
+        "id": "<uuid>",
+        "templateName": "R7",
+        "templateDescription": "R7 pin template",
+        "fileName": "R7 waiver.pdf",
+        "filePath": "r7pin/waiver.pdf",
+        "fieldMappings": [
+          {
+            "id": "f1",
+            "page": 1,
+            "size": 14,
+            "xPct": 0.25,
+            "yPct": 0.5,
+            "label": "Full name",
+            "fieldType": "consentedName"
+          },
+          {
+            "id": "f2",
+            "page": 1,
+            "size": 12,
+            "xPct": 0.25,
+            "yPct": 0.6,
+            "label": "Date",
+            "fieldType": "consentDate"
+          }
+        ],
+        "isActive": true,
+        "createdBy": "00000000-0000-4000-8000-000000000001",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>"
+      }
+    },
+    "stored": {
+      "id": "<uuid>",
+      "template_name": "R7",
+      "template_description": "R7 pin template",
+      "file_name": "R7 waiver.pdf",
+      "file_path": "r7pin/waiver.pdf",
+      "field_mappings": [
+        {
+          "id": "f1",
+          "page": 1,
+          "size": 14,
+          "xPct": 0.25,
+          "yPct": 0.5,
+          "label": "Full name",
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "f2",
+          "page": 1,
+          "size": 12,
+          "xPct": 0.25,
+          "yPct": 0.6,
+          "label": "Date",
+          "fieldType": "consentDate"
+        }
+      ],
+      "is_active": true,
+      "created_by": "00000000-0000-4000-8000-000000000001",
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>"
+    }
+  },
+  "no name": {
+    "status": 400,
+    "answer": {
+      "error": "Template name must be at least 2 characters"
+    }
+  },
+  "a name that is not text": {
+    "status": 400,
+    "answer": {
+      "error": "Template name must be at least 2 characters"
+    }
+  },
+  "a name with spaces around it": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent template created successfully",
+      "template": {
+        "id": "<uuid>",
+        "templateName": "R7 spaced",
+        "templateDescription": "R7 pin template",
+        "fileName": "R7 waiver.pdf",
+        "filePath": "r7pin/waiver.pdf",
+        "fieldMappings": [
+          {
+            "id": "f1",
+            "page": 1,
+            "size": 14,
+            "xPct": 0.25,
+            "yPct": 0.5,
+            "label": "Full name",
+            "fieldType": "consentedName"
+          },
+          {
+            "id": "f2",
+            "page": 1,
+            "size": 12,
+            "xPct": 0.25,
+            "yPct": 0.6,
+            "label": "Date",
+            "fieldType": "consentDate"
+          }
+        ],
+        "isActive": true,
+        "createdBy": "00000000-0000-4000-8000-000000000001",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>"
+      }
+    },
+    "stored": {
+      "id": "<uuid>",
+      "template_name": "R7 spaced",
+      "template_description": "R7 pin template",
+      "file_name": "R7 waiver.pdf",
+      "file_path": "r7pin/waiver.pdf",
+      "field_mappings": [
+        {
+          "id": "f1",
+          "page": 1,
+          "size": 14,
+          "xPct": 0.25,
+          "yPct": 0.5,
+          "label": "Full name",
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "f2",
+          "page": 1,
+          "size": 12,
+          "xPct": 0.25,
+          "yPct": 0.6,
+          "label": "Date",
+          "fieldType": "consentDate"
+        }
+      ],
+      "is_active": true,
+      "created_by": "00000000-0000-4000-8000-000000000001",
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>"
+    }
+  },
+  "no file name": {
+    "status": 400,
+    "answer": {
+      "error": "Template document file name and path are required"
+    }
+  },
+  "no file path": {
+    "status": 400,
+    "answer": {
+      "error": "Template document file name and path are required"
+    }
+  },
+  "a file that is not a pdf": {
+    "status": 400,
+    "answer": {
+      "error": "Consent templates support PDF documents only"
+    }
+  },
+  "a pdf in capitals": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent template created successfully",
+      "template": {
+        "id": "<uuid>",
+        "templateName": "R7 caps",
+        "templateDescription": "R7 pin template",
+        "fileName": "WAIVER.PDF",
+        "filePath": "r7pin/waiver.pdf",
+        "fieldMappings": [
+          {
+            "id": "f1",
+            "page": 1,
+            "size": 14,
+            "xPct": 0.25,
+            "yPct": 0.5,
+            "label": "Full name",
+            "fieldType": "consentedName"
+          },
+          {
+            "id": "f2",
+            "page": 1,
+            "size": 12,
+            "xPct": 0.25,
+            "yPct": 0.6,
+            "label": "Date",
+            "fieldType": "consentDate"
+          }
+        ],
+        "isActive": true,
+        "createdBy": "00000000-0000-4000-8000-000000000001",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>"
+      }
+    },
+    "stored": {
+      "id": "<uuid>",
+      "template_name": "R7 caps",
+      "template_description": "R7 pin template",
+      "file_name": "WAIVER.PDF",
+      "file_path": "r7pin/waiver.pdf",
+      "field_mappings": [
+        {
+          "id": "f1",
+          "page": 1,
+          "size": 14,
+          "xPct": 0.25,
+          "yPct": 0.5,
+          "label": "Full name",
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "f2",
+          "page": 1,
+          "size": 12,
+          "xPct": 0.25,
+          "yPct": 0.6,
+          "label": "Date",
+          "fieldType": "consentDate"
+        }
+      ],
+      "is_active": true,
+      "created_by": "00000000-0000-4000-8000-000000000001",
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>"
+    }
+  },
+  "no field setup": {
+    "status": 400,
+    "answer": {
+      "error": "Auto-fill mode requires template field setup."
+    }
+  },
+  "a field setup that is not a list": {
+    "status": 400,
+    "answer": {
+      "error": "Auto-fill mode requires template field setup."
+    }
+  },
+  "an empty list": {
+    "status": 400,
+    "answer": {
+      "error": "Template setup must include at least one field."
+    }
+  },
+  "only a name field": {
+    "status": 400,
+    "answer": {
+      "error": "Template setup must include both Full Name and Consent Date fields."
+    }
+  },
+  "only a date field": {
+    "status": 400,
+    "answer": {
+      "error": "Template setup must include both Full Name and Consent Date fields."
+    }
+  },
+  "a field that is not an object": {
+    "status": 400,
+    "answer": {
+      "error": "Template fields are invalid."
+    }
+  },
+  "a field type nobody knows": {
+    "status": 400,
+    "answer": {
+      "error": "Template fields must include only Full Name and Consent Date."
+    }
+  },
+  "the type given as `key`": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent template created successfully",
+      "template": {
+        "id": "<uuid>",
+        "templateName": "R7 key",
+        "templateDescription": "R7 pin template",
+        "fileName": "R7 waiver.pdf",
+        "filePath": "r7pin/waiver.pdf",
+        "fieldMappings": [
+          {
+            "id": "f1",
+            "page": 1,
+            "size": 14,
+            "xPct": 0.25,
+            "yPct": 0.5,
+            "label": "Full name",
+            "fieldType": "consentedName"
+          },
+          {
+            "id": "f2",
+            "page": 1,
+            "size": 12,
+            "xPct": 0.25,
+            "yPct": 0.6,
+            "label": "Date",
+            "fieldType": "consentDate"
+          }
+        ],
+        "isActive": true,
+        "createdBy": "00000000-0000-4000-8000-000000000001",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>"
+      }
+    },
+    "stored": {
+      "id": "<uuid>",
+      "template_name": "R7 key",
+      "template_description": "R7 pin template",
+      "file_name": "R7 waiver.pdf",
+      "file_path": "r7pin/waiver.pdf",
+      "field_mappings": [
+        {
+          "id": "f1",
+          "page": 1,
+          "size": 14,
+          "xPct": 0.25,
+          "yPct": 0.5,
+          "label": "Full name",
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "f2",
+          "page": 1,
+          "size": 12,
+          "xPct": 0.25,
+          "yPct": 0.6,
+          "label": "Date",
+          "fieldType": "consentDate"
+        }
+      ],
+      "is_active": true,
+      "created_by": "00000000-0000-4000-8000-000000000001",
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>"
+    }
+  },
+  "page 0": {
+    "status": 400,
+    "answer": {
+      "error": "Template field coordinates are invalid."
+    }
+  },
+  "page 1.5": {
+    "status": 400,
+    "answer": {
+      "error": "Template field coordinates are invalid."
+    }
+  },
+  "a page as text": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent template created successfully",
+      "template": {
+        "id": "<uuid>",
+        "templateName": "R7 ptext",
+        "templateDescription": "R7 pin template",
+        "fileName": "R7 waiver.pdf",
+        "filePath": "r7pin/waiver.pdf",
+        "fieldMappings": [
+          {
+            "id": "f1",
+            "page": 2,
+            "size": 14,
+            "xPct": 0.25,
+            "yPct": 0.5,
+            "label": "Full name",
+            "fieldType": "consentedName"
+          },
+          {
+            "id": "f2",
+            "page": 1,
+            "size": 12,
+            "xPct": 0.25,
+            "yPct": 0.6,
+            "label": "Date",
+            "fieldType": "consentDate"
+          }
+        ],
+        "isActive": true,
+        "createdBy": "00000000-0000-4000-8000-000000000001",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>"
+      }
+    },
+    "stored": {
+      "id": "<uuid>",
+      "template_name": "R7 ptext",
+      "template_description": "R7 pin template",
+      "file_name": "R7 waiver.pdf",
+      "file_path": "r7pin/waiver.pdf",
+      "field_mappings": [
+        {
+          "id": "f1",
+          "page": 2,
+          "size": 14,
+          "xPct": 0.25,
+          "yPct": 0.5,
+          "label": "Full name",
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "f2",
+          "page": 1,
+          "size": 12,
+          "xPct": 0.25,
+          "yPct": 0.6,
+          "label": "Date",
+          "fieldType": "consentDate"
+        }
+      ],
+      "is_active": true,
+      "created_by": "00000000-0000-4000-8000-000000000001",
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>"
+    }
+  },
+  "x over 1": {
+    "status": 400,
+    "answer": {
+      "error": "Template field coordinates are invalid."
+    }
+  },
+  "x exactly 1 and y exactly 0": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent template created successfully",
+      "template": {
+        "id": "<uuid>",
+        "templateName": "R7 edge",
+        "templateDescription": "R7 pin template",
+        "fileName": "R7 waiver.pdf",
+        "filePath": "r7pin/waiver.pdf",
+        "fieldMappings": [
+          {
+            "id": "f1",
+            "page": 1,
+            "size": 14,
+            "xPct": 1,
+            "yPct": 0,
+            "label": "Full name",
+            "fieldType": "consentedName"
+          },
+          {
+            "id": "f2",
+            "page": 1,
+            "size": 12,
+            "xPct": 0.25,
+            "yPct": 0.6,
+            "label": "Date",
+            "fieldType": "consentDate"
+          }
+        ],
+        "isActive": true,
+        "createdBy": "00000000-0000-4000-8000-000000000001",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>"
+      }
+    },
+    "stored": {
+      "id": "<uuid>",
+      "template_name": "R7 edge",
+      "template_description": "R7 pin template",
+      "file_name": "R7 waiver.pdf",
+      "file_path": "r7pin/waiver.pdf",
+      "field_mappings": [
+        {
+          "id": "f1",
+          "page": 1,
+          "size": 14,
+          "xPct": 1,
+          "yPct": 0,
+          "label": "Full name",
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "f2",
+          "page": 1,
+          "size": 12,
+          "xPct": 0.25,
+          "yPct": 0.6,
+          "label": "Date",
+          "fieldType": "consentDate"
+        }
+      ],
+      "is_active": true,
+      "created_by": "00000000-0000-4000-8000-000000000001",
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>"
+    }
+  },
+  "y below 0": {
+    "status": 400,
+    "answer": {
+      "error": "Template field coordinates are invalid."
+    }
+  },
+  "a size of 5": {
+    "status": 400,
+    "answer": {
+      "error": "Template field coordinates are invalid."
+    }
+  },
+  "a size of 6 and one of 72": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent template created successfully",
+      "template": {
+        "id": "<uuid>",
+        "templateName": "R7 s672",
+        "templateDescription": "R7 pin template",
+        "fileName": "R7 waiver.pdf",
+        "filePath": "r7pin/waiver.pdf",
+        "fieldMappings": [
+          {
+            "id": "f1",
+            "page": 1,
+            "size": 6,
+            "xPct": 0.25,
+            "yPct": 0.5,
+            "label": "Full name",
+            "fieldType": "consentedName"
+          },
+          {
+            "id": "f2",
+            "page": 1,
+            "size": 72,
+            "xPct": 0.25,
+            "yPct": 0.6,
+            "label": "Date",
+            "fieldType": "consentDate"
+          }
+        ],
+        "isActive": true,
+        "createdBy": "00000000-0000-4000-8000-000000000001",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>"
+      }
+    },
+    "stored": {
+      "id": "<uuid>",
+      "template_name": "R7 s672",
+      "template_description": "R7 pin template",
+      "file_name": "R7 waiver.pdf",
+      "file_path": "r7pin/waiver.pdf",
+      "field_mappings": [
+        {
+          "id": "f1",
+          "page": 1,
+          "size": 6,
+          "xPct": 0.25,
+          "yPct": 0.5,
+          "label": "Full name",
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "f2",
+          "page": 1,
+          "size": 72,
+          "xPct": 0.25,
+          "yPct": 0.6,
+          "label": "Date",
+          "fieldType": "consentDate"
+        }
+      ],
+      "is_active": true,
+      "created_by": "00000000-0000-4000-8000-000000000001",
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>"
+    }
+  },
+  "a size of 73": {
+    "status": 400,
+    "answer": {
+      "error": "Template field coordinates are invalid."
+    }
+  },
+  "no size, no id, no label": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent template created successfully",
+      "template": {
+        "id": "<uuid>",
+        "templateName": "R7 bare",
+        "templateDescription": "R7 pin template",
+        "fileName": "R7 waiver.pdf",
+        "filePath": "r7pin/waiver.pdf",
+        "fieldMappings": [
+          {
+            "id": "field_1",
+            "page": 1,
+            "size": 14,
+            "xPct": 0.1,
+            "yPct": 0.1,
+            "fieldType": "consentedName"
+          },
+          {
+            "id": "field_2",
+            "page": 2,
+            "size": 14,
+            "xPct": 0.1,
+            "yPct": 0.2,
+            "fieldType": "consentDate"
+          }
+        ],
+        "isActive": true,
+        "createdBy": "00000000-0000-4000-8000-000000000001",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>"
+      }
+    },
+    "stored": {
+      "id": "<uuid>",
+      "template_name": "R7 bare",
+      "template_description": "R7 pin template",
+      "file_name": "R7 waiver.pdf",
+      "file_path": "r7pin/waiver.pdf",
+      "field_mappings": [
+        {
+          "id": "field_1",
+          "page": 1,
+          "size": 14,
+          "xPct": 0.1,
+          "yPct": 0.1,
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "field_2",
+          "page": 2,
+          "size": 14,
+          "xPct": 0.1,
+          "yPct": 0.2,
+          "fieldType": "consentDate"
+        }
+      ],
+      "is_active": true,
+      "created_by": "00000000-0000-4000-8000-000000000001",
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>"
+    }
+  },
+  "an id of spaces and a label that is not text": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent template created successfully",
+      "template": {
+        "id": "<uuid>",
+        "templateName": "R7 ids",
+        "templateDescription": "R7 pin template",
+        "fileName": "R7 waiver.pdf",
+        "filePath": "r7pin/waiver.pdf",
+        "fieldMappings": [
+          {
+            "id": "field_1",
+            "page": 1,
+            "size": 14,
+            "xPct": 0.25,
+            "yPct": 0.5,
+            "fieldType": "consentedName"
+          },
+          {
+            "id": "keep",
+            "page": 1,
+            "size": 12,
+            "xPct": 0.25,
+            "yPct": 0.6,
+            "label": "Date",
+            "fieldType": "consentDate"
+          }
+        ],
+        "isActive": true,
+        "createdBy": "00000000-0000-4000-8000-000000000001",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>"
+      }
+    },
+    "stored": {
+      "id": "<uuid>",
+      "template_name": "R7 ids",
+      "template_description": "R7 pin template",
+      "file_name": "R7 waiver.pdf",
+      "file_path": "r7pin/waiver.pdf",
+      "field_mappings": [
+        {
+          "id": "field_1",
+          "page": 1,
+          "size": 14,
+          "xPct": 0.25,
+          "yPct": 0.5,
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "keep",
+          "page": 1,
+          "size": 12,
+          "xPct": 0.25,
+          "yPct": 0.6,
+          "label": "Date",
+          "fieldType": "consentDate"
+        }
+      ],
+      "is_active": true,
+      "created_by": "00000000-0000-4000-8000-000000000001",
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>"
+    }
+  },
+  "two name fields": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent template created successfully",
+      "template": {
+        "id": "<uuid>",
+        "templateName": "R7 two",
+        "templateDescription": "R7 pin template",
+        "fileName": "R7 waiver.pdf",
+        "filePath": "r7pin/waiver.pdf",
+        "fieldMappings": [
+          {
+            "id": "f1",
+            "page": 1,
+            "size": 14,
+            "xPct": 0.25,
+            "yPct": 0.5,
+            "label": "Full name",
+            "fieldType": "consentedName"
+          },
+          {
+            "id": "f1",
+            "page": 1,
+            "size": 14,
+            "xPct": 0.25,
+            "yPct": 0.5,
+            "label": "Full name",
+            "fieldType": "consentedName"
+          },
+          {
+            "id": "f2",
+            "page": 1,
+            "size": 12,
+            "xPct": 0.25,
+            "yPct": 0.6,
+            "label": "Date",
+            "fieldType": "consentDate"
+          }
+        ],
+        "isActive": true,
+        "createdBy": "00000000-0000-4000-8000-000000000001",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>"
+      }
+    },
+    "stored": {
+      "id": "<uuid>",
+      "template_name": "R7 two",
+      "template_description": "R7 pin template",
+      "file_name": "R7 waiver.pdf",
+      "file_path": "r7pin/waiver.pdf",
+      "field_mappings": [
+        {
+          "id": "f1",
+          "page": 1,
+          "size": 14,
+          "xPct": 0.25,
+          "yPct": 0.5,
+          "label": "Full name",
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "f1",
+          "page": 1,
+          "size": 14,
+          "xPct": 0.25,
+          "yPct": 0.5,
+          "label": "Full name",
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "f2",
+          "page": 1,
+          "size": 12,
+          "xPct": 0.25,
+          "yPct": 0.6,
+          "label": "Date",
+          "fieldType": "consentDate"
+        }
+      ],
+      "is_active": true,
+      "created_by": "00000000-0000-4000-8000-000000000001",
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>"
+    }
+  },
+  "inactive": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent template created successfully",
+      "template": {
+        "id": "<uuid>",
+        "templateName": "R7 off",
+        "templateDescription": "R7 pin template",
+        "fileName": "R7 waiver.pdf",
+        "filePath": "r7pin/waiver.pdf",
+        "fieldMappings": [
+          {
+            "id": "f1",
+            "page": 1,
+            "size": 14,
+            "xPct": 0.25,
+            "yPct": 0.5,
+            "label": "Full name",
+            "fieldType": "consentedName"
+          },
+          {
+            "id": "f2",
+            "page": 1,
+            "size": 12,
+            "xPct": 0.25,
+            "yPct": 0.6,
+            "label": "Date",
+            "fieldType": "consentDate"
+          }
+        ],
+        "isActive": false,
+        "createdBy": "00000000-0000-4000-8000-000000000001",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>"
+      }
+    },
+    "stored": {
+      "id": "<uuid>",
+      "template_name": "R7 off",
+      "template_description": "R7 pin template",
+      "file_name": "R7 waiver.pdf",
+      "file_path": "r7pin/waiver.pdf",
+      "field_mappings": [
+        {
+          "id": "f1",
+          "page": 1,
+          "size": 14,
+          "xPct": 0.25,
+          "yPct": 0.5,
+          "label": "Full name",
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "f2",
+          "page": 1,
+          "size": 12,
+          "xPct": 0.25,
+          "yPct": 0.6,
+          "label": "Date",
+          "fieldType": "consentDate"
+        }
+      ],
+      "is_active": false,
+      "created_by": "00000000-0000-4000-8000-000000000001",
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>"
+    }
+  },
+  "isActive as text": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent template created successfully",
+      "template": {
+        "id": "<uuid>",
+        "templateName": "R7 offtext",
+        "templateDescription": "R7 pin template",
+        "fileName": "R7 waiver.pdf",
+        "filePath": "r7pin/waiver.pdf",
+        "fieldMappings": [
+          {
+            "id": "f1",
+            "page": 1,
+            "size": 14,
+            "xPct": 0.25,
+            "yPct": 0.5,
+            "label": "Full name",
+            "fieldType": "consentedName"
+          },
+          {
+            "id": "f2",
+            "page": 1,
+            "size": 12,
+            "xPct": 0.25,
+            "yPct": 0.6,
+            "label": "Date",
+            "fieldType": "consentDate"
+          }
+        ],
+        "isActive": true,
+        "createdBy": "00000000-0000-4000-8000-000000000001",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>"
+      }
+    },
+    "stored": {
+      "id": "<uuid>",
+      "template_name": "R7 offtext",
+      "template_description": "R7 pin template",
+      "file_name": "R7 waiver.pdf",
+      "file_path": "r7pin/waiver.pdf",
+      "field_mappings": [
+        {
+          "id": "f1",
+          "page": 1,
+          "size": 14,
+          "xPct": 0.25,
+          "yPct": 0.5,
+          "label": "Full name",
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "f2",
+          "page": 1,
+          "size": 12,
+          "xPct": 0.25,
+          "yPct": 0.6,
+          "label": "Date",
+          "fieldType": "consentDate"
+        }
+      ],
+      "is_active": true,
+      "created_by": "00000000-0000-4000-8000-000000000001",
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>"
+    }
+  },
+  "an empty description": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent template created successfully",
+      "template": {
+        "id": "<uuid>",
+        "templateName": "R7 nodesc",
+        "templateDescription": null,
+        "fileName": "R7 waiver.pdf",
+        "filePath": "r7pin/waiver.pdf",
+        "fieldMappings": [
+          {
+            "id": "f1",
+            "page": 1,
+            "size": 14,
+            "xPct": 0.25,
+            "yPct": 0.5,
+            "label": "Full name",
+            "fieldType": "consentedName"
+          },
+          {
+            "id": "f2",
+            "page": 1,
+            "size": 12,
+            "xPct": 0.25,
+            "yPct": 0.6,
+            "label": "Date",
+            "fieldType": "consentDate"
+          }
+        ],
+        "isActive": true,
+        "createdBy": "00000000-0000-4000-8000-000000000001",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>"
+      }
+    },
+    "stored": {
+      "id": "<uuid>",
+      "template_name": "R7 nodesc",
+      "template_description": null,
+      "file_name": "R7 waiver.pdf",
+      "file_path": "r7pin/waiver.pdf",
+      "field_mappings": [
+        {
+          "id": "f1",
+          "page": 1,
+          "size": 14,
+          "xPct": 0.25,
+          "yPct": 0.5,
+          "label": "Full name",
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "f2",
+          "page": 1,
+          "size": 12,
+          "xPct": 0.25,
+          "yPct": 0.6,
+          "label": "Date",
+          "fieldType": "consentDate"
+        }
+      ],
+      "is_active": true,
+      "created_by": "00000000-0000-4000-8000-000000000001",
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>"
+    }
+  },
+  "a description that is not text": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent template created successfully",
+      "template": {
+        "id": "<uuid>",
+        "templateName": "R7 descnum",
+        "templateDescription": null,
+        "fileName": "R7 waiver.pdf",
+        "filePath": "r7pin/waiver.pdf",
+        "fieldMappings": [
+          {
+            "id": "f1",
+            "page": 1,
+            "size": 14,
+            "xPct": 0.25,
+            "yPct": 0.5,
+            "label": "Full name",
+            "fieldType": "consentedName"
+          },
+          {
+            "id": "f2",
+            "page": 1,
+            "size": 12,
+            "xPct": 0.25,
+            "yPct": 0.6,
+            "label": "Date",
+            "fieldType": "consentDate"
+          }
+        ],
+        "isActive": true,
+        "createdBy": "00000000-0000-4000-8000-000000000001",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>"
+      }
+    },
+    "stored": {
+      "id": "<uuid>",
+      "template_name": "R7 descnum",
+      "template_description": null,
+      "file_name": "R7 waiver.pdf",
+      "file_path": "r7pin/waiver.pdf",
+      "field_mappings": [
+        {
+          "id": "f1",
+          "page": 1,
+          "size": 14,
+          "xPct": 0.25,
+          "yPct": 0.5,
+          "label": "Full name",
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "f2",
+          "page": 1,
+          "size": 12,
+          "xPct": 0.25,
+          "yPct": 0.6,
+          "label": "Date",
+          "fieldType": "consentDate"
+        }
+      ],
+      "is_active": true,
+      "created_by": "00000000-0000-4000-8000-000000000001",
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>"
+    }
+  },
+  "text that the input cleaning changes": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent template created successfully",
+      "template": {
+        "id": "<uuid>",
+        "templateName": "R7 <b>bold</b> & co",
+        "templateDescription": "<script>x</script> it's \"q\"",
+        "fileName": "R7 waiver.pdf",
+        "filePath": "r7pin/waiver.pdf",
+        "fieldMappings": [
+          {
+            "id": "f1",
+            "page": 1,
+            "size": 14,
+            "xPct": 0.25,
+            "yPct": 0.5,
+            "label": "Full name",
+            "fieldType": "consentedName"
+          },
+          {
+            "id": "f2",
+            "page": 1,
+            "size": 12,
+            "xPct": 0.25,
+            "yPct": 0.6,
+            "label": "Date",
+            "fieldType": "consentDate"
+          }
+        ],
+        "isActive": true,
+        "createdBy": "00000000-0000-4000-8000-000000000001",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>"
+      }
+    },
+    "stored": {
+      "id": "<uuid>",
+      "template_name": "R7 <b>bold</b> & co",
+      "template_description": "<script>x</script> it's \"q\"",
+      "file_name": "R7 waiver.pdf",
+      "file_path": "r7pin/waiver.pdf",
+      "field_mappings": [
+        {
+          "id": "f1",
+          "page": 1,
+          "size": 14,
+          "xPct": 0.25,
+          "yPct": 0.5,
+          "label": "Full name",
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "f2",
+          "page": 1,
+          "size": 12,
+          "xPct": 0.25,
+          "yPct": 0.6,
+          "label": "Date",
+          "fieldType": "consentDate"
+        }
+      ],
+      "is_active": true,
+      "created_by": "00000000-0000-4000-8000-000000000001",
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>"
+    }
+  },
+  "a path with a slash and a backslash": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent template created successfully",
+      "template": {
+        "id": "<uuid>",
+        "templateName": "R7 slash",
+        "templateDescription": "R7 pin template",
+        "fileName": "R7 waiver.pdf",
+        "filePath": "a/b\\c.pdf",
+        "fieldMappings": [
+          {
+            "id": "f1",
+            "page": 1,
+            "size": 14,
+            "xPct": 0.25,
+            "yPct": 0.5,
+            "label": "Full name",
+            "fieldType": "consentedName"
+          },
+          {
+            "id": "f2",
+            "page": 1,
+            "size": 12,
+            "xPct": 0.25,
+            "yPct": 0.6,
+            "label": "Date",
+            "fieldType": "consentDate"
+          }
+        ],
+        "isActive": true,
+        "createdBy": "00000000-0000-4000-8000-000000000001",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>"
+      }
+    },
+    "stored": {
+      "id": "<uuid>",
+      "template_name": "R7 slash",
+      "template_description": "R7 pin template",
+      "file_name": "R7 waiver.pdf",
+      "file_path": "a/b\\c.pdf",
+      "field_mappings": [
+        {
+          "id": "f1",
+          "page": 1,
+          "size": 14,
+          "xPct": 0.25,
+          "yPct": 0.5,
+          "label": "Full name",
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "f2",
+          "page": 1,
+          "size": 12,
+          "xPct": 0.25,
+          "yPct": 0.6,
+          "label": "Date",
+          "fieldType": "consentDate"
+        }
+      ],
+      "is_active": true,
+      "created_by": "00000000-0000-4000-8000-000000000001",
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>"
+    }
+  }
+}

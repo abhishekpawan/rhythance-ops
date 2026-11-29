@@ -1,0 +1,71 @@
+{
+  "allowed": [
+    "admin",
+    "superadmin",
+    "recruiter",
+    "bookkeeper",
+    "recruiter_manager",
+    "accountant_manager",
+    "sales",
+    "recruiter_director"
+  ],
+  "answer": {
+    "status": 200,
+    "answer": {
+      "templates": [
+        {
+          "id": "00000000-0000-4000-8000-000000002001",
+          "templateName": "Seed Waiver Template",
+          "templateDescription": "Synthetic template: a name and a date on page 1.",
+          "fileName": "autofill-agreement.pdf",
+          "filePath": "originals/autofill-agreement.pdf",
+          "fieldMappings": [
+            {
+              "id": "field_1",
+              "page": 1,
+              "size": 14,
+              "xPct": 0.2,
+              "yPct": 0.3,
+              "label": "Full name",
+              "fieldType": "consentedName"
+            },
+            {
+              "id": "field_2",
+              "page": 1,
+              "size": 12,
+              "xPct": 0.2,
+              "yPct": 0.4,
+              "label": "Consent date",
+              "fieldType": "consentDate"
+            }
+          ],
+          "isActive": true,
+          "createdBy": "00000000-0000-4000-8000-000000000002",
+          "createdAt": "2026-10-05T14:00:00+00:00",
+          "updatedAt": "2026-10-05T14:00:00+00:00"
+        }
+      ]
+    }
+  },
+  "refused": {
+    "jobseeker": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter"
+      }
+    }
+  },
+  "noToken": {
+    "status": 401,
+    "answer": {
+      "error": "Missing authentication token"
+    }
+  },
+  "badToken": {
+    "status": 403,
+    "answer": {
+      "error": "Invalid or expired token"
+    }
+  }
+}

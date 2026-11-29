@@ -1,0 +1,437 @@
+{
+  "the active template": {
+    "answer": {
+      "status": 201,
+      "answer": {
+        "success": true,
+        "message": "Consent request created successfully",
+        "document": {
+          "id": "<uuid>",
+          "fileName": "autofill-agreement.pdf",
+          "filePath": "originals/autofill-agreement.pdf",
+          "consentMode": "autofill",
+          "autofillFields": [
+            {
+              "id": "field_1",
+              "page": 1,
+              "size": 14,
+              "xPct": 0.2,
+              "yPct": 0.3,
+              "label": "Full name",
+              "fieldType": "consentedName"
+            },
+            {
+              "id": "field_2",
+              "page": 1,
+              "size": 12,
+              "xPct": 0.2,
+              "yPct": 0.4,
+              "label": "Consent date",
+              "fieldType": "consentDate"
+            }
+          ],
+          "templateId": "00000000-0000-4000-8000-000000002001",
+          "uploadedBy": "00000000-0000-4000-8000-000000000002",
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false
+        },
+        "recordCount": 1
+      }
+    },
+    "stored": {
+      "file_name": "autofill-agreement.pdf",
+      "file_path": "originals/autofill-agreement.pdf",
+      "consent_mode": "autofill",
+      "autofill_fields": [
+        {
+          "id": "field_1",
+          "page": 1,
+          "size": 14,
+          "xPct": 0.2,
+          "yPct": 0.3,
+          "label": "Full name",
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "field_2",
+          "page": 1,
+          "size": 12,
+          "xPct": 0.2,
+          "yPct": 0.4,
+          "label": "Consent date",
+          "fieldType": "consentDate"
+        }
+      ],
+      "template_id": "00000000-0000-4000-8000-000000002001",
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>",
+      "version": 1,
+      "is_active": true,
+      "is_jobseeker_onboarding": false
+    }
+  },
+  "the active template, spaces around its id": {
+    "answer": {
+      "status": 201,
+      "answer": {
+        "success": true,
+        "message": "Consent request created successfully",
+        "document": {
+          "id": "<uuid>",
+          "fileName": "autofill-agreement.pdf",
+          "filePath": "originals/autofill-agreement.pdf",
+          "consentMode": "autofill",
+          "autofillFields": [
+            {
+              "id": "field_1",
+              "page": 1,
+              "size": 14,
+              "xPct": 0.2,
+              "yPct": 0.3,
+              "label": "Full name",
+              "fieldType": "consentedName"
+            },
+            {
+              "id": "field_2",
+              "page": 1,
+              "size": 12,
+              "xPct": 0.2,
+              "yPct": 0.4,
+              "label": "Consent date",
+              "fieldType": "consentDate"
+            }
+          ],
+          "templateId": "00000000-0000-4000-8000-000000002001",
+          "uploadedBy": "00000000-0000-4000-8000-000000000002",
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false
+        },
+        "recordCount": 1
+      }
+    },
+    "stored": {
+      "file_name": "autofill-agreement.pdf",
+      "file_path": "originals/autofill-agreement.pdf",
+      "consent_mode": "autofill",
+      "autofill_fields": [
+        {
+          "id": "field_1",
+          "page": 1,
+          "size": 14,
+          "xPct": 0.2,
+          "yPct": 0.3,
+          "label": "Full name",
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "field_2",
+          "page": 1,
+          "size": 12,
+          "xPct": 0.2,
+          "yPct": 0.4,
+          "label": "Consent date",
+          "fieldType": "consentDate"
+        }
+      ],
+      "template_id": "00000000-0000-4000-8000-000000002001",
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>",
+      "version": 1,
+      "is_active": true,
+      "is_jobseeker_onboarding": false
+    }
+  },
+  "the active template and a file name of the caller's (ignored)": {
+    "answer": {
+      "status": 201,
+      "answer": {
+        "success": true,
+        "message": "Consent request created successfully",
+        "document": {
+          "id": "<uuid>",
+          "fileName": "autofill-agreement.pdf",
+          "filePath": "originals/autofill-agreement.pdf",
+          "consentMode": "autofill",
+          "autofillFields": [
+            {
+              "id": "field_1",
+              "page": 1,
+              "size": 14,
+              "xPct": 0.2,
+              "yPct": 0.3,
+              "label": "Full name",
+              "fieldType": "consentedName"
+            },
+            {
+              "id": "field_2",
+              "page": 1,
+              "size": 12,
+              "xPct": 0.2,
+              "yPct": 0.4,
+              "label": "Consent date",
+              "fieldType": "consentDate"
+            }
+          ],
+          "templateId": "00000000-0000-4000-8000-000000002001",
+          "uploadedBy": "00000000-0000-4000-8000-000000000002",
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false
+        },
+        "recordCount": 1
+      }
+    },
+    "stored": {
+      "file_name": "autofill-agreement.pdf",
+      "file_path": "originals/autofill-agreement.pdf",
+      "consent_mode": "autofill",
+      "autofill_fields": [
+        {
+          "id": "field_1",
+          "page": 1,
+          "size": 14,
+          "xPct": 0.2,
+          "yPct": 0.3,
+          "label": "Full name",
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "field_2",
+          "page": 1,
+          "size": 12,
+          "xPct": 0.2,
+          "yPct": 0.4,
+          "label": "Consent date",
+          "fieldType": "consentDate"
+        }
+      ],
+      "template_id": "00000000-0000-4000-8000-000000002001",
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>",
+      "version": 1,
+      "is_active": true,
+      "is_jobseeker_onboarding": false
+    }
+  },
+  "the retired template": {
+    "answer": {
+      "status": 400,
+      "answer": {
+        "error": "Selected consent template is inactive"
+      }
+    }
+  },
+  "a template nobody has": {
+    "answer": {
+      "status": 400,
+      "answer": {
+        "error": "Selected consent template was not found"
+      }
+    }
+  },
+  "a template id that is not an id": {
+    "answer": {
+      "status": 500,
+      "answer": {
+        "error": "Failed to validate consent template"
+      }
+    }
+  },
+  "no template and no field setup": {
+    "answer": {
+      "status": 400,
+      "answer": {
+        "error": "Auto-fill mode requires template field setup."
+      }
+    }
+  },
+  "no template and no file": {
+    "answer": {
+      "status": 400,
+      "answer": {
+        "error": "Auto-fill mode requires a selected template"
+      }
+    }
+  },
+  "no template, a file and a field setup": {
+    "answer": {
+      "status": 201,
+      "answer": {
+        "success": true,
+        "message": "Consent request created successfully",
+        "document": {
+          "id": "<uuid>",
+          "fileName": "R7 t9.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "consentMode": "autofill",
+          "autofillFields": [
+            {
+              "id": "f1",
+              "page": 1,
+              "size": 14,
+              "xPct": 0.25,
+              "yPct": 0.5,
+              "label": "Full name",
+              "fieldType": "consentedName"
+            },
+            {
+              "id": "f2",
+              "page": 1,
+              "size": 12,
+              "xPct": 0.25,
+              "yPct": 0.6,
+              "label": "Date",
+              "fieldType": "consentDate"
+            }
+          ],
+          "templateId": null,
+          "uploadedBy": "00000000-0000-4000-8000-000000000002",
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false
+        },
+        "recordCount": 1
+      }
+    },
+    "stored": {
+      "file_name": "R7 t9.pdf",
+      "file_path": "originals/test-consent.pdf",
+      "consent_mode": "autofill",
+      "autofill_fields": [
+        {
+          "id": "f1",
+          "page": 1,
+          "size": 14,
+          "xPct": 0.25,
+          "yPct": 0.5,
+          "label": "Full name",
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "f2",
+          "page": 1,
+          "size": 12,
+          "xPct": 0.25,
+          "yPct": 0.6,
+          "label": "Date",
+          "fieldType": "consentDate"
+        }
+      ],
+      "template_id": null,
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>",
+      "version": 1,
+      "is_active": true,
+      "is_jobseeker_onboarding": false
+    }
+  },
+  "no template, a file that is not a pdf": {
+    "answer": {
+      "status": 400,
+      "answer": {
+        "error": "Auto-fill mode supports PDF documents only"
+      }
+    }
+  },
+  "no template, only a name field": {
+    "answer": {
+      "status": 400,
+      "answer": {
+        "error": "Template setup must include both Full Name and Consent Date fields."
+      }
+    }
+  },
+  "no template, a field outside the page": {
+    "answer": {
+      "status": 400,
+      "answer": {
+        "error": "Template field coordinates are invalid."
+      }
+    }
+  },
+  "an empty template id (the same as none)": {
+    "answer": {
+      "status": 201,
+      "answer": {
+        "success": true,
+        "message": "Consent request created successfully",
+        "document": {
+          "id": "<uuid>",
+          "fileName": "R7 t13.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "consentMode": "autofill",
+          "autofillFields": [
+            {
+              "id": "f1",
+              "page": 1,
+              "size": 14,
+              "xPct": 0.25,
+              "yPct": 0.5,
+              "label": "Full name",
+              "fieldType": "consentedName"
+            },
+            {
+              "id": "f2",
+              "page": 1,
+              "size": 12,
+              "xPct": 0.25,
+              "yPct": 0.6,
+              "label": "Date",
+              "fieldType": "consentDate"
+            }
+          ],
+          "templateId": null,
+          "uploadedBy": "00000000-0000-4000-8000-000000000002",
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false
+        },
+        "recordCount": 1
+      }
+    },
+    "stored": {
+      "file_name": "R7 t13.pdf",
+      "file_path": "originals/test-consent.pdf",
+      "consent_mode": "autofill",
+      "autofill_fields": [
+        {
+          "id": "f1",
+          "page": 1,
+          "size": 14,
+          "xPct": 0.25,
+          "yPct": 0.5,
+          "label": "Full name",
+          "fieldType": "consentedName"
+        },
+        {
+          "id": "f2",
+          "page": 1,
+          "size": 12,
+          "xPct": 0.25,
+          "yPct": 0.6,
+          "label": "Date",
+          "fieldType": "consentDate"
+        }
+      ],
+      "template_id": null,
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>",
+      "version": 1,
+      "is_active": true,
+      "is_jobseeker_onboarding": false
+    }
+  },
+  "documents made by all of these": 5
+}

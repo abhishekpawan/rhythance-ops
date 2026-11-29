@@ -1,0 +1,108 @@
+{
+  "no token": {
+    "status": 400,
+    "answer": {
+      "error": "Consent token is required"
+    }
+  },
+  "an empty token": {
+    "status": 400,
+    "answer": {
+      "error": "Consent token is required"
+    }
+  },
+  "a token nobody has": {
+    "status": 404,
+    "answer": {
+      "error": "Invalid or expired consent token"
+    }
+  },
+  "the token in capitals": {
+    "status": 404,
+    "answer": {
+      "error": "Invalid or expired consent token"
+    }
+  },
+  "the token with spaces around it": {
+    "status": 404,
+    "answer": {
+      "error": "Invalid or expired consent token"
+    }
+  },
+  "the token twice": {
+    "status": 404,
+    "answer": {
+      "error": "Invalid or expired consent token"
+    }
+  },
+  "the token as a list": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "data": {
+        "recordId": "00000000-0000-4000-8000-000000002022",
+        "status": "pending",
+        "completedAt": null,
+        "consentedName": null,
+        "document": {
+          "id": "00000000-0000-4000-8000-000000000081",
+          "fileName": "test-consent.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "templateFilePath": "originals/test-consent.pdf",
+          "filledFilePath": null,
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "version": 1,
+          "createdAt": "2026-10-01T14:00:00+00:00"
+        },
+        "entity": {
+          "name": "Casey Cashman",
+          "email": "jobseeker.cash@example.test",
+          "type": "jobseeker_profile"
+        }
+      }
+    }
+  },
+  "a comma and a filter written into the text": {
+    "status": 404,
+    "answer": {
+      "error": "Invalid or expired consent token"
+    }
+  },
+  "a percent sign": {
+    "status": 404,
+    "answer": {
+      "error": "Invalid or expired consent token"
+    }
+  },
+  "the token of a seeded record and another query word": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "data": {
+        "recordId": "00000000-0000-4000-8000-000000002022",
+        "status": "pending",
+        "completedAt": null,
+        "consentedName": null,
+        "document": {
+          "id": "00000000-0000-4000-8000-000000000081",
+          "fileName": "test-consent.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "templateFilePath": "originals/test-consent.pdf",
+          "filledFilePath": null,
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "version": 1,
+          "createdAt": "2026-10-01T14:00:00+00:00"
+        },
+        "entity": {
+          "name": "Casey Cashman",
+          "email": "jobseeker.cash@example.test",
+          "type": "jobseeker_profile"
+        }
+      }
+    }
+  }
+}

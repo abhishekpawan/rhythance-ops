@@ -1,0 +1,45 @@
+{
+  "answer": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "message": "Successfully resent 1 consent emails",
+      "resentCount": 1
+    }
+  },
+  "emails": [
+    {
+      "to": [
+        "jobseeker.corp@example.test"
+      ],
+      "subject": "Digital Consent Request: R7 retired resend.pdf",
+      "hasHtml": true,
+      "hasText": true,
+      "from": "Test Portal Ops Portal <no-reply@example.test>",
+      "cc": [],
+      "bcc": []
+    }
+  ],
+  "activity": [
+    {
+      "action_type": "resend_consent_request",
+      "action_verb": "resent",
+      "display_message": "Resent 2 consent emails",
+      "primary_entity_type": "consent_record",
+      "primary_entity_id": null,
+      "primary_entity_name": "2 consent emails",
+      "secondary_entity_type": null,
+      "secondary_entity_id": null,
+      "secondary_entity_name": null,
+      "category": "consent_management",
+      "priority": "normal",
+      "status": "completed",
+      "metadata": {
+        "recordIds": "<ids>",
+        "recordCount": 2
+      },
+      "actor_id": "00000000-0000-4000-8000-000000000003",
+      "actor_name": "Test Recruiter"
+    }
+  ]
+}

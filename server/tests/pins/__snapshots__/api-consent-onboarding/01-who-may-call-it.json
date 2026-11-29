@@ -1,0 +1,64 @@
+{
+  "refused": {
+    "admin": {
+      "status": 403,
+      "answer": {
+        "error": "Only jobseekers can access this endpoint"
+      }
+    },
+    "superadmin": {
+      "status": 403,
+      "answer": {
+        "error": "Only jobseekers can access this endpoint"
+      }
+    },
+    "recruiter": {
+      "status": 403,
+      "answer": {
+        "error": "Only jobseekers can access this endpoint"
+      }
+    },
+    "bookkeeper": {
+      "status": 403,
+      "answer": {
+        "error": "Only jobseekers can access this endpoint"
+      }
+    },
+    "recruiter_manager": {
+      "status": 403,
+      "answer": {
+        "error": "Only jobseekers can access this endpoint"
+      }
+    },
+    "accountant_manager": {
+      "status": 403,
+      "answer": {
+        "error": "Only jobseekers can access this endpoint"
+      }
+    },
+    "sales": {
+      "status": 403,
+      "answer": {
+        "error": "Only jobseekers can access this endpoint"
+      }
+    },
+    "recruiter_director": {
+      "status": 403,
+      "answer": {
+        "error": "Only jobseekers can access this endpoint"
+      }
+    }
+  },
+  "noToken": {
+    "status": 401,
+    "answer": {
+      "error": "Missing authentication token"
+    }
+  },
+  "badToken": {
+    "status": 403,
+    "answer": {
+      "error": "Invalid or expired token"
+    }
+  }
+}

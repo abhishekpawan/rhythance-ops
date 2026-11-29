@@ -1,0 +1,174 @@
+{
+  "stored": {
+    "id": "<uuid>",
+    "template_name": "<n>",
+    "template_description": "R7 pin template",
+    "file_name": "R7 waiver.pdf",
+    "file_path": "r7pin/waiver.pdf",
+    "field_mappings": [
+      {
+        "id": "f1",
+        "page": 1,
+        "size": 14,
+        "xPct": 0.25,
+        "yPct": 0.5,
+        "label": "Full name",
+        "fieldType": "consentedName"
+      },
+      {
+        "id": "f2",
+        "page": 1,
+        "size": 12,
+        "xPct": 0.25,
+        "yPct": 0.6,
+        "label": "Date",
+        "fieldType": "consentDate"
+      }
+    ],
+    "is_active": true,
+    "created_by": "<who>",
+    "created_at": "<timestamp>",
+    "updated_at": "<timestamp>"
+  },
+  "answers": {
+    "admin": {
+      "status": 201,
+      "answer": {
+        "success": true,
+        "message": "Consent template created successfully",
+        "template": {
+          "id": "<uuid>",
+          "templateName": "R7 admin template",
+          "templateDescription": "R7 pin template",
+          "fileName": "R7 waiver.pdf",
+          "filePath": "r7pin/waiver.pdf",
+          "fieldMappings": [
+            {
+              "id": "f1",
+              "page": 1,
+              "size": 14,
+              "xPct": 0.25,
+              "yPct": 0.5,
+              "label": "Full name",
+              "fieldType": "consentedName"
+            },
+            {
+              "id": "f2",
+              "page": 1,
+              "size": 12,
+              "xPct": 0.25,
+              "yPct": 0.6,
+              "label": "Date",
+              "fieldType": "consentDate"
+            }
+          ],
+          "isActive": true,
+          "createdBy": "00000000-0000-4000-8000-000000000001",
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>"
+        }
+      }
+    },
+    "superadmin": {
+      "status": 201,
+      "answer": {
+        "success": true,
+        "message": "Consent template created successfully",
+        "template": {
+          "id": "<uuid>",
+          "templateName": "R7 superadmin template",
+          "templateDescription": "R7 pin template",
+          "fileName": "R7 waiver.pdf",
+          "filePath": "r7pin/waiver.pdf",
+          "fieldMappings": [
+            {
+              "id": "f1",
+              "page": 1,
+              "size": 14,
+              "xPct": 0.25,
+              "yPct": 0.5,
+              "label": "Full name",
+              "fieldType": "consentedName"
+            },
+            {
+              "id": "f2",
+              "page": 1,
+              "size": 12,
+              "xPct": 0.25,
+              "yPct": 0.6,
+              "label": "Date",
+              "fieldType": "consentDate"
+            }
+          ],
+          "isActive": true,
+          "createdBy": "00000000-0000-4000-8000-000000000002",
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>"
+        }
+      }
+    }
+  },
+  "refused": {
+    "recruiter": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin"
+      }
+    },
+    "bookkeeper": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin"
+      }
+    },
+    "recruiter_manager": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin"
+      }
+    },
+    "accountant_manager": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin"
+      }
+    },
+    "sales": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin"
+      }
+    },
+    "recruiter_director": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin"
+      }
+    },
+    "jobseeker": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin"
+      }
+    }
+  },
+  "noToken": {
+    "status": 401,
+    "answer": {
+      "error": "Missing authentication token"
+    }
+  },
+  "badToken": {
+    "status": 403,
+    "answer": {
+      "error": "Invalid or expired token"
+    }
+  }
+}

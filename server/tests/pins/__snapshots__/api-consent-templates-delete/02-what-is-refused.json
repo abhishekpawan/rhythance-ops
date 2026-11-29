@@ -1,0 +1,26 @@
+{
+  "an id nobody has": {
+    "status": 404,
+    "answer": {
+      "error": "Consent template not found"
+    }
+  },
+  "not an id": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to validate consent template"
+    }
+  },
+  "spaces around a real id": {
+    "status": 404,
+    "answer": {
+      "error": "Consent template not found"
+    }
+  },
+  "a long text": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to validate consent template"
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "first call": {
+    "answer": {
+      "status": 200,
+      "answer": {
+        "success": true,
+        "data": {
+          "status": "pending",
+          "token": "<token>",
+          "completedAt": null,
+          "consentedName": null,
+          "document": {
+            "id": "<uuid>",
+            "fileName": "employment-agreement.pdf",
+            "filePath": "originals/autofill-agreement.pdf",
+            "consentMode": "autofill",
+            "version": 1,
+            "createdAt": "<timestamp>"
+          }
+        }
+      }
+    },
+    "emails": [
+      {
+        "to": [
+          "jobseeker.signup@example.test"
+        ],
+        "subject": "Action Required: Sign Your Employment Agreement",
+        "hasHtml": true,
+        "hasText": true,
+        "from": "Test Portal Ops Portal <no-reply@example.test>"
+      }
+    ],
+    "made": {
+      "documents": 1,
+      "records": 1
+    }
+  },
+  "second call": {
+    "answer": {
+      "status": 200,
+      "answer": {
+        "success": true,
+        "data": {
+          "status": "pending",
+          "token": "<token>",
+          "completedAt": null,
+          "consentedName": null,
+          "document": {
+            "id": "<uuid>",
+            "fileName": "employment-agreement.pdf",
+            "filePath": "originals/autofill-agreement.pdf",
+            "consentMode": "autofill",
+            "version": 1,
+            "createdAt": "<timestamp>"
+          }
+        }
+      }
+    },
+    "sameTokenAsFirst": true,
+    "emails": [],
+    "made": {
+      "documents": 1,
+      "records": 1
+    }
+  },
+  "another jobseeker": {
+    "answer": {
+      "status": 200,
+      "answer": {
+        "success": true,
+        "data": {
+          "status": "pending",
+          "token": "<token>",
+          "completedAt": null,
+          "consentedName": null,
+          "document": {
+            "id": "<uuid>",
+            "fileName": "employment-agreement.pdf",
+            "filePath": "originals/autofill-agreement.pdf",
+            "consentMode": "autofill",
+            "version": 1,
+            "createdAt": "<timestamp>"
+          }
+        }
+      }
+    },
+    "emails": [
+      {
+        "to": [
+          "jobseeker.cash@example.test"
+        ],
+        "subject": "Action Required: Sign Your Employment Agreement",
+        "hasHtml": true,
+        "hasText": true,
+        "from": "Test Portal Ops Portal <no-reply@example.test>"
+      }
+    ],
+    "made": {
+      "documents": 1,
+      "records": 2
+    }
+  },
+  "the shared document": {
+    "id": "<id>",
+    "file_name": "employment-agreement.pdf",
+    "file_path": "originals/autofill-agreement.pdf",
+    "consent_mode": "autofill",
+    "autofill_fields": [
+      {
+        "id": "f1",
+        "page": 1,
+        "size": 14,
+        "xPct": 0.25,
+        "yPct": 0.5,
+        "label": "Full name",
+        "fieldType": "consentedName"
+      },
+      {
+        "id": "f2",
+        "page": 1,
+        "size": 12,
+        "xPct": 0.25,
+        "yPct": 0.6,
+        "label": "Date",
+        "fieldType": "consentDate"
+      }
+    ],
+    "template_id": "<template>",
+    "uploaded_by": "<the first jobseeker>",
+    "created_at": "<timestamp>",
+    "updated_at": "<timestamp>",
+    "version": 1,
+    "is_active": true,
+    "is_jobseeker_onboarding": true
+  },
+  "the record": {
+    "id": "<id>",
+    "document_id": "<id>",
+    "consentable_id": "<the account>",
+    "consentable_type": "user",
+    "status": "pending",
+    "consent_token": "<token>",
+    "sent_at": "<timestamp>",
+    "completed_at": null,
+    "consented_name": null,
+    "ip_address": null,
+    "filled_document_file_path": null,
+    "filled_document_file_name": null,
+    "created_at": "<timestamp>",
+    "updated_at": "<timestamp>",
+    "is_jobseeker_onboarding": true
+  }
+}

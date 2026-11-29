@@ -1,0 +1,25 @@
+[
+  {
+    "action_type": "create_consent_request",
+    "action_verb": "created",
+    "display_message": "Created consent request \"autofill-agreement.pdf\" for 2 recipients",
+    "primary_entity_type": "consent_document",
+    "primary_entity_id": "<id>",
+    "primary_entity_name": "<R7 name>",
+    "secondary_entity_type": null,
+    "secondary_entity_id": null,
+    "secondary_entity_name": null,
+    "category": "consent_management",
+    "priority": "normal",
+    "status": "completed",
+    "metadata": {
+      "fileName": "autofill-agreement.pdf",
+      "templateId": "00000000-0000-4000-8000-000000002001",
+      "consentMode": "autofill",
+      "recipientType": "jobseeker_profile",
+      "recipientCount": 2
+    },
+    "actor_id": "00000000-0000-4000-8000-000000000002",
+    "actor_name": "Test Super Admin"
+  }
+]

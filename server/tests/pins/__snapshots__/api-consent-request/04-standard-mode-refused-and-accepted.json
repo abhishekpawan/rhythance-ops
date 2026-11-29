@@ -1,0 +1,164 @@
+{
+  "no recipients and no type": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required fields"
+    }
+  },
+  "no recipient type": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required fields"
+    }
+  },
+  "no recipient ids": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required fields"
+    }
+  },
+  "recipient ids that are not a list": {
+    "status": 400,
+    "answer": {
+      "error": "Recipients must be a non-empty array"
+    }
+  },
+  "an empty list": {
+    "status": 400,
+    "answer": {
+      "error": "Recipients must be a non-empty array"
+    }
+  },
+  "a recipient type nobody offers": {
+    "status": 400,
+    "answer": {
+      "error": "Invalid recipient type"
+    }
+  },
+  "the type the onboarding agreement uses (user)": {
+    "status": 400,
+    "answer": {
+      "error": "Invalid recipient type"
+    }
+  },
+  "no file name": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required fields"
+    }
+  },
+  "no file path": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required fields"
+    }
+  },
+  "a file name that is not text": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required fields"
+    }
+  },
+  "a consent mode nobody offers": {
+    "status": 400,
+    "answer": {
+      "error": "Invalid consent mode. Expected \"standard\" or \"autofill\"."
+    }
+  },
+  "the mode written 'Standard'": {
+    "status": 400,
+    "answer": {
+      "error": "Invalid consent mode. Expected \"standard\" or \"autofill\"."
+    }
+  },
+  "the mode left empty": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent request created successfully",
+      "document": {
+        "id": "<uuid>",
+        "fileName": "R7 m",
+        "filePath": "originals/test-consent.pdf",
+        "consentMode": "standard",
+        "autofillFields": [],
+        "templateId": null,
+        "uploadedBy": "00000000-0000-4000-8000-000000000002",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>",
+        "version": 1,
+        "isActive": true,
+        "isJobseekerOnboarding": false
+      },
+      "recordCount": 2
+    }
+  },
+  "a template id in standard mode (ignored)": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent request created successfully",
+      "document": {
+        "id": "<uuid>",
+        "fileName": "R7 n",
+        "filePath": "originals/test-consent.pdf",
+        "consentMode": "standard",
+        "autofillFields": [],
+        "templateId": null,
+        "uploadedBy": "00000000-0000-4000-8000-000000000002",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>",
+        "version": 1,
+        "isActive": true,
+        "isJobseekerOnboarding": false
+      },
+      "recordCount": 1
+    }
+  },
+  "a file that is not a pdf, in standard mode (accepted)": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent request created successfully",
+      "document": {
+        "id": "<uuid>",
+        "fileName": "R7 o.docx",
+        "filePath": "originals/test-consent.pdf",
+        "consentMode": "standard",
+        "autofillFields": [],
+        "templateId": null,
+        "uploadedBy": "00000000-0000-4000-8000-000000000002",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>",
+        "version": 1,
+        "isActive": true,
+        "isJobseekerOnboarding": false
+      },
+      "recordCount": 1
+    }
+  },
+  "a path to a file nobody stored (accepted)": {
+    "status": 201,
+    "answer": {
+      "success": true,
+      "message": "Consent request created successfully",
+      "document": {
+        "id": "<uuid>",
+        "fileName": "R7 p.pdf",
+        "filePath": "nowhere/at-all.pdf",
+        "consentMode": "standard",
+        "autofillFields": [],
+        "templateId": null,
+        "uploadedBy": "00000000-0000-4000-8000-000000000002",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>",
+        "version": 1,
+        "isActive": true,
+        "isJobseekerOnboarding": false
+      },
+      "recordCount": 1
+    }
+  },
+  "documents made by all of these": 4,
+  "e-mails sent by all of these": 5
+}

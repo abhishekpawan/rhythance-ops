@@ -1,0 +1,239 @@
+{
+  "sinCompleted": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "data": {
+        "recordId": "00000000-0000-4000-8000-000000002021",
+        "status": "completed",
+        "completedAt": "2026-10-03T15:30:00+00:00",
+        "consentedName": "Sam Sinclair",
+        "document": {
+          "id": "00000000-0000-4000-8000-000000000081",
+          "fileName": "test-consent_consent_2021.pdf",
+          "filePath": "filled-consents/consent-00000000-0000-4000-8000-000000000011.pdf",
+          "templateFilePath": "originals/test-consent.pdf",
+          "filledFilePath": "filled-consents/consent-00000000-0000-4000-8000-000000000011.pdf",
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "version": 1,
+          "createdAt": "2026-10-01T14:00:00+00:00"
+        },
+        "entity": {
+          "name": "Sam Sinclair",
+          "email": "jobseeker.sin@example.test",
+          "type": "jobseeker_profile"
+        }
+      }
+    }
+  },
+  "cashPending": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "data": {
+        "recordId": "00000000-0000-4000-8000-000000002022",
+        "status": "pending",
+        "completedAt": null,
+        "consentedName": null,
+        "document": {
+          "id": "00000000-0000-4000-8000-000000000081",
+          "fileName": "test-consent.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "templateFilePath": "originals/test-consent.pdf",
+          "filledFilePath": null,
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "version": 1,
+          "createdAt": "2026-10-01T14:00:00+00:00"
+        },
+        "entity": {
+          "name": "Casey Cashman",
+          "email": "jobseeker.cash@example.test",
+          "type": "jobseeker_profile"
+        }
+      }
+    }
+  },
+  "pacificPending": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "data": {
+        "recordId": "00000000-0000-4000-8000-000000002023",
+        "status": "pending",
+        "completedAt": null,
+        "consentedName": null,
+        "document": {
+          "id": "00000000-0000-4000-8000-000000002011",
+          "fileName": "client-terms.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "templateFilePath": "originals/test-consent.pdf",
+          "filledFilePath": null,
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "version": 1,
+          "createdAt": "2026-10-05T14:00:00+00:00"
+        },
+        "entity": {
+          "name": "Pacific Test Warehousing Client",
+          "email": "paige.pacific@example.test",
+          "type": "client"
+        }
+      }
+    }
+  },
+  "etCompleted": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "data": {
+        "recordId": "00000000-0000-4000-8000-000000002024",
+        "status": "completed",
+        "completedAt": "2026-10-12T16:00:00+00:00",
+        "consentedName": "Ely Etransfer",
+        "document": {
+          "id": "00000000-0000-4000-8000-000000002012",
+          "fileName": "autofill-agreement_consent_2024.pdf",
+          "filePath": "filled-consents/consent-00000000-0000-4000-8000-000000000011.pdf",
+          "templateFilePath": "originals/autofill-agreement.pdf",
+          "filledFilePath": "filled-consents/consent-00000000-0000-4000-8000-000000000011.pdf",
+          "consentMode": "autofill",
+          "autofillFields": [
+            {
+              "id": "field_1",
+              "page": 1,
+              "size": 14,
+              "xPct": 0.2,
+              "yPct": 0.3,
+              "label": "Full name",
+              "fieldType": "consentedName"
+            },
+            {
+              "id": "field_2",
+              "page": 1,
+              "size": 12,
+              "xPct": 0.2,
+              "yPct": 0.4,
+              "label": "Consent date",
+              "fieldType": "consentDate"
+            }
+          ],
+          "templateId": "00000000-0000-4000-8000-000000002001",
+          "version": 1,
+          "createdAt": "2026-10-10T14:00:00+00:00"
+        },
+        "entity": {
+          "name": "Ely Etransfer",
+          "email": "jobseeker.hybrid.et@example.test",
+          "type": "jobseeker_profile"
+        }
+      }
+    }
+  },
+  "sinExpired": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "data": {
+        "recordId": "00000000-0000-4000-8000-000000002025",
+        "status": "expired",
+        "completedAt": null,
+        "consentedName": null,
+        "document": {
+          "id": "00000000-0000-4000-8000-000000002012",
+          "fileName": "autofill-agreement.pdf",
+          "filePath": "originals/autofill-agreement.pdf",
+          "templateFilePath": "originals/autofill-agreement.pdf",
+          "filledFilePath": null,
+          "consentMode": "autofill",
+          "autofillFields": [
+            {
+              "id": "field_1",
+              "page": 1,
+              "size": 14,
+              "xPct": 0.2,
+              "yPct": 0.3,
+              "label": "Full name",
+              "fieldType": "consentedName"
+            },
+            {
+              "id": "field_2",
+              "page": 1,
+              "size": 12,
+              "xPct": 0.2,
+              "yPct": 0.4,
+              "label": "Consent date",
+              "fieldType": "consentDate"
+            }
+          ],
+          "templateId": "00000000-0000-4000-8000-000000002001",
+          "version": 1,
+          "createdAt": "2026-10-10T14:00:00+00:00"
+        },
+        "entity": {
+          "name": "Sam Sinclair",
+          "email": "jobseeker.sin@example.test",
+          "type": "jobseeker_profile"
+        }
+      }
+    }
+  },
+  "hybridPending": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "data": {
+        "recordId": "00000000-0000-4000-8000-000000002026",
+        "status": "pending",
+        "completedAt": null,
+        "consentedName": null,
+        "document": {
+          "id": "00000000-0000-4000-8000-000000002012",
+          "fileName": "autofill-agreement.pdf",
+          "filePath": "originals/autofill-agreement.pdf",
+          "templateFilePath": "originals/autofill-agreement.pdf",
+          "filledFilePath": null,
+          "consentMode": "autofill",
+          "autofillFields": [
+            {
+              "id": "field_1",
+              "page": 1,
+              "size": 14,
+              "xPct": 0.2,
+              "yPct": 0.3,
+              "label": "Full name",
+              "fieldType": "consentedName"
+            },
+            {
+              "id": "field_2",
+              "page": 1,
+              "size": 12,
+              "xPct": 0.2,
+              "yPct": 0.4,
+              "label": "Consent date",
+              "fieldType": "consentDate"
+            }
+          ],
+          "templateId": "00000000-0000-4000-8000-000000002001",
+          "version": 1,
+          "createdAt": "2026-10-10T14:00:00+00:00"
+        },
+        "entity": {
+          "name": "Hana Hybrid",
+          "email": "jobseeker.hybrid@example.test",
+          "type": "jobseeker_profile"
+        }
+      }
+    }
+  },
+  "corpRetired": {
+    "status": 400,
+    "answer": {
+      "error": "This consent document is no longer active"
+    }
+  }
+}

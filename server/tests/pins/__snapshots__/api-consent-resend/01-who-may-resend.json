@@ -1,0 +1,56 @@
+{
+  "answer": {
+    "answer": {
+      "status": 200,
+      "answer": {
+        "success": true,
+        "message": "Successfully resent 2 consent emails",
+        "resentCount": 2
+      }
+    },
+    "emails": [
+      {
+        "to": [
+          "jobseeker.cash@example.test"
+        ],
+        "subject": "Digital Consent Request: R7 resend.pdf",
+        "hasHtml": true,
+        "hasText": true,
+        "from": "Test Portal Ops Portal <no-reply@example.test>",
+        "cc": [],
+        "bcc": []
+      },
+      {
+        "to": [
+          "jobseeker.sin@example.test"
+        ],
+        "subject": "Digital Consent Request: R7 resend.pdf",
+        "hasHtml": true,
+        "hasText": true,
+        "from": "Test Portal Ops Portal <no-reply@example.test>",
+        "cc": [],
+        "bcc": []
+      }
+    ]
+  },
+  "sameForEveryStaffAccount": true,
+  "refused": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin, recruiter"
+    }
+  },
+  "noToken": {
+    "status": 401,
+    "answer": {
+      "error": "Missing authentication token"
+    }
+  },
+  "badToken": {
+    "status": 403,
+    "answer": {
+      "error": "Invalid or expired token"
+    }
+  }
+}

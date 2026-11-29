@@ -1,0 +1,51 @@
+{
+  "searchR7": {
+    "status": 200,
+    "answer": {
+      "documents": [
+        {
+          "id": "<id>",
+          "fileName": "R7 no records.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "uploadedBy": "00000000-0000-4000-8000-000000000003",
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false,
+          "recipientType": null,
+          "totalRecipients": 0,
+          "completedRecipients": 0,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter"
+          },
+          "consentTemplate": null
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 6,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "listedWithOnboarding": 5,
+  "pagination": {
+    "page": 1,
+    "limit": 500,
+    "total": 6,
+    "totalFiltered": 5,
+    "totalPages": 1,
+    "hasNextPage": false,
+    "hasPrevPage": false
+  }
+}

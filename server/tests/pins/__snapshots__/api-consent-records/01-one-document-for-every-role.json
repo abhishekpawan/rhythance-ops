@@ -1,0 +1,101 @@
+{
+  "allowed": [
+    "admin",
+    "superadmin",
+    "recruiter",
+    "bookkeeper",
+    "recruiter_manager",
+    "accountant_manager",
+    "sales",
+    "recruiter_director"
+  ],
+  "answer": {
+    "status": 200,
+    "answer": {
+      "document": {
+        "id": "00000000-0000-4000-8000-000000000081",
+        "fileName": "test-consent.pdf",
+        "filePath": "originals/test-consent.pdf",
+        "consentMode": "standard",
+        "autofillFields": [],
+        "templateId": null,
+        "uploadedBy": "00000000-0000-4000-8000-000000000003",
+        "createdAt": "2026-10-01T14:00:00+00:00",
+        "updatedAt": "<timestamp>",
+        "version": 1,
+        "isActive": true,
+        "isJobseekerOnboarding": false
+      },
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000002021",
+          "documentId": "00000000-0000-4000-8000-000000000081",
+          "consentableId": "00000000-0000-4000-8000-000000000041",
+          "consentableType": "jobseeker_profile",
+          "status": "completed",
+          "consentToken": "seed-token-test-consent-sin-completed",
+          "sentAt": "2026-10-02T14:00:00+00:00",
+          "completedAt": "2026-10-03T15:30:00+00:00",
+          "consentedName": "Sam Sinclair",
+          "ipAddress": "203.0.113.11",
+          "filledDocumentFilePath": "filled-consents/consent-00000000-0000-4000-8000-000000000011.pdf",
+          "filledDocumentFileName": "test-consent_consent_2021.pdf",
+          "createdAt": "2026-10-02T14:00:00+00:00",
+          "updatedAt": "2026-10-03T15:30:00+00:00",
+          "isJobseekerOnboarding": false,
+          "entityName": "Sam Sinclair",
+          "entityEmail": "jobseeker.sin@example.test"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000002022",
+          "documentId": "00000000-0000-4000-8000-000000000081",
+          "consentableId": "00000000-0000-4000-8000-000000000042",
+          "consentableType": "jobseeker_profile",
+          "status": "pending",
+          "consentToken": "seed-token-test-consent-cash-pending",
+          "sentAt": "2026-10-02T14:00:00+00:00",
+          "completedAt": null,
+          "consentedName": null,
+          "ipAddress": null,
+          "filledDocumentFilePath": null,
+          "filledDocumentFileName": null,
+          "createdAt": "2026-10-02T14:00:00+00:00",
+          "updatedAt": "2026-10-02T14:00:00+00:00",
+          "isJobseekerOnboarding": false,
+          "entityName": "Casey Cashman",
+          "entityEmail": "jobseeker.cash@example.test"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 2,
+        "totalFiltered": 2,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "refused": {
+    "jobseeker": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter"
+      }
+    }
+  },
+  "noToken": {
+    "status": 401,
+    "answer": {
+      "error": "Missing authentication token"
+    }
+  },
+  "badToken": {
+    "status": 403,
+    "answer": {
+      "error": "Invalid or expired token"
+    }
+  }
+}
