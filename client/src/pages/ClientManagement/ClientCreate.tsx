@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { useNavigate, useLocation, useParams } from "react-router-dom";
 import { useForm, FormProvider } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import {
   saveClientDraft,
   getClientDraftById,
@@ -33,105 +32,8 @@ import "../../styles/pages/ClientManagement.css";
 import "../../styles/components/form.css";
 import "../../styles/components/header.css";
 import { createNullTracker, prepareClientDataForForm } from "./clientFormData";
-import { DemoAutoFillWidget } from "../../components/DemoAutoFillWidget/DemoAutoFillWidget";
-import {
-  CLIENT_PRESETS,
-  getClientPreviewFields,
-} from "../../components/DemoAutoFillWidget/demoPresets";
-
-// Define form schema
-const clientFormSchema = z.object({
-  // Basic Details
-  companyName: z.string().min(1, { message: "Company name is required" }),
-  billingName: z.string().min(1, { message: "Billing name is required" }),
-  shortCode: z
-    .string()
-    .min(2, { message: "Short code must be at least 2 characters" })
-    .max(5, { message: "Short code must be 5 characters or less" }),
-  listName: z.string().optional(),
-  website: z
-    .string()
-    .url({ message: "Must be a valid URL" })
-    .optional()
-    .or(z.literal("")),
-  clientManager: z.string().optional(),
-  salesPerson: z.string().optional(),
-  accountingPerson: z.string().optional(),
-  accountingManager: z.string().optional(),
-  clientRep: z.string().optional(),
-  mergeInvoice: z.boolean().default(false),
-  currency: z.enum(["CAD", "USD"]),
-  workProvince: z.string().min(1, { message: "Work province is required" }),
-  wsibCode: z
-    .string()
-    .transform((val) => (val === "" ? null : val))
-    .refine((val) => val === null || /^[A-Z][0-9]$/.test(val), {
-      message: "WSIB code must be 1 letter followed by 1 number (e.g., A1)",
-    })
-    .nullable()
-    .optional(),
-
-  // Contact Details
-  contactPersonName1: z
-    .string()
-    .min(1, { message: "Contact person name is required" }),
-  emailAddress1: z.string().email({ message: "Valid email is required" }),
-  mobile1: z.string().min(1, { message: "Mobile number is required" }),
-  contactPersonName2: z.string().optional(),
-  emailAddress2: z
-    .string()
-    .email({ message: "Valid email is required" })
-    .optional()
-    .or(z.literal("")),
-  invoiceCC2: z.boolean().default(false),
-  mobile2: z.string().optional(),
-  contactPersonName3: z.string().optional(),
-  emailAddress3: z
-    .string()
-    .email({ message: "Valid email is required" })
-    .optional()
-    .or(z.literal("")),
-  invoiceCC3: z.boolean().default(false),
-  mobile3: z.string().optional(),
-  dispatchDeptEmail: z
-    .string()
-    .email({ message: "Valid email is required" })
-    .optional()
-    .or(z.literal("")),
-  invoiceCCDispatch: z.boolean().default(false),
-  accountsDeptEmail: z
-    .string()
-    .email({ message: "Valid email is required" })
-    .optional()
-    .or(z.literal("")),
-  invoiceCCAccounts: z.boolean().default(false),
-  invoiceLanguage: z.enum(["English", "French"]),
-
-  // Address Details
-  streetAddress1: z.string().min(1, { message: "Street address is required" }),
-  city1: z.string().min(1, { message: "City is required" }),
-  province1: z.string().min(1, { message: "Province is required" }),
-  postalCode1: z.string().min(1, { message: "Postal code is required" }),
-  streetAddress2: z.string().optional(),
-  city2: z.string().optional(),
-  province2: z.string().optional(),
-  postalCode2: z.string().optional(),
-  streetAddress3: z.string().optional(),
-  city3: z.string().optional(),
-  province3: z.string().optional(),
-  postalCode3: z.string().optional(),
-
-  // Payment & Billings
-  preferredPaymentMethod: z
-    .string()
-    .min(1, { message: "Payment method is required" }),
-  terms: z.string().min(1, { message: "Terms are required" }),
-  payCycle: z.string().min(1, { message: "Pay cycle is required" }),
-  creditLimit: z.string().min(1, { message: "Credit limit is required" }),
-  notes: z.string().optional(),
-});
-
-type ClientFormData = z.infer<typeof clientFormSchema>;
+import { useClientDemoAutoFill } from "./create/useClientDemoAutoFill";
+import { clientFormSchema, type ClientFormData } from "./create/clientFormSchema";
 
 interface ClientCreateProps {
   isEditMode?: boolean;
@@ -285,167 +187,7 @@ export function ClientCreate({
   const paymentTermsOptions = createPaymentTermsOptions();
   const payCycleOptions = createPayCycleOptions();
 
-  // Demo auto-fill state and handler
-  const [activeClientPreset, setActiveClientPreset] = useState("apex");
-
-  const handleAutoFillClient = () => {
-    const preset =
-      CLIENT_PRESETS[activeClientPreset]?.data || CLIENT_PRESETS.apex.data;
-
-    setValue("companyName", preset.companyName, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setValue("billingName", preset.billingName, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setValue("shortCode", preset.shortCode, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setValue("website", preset.website, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setValue("currency", preset.currency, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setValue("workProvince", preset.workProvince, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setValue("wsibCode", preset.wsibCode, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-
-    if (clientManagerOptions.length > 0) {
-      setValue("clientManager", clientManagerOptions[0].value as string, {
-        shouldValidate: true,
-        shouldDirty: true,
-      });
-    }
-    if (clientRepresentativeOptions.length > 0) {
-      setValue("clientRep", clientRepresentativeOptions[0].value as string, {
-        shouldValidate: true,
-        shouldDirty: true,
-      });
-    }
-    if (salesPersonOptions.length > 0) {
-      setValue("salesPerson", salesPersonOptions[0].value as string, {
-        shouldValidate: true,
-        shouldDirty: true,
-      });
-    }
-    if (accountingPersonOptions.length > 0) {
-      setValue("accountingPerson", accountingPersonOptions[0].value as string, {
-        shouldValidate: true,
-        shouldDirty: true,
-      });
-    }
-    if (accountingManagerOptions.length > 0) {
-      setValue(
-        "accountingManager",
-        accountingManagerOptions[0].value as string,
-        { shouldValidate: true, shouldDirty: true }
-      );
-    }
-
-    setValue("contactPersonName1", preset.contactPersonName1, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setValue("emailAddress1", preset.emailAddress1, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setValue("mobile1", preset.mobile1, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-
-    setValue("contactPersonName2", preset.contactPersonName2, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setValue("emailAddress2", preset.emailAddress2, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setValue("mobile2", preset.mobile2, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setValue("invoiceCC2", preset.invoiceCC2, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-
-    setValue("dispatchDeptEmail", preset.dispatchDeptEmail, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setValue("invoiceCCDispatch", preset.invoiceCCDispatch, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-
-    setValue("accountsDeptEmail", preset.accountsDeptEmail, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setValue("invoiceCCAccounts", preset.invoiceCCAccounts, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setValue("invoiceLanguage", preset.invoiceLanguage, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-
-    setValue("streetAddress1", preset.streetAddress1, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setValue("city1", preset.city1, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setValue("province1", preset.province1, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setValue("postalCode1", preset.postalCode1, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-
-    setValue("preferredPaymentMethod", preset.preferredPaymentMethod, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setValue("terms", preset.terms, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setValue("payCycle", preset.payCycle, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setValue("creditLimit", preset.creditLimit, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setValue("notes", preset.notes, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-
-    methods.clearErrors();
-    setHasUnsavedChanges(true);
-  };
+  const demoAutoFillWidget = useClientDemoAutoFill({ methods, setHasUnsavedChanges, clientManagerOptions, clientRepresentativeOptions, salesPersonOptions, accountingPersonOptions, accountingManagerOptions }); // demo only
 
   // Watch for form changes
   useEffect(() => {
@@ -672,19 +414,7 @@ export function ClientCreate({
   // Basic component structure - detailed form to be added
   return (
     <div className="page-container">
-      <DemoAutoFillWidget
-        title="Create Client"
-        stepBadge="Client Details"
-        fields={getClientPreviewFields(activeClientPreset)}
-        onAutoFill={handleAutoFillClient}
-        presets={[
-          { id: "apex", name: "Apex Logistics" },
-          { id: "northline", name: "Northline Cold Storage" },
-        ]}
-        activePresetId={activeClientPreset}
-        onSelectPreset={(id) => setActiveClientPreset(id)}
-        storageKey="demo_autofill_client"
-      />
+      {demoAutoFillWidget}
       <AppHeader
         title={pageTitle}
         actions={
