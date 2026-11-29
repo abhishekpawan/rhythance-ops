@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import { supabase } from "../services/client.client.js";
 import { convertObjectToCamelCase } from "../services/client.case.js";
 import { applyClientFilters, queryText } from "../services/client.filters.js";
-import { positiveWhole } from "../services/client.paging.js";
+import { pagingAnswer, readPaging } from "../services/client.paging.js";
 
 export const getClients = async (req: Request, res: Response) => {
   try {
@@ -21,9 +21,7 @@ export const getClients = async (req: Request, res: Response) => {
       paymentCycleFilter: text("paymentCycleFilter"),
     };
 
-    const pageNum = positiveWhole(req.query.page, 1);
-    const limitNum = positiveWhole(req.query.limit, 10);
-    const offset = (pageNum - 1) * limitNum;
+    const { page: pageNum, limit: limitNum, offset } = readPaging(req.query);
 
     // Build the base query
     let baseQuery = supabase.from("clients").select("*");
@@ -73,23 +71,15 @@ export const getClients = async (req: Request, res: Response) => {
     if (!clients || clients.length === 0) {
       return res.json({
         clients: [],
-        pagination: {
+        pagination: pagingAnswer({
           page: pageNum,
           limit: limitNum,
           total: totalCount || 0,
           totalFiltered: filteredCount || 0,
-          totalPages: Math.ceil((filteredCount || 0) / limitNum),
-          hasNextPage: false,
-          hasPrevPage: false,
-        },
+          hasRows: false,
+        }),
       });
     }
-
-    // Calculate pagination metadata
-    const totalFiltered = filteredCount || 0;
-    const totalPages = Math.ceil(totalFiltered / limitNum);
-    const hasNextPage = pageNum < totalPages;
-    const hasPrevPage = pageNum > 1;
 
     // Convert snake_case to camelCase for frontend and compute inactivity
     const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
@@ -104,15 +94,13 @@ export const getClients = async (req: Request, res: Response) => {
 
     return res.status(200).json({
       clients: formattedClients,
-      pagination: {
+      pagination: pagingAnswer({
         page: pageNum,
         limit: limitNum,
         total: totalCount || 0,
-        totalFiltered,
-        totalPages,
-        hasNextPage,
-        hasPrevPage,
-      },
+        totalFiltered: filteredCount || 0,
+        hasRows: true,
+      }),
     });
   } catch (error) {
     console.error("Unexpected error fetching clients:", error);

@@ -6,7 +6,7 @@ import {
   containsText,
   queryText,
 } from "../services/client.filters.js";
-import { positiveWhole } from "../services/client.paging.js";
+import { pagingAnswer, readPaging } from "../services/client.paging.js";
 
 export const getClientDrafts = async (req: Request, res: Response) => {
   try {
@@ -23,9 +23,7 @@ export const getClientDrafts = async (req: Request, res: Response) => {
     const dateFilter = text("dateFilter");
     const createdDateFilter = text("createdDateFilter");
 
-    const pageNum = positiveWhole(req.query.page, 1);
-    const limitNum = positiveWhole(req.query.limit, 10);
-    const offset = (pageNum - 1) * limitNum;
+    const { page: pageNum, limit: limitNum, offset } = readPaging(req.query);
 
     // The day a date filter names: a date filter that is not a date is ignored (R-6b, inbox 97 b; it was a 500)
     const dayOf = (filter: string) => {
@@ -139,15 +137,13 @@ export const getClientDrafts = async (req: Request, res: Response) => {
     if (!drafts || drafts.length === 0) {
       return res.json({
         drafts: [],
-        pagination: {
+        pagination: pagingAnswer({
           page: pageNum,
           limit: limitNum,
           total: totalCount || 0,
           totalFiltered: filteredCount || 0,
-          totalPages: Math.ceil((filteredCount || 0) / limitNum),
-          hasNextPage: false,
-          hasPrevPage: false,
-        },
+          hasRows: false,
+        }),
       });
     }
 
@@ -242,21 +238,16 @@ export const getClientDrafts = async (req: Request, res: Response) => {
       creatorFilter || updaterFilter
         ? formattedDrafts.length
         : filteredCount || 0;
-    const totalPages = Math.ceil(finalCount / limitNum);
-    const hasNextPage = pageNum < totalPages;
-    const hasPrevPage = pageNum > 1;
 
     return res.status(200).json({
       drafts: formattedDrafts,
-      pagination: {
+      pagination: pagingAnswer({
         page: pageNum,
         limit: limitNum,
         total: totalCount || 0,
         totalFiltered: finalCount,
-        totalPages,
-        hasNextPage,
-        hasPrevPage,
-      },
+        hasRows: true,
+      }),
     });
   } catch (error) {
     console.error("Unexpected error fetching drafts:", error);
