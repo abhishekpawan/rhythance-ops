@@ -1,4 +1,5 @@
 import { ClientData } from "../../../services/api/client";
+import { createPagingHandlers } from "../clientPaging";
 import type { useClientListState } from "./useClientListState";
 
 export function createListFilters(ctx: ReturnType<typeof useClientListState>) {
@@ -45,13 +46,8 @@ export function createListFilters(ctx: ReturnType<typeof useClientListState>) {
     setPagination((prev) => ({ ...prev, page: 1 }));
   };
 
-  const handlePageChange = (newPage: number) => {
-    setPagination((prev) => ({ ...prev, page: newPage }));
-  };
-
-  const handleLimitChange = (newLimit: number) => {
-    setPagination((prev) => ({ ...prev, limit: newLimit, page: 1 }));
-  };
+  const { handlePageChange, handleLimitChange } =
+    createPagingHandlers(setPagination);
 
   return {
     getFieldValue,

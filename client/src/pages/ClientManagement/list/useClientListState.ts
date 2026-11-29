@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ClientData } from "../../../services/api/client";
-import { PaginationInfo } from "./clientListTypes";
+import type { PaginationInfo } from "../clientPaging";
 
 export function useClientListState() {
   // State management

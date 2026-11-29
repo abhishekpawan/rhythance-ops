@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ClientData } from "../../../services/api/client";
-import { PaginationInfo } from "./draftsTypes";
+import type { PaginationInfo } from "../clientPaging";
 
 export function useClientDraftsState() {
   const [drafts, setDrafts] = useState<ClientData[]>([]);
