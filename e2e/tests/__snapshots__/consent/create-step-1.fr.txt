@@ -1,0 +1,12 @@
+1
+Choisir le type
+2
+Sélectionner le document
+3
+Sélectionner les destinataires
+Choisir le type de destinataire
+Choisir qui recevra les demandes de consentement
+Clients
+Envoyer des demandes de consentement à vos entreprises clientes
+Demandeurs d'emploi
+Envoyer des demandes de consentement aux profils de demandeurs d'emploi

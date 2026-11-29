@@ -1,0 +1,5 @@
+Showing 1 to 4 of 4 entries ((filtered from 4 total entries))
+TABLE 1
+HEADER: Document Name | Uploaded By | Recipient Type All Client Jobseeker | Consent Type View Details | Status All Active Inactive | Consent Status Completed / Total | Created Date | Actions View Details
+ROW: test-consent.pdf | Test Recruiter - recruiter@example.test | Jobseeker | Standard | ACTIVE | 1 / 2 | Oct 1, 2026, 10:00 a.m. | 
+ROW: retired-consent.pdf | Test Recruiter - recruiter@example.test | Jobseeker | Standard | INACTIVE | 0 / 1 | Sep 15, 2026, 10:00 a.m. | 

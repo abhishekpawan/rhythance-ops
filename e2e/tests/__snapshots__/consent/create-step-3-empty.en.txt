@@ -1,0 +1,12 @@
+1
+Choose Type
+2
+Select Document
+3
+Select Recipients
+Select Recipients
+Choose who will receive the consent requests
+Selected Recipients (0)
+Select Recipients
+No recipients selected yet
+Create Consent Request

@@ -1,0 +1,4 @@
+list: /consent-dashboard -> /onboarding-consent
+detail: /consent-dashboard/<id> -> /onboarding-consent
+new request: /consent-dashboard/new -> /onboarding-consent
+templates: /consent-dashboard/templates -> /onboarding-consent

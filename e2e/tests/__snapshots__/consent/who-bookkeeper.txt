@@ -1,0 +1,4 @@
+list: /consent-dashboard -> /dashboard
+detail: /consent-dashboard/<id> -> /dashboard
+new request: /consent-dashboard/new -> /dashboard
+templates: /consent-dashboard/templates -> /dashboard

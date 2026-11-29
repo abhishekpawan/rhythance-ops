@@ -1,0 +1,22 @@
+Demande de consentement numérique
+Consentement fourni
+Français
+autofill-agreement_consent_2024.pdf
+100%
+Échec du chargement du document PDF
+Détails du document
+Nom du document:
+autofill-agreement_consent_2024.pdf
+Destinataire:
+Ely Etransfer
+Email:
+jobseeker.hybrid.et@example.test
+Créé:
+<date>
+Consentement fourni avec succès
+Consentement donné par:
+Ely Etransfer
+Date et heure:
+<date>
+Votre consentement a été enregistré et est juridiquement contraignant. Vous pouvez fermer cette page ou la mettre en signet pour vos dossiers.
+Propulsé par Portail Ops Motion Falcon • Gestion sécurisée du consentement numérique

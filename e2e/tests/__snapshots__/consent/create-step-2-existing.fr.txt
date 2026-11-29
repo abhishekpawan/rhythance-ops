@@ -1,0 +1,24 @@
+1
+Choisir le type
+2
+Sélectionner le document
+3
+Sélectionner les destinataires
+Sélectionner le document
+Télécharger un nouveau document ou choisir parmi vos documents existants
+Suivant
+Télécharger le document de consentement
+Comment ce consentement doit-il fonctionner ?
+Consentement standard
+Capture uniquement le consentement. Le PDF reste inchangé.
+Copie avec remplissage auto
+Ajoute automatiquement le nom complet et la date de consentement dans le PDF.
+Télécharger nouveau
+Utiliser existant
+autofill-agreement.pdf
+2026-10-10
+client-terms.pdf
+2026-10-05
+Aperçu du document
+Sélectionner ou télécharger un document pour l'aperçu
+Suivant

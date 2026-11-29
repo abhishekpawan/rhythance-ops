@@ -1,0 +1,23 @@
+Demande de consentement numérique
+Consentement fourni
+Français
+R7 Journey sign.pdf
+100%
+Échec du chargement du document PDF
+Failed to load PDF file.
+Détails du document
+Nom du document:
+R7 Journey sign.pdf
+Destinataire:
+Casey Cashman
+Email:
+jobseeker.cash@example.test
+Créé:
+<date>
+Consentement fourni avec succès
+Consentement donné par:
+Casey Cashman
+Date et heure:
+<date>
+Votre consentement a été enregistré et est juridiquement contraignant. Vous pouvez fermer cette page ou la mettre en signet pour vos dossiers.
+Propulsé par Portail Ops Motion Falcon • Gestion sécurisée du consentement numérique

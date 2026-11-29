@@ -1,0 +1,20 @@
+1
+Choisir le type
+2
+Sélectionner le document
+3
+Sélectionner les destinataires
+Sélectionner le document
+Télécharger un nouveau document ou choisir parmi vos documents existants
+Suivant
+Sélectionner un modèle de consentement
+Comment ce consentement doit-il fonctionner ?
+Consentement standard
+Capture uniquement le consentement. Le PDF reste inchangé.
+Copie avec remplissage auto
+Ajoute automatiquement le nom complet et la date de consentement dans le PDF.
+Seed Waiver Template
+autofill-agreement.pdf
+Aperçu du modèle
+Sélectionnez un modèle pour l'aperçu
+Suivant

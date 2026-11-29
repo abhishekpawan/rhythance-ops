@@ -1,0 +1,15 @@
+1
+Choose Type
+2
+Select Document
+3
+Select Recipients
+Select Recipients
+Choose who will receive the consent requests
+Selected Recipients (2)
+Add More Recipients
+Sam Sinclair
+jobseeker.sin@example.test
+Casey Cashman
+jobseeker.cash@example.test
+Create Consent Request

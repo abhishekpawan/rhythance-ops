@@ -1,0 +1,22 @@
+Digital Consent Request
+Consent Provided
+English
+autofill-agreement_consent_2024.pdf
+100%
+Failed to load PDF document
+Document Details
+Document Name:
+autofill-agreement_consent_2024.pdf
+Recipient:
+Ely Etransfer
+Email:
+jobseeker.hybrid.et@example.test
+Created:
+<date>
+Consent Successfully Provided
+Consented By:
+Ely Etransfer
+Date & Time:
+<date>
+Your consent has been recorded and is legally binding. You may close this page or bookmark it for your records.
+Powered by Motion Falcon Ops Portal • Secure Digital Consent Management

@@ -1,0 +1,4 @@
+Affichage de 1 à 4 sur 4 entrées ((filtré à partir de 4 entrées totales))
+TABLE 1
+HEADER: Nom du document | Téléchargé par | Type de destinataire Tous Client Demandeur d'emploi | Type de consentement Voir les détails | Statut Tous Actif Inactif | Statut du consentement Terminé / Total | Date de création | Actions Voir les détails
+ROW: client-terms.pdf | Test Super Admin - superadmin@example.test | Client | Standard | ACTIF | 0 / 1 | Oct 5, 2026, 10:00 a.m. | 

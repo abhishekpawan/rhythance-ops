@@ -1,0 +1,38 @@
+Consent Templates
+Admin Template Setup
+Create reusable templates for auto-fill consent forms
+Create Template
+Choose a PDF, place name/date fields, and save for recruiters to reuse
+Create Template
+Template Information
+Template Name
+Template Description (Optional)
+Upload Consent Document
+Upload New
+Use Existing
+autofill-agreement.pdf
+2026-10-10
+client-terms.pdf
+2026-10-05
+test-consent.pdf
+2026-10-01
+retired-consent.pdf
+2026-09-15
+Template Fields
+Add Name Field
+Add Date Field
+No fields added yet. Add a Name or Date field to begin.
+Template Setup
+Select a document to set name/date placement
+Existing Templates
+Manage templates already available to recruiters
+Seed Waiver Template
+autofill-agreement.pdf
+Created 2026-10-05
+2 mapped fields
+Delete Template
+Seed Retired Template
+old-waiver.pdf
+Created 2026-09-20
+2 mapped fields
+Delete Template

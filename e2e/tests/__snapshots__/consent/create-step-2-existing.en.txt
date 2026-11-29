@@ -1,0 +1,24 @@
+1
+Choose Type
+2
+Select Document
+3
+Select Recipients
+Select Document
+Upload a new document or choose from your existing documents
+Next
+Upload Consent Document
+How should this consent work?
+Standard consent
+Collect consent only. The PDF file stays unchanged.
+Auto-fill recipient copy
+Adds the recipient full name and consent date directly in the PDF copy.
+Upload New
+Use Existing
+autofill-agreement.pdf
+2026-10-10
+client-terms.pdf
+2026-10-05
+Document Preview
+Select or upload a document to preview
+Next

@@ -1,0 +1,3 @@
+Impossible de charger le consentement
+Lien de consentement invalide. Veuillez vérifier l'URL et réessayer.
+Réessayer

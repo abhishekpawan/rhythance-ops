@@ -1,0 +1,12 @@
+1
+Choisir le type
+2
+Sélectionner le document
+3
+Sélectionner les destinataires
+Sélectionner les destinataires
+Choisir qui recevra les demandes de consentement
+Destinataires sélectionnés (0)
+Sélectionner les destinataires
+Aucun destinataire sélectionné pour le moment
+Créer la demande de consentement

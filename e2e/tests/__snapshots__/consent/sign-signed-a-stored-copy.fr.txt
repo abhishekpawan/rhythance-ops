@@ -1,0 +1,22 @@
+Demande de consentement numérique
+Consentement fourni
+Français
+test-consent_consent_2021.pdf
+100%
+Échec du chargement du document PDF
+Détails du document
+Nom du document:
+test-consent_consent_2021.pdf
+Destinataire:
+Sam Sinclair
+Email:
+jobseeker.sin@example.test
+Créé:
+<date>
+Consentement fourni avec succès
+Consentement donné par:
+Sam Sinclair
+Date et heure:
+<date>
+Votre consentement a été enregistré et est juridiquement contraignant. Vous pouvez fermer cette page ou la mettre en signet pour vos dossiers.
+Propulsé par Portail Ops Motion Falcon • Gestion sécurisée du consentement numérique

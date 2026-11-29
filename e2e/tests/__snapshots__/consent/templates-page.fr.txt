@@ -1,0 +1,38 @@
+Modèles de consentement
+Configuration admin des modèles
+Créez des modèles réutilisables pour les consentements à remplissage automatique
+Créer un modèle
+Choisissez un PDF, placez les champs nom/date, puis enregistrez-le pour les recruteurs
+Créer le modèle
+Informations du modèle
+Nom du modèle
+Description du modèle (optionnel)
+Télécharger le document de consentement
+Télécharger nouveau
+Utiliser existant
+autofill-agreement.pdf
+2026-10-10
+client-terms.pdf
+2026-10-05
+test-consent.pdf
+2026-10-01
+retired-consent.pdf
+2026-09-15
+Champs du modèle
+Ajouter un champ Nom
+Ajouter un champ Date
+Aucun champ ajouté. Ajoutez un champ Nom ou Date pour commencer.
+Configuration du modèle
+Sélectionnez un document pour placer le nom et la date
+Modèles existants
+Gérez les modèles déjà disponibles pour les recruteurs
+Seed Waiver Template
+autofill-agreement.pdf
+Créé 2026-10-05
+2 champs placés
+Supprimer le modèle
+Seed Retired Template
+old-waiver.pdf
+Créé 2026-09-20
+2 champs placés
+Supprimer le modèle

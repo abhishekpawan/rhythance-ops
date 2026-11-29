@@ -1,0 +1,15 @@
+1
+Choisir le type
+2
+Sélectionner le document
+3
+Sélectionner les destinataires
+Sélectionner les destinataires
+Choisir qui recevra les demandes de consentement
+Destinataires sélectionnés (2)
+Ajouter plus de destinataires
+Sam Sinclair
+jobseeker.sin@example.test
+Casey Cashman
+jobseeker.cash@example.test
+Créer la demande de consentement

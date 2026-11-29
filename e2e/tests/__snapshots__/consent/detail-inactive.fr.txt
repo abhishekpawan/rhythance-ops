@@ -1,0 +1,9 @@
+retired-consent.pdf
+Créé <date>
+•
+INACTIF
+Aperçu
+Affichage de 1 à 1 sur 1 entrées
+TABLE 1
+HEADER: Nom du destinataire | Email Informations de contact | Type Tous Client Demandeur d'emploi | Statut Tous En attente Terminé Expiré | Date d'envoi | Date de completion Quand le consentement a été donné
+ROW: Corey Corporate | jobseeker.corp@example.test | DEMANDEUR D'EMPLOI | En attente | Sep 16, 2026, 10:00 a.m. | Non terminé

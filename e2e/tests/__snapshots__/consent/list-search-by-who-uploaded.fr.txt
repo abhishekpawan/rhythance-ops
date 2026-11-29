@@ -1,0 +1,5 @@
+Affichage de 1 à 4 sur 4 entrées ((filtré à partir de 4 entrées totales))
+TABLE 1
+HEADER: Nom du document | Téléchargé par | Type de destinataire Tous Client Demandeur d'emploi | Type de consentement Voir les détails | Statut Tous Actif Inactif | Statut du consentement Terminé / Total | Date de création | Actions Voir les détails
+ROW: test-consent.pdf | Test Recruiter - recruiter@example.test | Jobseeker | Standard | ACTIF | 1 / 2 | Oct 1, 2026, 10:00 a.m. | 
+ROW: retired-consent.pdf | Test Recruiter - recruiter@example.test | Jobseeker | Standard | INACTIF | 0 / 1 | Sep 15, 2026, 10:00 a.m. | 

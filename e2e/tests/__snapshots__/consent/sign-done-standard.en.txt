@@ -1,0 +1,23 @@
+Digital Consent Request
+Consent Provided
+English
+R7 Journey sign.pdf
+100%
+Failed to load PDF document
+Failed to load PDF file.
+Document Details
+Document Name:
+R7 Journey sign.pdf
+Recipient:
+Casey Cashman
+Email:
+jobseeker.cash@example.test
+Created:
+<date>
+Consent Successfully Provided
+Consented By:
+Casey Cashman
+Date & Time:
+<date>
+Your consent has been recorded and is legally binding. You may close this page or bookmark it for your records.
+Powered by Motion Falcon Ops Portal • Secure Digital Consent Management

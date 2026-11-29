@@ -1,0 +1,23 @@
+Demande de consentement numérique
+Consentement en attente
+Français
+client-terms.pdf
+100%
+Échec du chargement du document PDF
+Failed to load PDF file.
+Détails du document
+Nom du document:
+client-terms.pdf
+Destinataire:
+Pacific Test Warehousing Client
+Email:
+paige.pacific@example.test
+Créé:
+<date>
+Fournir votre consentement
+Veuillez examiner le document ci-dessus et fournir votre consentement en entrant votre nom complet et en cochant la case de confirmation ci-dessous.
+Nom complet *
+Je confirme que j'ai examiné les détails du document et fournis par la présente mon consentement numérique. Je comprends que ce consentement est juridiquement contraignant et équivalent à ma signature physique.
+Fournir le consentement
+Note de sécurité: Ce consentement est enregistré avec votre adresse IP et horodatage à des fins de sécurité et légales. Vos informations personnelles sont protégées et traitées selon notre politique de confidentialité.
+Propulsé par Portail Ops Motion Falcon • Gestion sécurisée du consentement numérique

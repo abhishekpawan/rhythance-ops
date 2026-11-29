@@ -1,0 +1,9 @@
+retired-consent.pdf
+Created <date>
+•
+INACTIVE
+Preview
+Showing 1 to 1 of 1 entries
+TABLE 1
+HEADER: Recipient Name | Email Contact information | Type All Client Jobseeker | Status All Pending Completed Expired | Sent Date | Completed Date When consent was given
+ROW: Corey Corporate | jobseeker.corp@example.test | JOBSEEKER | Pending | Sep 16, 2026, 10:00 a.m. | Not completed

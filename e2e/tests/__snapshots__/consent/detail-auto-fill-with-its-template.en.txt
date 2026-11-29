@@ -1,0 +1,11 @@
+autofill-agreement.pdf
+Created <date>
+•
+ACTIVE
+Preview
+Showing 1 to 3 of 3 entries
+TABLE 1
+HEADER: Recipient Name | Email Contact information | Consent Document Available after consent | Type All Client Jobseeker | Status All Pending Completed Expired | Sent Date | Completed Date When consent was given
+ROW: Hana Hybrid | jobseeker.hybrid@example.test | Available after consent | JOBSEEKER | Pending | Oct 11, 2026, 10:20 a.m. | Not completed
+ROW: Sam Sinclair | jobseeker.sin@example.test | Available after consent | JOBSEEKER | Expired | Oct 11, 2026, 10:10 a.m. | Not completed
+ROW: Ely Etransfer | jobseeker.hybrid.et@example.test | View Signed Consent | JOBSEEKER | Completed | Oct 11, 2026, 10:00 a.m. | Oct 12, 2026, 12:00 p.m.

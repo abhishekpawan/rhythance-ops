@@ -24,6 +24,7 @@ export default defineConfig({
         /timesheets-.*\.spec\.ts/,
         /invoices-.*\.spec\.ts/,
         /clients-.*\.spec\.ts/,
+        /consent-.*\.spec\.ts/,
       ],
       dependencies: ["setup"],
     },
@@ -71,6 +72,25 @@ export default defineConfig({
       name: "clients-list-view",
       testMatch: /clients-list-view\.spec\.ts/,
       dependencies: ["clients-create"],
+    },
+    // The Consent journeys write documents, templates and records (removed after each test; a request, a resend and a
+    // signature also write files and the sent and signed dates) and the jobseeker sign-in reads the employment agreement
+    // template, which the onboarding journey makes for a moment: each file is a project that waits for the one before,
+    // the first for the Clients journeys, so nothing else is running while one of them has rows in the consent tables.
+    {
+      name: "consent-public",
+      testMatch: /consent-public\.spec\.ts/,
+      dependencies: ["clients-list-view"],
+    },
+    {
+      name: "consent-staff",
+      testMatch: /consent-staff\.spec\.ts/,
+      dependencies: ["consent-public"],
+    },
+    {
+      name: "consent-create",
+      testMatch: /consent-create\.spec\.ts/,
+      dependencies: ["consent-staff"],
     },
   ],
   // a missing snapshot is a failure on CI, never a silent write

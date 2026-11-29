@@ -1,0 +1,23 @@
+Digital Consent Request
+Pending Consent
+English
+client-terms.pdf
+100%
+Failed to load PDF document
+Failed to load PDF file.
+Document Details
+Document Name:
+client-terms.pdf
+Recipient:
+Pacific Test Warehousing Client
+Email:
+paige.pacific@example.test
+Created:
+<date>
+Provide Your Consent
+Please review the document above and provide your consent by entering your full name and checking the confirmation box below.
+Full Name *
+I confirm that I have reviewed the document details and hereby provide my digital consent. I understand that this consent is legally binding and equivalent to my physical signature.
+Provide Consent
+Security Note: This consent is recorded with your IP address and timestamp for security and legal purposes. Your personal information is protected and handled according to our privacy policy.
+Powered by Motion Falcon Ops Portal • Secure Digital Consent Management

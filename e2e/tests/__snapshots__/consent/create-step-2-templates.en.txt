@@ -1,0 +1,20 @@
+1
+Choose Type
+2
+Select Document
+3
+Select Recipients
+Select Document
+Upload a new document or choose from your existing documents
+Next
+Select Consent Template
+How should this consent work?
+Standard consent
+Collect consent only. The PDF file stays unchanged.
+Auto-fill recipient copy
+Adds the recipient full name and consent date directly in the PDF copy.
+Seed Waiver Template
+autofill-agreement.pdf
+Template Preview
+Select a template to preview
+Next
