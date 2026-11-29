@@ -55,6 +55,13 @@ export interface ClientData {
   creditLimit?: string;
   notes?: string;
 
+  // The four copy flags as the server answers them (it camel-cases the column names: invoice_cc2 is invoiceCc2, inbox
+  // 98); the form's own names for the same flags are the invoiceCC... fields above
+  invoiceCc2?: boolean;
+  invoiceCc3?: boolean;
+  invoiceCcDispatch?: boolean;
+  invoiceCcAccounts?: boolean;
+
   // Metadata
   isDraft?: boolean;
   createdAt?: string;

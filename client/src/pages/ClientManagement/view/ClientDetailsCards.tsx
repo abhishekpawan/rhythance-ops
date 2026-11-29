@@ -97,7 +97,7 @@ export function ClientDetailsCards(
           {renderDetailItem("Mobile", getFieldValue(client, "mobile2"))}
           {renderDetailItem(
             "CC on Invoices",
-            getFieldValue(client, "invoiceCC2")
+            getFieldValue(client, "invoiceCc2")
           )}
           {renderDetailItem("Address", getFieldValue(client, "streetAddress2"))}
           {renderDetailItem("City", getFieldValue(client, "city2"))}
@@ -123,7 +123,7 @@ export function ClientDetailsCards(
           {renderDetailItem("Mobile", getFieldValue(client, "mobile3"))}
           {renderDetailItem(
             "CC on Invoices",
-            getFieldValue(client, "invoiceCC3")
+            getFieldValue(client, "invoiceCc3")
           )}
           {renderDetailItem("Address", getFieldValue(client, "streetAddress3"))}
           {renderDetailItem("City", getFieldValue(client, "city3"))}
@@ -144,7 +144,7 @@ export function ClientDetailsCards(
           )}
           {renderDetailItem(
             "CC Dispatch on Invoices",
-            getFieldValue(client, "invoiceCCDispatch")
+            getFieldValue(client, "invoiceCcDispatch")
           )}
           {renderDetailItem(
             "Accounts Department Email",
@@ -152,7 +152,7 @@ export function ClientDetailsCards(
           )}
           {renderDetailItem(
             "CC Accounts on Invoices",
-            getFieldValue(client, "invoiceCCAccounts")
+            getFieldValue(client, "invoiceCcAccounts")
           )}
           {renderDetailItem(
             "Invoice Language",

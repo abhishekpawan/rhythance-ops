@@ -20,6 +20,7 @@ import {
   answered,
   createClientThroughServer,
   createDraftThroughServer,
+  patchClientRow,
   savedClients,
   savedDrafts,
   spreadCreatedAt,
@@ -84,6 +85,12 @@ const FILTERS: Array<[string, string, number]> = [
   ["payment cycle", "?paymentCycle=biweekly", 1],
   ["two filters together", "?paymentMethod=cheque&paymentCycle=weekly", 2],
 ];
+
+// The words the checks below read, by language (the screens are English only until the French step)
+const WORDS = {
+  en: { yes: "Yes", no: "No" },
+  fr: { yes: "Yes", no: "No" },
+};
 
 for (const language of ["en", "fr"] as const) {
   base.describe(`list in ${language}`, () => {
@@ -314,6 +321,79 @@ for (const language of ["en", "fr"] as const) {
         ).toMatchSnapshot(["clients", `view-${key}.${language}.txt`]);
       });
     }
+    base.describe("copy flags (inbox 98)", () => {
+      base.afterEach(sweepClients);
+      base(
+        "a client with copy flags on shows them, one with them off shows them off",
+        async ({ page }) => {
+          const made = await createClientThroughServer({
+            companyName: "R6 Flags View",
+            billingName: "R6 Flags View Billing",
+            website: "https://example.test/?a=1&b=2",
+            contactPersonName1: "Flo Flag",
+            emailAddress1: "flo.flag@example.test",
+            mobile1: "+15555550303",
+            contactPersonName2: "Gil Second",
+            emailAddress2: "gil.second@example.test",
+            invoiceCC2: true,
+            contactPersonName3: "Hal Third",
+            emailAddress3: "hal.third@example.test",
+            invoiceCC3: false,
+            dispatchDeptEmail: "dispatch@example.test",
+            invoiceCCDispatch: true,
+            accountsDeptEmail: "accounts@example.test",
+            invoiceCCAccounts: false,
+            streetAddress1: "3 Flag Street",
+            city1: "Toronto",
+            province1: "ON",
+            postalCode1: "M5V 0A3",
+            currency: "CAD",
+            invoiceLanguage: "English",
+            workProvince: "ON",
+            preferredPaymentMethod: "Cheque",
+            terms: "Net 30",
+            payCycle: "1 Week Hold - Weekly Pay",
+            creditLimit: "1000",
+          });
+          // a website stored with its "&" as an HTML entity (what older saves left) is shown and edited decoded
+          await patchClientRow(made.id, {
+            website: "https://example.test/?a=1&amp;b=2",
+          });
+          await page.goto(`/client-management/view/${made.id}`);
+          await expect(page.locator(".client-main")).toBeVisible();
+          await expect(page.locator(".skeleton-text")).toHaveCount(0);
+          // the website is shown decoded
+          await expect(page.locator(".detail-value a")).toHaveText(
+            "https://example.test/?a=1&b=2"
+          );
+          // the value of the "CC ..." line of a card: second contact, third contact, then dispatch and accounts
+          const line = (card: string, n: number, index: number) =>
+            page
+              .locator(card)
+              .nth(n)
+              .locator(".detail-item")
+              .nth(index)
+              .locator(".detail-value");
+          await expect(line(".contact-section", 1, 3)).toHaveText(
+            WORDS[language].yes
+          );
+          await expect(line(".contact-section", 2, 3)).toHaveText(
+            WORDS[language].no
+          );
+          await expect(line(".department-section", 0, 1)).toHaveText(
+            WORDS[language].yes
+          );
+          await expect(line(".department-section", 0, 3)).toHaveText(
+            WORDS[language].no
+          );
+          // and the edit form holds it decoded too
+          await page.goto(`/client-management/edit/${made.id}`);
+          await expect(page.locator("#website")).toHaveValue(
+            "https://example.test/?a=1&b=2"
+          );
+        }
+      );
+    });
     base("a client nobody has", async ({ page }) => {
       await page.goto(
         "/client-management/view/00000000-0000-4000-8000-0000000000ee"

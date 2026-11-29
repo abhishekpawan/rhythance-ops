@@ -61,6 +61,19 @@ export async function savedClients() {
   return (await r.json()) as Array<Record<string, any>>;
 }
 
+/** Writes columns of a client row straight into the table (to hold what the server once stored, e.g. a website with an HTML entity). */
+export async function patchClientRow(
+  id: string,
+  fields: Record<string, unknown>
+) {
+  const r = await rest(`/rest/v1/clients?id=eq.${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(fields),
+  });
+  if (r.status >= 300)
+    throw new Error(`could not patch the client: ${await r.text()}`);
+}
+
 export async function savedDrafts() {
   const r = await rest(`/rest/v1/client_drafts?select=*&order=created_at.asc`);
   expect(r.status).toBe(200);
