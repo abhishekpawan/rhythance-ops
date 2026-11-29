@@ -3,6 +3,7 @@
 //   /client-management/drafts        the drafts of everybody, with filters, and the delete
 //   /client-management/view/:id      one client as text (the four seeded ones)
 //   who may open the screens, role by role (the screens answer by sending the others to the dashboard)
+//   a draft one person made, opened, changed and deleted by another (drafts are shared, inbox 94, R-6b)
 //
 // The filters are set through the address (`?companyName=...`: the list reads them on opening) and one case types into
 // the boxes. The paging case adds eight clients of its own (names "R6 Page ...", removed after) so that, ten to a page,
@@ -11,6 +12,7 @@
 import { type Page } from "@playwright/test";
 import { expect, signIn, test as base } from "../support/fixtures";
 import { jobseekers, PASSWORD, staff } from "../support/accounts";
+import { STAFF } from "../../server/tests/seed/ids.mjs";
 import { screenText } from "../support/screen";
 import { tableText } from "../support/ui";
 import {
@@ -325,6 +327,70 @@ for (const language of ["en", "fr"] as const) {
         `view-nobody.${language}.txt`,
       ]);
     });
+  });
+}
+
+// ---- drafts are shared (inbox 94) ------------------------------------------------------------------------------------
+
+// The words of the save button of the form, by language (the screens are English only until the French step)
+const SAVE_DRAFT = { en: /Save Draft/, fr: /Save Draft/ };
+
+for (const language of ["en", "fr"] as const) {
+  base.describe(`a draft is shared, in ${language}`, () => {
+    base.use({ language });
+    base.afterEach(sweepClients);
+
+    base(
+      "a second writer opens, changes and deletes a draft the admin made",
+      async ({ page }) => {
+        const made = await createDraftThroughServer({
+          companyName: "R6 Shared Draft",
+          shortCode: "SD",
+          contactPersonName1: "Sam Shared",
+        });
+        expect(made.createdByUserId).toBe(STAFF.admin.id);
+        await signIn(page, staff.recruiter_manager, true);
+        const calls = watchClientCalls(page);
+        // the list shows the draft of somebody else and the screen of the draft opens with what was saved
+        await page.goto(DRAFTS);
+        await draftRows(page, 1);
+        await page.locator(".action-icon-btn.edit-btn").click();
+        await expect(page).toHaveURL(new RegExp(`/drafts/edit/${made.id}`));
+        await expect(page.locator("#companyName")).toHaveValue(
+          "R6 Shared Draft"
+        );
+        await expect(page.locator("#contactPersonName1")).toHaveValue(
+          "Sam Shared"
+        );
+        // changing it saves it under the same id; the maker stays, the changer is the person who saved
+        await page.locator("#city1").fill("Ottawa");
+        await page.getByRole("button", { name: SAVE_DRAFT[language] }).click();
+        const sent = await answered(calls.draftUpdates);
+        expect(new URL(sent.url()).pathname).toBe(
+          `/api/clients/draft/${made.id}`
+        );
+        const [row] = await savedDrafts();
+        expect(row).toMatchObject({
+          id: made.id,
+          city1: "Ottawa",
+          created_by_user_id: STAFF.admin.id,
+          updated_by_user_id: STAFF.recruiter_manager.id,
+        });
+        // and deletes it from the list
+        await page.goto(DRAFTS);
+        await draftRows(page, 1);
+        await page.locator(".action-icon-btn.delete-btn").click();
+        await page
+          .locator(".confirmation-modal .modal-actions button.danger")
+          .click();
+        const deleted = await answered(calls.draftDeletes);
+        expect(new URL(deleted.url()).pathname).toBe(
+          `/api/clients/draft/${made.id}`
+        );
+        await draftRows(page, 0);
+        expect((await savedDrafts()).length).toBe(0);
+      }
+    );
   });
 }
 

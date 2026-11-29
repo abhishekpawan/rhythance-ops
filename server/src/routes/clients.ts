@@ -13,7 +13,6 @@ import {
   createClient,
   updateClient,
   saveClientDraft,
-  getLatestClientDraft,
   deleteClient,
   createClientDraft,
   getClientDraftById,
@@ -98,30 +97,17 @@ router.put(
 );
 
 /**
- * Save client draft
+ * Save a client draft (drafts are shared: any of these roles changes any draft; its creator stays)
  * PUT /api/clients/draft/:id
  * @access Private (Admin, Recruiter Manager, Accountant Manager, Recruiter Director)
  */
 router.put(
-  "/draft/:id?",
+  "/draft/:id",
   authenticateToken,
   authorizeExactRoles(CLIENT_WRITE_ROLES),
   sanitizeInputs,
   saveDraftActivity,
   saveClientDraft
-);
-
-/**
- * Get latest client draft
- * GET /api/clients/draft
- * @access Private (Admin, Recruiter)
- */
-router.get(
-  "/draft",
-  authenticateToken,
-  authorizeRoles(["admin", "recruiter"]),
-  // apiRateLimiter,
-  getLatestClientDraft
 );
 
 /**
@@ -152,7 +138,7 @@ router.post(
 );
 
 /**
- * Get client draft by ID
+ * Get client draft by ID (drafts are shared: any staff account that may read clients opens any draft)
  * GET /api/clients/draft/:id
  * @access Private (Admin, Recruiter)
  */
@@ -165,7 +151,7 @@ router.get(
 );
 
 /**
- * Delete a client draft
+ * Delete a client draft (drafts are shared: any of these roles deletes any draft)
  * DELETE /api/clients/draft/:id
  * @access Private (Admin, Recruiter Manager, Accountant Manager, Recruiter Director)
  */

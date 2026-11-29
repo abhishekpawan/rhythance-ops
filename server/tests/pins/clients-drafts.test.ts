@@ -1,13 +1,14 @@
 // API pins for the three client draft writes (R-6, recorded on the code as it is, before the split):
 //   POST /api/clients/draft        a new draft, any keys of the form, nothing required
 //   PUT /api/clients/draft/:id     change a draft (the route is `/draft/:id?`: with no id it is taken by PUT /:id)
-//   DELETE /api/clients/draft/:id  delete a draft, the maker's own only
+//   DELETE /api/clients/draft/:id  delete a draft, any draft (drafts are shared, inbox 94)
 //
 // All three are `authorizeExactRoles` with the four roles the Draft Clients screens are offered to (admin,
 // recruiter_manager, accountant_manager, recruiter_director; the super admin is an admin): those five accounts, the
 // recruiter, the bookkeeper, sales and a jobseeker get 403 (since DEV-8, inbox 93). The create and the update turn every key of the body into a
-// column name (camelCase to snake_case), so a key that is not a column is a 500. The update does not look at whose
-// draft it is (inbox 94); the read by id and the delete refuse another person's draft with a 403.
+// column name (camelCase to snake_case), so a key that is not a column is a 500. Drafts are shared (inbox 94, R-6b):
+// the update and the delete do not look at whose draft it is, the read by id neither; the creator stays the person who
+// made it (a creator in the body of an update is ignored) and the changer is the caller.
 //
 // Writes only on drafts this file makes; every draft is removed in `beforeAll` and `afterAll` (the test database has
 // none of its own).
@@ -211,7 +212,7 @@ describe("PUT /api/clients/draft/:id", () => {
     });
   });
 
-  it("only the keys of the body change; null clears a column; the short code is cut; a key that is not a column is a 500; a body can move the draft to another maker", async () => {
+  it("only the keys of the body change; null clears a column; the short code is cut; a key that is not a column is a 500; a creator in the body is ignored (the draft stays its maker's)", async () => {
     const out: Record<string, unknown> = {};
     const made = await makeDraft(
       "admin",
@@ -238,7 +239,10 @@ describe("PUT /api/clients/draft/:id", () => {
     await send("a copy flag as a word", { invoiceCC2: "maybe" });
     await send("a province of three letters", { province1: "ONT" });
     await send("another maker", { createdByUserId: STAFF.sales.id });
-    expect((await draftRow(made.id)).created_by_user_id).toBe(STAFF.sales.id);
+    await send("another maker, as the column", {
+      created_by_user_id: STAFF.sales.id,
+    });
+    expect((await draftRow(made.id)).created_by_user_id).toBe(STAFF.admin.id);
     await pin(PUT_DIR, 2, "what the keys of the body do", { before, ...out });
   });
 
@@ -278,7 +282,7 @@ describe("PUT /api/clients/draft/:id", () => {
 });
 
 describe("DELETE /api/clients/draft/:id", () => {
-  it("the maker deletes their draft; anybody else is refused with a 403 and the draft stays; so are the staff accounts without the role, and a jobseeker", async () => {
+  it("every writer deletes their own draft and another person's (drafts are shared, inbox 94; until R-6b another person's was a 403); the staff accounts without the role and a jobseeker are refused and the draft stays", async () => {
     const out: Record<string, unknown> = {};
     for (const role of WRITERS) {
       const mine = await makeDraft(role, "mine");
@@ -291,12 +295,15 @@ describe("DELETE /api/clients/draft/:id", () => {
         role === "admin" ? "recruiter_manager" : "admin",
         "theirs"
       );
-      const refused = await del(role, theirs.id);
-      expect(refused.status, role).toBe(403);
-      expect(await draftRow(theirs.id), role).not.toBeNull();
+      const others = await del(role, theirs.id);
+      expect(others.status, role).toBe(200);
+      expect(await draftRow(theirs.id), role).toBeNull();
       out[role] = {
         own: { ...answerOfRun(r), answer: { ...r.json, deletedId: "<id>" } },
-        another: answerOfRun(refused),
+        another: {
+          ...answerOfRun(others),
+          answer: { ...others.json, deletedId: "<id>" },
+        },
       };
     }
     for (const role of WRITERS) expect(out[role], role).toEqual(out.admin);

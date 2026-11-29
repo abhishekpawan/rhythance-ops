@@ -8,7 +8,6 @@ export const getClientDraftById = async (req: Request, res: Response) => {
       return res.status(401).json({ error: "Authentication required" });
     }
 
-    const userId = req.user.id;
     const { id } = req.params;
 
     // Get the draft by ID
@@ -25,13 +24,6 @@ export const getClientDraftById = async (req: Request, res: Response) => {
 
     if (!draft) {
       return res.status(404).json({ error: "Draft not found" });
-    }
-
-    // Make sure the draft belongs to the user
-    if (draft.created_by_user_id !== userId) {
-      return res
-        .status(403)
-        .json({ error: "You do not have permission to access this draft" });
     }
 
     // Convert snake_case to camelCase for frontend

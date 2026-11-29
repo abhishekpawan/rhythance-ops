@@ -3,7 +3,7 @@
 //   GET /api/clients/:id        one client
 //   GET /api/clients/drafts     every draft of everybody, with who made and who last changed it
 //   GET /api/clients/draft      "the latest draft of the signed-in person": never reached, see the test
-//   GET /api/clients/draft/:id  one draft, the maker's own only
+//   GET /api/clients/draft/:id  one draft, any draft (drafts are shared, inbox 94)
 //
 // All five are `authorizeRoles(["admin", "recruiter"])`: every one of the eight staff accounts is let in (the screens
 // show the list to five of them), a jobseeker is refused with a 403. The reads that depend on "now" (the inactive flag)
@@ -233,15 +233,16 @@ describe("the draft reads", () => {
     });
   });
 
-  it("GET /draft/:id: the maker reads their draft; anybody else is refused with a 403, not a 404; unknown ids", async () => {
+  it("GET /draft/:id: every staff account reads any draft, whoever made it (inbox 94: drafts are shared; until R-6b everybody but the maker got a 403); unknown ids", async () => {
     const out: Record<string, unknown> = {};
     for (const role of STAFF_ROLES) {
       const r = await call(role, `/api/clients/draft/${made.alpha.id}`);
       out[role] = { status: r.status, answer: answerOfRun(r).answer };
     }
-    expect((out.admin as any).status).toBe(200);
-    for (const role of STAFF_ROLES.filter((r) => r !== "admin"))
-      expect((out[role] as any).status, role).toBe(403);
+    for (const role of STAFF_ROLES) {
+      expect((out[role] as any).status, role).toBe(200);
+      expect(out[role], role).toEqual(out.admin);
+    }
     const jobseeker = await call(
       "jobseeker",
       `/api/clients/draft/${made.alpha.id}`

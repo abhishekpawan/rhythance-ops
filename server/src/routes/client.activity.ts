@@ -46,7 +46,7 @@ export const saveDraftActivity = activityLogger({
     actionType: "update_client_draft",
     actionVerb: "updated draft",
     primaryEntityType: "client_draft",
-    primaryEntityId: req.params.id || res.locals.updatedDraft?.id,
+    primaryEntityId: req.params.id,
     primaryEntityName:
       req.body.companyName ||
       res.locals.updatedDraft?.company_name ||
@@ -58,7 +58,7 @@ export const saveDraftActivity = activityLogger({
       shortCode: req.body.shortCode,
       clientManager: req.body.clientManager,
       isDraft: true,
-      isNewDraft: !req.params.id,
+      isNewDraft: false,
     },
   }),
 });
