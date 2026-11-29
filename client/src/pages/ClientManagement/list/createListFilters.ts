@@ -1,4 +1,5 @@
 import { ClientData } from "../../../services/api/client";
+import { clientFieldValue } from "../clientFieldValue";
 import { createPagingHandlers } from "../clientPaging";
 import type { useClientListState } from "./useClientListState";
 
@@ -19,14 +20,10 @@ export function createListFilters(ctx: ReturnType<typeof useClientListState>) {
     client: ClientData,
     field: keyof ClientData
   ): string => {
-    const value = client[field];
+    const value = clientFieldValue(client, field);
 
     if (value === null || value === undefined) {
       return "N/A";
-    }
-
-    if (typeof value === "string") {
-      return value;
     }
 
     return String(value);

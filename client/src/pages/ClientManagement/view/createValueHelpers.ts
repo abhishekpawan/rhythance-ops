@@ -1,21 +1,9 @@
-import { ClientData } from "../../../services/api/client";
+import { clientFieldValue } from "../clientFieldValue";
+import { decodeHtmlEntities } from "../clientFormData";
 
 export function createValueHelpers() {
-  // Helper function to get a value with proper type handling
-  const getFieldValue = (
-    obj: ClientData | null,
-    key: keyof ClientData
-  ): string | number | boolean | null | undefined => {
-    if (!obj) return null;
-    const value = obj[key];
-
-    // Handle complex object types by returning null
-    if (typeof value === "object" && value !== null) {
-      return null;
-    }
-
-    return value as string | number | boolean | null | undefined;
-  };
+  // The value of a field, with proper type handling (one function for the list and the view)
+  const getFieldValue = clientFieldValue;
 
   // Format date with type checking
   const formatDate = (
@@ -28,13 +16,6 @@ export function createValueHelpers() {
     } catch (e) {
       return dateString;
     }
-  };
-
-  // Function to decode HTML entities
-  const decodeHtmlEntities = (text: string): string => {
-    const textArea = document.createElement("textarea");
-    textArea.innerHTML = text;
-    return textArea.value;
   };
 
   // Format date for consent records
