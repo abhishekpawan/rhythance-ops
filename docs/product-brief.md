@@ -58,7 +58,7 @@ The heart of the platform. A jobseeker is a worker the agency places with client
 Clients are the businesses that hire workers through the agency.
 
 - **Client profiles:** Full company details including multiple contact people, billing addresses, invoice preferences, multiple email addresses (for CC-ing invoices to accounting and dispatch departments), payment terms, preferred payment methods, and currency.
-- **Draft clients:** Like jobseekers, new clients can be saved as drafts before being finalized.
+- **Draft clients:** Like jobseekers, new clients can be saved as drafts before being finalized. Drafts are shared: anyone who can create clients can open, change and delete any draft (the person who made it stays on record).
 - **Multiple address and contact support:** Clients can have multiple locations, contacts, and email destinations for invoicing — important for large enterprise clients.
 
 #### Position Management

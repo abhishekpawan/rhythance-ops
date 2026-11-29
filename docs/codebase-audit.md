@@ -27,7 +27,7 @@ Build check (Nov 2026): `tsc --noEmit` passes with no errors on both `client` an
 
 **Client Management**
 - Client CRUD: Users can create, view, update, delete, and search clients with contacts, billing, addresses, payment, WSIB, and status fields. Access: admin, recruiter manager, accountant manager, recruiter director. Status: **Fully working**.
-- Client drafts: Client forms can be saved, resumed, listed, and deleted as drafts. Access: admin, recruiter manager, accountant manager, recruiter director. Status: **Fully working**.
+- Client drafts: Client forms can be saved, resumed, listed, and deleted as drafts. Access: admin, recruiter manager, accountant manager, recruiter director; drafts are shared, so any of them works on any draft (R-6b). Status: **Fully working**.
 - Client consent history: Client profiles can show related consent records. Access: internal consent/client roles. Status: **Fully working**.
 - Client inactivity tracking: Database fields and monitor logic exist for last activity/inactive clients. Access: internal users. Status: **Partially built**; I saw backend/schema support, but not a complete dedicated management UI.
 
