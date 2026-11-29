@@ -22,6 +22,8 @@ import jobseekerDashboardEn from "./locales/en/jobseekerDashboard.json";
 import dashboardEn from "./locales/en/dashboard.json";
 import profileRulesEn from "./locales/en/profileRules.json";
 import portalSettingsEn from "./locales/en/portalSettings.json";
+import clientsEn from "./locales/en/clients.json";
+import clientFormEn from "./locales/en/clientForm.json";
 import coreFr from "./locales/fr.json";
 import timesheetFr from "./locales/fr/timesheet.json";
 import reportsFr from "./locales/fr/reports.json";
@@ -32,6 +34,8 @@ import jobseekerDashboardFr from "./locales/fr/jobseekerDashboard.json";
 import dashboardFr from "./locales/fr/dashboard.json";
 import profileRulesFr from "./locales/fr/profileRules.json";
 import portalSettingsFr from "./locales/fr/portalSettings.json";
+import clientsFr from "./locales/fr/clients.json";
+import clientFormFr from "./locales/fr/clientForm.json";
 import { mergeLocale } from "./mergeLocales";
 
 export type Language = "en" | "fr";
@@ -60,7 +64,9 @@ const translations: Record<Language, Record<string, any>> = {
     jobseekerDashboardEn,
     dashboardEn,
     profileRulesEn,
-    portalSettingsEn
+    portalSettingsEn,
+    clientsEn,
+    clientFormEn
   ),
   fr: mergeLocale(
     coreFr,
@@ -72,7 +78,9 @@ const translations: Record<Language, Record<string, any>> = {
     jobseekerDashboardFr,
     dashboardFr,
     profileRulesFr,
-    portalSettingsFr
+    portalSettingsFr,
+    clientsFr,
+    clientFormFr
   ),
 };
 
