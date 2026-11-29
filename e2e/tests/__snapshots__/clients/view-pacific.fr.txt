@@ -111,5 +111,9 @@ Limite de crédit:
 Notes:
 N/D
 Dossiers de consentement numérique pour Pacific Test Warehousing Client
-Aucun dossier de consentement trouvé
-Aucun document de consentement numérique n'a encore été envoyé à ce client.
+client-terms.pdf
+Version 1
+En Attente
+Envoyé : 2026-10-06, 10:00 a.m.
+Statut : en attente
+Voir le dossier de consentement

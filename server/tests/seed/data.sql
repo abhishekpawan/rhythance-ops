@@ -235,6 +235,73 @@ INSERT INTO public.consent_documents (id, file_name, file_path, uploaded_by, cre
 VALUES ('00000000-0000-4000-8000-000000000081', 'test-consent.pdf', 'originals/test-consent.pdf',
         '00000000-0000-4000-8000-000000000003', '2026-10-01T14:00:00Z');
 
+-- Consent (R-7): two templates (one retired), three more documents (a standard one for a client, an auto-fill one for
+-- jobseekers made from the active template, an inactive one) and seven records in every state the code knows (pending, completed with
+-- a stored signed copy, expired; for a client and for jobseeker profiles; on an inactive document). Every token is a
+-- known text, so a test or a journey can open the public signing page by it. Nothing here is sent to anyone. The
+-- template named "employmentAgreement" (the jobseeker onboarding agreement) is NOT seeded: the jobseeker screens read
+-- it on sign-in, so it is made by the tests that need it and removed after. Files: tests/seed/documents.mjs.
+INSERT INTO public.consent_document_templates (id, template_name, template_description, file_name, file_path,
+  field_mappings, is_active, created_by, created_at, updated_at)
+VALUES
+ ('00000000-0000-4000-8000-000000002001', 'Seed Waiver Template', 'Synthetic template: a name and a date on page 1.',
+  'autofill-agreement.pdf', 'originals/autofill-agreement.pdf',
+  '[{"id":"field_1","fieldType":"consentedName","label":"Full name","page":1,"xPct":0.2,"yPct":0.3,"size":14},
+    {"id":"field_2","fieldType":"consentDate","label":"Consent date","page":1,"xPct":0.2,"yPct":0.4,"size":12}]'::jsonb,
+  true, '00000000-0000-4000-8000-000000000002', '2026-10-05T14:00:00Z', '2026-10-05T14:00:00Z'),
+ ('00000000-0000-4000-8000-000000002002', 'Seed Retired Template', NULL,
+  'old-waiver.pdf', 'originals/old-waiver.pdf',
+  '[{"id":"field_1","fieldType":"consentedName","page":1,"xPct":0.1,"yPct":0.1,"size":14},
+    {"id":"field_2","fieldType":"consentDate","page":1,"xPct":0.1,"yPct":0.2,"size":14}]'::jsonb,
+  false, '00000000-0000-4000-8000-000000000002', '2026-09-20T14:00:00Z', '2026-09-20T14:00:00Z');
+
+INSERT INTO public.consent_documents (id, file_name, file_path, consent_mode, autofill_fields, template_id, uploaded_by,
+  is_active, created_at, updated_at)
+VALUES
+ ('00000000-0000-4000-8000-000000002011', 'client-terms.pdf', 'originals/test-consent.pdf', 'standard', '[]'::jsonb, NULL,
+  '00000000-0000-4000-8000-000000000002', true, '2026-10-05T14:00:00Z', '2026-10-05T14:00:00Z'),
+ ('00000000-0000-4000-8000-000000002012', 'autofill-agreement.pdf', 'originals/autofill-agreement.pdf', 'autofill',
+  '[{"id":"field_1","fieldType":"consentedName","label":"Full name","page":1,"xPct":0.2,"yPct":0.3,"size":14},
+    {"id":"field_2","fieldType":"consentDate","label":"Consent date","page":1,"xPct":0.2,"yPct":0.4,"size":12}]'::jsonb,
+  '00000000-0000-4000-8000-000000002001',
+  '00000000-0000-4000-8000-000000000002', true, '2026-10-10T14:00:00Z', '2026-10-10T14:00:00Z'),
+ ('00000000-0000-4000-8000-000000002013', 'retired-consent.pdf', 'originals/test-consent.pdf', 'standard', '[]'::jsonb, NULL,
+  '00000000-0000-4000-8000-000000000003', false, '2026-09-15T14:00:00Z', '2026-09-15T14:00:00Z');
+
+INSERT INTO public.consent_records (id, document_id, consentable_id, consentable_type, status, consent_token, sent_at,
+  completed_at, consented_name, ip_address, filled_document_file_path, filled_document_file_name, created_at, updated_at)
+VALUES
+ -- test-consent.pdf: Sam Sinclair signed, Casey Cashman has not
+ ('00000000-0000-4000-8000-000000002021', '00000000-0000-4000-8000-000000000081', '00000000-0000-4000-8000-000000000041',
+  'jobseeker_profile', 'completed', 'seed-token-test-consent-sin-completed', '2026-10-02T14:00:00Z',
+  '2026-10-03T15:30:00Z', 'Sam Sinclair', '203.0.113.11',
+  'filled-consents/consent-00000000-0000-4000-8000-000000000011.pdf', 'test-consent_consent_2021.pdf',
+  '2026-10-02T14:00:00Z', '2026-10-03T15:30:00Z'),
+ ('00000000-0000-4000-8000-000000002022', '00000000-0000-4000-8000-000000000081', '00000000-0000-4000-8000-000000000042',
+  'jobseeker_profile', 'pending', 'seed-token-test-consent-cash-pending', '2026-10-02T14:00:00Z',
+  NULL, NULL, NULL, NULL, NULL, '2026-10-02T14:00:00Z', '2026-10-02T14:00:00Z'),
+ -- client-terms.pdf: the only record for a client (Pacific Test Warehousing Client), not signed; each document has one
+ -- kind of recipient, as the screens make them
+ ('00000000-0000-4000-8000-000000002023', '00000000-0000-4000-8000-000000002011', '00000000-0000-4000-8000-000000000023',
+  'client', 'pending', 'seed-token-client-terms-pacific-pending', '2026-10-06T14:00:00Z',
+  NULL, NULL, NULL, NULL, NULL, '2026-10-06T14:00:00Z', '2026-10-06T14:00:00Z'),
+ -- autofill-agreement.pdf: one jobseeker signed (a stored copy), one request expired, one is pending
+ ('00000000-0000-4000-8000-000000002024', '00000000-0000-4000-8000-000000002012', '00000000-0000-4000-8000-000000000045',
+  'jobseeker_profile', 'completed', 'seed-token-autofill-et-completed', '2026-10-11T14:00:00Z',
+  '2026-10-12T16:00:00Z', 'Ely Etransfer', '203.0.113.12',
+  'filled-consents/consent-00000000-0000-4000-8000-000000000011.pdf', 'autofill-agreement_consent_2024.pdf',
+  '2026-10-11T14:00:00Z', '2026-10-12T16:00:00Z'),
+ ('00000000-0000-4000-8000-000000002025', '00000000-0000-4000-8000-000000002012', '00000000-0000-4000-8000-000000000041',
+  'jobseeker_profile', 'expired', 'seed-token-autofill-sin-expired', '2026-10-11T14:10:00Z',
+  NULL, NULL, NULL, NULL, NULL, '2026-10-11T14:10:00Z', '2026-10-11T14:10:00Z'),
+ ('00000000-0000-4000-8000-000000002026', '00000000-0000-4000-8000-000000002012', '00000000-0000-4000-8000-000000000043',
+  'jobseeker_profile', 'pending', 'seed-token-autofill-hybrid-pending', '2026-10-11T14:20:00Z',
+  NULL, NULL, NULL, NULL, NULL, '2026-10-11T14:20:00Z', '2026-10-11T14:20:00Z'),
+ -- retired-consent.pdf (inactive): a pending request whose document is switched off
+ ('00000000-0000-4000-8000-000000002027', '00000000-0000-4000-8000-000000002013', '00000000-0000-4000-8000-000000000044',
+  'jobseeker_profile', 'pending', 'seed-token-retired-corp-pending', '2026-09-16T14:00:00Z',
+  NULL, NULL, NULL, NULL, NULL, '2026-09-16T14:00:00Z', '2026-09-16T14:00:00Z');
+
 -- Activity feed: one row mentioning a jobseeker. Only staff may read the feed (033).
 INSERT INTO public.recent_activities (id, created_at, actor_id, actor_name, actor_type, action_type, action_verb,
   primary_entity_type, primary_entity_id, primary_entity_name, display_message, category, priority)

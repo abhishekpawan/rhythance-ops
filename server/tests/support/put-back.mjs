@@ -77,3 +77,44 @@ export function putBackClientWrites(dbUrl, clientsWhere, draftsWhere) {
   if (r.status !== 0)
     throw new Error(`could not put the test database back: ${r.stderr}`);
 }
+
+// the templates and documents tests/seed/data.sql makes (document 81 is the older one)
+const SEEDED_CONSENT_TEMPLATES = [
+  "00000000-0000-4000-8000-000000002001",
+  "00000000-0000-4000-8000-000000002002",
+];
+const SEEDED_CONSENT_DOCUMENTS = [
+  "00000000-0000-4000-8000-000000000081",
+  "00000000-0000-4000-8000-000000002011",
+  "00000000-0000-4000-8000-000000002012",
+  "00000000-0000-4000-8000-000000002013",
+];
+const SEEDED_CONSENT_RECORDS = [
+  "00000000-0000-4000-8000-000000002021",
+  "00000000-0000-4000-8000-000000002022",
+  "00000000-0000-4000-8000-000000002023",
+  "00000000-0000-4000-8000-000000002024",
+  "00000000-0000-4000-8000-000000002025",
+  "00000000-0000-4000-8000-000000002026",
+  "00000000-0000-4000-8000-000000002027",
+];
+const quoted = (ids) => ids.map((i) => `'${i}'`).join(", ");
+
+/**
+ * The same for consent (R-7): every document and template that is not one the seed made (a request made from a template
+ * takes the template's file name, so the name says nothing; the shared jobseeker onboarding document goes too), the
+ * records of those documents (they go with them), and the activity rows the server logged for consent requests, resends
+ * and signatures. The seeded templates, documents and records are never written by a test; the test that finishes a
+ * file compares them with how they were.
+ */
+export function putBackConsentWrites(dbUrl) {
+  const sql = `
+    DELETE FROM public.consent_documents WHERE id NOT IN (${quoted(SEEDED_CONSENT_DOCUMENTS)});
+    DELETE FROM public.consent_records WHERE id NOT IN (${quoted(SEEDED_CONSENT_RECORDS)});
+    DELETE FROM public.consent_document_templates WHERE id NOT IN (${quoted(SEEDED_CONSENT_TEMPLATES)});
+    DELETE FROM public.recent_activities
+      WHERE action_type IN ('create_consent_request', 'resend_consent_request', 'user_consent_given', 'submit_consent');`;
+  const r = psql(dbUrl, { sql, singleTransaction: false });
+  if (r.status !== 0)
+    throw new Error(`could not put the test database back: ${r.stderr}`);
+}

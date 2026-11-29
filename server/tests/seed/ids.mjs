@@ -187,3 +187,43 @@ export const PROFILES = {
   corp: uid(44),
   hybridEt: uid(45),
 };
+
+/**
+ * The consent rows of the seed (tests/seed/data.sql, R-7): templates, documents and records with fixed ids, and the
+ * known tokens of the records (the public signing page opens by token). Document 81 is the older "test-consent.pdf".
+ */
+export const CONSENT = {
+  templates: { waiver: uid(2001), retired: uid(2002) },
+  documents: {
+    testConsent: uid(81), // standard, made by the recruiter: Sam signed, Casey has not
+    clientTerms: uid(2011), // standard, made by the super admin: Pacific has not signed
+    autofill: uid(2012), // auto-fill from the waiver template, jobseekers: one signed, one expired, one pending
+    retired: uid(2013), // inactive, with a pending record
+  },
+  records: {
+    sinCompleted: {
+      id: uid(2021),
+      token: "seed-token-test-consent-sin-completed",
+    },
+    cashPending: {
+      id: uid(2022),
+      token: "seed-token-test-consent-cash-pending",
+    },
+    pacificPending: {
+      id: uid(2023),
+      token: "seed-token-client-terms-pacific-pending",
+    },
+    etCompleted: { id: uid(2024), token: "seed-token-autofill-et-completed" },
+    sinExpired: { id: uid(2025), token: "seed-token-autofill-sin-expired" },
+    hybridPending: {
+      id: uid(2026),
+      token: "seed-token-autofill-hybrid-pending",
+    },
+    corpRetired: { id: uid(2027), token: "seed-token-retired-corp-pending" },
+  },
+};
+/** A real PDF with one page, stored by the seed at this path (pdf-lib needs a page to write on). */
+export const CONSENT_AUTOFILL_PDF = {
+  bucket: "consent-documents",
+  name: "originals/autofill-agreement.pdf",
+};
