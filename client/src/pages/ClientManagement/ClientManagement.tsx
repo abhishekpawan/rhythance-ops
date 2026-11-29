@@ -9,10 +9,10 @@ import { useClientFetch } from "./list/useClientFetch";
 import { useClientListEffects } from "./list/useClientListEffects";
 import { createListActions } from "./list/createListActions";
 import { ClientListHeader } from "./list/ClientListHeader";
-import { ClientListPaginationTop } from "./list/ClientListPaginationTop";
+import { Pagination } from "../../components/Pagination";
+import { clientPaginationLabels } from "./clientPaginationLabels";
 import { ClientTableHead } from "./list/ClientTableHead";
 import { ClientTableBody } from "./list/ClientTableBody";
-import { ClientListPaginationBottom } from "./list/ClientListPaginationBottom";
 import { ClientListModals } from "./list/ClientListModals";
 
 // The client list. Its state and functions live in ./list: the hooks and factories below are called in the order
@@ -42,6 +42,10 @@ export function ClientManagement() {
   };
   const { error, handleCreateClient, handleViewDrafts, message } = view1;
   const view = view1;
+  const paginationLabels = clientPaginationLabels(
+    view.pagination,
+    view.pagination.total
+  );
 
   return (
     <div className="page-container">
@@ -80,9 +84,11 @@ export function ClientManagement() {
             setSearchTerm={view.setSearchTerm}
           />
 
-          <ClientListPaginationTop
-            handleLimitChange={view.handleLimitChange}
+          <Pagination
+            position="top"
             pagination={view.pagination}
+            labels={paginationLabels}
+            onLimitChange={view.handleLimitChange}
           />
 
           <div className="table-container">
@@ -119,13 +125,14 @@ export function ClientManagement() {
             </table>
           </div>
 
-          <ClientListPaginationBottom
-            handleNextPage={view.handleNextPage}
-            handlePageChange={view.handlePageChange}
-            handlePreviousPage={view.handlePreviousPage}
-            loading={view.loading}
-            pagination={view.pagination}
-          />
+          {!view.loading && (
+            <Pagination
+              position="bottom"
+              pagination={view.pagination}
+              labels={paginationLabels}
+              onPageChange={view.handlePageChange}
+            />
+          )}
         </div>
       </div>
 

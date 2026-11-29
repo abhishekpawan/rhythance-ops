@@ -10,10 +10,10 @@ import { useClientDraftsEffects } from "./drafts/useClientDraftsEffects";
 import { createDraftActions } from "./drafts/createDraftActions";
 import { createDraftFilters } from "./drafts/createDraftFilters";
 import { DraftsListHeader } from "./drafts/DraftsListHeader";
-import { DraftsPaginationTop } from "./drafts/DraftsPaginationTop";
+import { Pagination } from "../../components/Pagination";
+import { clientPaginationLabels } from "./clientPaginationLabels";
 import { DraftsTableHead } from "./drafts/DraftsTableHead";
 import { DraftsTableBody } from "./drafts/DraftsTableBody";
-import { DraftsPaginationBottom } from "./drafts/DraftsPaginationBottom";
 import { DraftsDeleteModal } from "./drafts/DraftsDeleteModal";
 
 // The client drafts list. Its state and functions live in ./drafts: the hooks and factories below are called in the
@@ -45,6 +45,10 @@ export function ClientDrafts() {
   };
   const { error, navigate, successMessage } = view1;
   const view = view1;
+  const paginationLabels = clientPaginationLabels(
+    view.pagination,
+    view.pagination.totalFiltered
+  );
 
   return (
     <div className="page-container">
@@ -71,9 +75,11 @@ export function ClientDrafts() {
             setGlobalSearch={view.setGlobalSearch}
           />
 
-          <DraftsPaginationTop
-            handleLimitChange={view.handleLimitChange}
+          <Pagination
+            position="top"
             pagination={view.pagination}
+            labels={paginationLabels}
+            onLimitChange={view.handleLimitChange}
           />
 
           <div className="table-container">
@@ -105,13 +111,14 @@ export function ClientDrafts() {
             </table>
           </div>
 
-          <DraftsPaginationBottom
-            handleNextPage={view.handleNextPage}
-            handlePageChange={view.handlePageChange}
-            handlePreviousPage={view.handlePreviousPage}
-            loading={view.loading}
-            pagination={view.pagination}
-          />
+          {!view.loading && (
+            <Pagination
+              position="bottom"
+              pagination={view.pagination}
+              labels={paginationLabels}
+              onPageChange={view.handlePageChange}
+            />
+          )}
         </div>
       </div>
 

@@ -5,7 +5,6 @@ export function createDraftFilters(
   ctx: ReturnType<typeof useClientDraftsState>
 ) {
   const {
-    pagination,
     setCompanyNameFilter,
     setContactPersonFilter,
     setCreatedDateFilter,
@@ -39,24 +38,10 @@ export function createDraftFilters(
     setPagination((prev) => ({ ...prev, limit: newLimit, page: 1 }));
   };
 
-  const handlePreviousPage = () => {
-    if (pagination.hasPrevPage) {
-      setPagination((prev) => ({ ...prev, page: prev.page - 1 }));
-    }
-  };
-
-  const handleNextPage = () => {
-    if (pagination.hasNextPage) {
-      setPagination((prev) => ({ ...prev, page: prev.page + 1 }));
-    }
-  };
-
   return {
     getLastUpdatedDate,
     resetFilters,
     handlePageChange,
     handleLimitChange,
-    handlePreviousPage,
-    handleNextPage,
   };
 }

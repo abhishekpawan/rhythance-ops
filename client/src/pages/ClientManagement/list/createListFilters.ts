@@ -3,7 +3,6 @@ import type { useClientListState } from "./useClientListState";
 
 export function createListFilters(ctx: ReturnType<typeof useClientListState>) {
   const {
-    pagination,
     setCompanyNameFilter,
     setContactFilter,
     setEmailFilter,
@@ -54,24 +53,10 @@ export function createListFilters(ctx: ReturnType<typeof useClientListState>) {
     setPagination((prev) => ({ ...prev, limit: newLimit, page: 1 }));
   };
 
-  const handlePreviousPage = () => {
-    if (pagination.hasPrevPage) {
-      setPagination((prev) => ({ ...prev, page: prev.page - 1 }));
-    }
-  };
-
-  const handleNextPage = () => {
-    if (pagination.hasNextPage) {
-      setPagination((prev) => ({ ...prev, page: prev.page + 1 }));
-    }
-  };
-
   return {
     getFieldValue,
     resetFilters,
     handlePageChange,
     handleLimitChange,
-    handlePreviousPage,
-    handleNextPage,
   };
 }
