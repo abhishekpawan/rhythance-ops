@@ -273,20 +273,6 @@ export const saveClientDraft = async (
   }
 };
 
-export const getClientDraft = async (): Promise<ClientDraftResponse> => {
-  try {
-    const response = await api.get("/api/clients/draft");
-    return response.data;
-  } catch (error) {
-    if (axios.isAxiosError(error) && error.response) {
-      throw new Error(
-        error.response.data.error || "Failed to fetch client draft"
-      );
-    }
-    throw error;
-  }
-};
-
 export const getClientDraftById = async (
   id: string
 ): Promise<ClientDraftResponse> => {

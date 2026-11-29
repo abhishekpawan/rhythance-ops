@@ -63,7 +63,7 @@ const TEXT_FIELDS = [
 ];
 
 /** Decodes the HTML entities the server stores in the website (needs a browser). */
-export function decodeHtmlEntities(text: string): string {
+function decodeHtmlEntities(text: string): string {
   const textArea = document.createElement("textarea");
   textArea.innerHTML = text;
   return textArea.value;

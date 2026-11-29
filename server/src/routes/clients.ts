@@ -1,7 +1,7 @@
 import { Router, Request, Response } from 'express';
 import { createClient } from '@supabase/supabase-js';
 import { authenticateToken, authorizeExactRoles, authorizeRoles } from '../middleware/auth.js';
-import { sanitizeInputs, apiRateLimiter } from '../middleware/security.js';
+import { sanitizeInputs } from '../middleware/security.js';
 import dotenv from 'dotenv';
 import { ClientData, DbClientData } from '../types.js';
 import { v4 as uuidv4 } from 'uuid';
