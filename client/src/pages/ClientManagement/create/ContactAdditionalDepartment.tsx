@@ -2,6 +2,7 @@ import {
   CustomDropdown,
   DropdownOption,
 } from "../../../components/CustomDropdown";
+import { ContactBlock } from "./ContactBlock";
 import type { useClientCreateForm } from "./useClientCreateForm";
 import type { createClientStaticOptions } from "./createClientStaticOptions";
 
@@ -15,80 +16,12 @@ export function ContactAdditionalDepartment(
   const { getValues, invoiceLanguageOptions, methods, setValue } = props;
   return (
     <>
-      {/* Contact Person 3 */}
-      <div className="form-subsection">
-        <h3>Additional Contact</h3>
-        <div className="form-row">
-          <div className="form-group">
-            <label htmlFor="contactPersonName3" className="form-label">
-              Contact Person Name 3
-            </label>
-            <input
-              type="text"
-              id="contactPersonName3"
-              className="form-input"
-              placeholder="Enter contact name"
-              {...methods.register("contactPersonName3")}
-            />
-            {methods.formState.errors.contactPersonName3 && (
-              <p className="form-error">
-                {methods.formState.errors.contactPersonName3.message}
-              </p>
-            )}
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="emailAddress3" className="form-label">
-              Email Address 3
-            </label>
-            <input
-              type="email"
-              id="emailAddress3"
-              className="form-input"
-              placeholder="Enter email address"
-              {...methods.register("emailAddress3")}
-            />
-            {methods.formState.errors.emailAddress3 && (
-              <p className="form-error">
-                {methods.formState.errors.emailAddress3.message}
-              </p>
-            )}
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="mobile3" className="form-label">
-              Mobile 3
-            </label>
-            <input
-              type="tel"
-              id="mobile3"
-              className="form-input"
-              placeholder="Enter mobile number"
-              {...methods.register("mobile3")}
-            />
-            {methods.formState.errors.mobile3 && (
-              <p className="form-error">
-                {methods.formState.errors.mobile3.message}
-              </p>
-            )}
-          </div>
-        </div>
-        <div className="form-row">
-          <div className="form-group">
-            <div className="checkbox-container">
-              <input
-                type="checkbox"
-                id="invoiceCC3"
-                className="form-checkbox"
-                {...methods.register("invoiceCC3")}
-              />
-              <label htmlFor="invoiceCC3" className="checkbox-label">
-                Invoice CC
-              </label>
-            </div>
-          </div>
-        </div>
-      </div>
+      <ContactBlock
+        methods={methods}
+        n={3}
+        heading="Additional Contact"
+        copyFlag
+      />
 
       {/* Department Emails */}
       <div className="form-subsection">
