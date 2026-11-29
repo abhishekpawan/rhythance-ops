@@ -1,9 +1,7 @@
 import { Request, Response } from "express";
 import { supabase } from "../services/client.client.js";
-import {
-  camelToSnakeCase,
-  convertObjectToCamelCase,
-} from "../services/client.case.js";
+import { convertObjectToCamelCase } from "../services/client.case.js";
+import { draftColumns } from "../services/client.draftColumns.js";
 import { ClientData } from "../types.js";
 import { v4 as uuidv4 } from "uuid";
 
@@ -20,23 +18,7 @@ export const createClientDraft = async (req: Request, res: Response) => {
     const draftId = uuidv4();
 
     // Convert client data to snake_case for database
-    const dbDraftData = Object.entries(clientData).reduce(
-      (acc, [key, value]) => {
-        // Convert camelCase to snake_case using the helper function
-        const snakeKey = camelToSnakeCase(key);
-        acc[snakeKey] = value;
-        return acc;
-      },
-      {} as Record<string, any>
-    );
-
-    // Safely slice and uppercase short_code to prevent database length constraint exceptions
-    if (typeof dbDraftData.short_code === "string") {
-      dbDraftData.short_code = dbDraftData.short_code
-        .trim()
-        .toUpperCase()
-        .slice(0, 5);
-    }
+    const dbDraftData = draftColumns(clientData);
 
     // Add required fields
     dbDraftData.id = draftId;
