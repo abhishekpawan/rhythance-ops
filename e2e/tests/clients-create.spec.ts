@@ -25,6 +25,7 @@ import {
   savedDrafts,
   sweepClients,
   watchClientCalls,
+  WORDS,
   type FormValues,
 } from "../support/client-screens";
 
@@ -354,7 +355,7 @@ for (const language of ["en", "fr"] as const) {
         });
         await submit(page);
         await expect(
-          page.locator(".form-error", { hasText: "at least 2" })
+          page.locator(".form-error", { hasText: WORDS[language].shortCodeMin })
         ).toBeVisible();
         const bad = await errors.allInnerTexts();
         expect(JSON.stringify({ empty, bad }, null, 2) + "\n").toMatchSnapshot([
@@ -377,7 +378,9 @@ for (const language of ["en", "fr"] as const) {
           contactPersonName1: "Dana Draft",
           invoiceCC2: true,
         });
-        await page.getByRole("button", { name: /Save Draft/ }).click();
+        await page
+          .getByRole("button", { name: WORDS[language].saveDraft })
+          .click();
         const first = await answered(calls.draftCreates);
         expect(bodyOf(first)).toEqual({
           ...BLANK,
@@ -397,7 +400,9 @@ for (const language of ["en", "fr"] as const) {
         });
         // a second save of the same draft is a change of that draft, not a new one
         await fillForm(page, { city1: "Ottawa" });
-        await page.getByRole("button", { name: /Save Draft/ }).click();
+        await page
+          .getByRole("button", { name: WORDS[language].saveDraft })
+          .click();
         const second = await answered(calls.draftUpdates);
         expect(new URL(second.url()).pathname).toBe(
           `/api/clients/draft/${drafts[0].id}`
@@ -420,7 +425,9 @@ for (const language of ["en", "fr"] as const) {
         // table: they show empty (inbox 96) and the client is made with them null, as the create form leaves them out
         await page.goto("/client-management/drafts");
         await expect(page.locator(".common-table tbody tr")).toHaveCount(1);
-        await page.getByRole("button", { name: "Edit draft" }).click();
+        await page
+          .getByRole("button", { name: WORDS[language].editDraft })
+          .click();
         await expect(page).toHaveURL(
           new RegExp(`/drafts/edit/${drafts[0].id}`)
         );

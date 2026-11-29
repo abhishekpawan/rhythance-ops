@@ -295,3 +295,49 @@ export async function fieldErrors(page: Page) {
     );
   return JSON.stringify(out, null, 2) + "\n";
 }
+
+// ---- the words the screens use that a journey looks for, by language ------------------------------------------------------
+
+/** What the journeys of the client screens find buttons, boxes and messages by (the same text as the locale files). */
+export const WORDS = {
+  en: {
+    searchCode: "Search code...",
+    deleteClient: "Delete client",
+    deleteClientConfirm: "Delete Client",
+    deleteClientText: 'delete the client "R6 Delete Me"',
+    clientDeleted: 'Client "R6 Delete Me" deleted successfully.',
+    cancel: "Cancel",
+    searchCompanyName: "Search company name...",
+    searchShortCode: "Search short code...",
+    searchListName: "Search list name...",
+    searchContactPerson: "Search contact person...",
+    deleteDraft: "Delete draft",
+    deleteDraftConfirm: "Delete Draft",
+    deleteDraftText: 'for "R6 Draft Alpha"',
+    editDraft: "Edit draft",
+    saveDraft: /Save Draft/,
+    shortCodeMin: "at least 2",
+    yes: "Yes",
+    no: "No",
+  },
+  fr: {
+    searchCode: "Rechercher un code...",
+    deleteClient: "Supprimer le client",
+    deleteClientConfirm: "Supprimer le client",
+    deleteClientText: "supprimer le client « R6 Delete Me »",
+    clientDeleted: "Client « R6 Delete Me » supprimé avec succès.",
+    cancel: "Annuler",
+    searchCompanyName: "Rechercher un nom d'entreprise...",
+    searchShortCode: "Rechercher un code court...",
+    searchListName: "Rechercher un nom de liste...",
+    searchContactPerson: "Rechercher une personne-ressource...",
+    deleteDraft: "Supprimer le brouillon",
+    deleteDraftConfirm: "Supprimer le brouillon",
+    deleteDraftText: "pour « R6 Draft Alpha »",
+    editDraft: "Modifier le brouillon",
+    saveDraft: /Enregistrer le brouillon/,
+    shortCodeMin: "au moins 2",
+    yes: "Oui",
+    no: "Non",
+  },
+} as const;

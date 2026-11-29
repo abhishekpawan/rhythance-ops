@@ -26,6 +26,7 @@ import {
   spreadCreatedAt,
   sweepClients,
   watchClientCalls,
+  WORDS,
 } from "../support/client-screens";
 
 base.describe.configure({ mode: "serial" });
@@ -86,12 +87,6 @@ const FILTERS: Array<[string, string, number]> = [
   ["two filters together", "?paymentMethod=cheque&paymentCycle=weekly", 2],
 ];
 
-// The words the checks below read, by language (the screens are English only until the French step)
-const WORDS = {
-  en: { yes: "Yes", no: "No" },
-  fr: { yes: "Yes", no: "No" },
-};
-
 for (const language of ["en", "fr"] as const) {
   base.describe(`list in ${language}`, () => {
     base.use({ language, storageState: ".auth/admin.json" });
@@ -115,7 +110,9 @@ for (const language of ["en", "fr"] as const) {
       await page.locator(".search-input").fill("Prairie");
       await listTable(page, 1);
       await page.locator(".search-input").fill("");
-      await page.locator('input[placeholder="Search code..."]').fill("NW");
+      await page
+        .locator(`input[placeholder="${WORDS[language].searchCode}"]`)
+        .fill("NW");
       await listTable(page, 1);
       await page.locator("button.reset-filters-btn").click();
       await listTable(page, 4);
@@ -189,20 +186,26 @@ for (const language of ["en", "fr"] as const) {
         const calls = watchClientCalls(page);
         await page.goto(`${LIST}?companyName=R6%20Delete`);
         await listTable(page, 1);
-        await page.getByRole("button", { name: "Delete client" }).click();
+        await page
+          .getByRole("button", { name: WORDS[language].deleteClient })
+          .click();
         const modal = page.locator(".modal-overlay, [role=dialog]").first();
-        await expect(modal).toContainText('delete the client "R6 Delete Me"');
-        await page.getByRole("button", { name: "Cancel" }).click();
+        await expect(modal).toContainText(WORDS[language].deleteClientText);
+        await page
+          .getByRole("button", { name: WORDS[language].cancel })
+          .click();
         expect(calls.deletes.length).toBe(0);
         expect((await savedClients()).length).toBe(1);
-        await page.getByRole("button", { name: "Delete client" }).click();
         await page
-          .getByRole("button", { name: "Delete Client", exact: true })
+          .getByRole("button", { name: WORDS[language].deleteClient })
+          .click();
+        await page
+          .locator(".confirmation-modal .modal-actions button.danger")
           .click();
         const sent = await answered(calls.deletes);
         expect(new URL(sent.url()).pathname).toBe(`/api/clients/${made.id}`);
         await expect(page.locator(".success-message").first()).toContainText(
-          'Client "R6 Delete Me" deleted successfully.'
+          WORDS[language].clientDeleted
         );
         expect((await savedClients()).length).toBe(0);
       }
@@ -245,19 +248,20 @@ for (const language of ["en", "fr"] as const) {
         const out: string[] = [];
         out.push("ALL", await draftRows(page, 3));
         const box = (p: string) => page.locator(`input[placeholder="${p}"]`);
+        const words = WORDS[language];
         await page.locator(".search-input").fill("gamma");
         out.push("SEARCH gamma", await draftRows(page, 1));
         await page.locator(".search-input").fill("");
-        await box("Search company name...").fill("Beta");
+        await box(words.searchCompanyName).fill("Beta");
         out.push("COMPANY Beta", await draftRows(page, 1));
-        await box("Search company name...").fill("");
-        await box("Search short code...").fill("DA");
+        await box(words.searchCompanyName).fill("");
+        await box(words.searchShortCode).fill("DA");
         out.push("CODE DA", await draftRows(page, 1));
-        await box("Search short code...").fill("");
-        await box("Search list name...").fill("prairie");
+        await box(words.searchShortCode).fill("");
+        await box(words.searchListName).fill("prairie");
         out.push("LIST prairie", await draftRows(page, 1));
-        await box("Search list name...").fill("");
-        await box("Search contact person...").fill("zzz");
+        await box(words.searchListName).fill("");
+        await box(words.searchContactPerson).fill("zzz");
         out.push("CONTACT zzz", await draftRows(page, 0));
         await page.locator("button.reset-filters-btn").click();
         out.push("RESET", await draftRows(page, 3));
@@ -276,19 +280,25 @@ for (const language of ["en", "fr"] as const) {
         await page.goto(DRAFTS);
         await draftRows(page, 3);
         await page
-          .locator("input[placeholder='Search company name...']")
+          .locator(`input[placeholder="${WORDS[language].searchCompanyName}"]`)
           .fill("Alpha");
         await draftRows(page, 1);
-        await page.getByRole("button", { name: "Delete draft" }).click();
+        await page
+          .getByRole("button", { name: WORDS[language].deleteDraft })
+          .click();
         await expect(page.locator("body")).toContainText(
-          'for "R6 Draft Alpha"'
+          WORDS[language].deleteDraftText
         );
-        await page.getByRole("button", { name: "Cancel" }).click();
+        await page
+          .getByRole("button", { name: WORDS[language].cancel })
+          .click();
         expect(calls.draftDeletes.length).toBe(0);
         expect((await savedDrafts()).length).toBe(3);
-        await page.getByRole("button", { name: "Delete draft" }).click();
         await page
-          .getByRole("button", { name: "Delete Draft", exact: true })
+          .getByRole("button", { name: WORDS[language].deleteDraft })
+          .click();
+        await page
+          .locator(".confirmation-modal .modal-actions button.danger")
           .click();
         const sent = await answered(calls.draftDeletes);
         expect(new URL(sent.url()).pathname).toBe(
@@ -412,9 +422,6 @@ for (const language of ["en", "fr"] as const) {
 
 // ---- drafts are shared (inbox 94) ------------------------------------------------------------------------------------
 
-// The words of the save button of the form, by language (the screens are English only until the French step)
-const SAVE_DRAFT = { en: /Save Draft/, fr: /Save Draft/ };
-
 for (const language of ["en", "fr"] as const) {
   base.describe(`a draft is shared, in ${language}`, () => {
     base.use({ language });
@@ -444,7 +451,9 @@ for (const language of ["en", "fr"] as const) {
         );
         // changing it saves it under the same id; the maker stays, the changer is the person who saved
         await page.locator("#city1").fill("Ottawa");
-        await page.getByRole("button", { name: SAVE_DRAFT[language] }).click();
+        await page
+          .getByRole("button", { name: WORDS[language].saveDraft })
+          .click();
         const sent = await answered(calls.draftUpdates);
         expect(new URL(sent.url()).pathname).toBe(
           `/api/clients/draft/${made.id}`
