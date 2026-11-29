@@ -1,9 +1,11 @@
 import { useNavigate, useLocation, useParams } from "react-router-dom";
 import { useState } from "react";
+import { useLanguage } from "../../../contexts/language/language-provider";
 import { DropdownOption } from "../../../components/CustomDropdown";
 import { createNullTracker } from "../clientFormData";
 
 export function useClientCreateState() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const params = useParams();
@@ -16,7 +18,9 @@ export function useClientCreateState() {
   const [draftId, setDraftId] = useState<string | null>(null);
   const [clientId, setClientId] = useState<string | null>(null);
   const [lastSaved, setLastSaved] = useState<string | null>(null);
-  const [pageTitle, setPageTitle] = useState("Create Client");
+  const [pageTitle, setPageTitle] = useState(() =>
+    t("clientForm.titles.createClient")
+  );
   const [clientManagerOptions, setClientManagerOptions] = useState<
     DropdownOption[]
   >([]);

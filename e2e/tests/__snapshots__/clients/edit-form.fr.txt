@@ -30,7 +30,7 @@ city3: Vancouver
 postalCode3: V6B 1A3
 creditLimit: 25000
 notes: R6 journey notes
-listName: Select a list name
+listName: Sélectionner un nom de liste
 clientManager: Ajay
 clientRep: Amandeep Kaur
 salesPerson: Abrar Syed
@@ -38,7 +38,7 @@ accountingPerson: Ankit
 accountingManager: Hiral Patel
 currency: USD
 workProvince: Quebec (QC)
-invoiceLanguage: French
+invoiceLanguage: Français
 province1: Quebec (QC)
 province2: Ontario (ON)
 province3: British Columbia (BC)

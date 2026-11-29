@@ -1,3 +1,5 @@
+import { useLanguage } from "../../../contexts/language/language-provider";
+import { translateFormMessage } from "./translateFormMessage";
 import type { useClientCreateForm } from "./useClientCreateForm";
 
 /**
@@ -13,6 +15,7 @@ export function ContactBlock(
     copyFlag?: boolean;
   }
 ) {
+  const { t } = useLanguage();
   const { copyFlag, heading, methods, n, required } = props;
   const name = `contactPersonName${n}` as const;
   const email = `emailAddress${n}` as const;
@@ -25,54 +28,60 @@ export function ContactBlock(
       <div className="form-row">
         <div className="form-group">
           <label htmlFor={name} className="form-label" data-required={mark}>
-            Contact Person Name {n}
+            {t("clientForm.labels.contactPersonName", { n })}
           </label>
           <input
             type="text"
             id={name}
             className="form-input"
-            placeholder="Enter contact name"
+            placeholder={t("clientForm.placeholders.enterContactName")}
             {...methods.register(name)}
           />
           {methods.formState.errors[name] && (
             <p className="form-error">
-              {methods.formState.errors[name]?.message}
+              {translateFormMessage(t, methods.formState.errors[name]?.message)}
             </p>
           )}
         </div>
 
         <div className="form-group">
           <label htmlFor={email} className="form-label" data-required={mark}>
-            Email Address {n}
+            {t("clientForm.labels.emailAddress", { n })}
           </label>
           <input
             type="email"
             id={email}
             className="form-input"
-            placeholder="Enter email address"
+            placeholder={t("clientForm.placeholders.enterEmailAddress")}
             {...methods.register(email)}
           />
           {methods.formState.errors[email] && (
             <p className="form-error">
-              {methods.formState.errors[email]?.message}
+              {translateFormMessage(
+                t,
+                methods.formState.errors[email]?.message
+              )}
             </p>
           )}
         </div>
 
         <div className="form-group">
           <label htmlFor={mobile} className="form-label" data-required={mark}>
-            Mobile {n}
+            {t("clientForm.labels.mobile", { n })}
           </label>
           <input
             type="tel"
             id={mobile}
             className="form-input"
-            placeholder="Enter mobile number"
+            placeholder={t("clientForm.placeholders.enterMobileNumber")}
             {...methods.register(mobile)}
           />
           {methods.formState.errors[mobile] && (
             <p className="form-error">
-              {methods.formState.errors[mobile]?.message}
+              {translateFormMessage(
+                t,
+                methods.formState.errors[mobile]?.message
+              )}
             </p>
           )}
         </div>
@@ -88,7 +97,7 @@ export function ContactBlock(
                 {...methods.register(flag)}
               />
               <label htmlFor={flag} className="checkbox-label">
-                Invoice CC
+                {t("clientForm.labels.invoiceCC")}
               </label>
             </div>
           </div>

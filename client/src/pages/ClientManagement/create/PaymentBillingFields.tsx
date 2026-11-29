@@ -2,6 +2,8 @@ import {
   CustomDropdown,
   DropdownOption,
 } from "../../../components/CustomDropdown";
+import { useLanguage } from "../../../contexts/language/language-provider";
+import { translateFormMessage } from "./translateFormMessage";
 import type { createClientStaticOptions } from "./createClientStaticOptions";
 import type { useClientCreateForm } from "./useClientCreateForm";
 
@@ -15,6 +17,7 @@ export function PaymentBillingFields(
       "getValues" | "setValue" | "methods"
     >
 ) {
+  const { t } = useLanguage();
   const {
     getValues,
     methods,
@@ -32,7 +35,7 @@ export function PaymentBillingFields(
             className="form-label"
             data-required="*"
           >
-            Preferred Payment Method
+            {t("clientForm.labels.preferredPaymentMethod")}
           </label>
           <CustomDropdown
             options={paymentMethodOptions}
@@ -48,7 +51,7 @@ export function PaymentBillingFields(
                 { shouldValidate: true }
               );
             }}
-            placeholder="Select payment method"
+            placeholder={t("clientForm.placeholders.selectPaymentMethod")}
             searchable={true}
             clearable={true}
             onClear={() =>
@@ -59,14 +62,17 @@ export function PaymentBillingFields(
           />
           {methods.formState.errors.preferredPaymentMethod && (
             <p className="form-error">
-              {methods.formState.errors.preferredPaymentMethod.message}
+              {translateFormMessage(
+                t,
+                methods.formState.errors.preferredPaymentMethod.message
+              )}
             </p>
           )}
         </div>
 
         <div className="form-group">
           <label htmlFor="terms" className="form-label" data-required="*">
-            Terms
+            {t("clientForm.labels.terms")}
           </label>
           <CustomDropdown
             options={paymentTermsOptions}
@@ -80,14 +86,14 @@ export function PaymentBillingFields(
                 shouldValidate: true,
               });
             }}
-            placeholder="Select terms"
+            placeholder={t("clientForm.placeholders.selectTerms")}
             searchable={true}
             clearable={true}
             onClear={() => setValue("terms", "", { shouldValidate: true })}
           />
           {methods.formState.errors.terms && (
             <p className="form-error">
-              {methods.formState.errors.terms.message}
+              {translateFormMessage(t, methods.formState.errors.terms.message)}
             </p>
           )}
         </div>
@@ -96,7 +102,7 @@ export function PaymentBillingFields(
       <div className="form-row">
         <div className="form-group">
           <label htmlFor="payCycle" className="form-label" data-required="*">
-            Pay Cycle
+            {t("clientForm.labels.payCycle")}
           </label>
           <CustomDropdown
             options={payCycleOptions}
@@ -110,32 +116,38 @@ export function PaymentBillingFields(
                 shouldValidate: true,
               });
             }}
-            placeholder="Select pay cycle"
+            placeholder={t("clientForm.placeholders.selectPayCycle")}
             searchable={true}
             clearable={true}
             onClear={() => setValue("payCycle", "", { shouldValidate: true })}
           />
           {methods.formState.errors.payCycle && (
             <p className="form-error">
-              {methods.formState.errors.payCycle.message}
+              {translateFormMessage(
+                t,
+                methods.formState.errors.payCycle.message
+              )}
             </p>
           )}
         </div>
 
         <div className="form-group">
           <label htmlFor="creditLimit" className="form-label" data-required="*">
-            Credit Limit
+            {t("clientForm.labels.creditLimit")}
           </label>
           <input
             type="text"
             id="creditLimit"
             className="form-input"
-            placeholder="Enter credit limit"
+            placeholder={t("clientForm.placeholders.enterCreditLimit")}
             {...methods.register("creditLimit")}
           />
           {methods.formState.errors.creditLimit && (
             <p className="form-error">
-              {methods.formState.errors.creditLimit.message}
+              {translateFormMessage(
+                t,
+                methods.formState.errors.creditLimit.message
+              )}
             </p>
           )}
         </div>
@@ -144,18 +156,18 @@ export function PaymentBillingFields(
       <div className="form-row">
         <div className="form-group">
           <label htmlFor="notes" className="form-label">
-            Notes
+            {t("clientForm.labels.notes")}
           </label>
           <textarea
             id="notes"
             className="form-textarea"
-            placeholder="Enter any additional notes about this client"
+            placeholder={t("clientForm.placeholders.enterNotes")}
             rows={4}
             {...methods.register("notes")}
           />
           {methods.formState.errors.notes && (
             <p className="form-error">
-              {methods.formState.errors.notes.message}
+              {translateFormMessage(t, methods.formState.errors.notes.message)}
             </p>
           )}
         </div>

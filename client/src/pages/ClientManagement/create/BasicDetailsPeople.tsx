@@ -2,6 +2,8 @@ import {
   CustomDropdown,
   DropdownOption,
 } from "../../../components/CustomDropdown";
+import { useLanguage } from "../../../contexts/language/language-provider";
+import { translateFormMessage } from "./translateFormMessage";
 import type { useClientCreateState } from "./useClientCreateState";
 import type { useClientCreateForm } from "./useClientCreateForm";
 
@@ -19,6 +21,7 @@ export function BasicDetailsPeople(
       "getValues" | "setValue" | "methods"
     >
 ) {
+  const { t } = useLanguage();
   const {
     accountingManagerOptions,
     accountingPersonOptions,
@@ -34,7 +37,7 @@ export function BasicDetailsPeople(
       <div className="form-row">
         <div className="form-group">
           <label htmlFor="clientManager" className="form-label">
-            Client Manager
+            {t("clientForm.labels.clientManager")}
           </label>
           <CustomDropdown
             options={clientManagerOptions}
@@ -50,7 +53,7 @@ export function BasicDetailsPeople(
                 { shouldValidate: true }
               );
             }}
-            placeholder="Select a client manager"
+            placeholder={t("clientForm.placeholders.selectClientManager")}
             searchable={true}
             clearable={true}
             onClear={() =>
@@ -59,14 +62,17 @@ export function BasicDetailsPeople(
           />
           {methods.formState.errors.clientManager && (
             <p className="form-error">
-              {methods.formState.errors.clientManager.message}
+              {translateFormMessage(
+                t,
+                methods.formState.errors.clientManager.message
+              )}
             </p>
           )}
         </div>
 
         <div className="form-group">
           <label htmlFor="clientRep" className="form-label">
-            Client Representative
+            {t("clientForm.labels.clientRepresentative")}
           </label>
           <CustomDropdown
             options={clientRepresentativeOptions}
@@ -82,21 +88,26 @@ export function BasicDetailsPeople(
                 { shouldValidate: true }
               );
             }}
-            placeholder="Select a client representative"
+            placeholder={t(
+              "clientForm.placeholders.selectClientRepresentative"
+            )}
             searchable={true}
             clearable={true}
             onClear={() => setValue("clientRep", "", { shouldValidate: true })}
           />
           {methods.formState.errors.clientRep && (
             <p className="form-error">
-              {methods.formState.errors.clientRep.message}
+              {translateFormMessage(
+                t,
+                methods.formState.errors.clientRep.message
+              )}
             </p>
           )}
         </div>
 
         <div className="form-group">
           <label htmlFor="salesPerson" className="form-label">
-            Sales Person
+            {t("clientForm.labels.salesPerson")}
           </label>
           <CustomDropdown
             options={salesPersonOptions}
@@ -112,7 +123,7 @@ export function BasicDetailsPeople(
                 { shouldValidate: true }
               );
             }}
-            placeholder="Select a sales person"
+            placeholder={t("clientForm.placeholders.selectSalesPerson")}
             searchable={true}
             clearable={true}
             onClear={() =>
@@ -121,14 +132,17 @@ export function BasicDetailsPeople(
           />
           {methods.formState.errors.salesPerson && (
             <p className="form-error">
-              {methods.formState.errors.salesPerson.message}
+              {translateFormMessage(
+                t,
+                methods.formState.errors.salesPerson.message
+              )}
             </p>
           )}
         </div>
 
         <div className="form-group">
           <label htmlFor="accountingPerson" className="form-label">
-            Accounting Person
+            {t("clientForm.labels.accountingPerson")}
           </label>
           <CustomDropdown
             options={accountingPersonOptions}
@@ -144,7 +158,7 @@ export function BasicDetailsPeople(
                 { shouldValidate: true }
               );
             }}
-            placeholder="Select an accounting person"
+            placeholder={t("clientForm.placeholders.selectAccountingPerson")}
             searchable={true}
             clearable={true}
             onClear={() =>
@@ -155,14 +169,17 @@ export function BasicDetailsPeople(
           />
           {methods.formState.errors.accountingPerson && (
             <p className="form-error">
-              {methods.formState.errors.accountingPerson.message}
+              {translateFormMessage(
+                t,
+                methods.formState.errors.accountingPerson.message
+              )}
             </p>
           )}
         </div>
 
         <div className="form-group">
           <label htmlFor="accountingManager" className="form-label">
-            Accounting Manager
+            {t("clientForm.labels.accountingManager")}
           </label>
           <CustomDropdown
             options={accountingManagerOptions}
@@ -178,7 +195,7 @@ export function BasicDetailsPeople(
                 { shouldValidate: true }
               );
             }}
-            placeholder="Select an accounting manager"
+            placeholder={t("clientForm.placeholders.selectAccountingManager")}
             searchable={true}
             clearable={true}
             onClear={() =>
@@ -189,7 +206,10 @@ export function BasicDetailsPeople(
           />
           {methods.formState.errors.accountingManager && (
             <p className="form-error">
-              {methods.formState.errors.accountingManager.message}
+              {translateFormMessage(
+                t,
+                methods.formState.errors.accountingManager.message
+              )}
             </p>
           )}
         </div>

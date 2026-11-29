@@ -2,6 +2,8 @@ import {
   CustomDropdown,
   DropdownOption,
 } from "../../../components/CustomDropdown";
+import { useLanguage } from "../../../contexts/language/language-provider";
+import { translateFormMessage } from "./translateFormMessage";
 import type { useClientCreateForm } from "./useClientCreateForm";
 import type { useClientCreateState } from "./useClientCreateState";
 
@@ -12,42 +14,49 @@ export function BasicDetailsIdentity(
   > &
     Pick<ReturnType<typeof useClientCreateState>, "listNameOptions">
 ) {
+  const { t } = useLanguage();
   const { getValues, listNameOptions, methods, setValue } = props;
   return (
     <>
       <div className="form-row">
         <div className="form-group">
           <label htmlFor="companyName" className="form-label" data-required="*">
-            Company Name
+            {t("clientForm.labels.companyName")}
           </label>
           <input
             type="text"
             id="companyName"
             className="form-input"
-            placeholder="Enter company name"
+            placeholder={t("clientForm.placeholders.enterCompanyName")}
             {...methods.register("companyName")}
           />
           {methods.formState.errors.companyName && (
             <p className="form-error">
-              {methods.formState.errors.companyName.message}
+              {translateFormMessage(
+                t,
+                methods.formState.errors.companyName.message
+              )}
             </p>
           )}
         </div>
 
         <div className="form-group">
           <label htmlFor="billingName" className="form-label" data-required="*">
-            Billing Name
+            {t("clientForm.labels.billingName")}
           </label>
           <input
             type="text"
             id="billingName"
             className="form-input"
-            placeholder="Enter billing name"
+            placeholder={t("clientForm.placeholders.enterBillingName")}
             {...methods.register("billingName")}
           />
           {methods.formState.errors.billingName && (
             <p className="form-error">
-              {methods.formState.errors.billingName.message}
+              {translateFormMessage(
+                t,
+                methods.formState.errors.billingName.message
+              )}
             </p>
           )}
         </div>
@@ -56,7 +65,7 @@ export function BasicDetailsIdentity(
       <div className="form-row">
         <div className="form-group">
           <label htmlFor="shortCode" className="form-label">
-            Short Code (2-5 letters)
+            {t("clientForm.labels.shortCode")}
           </label>
           <input
             type="text"
@@ -68,14 +77,17 @@ export function BasicDetailsIdentity(
           />
           {methods.formState.errors.shortCode && (
             <p className="form-error">
-              {methods.formState.errors.shortCode.message}
+              {translateFormMessage(
+                t,
+                methods.formState.errors.shortCode.message
+              )}
             </p>
           )}
         </div>
 
         <div className="form-group">
           <label htmlFor="listName" className="form-label">
-            List Name
+            {t("clientForm.labels.listName")}
           </label>
           <CustomDropdown
             options={listNameOptions}
@@ -89,21 +101,24 @@ export function BasicDetailsIdentity(
                 shouldValidate: true,
               });
             }}
-            placeholder="Select a list name"
+            placeholder={t("clientForm.placeholders.selectListName")}
             searchable={true}
             clearable={true}
             onClear={() => setValue("listName", "", { shouldValidate: true })}
           />
           {methods.formState.errors.listName && (
             <p className="form-error">
-              {methods.formState.errors.listName.message}
+              {translateFormMessage(
+                t,
+                methods.formState.errors.listName.message
+              )}
             </p>
           )}
         </div>
 
         <div className="form-group">
           <label htmlFor="website" className="form-label">
-            Website
+            {t("clientForm.labels.website")}
           </label>
           <input
             type="text"
@@ -114,7 +129,10 @@ export function BasicDetailsIdentity(
           />
           {methods.formState.errors.website && (
             <p className="form-error">
-              {methods.formState.errors.website.message}
+              {translateFormMessage(
+                t,
+                methods.formState.errors.website.message
+              )}
             </p>
           )}
         </div>

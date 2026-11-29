@@ -2,6 +2,8 @@ import {
   CustomDropdown,
   DropdownOption,
 } from "../../../components/CustomDropdown";
+import { useLanguage } from "../../../contexts/language/language-provider";
+import { translateFormMessage } from "./translateFormMessage";
 import type { useClientCreateForm } from "./useClientCreateForm";
 import type { createClientStaticOptions } from "./createClientStaticOptions";
 
@@ -15,6 +17,7 @@ export function BasicDetailsSettings(
       "currencyOptions" | "provinceOptions"
     >
 ) {
+  const { t } = useLanguage();
   const { currencyOptions, getValues, methods, provinceOptions, setValue } =
     props;
   return (
@@ -29,14 +32,14 @@ export function BasicDetailsSettings(
               {...methods.register("mergeInvoice")}
             />
             <label htmlFor="mergeInvoice" className="checkbox-label">
-              Merge Invoice
+              {t("clientForm.labels.mergeInvoice")}
             </label>
           </div>
         </div>
 
         <div className="form-group">
           <label htmlFor="currency" className="form-label">
-            Currency
+            {t("clientForm.labels.currency")}
           </label>
           <CustomDropdown
             options={currencyOptions}
@@ -52,13 +55,16 @@ export function BasicDetailsSettings(
                 { shouldValidate: true }
               );
             }}
-            placeholder="Select currency"
+            placeholder={t("clientForm.placeholders.selectCurrency")}
             searchable={false}
             clearable={false}
           />
           {methods.formState.errors.currency && (
             <p className="form-error">
-              {methods.formState.errors.currency.message}
+              {translateFormMessage(
+                t,
+                methods.formState.errors.currency.message
+              )}
             </p>
           )}
         </div>
@@ -69,7 +75,7 @@ export function BasicDetailsSettings(
             className="form-label"
             data-required="*"
           >
-            Work Province
+            {t("clientForm.labels.workProvince")}
           </label>
           <CustomDropdown
             options={provinceOptions}
@@ -85,7 +91,7 @@ export function BasicDetailsSettings(
                 { shouldValidate: true }
               );
             }}
-            placeholder="Select a province"
+            placeholder={t("clientForm.placeholders.selectProvince")}
             searchable={true}
             clearable={true}
             onClear={() =>
@@ -94,14 +100,17 @@ export function BasicDetailsSettings(
           />
           {methods.formState.errors.workProvince && (
             <p className="form-error">
-              {methods.formState.errors.workProvince.message}
+              {translateFormMessage(
+                t,
+                methods.formState.errors.workProvince.message
+              )}
             </p>
           )}
         </div>
 
         <div className="form-group">
           <label htmlFor="wsibCode" className="form-label">
-            WSIB Code
+            {t("clientForm.labels.wsibCode")}
           </label>
           <input
             type="text"
@@ -114,12 +123,13 @@ export function BasicDetailsSettings(
           />
           {methods.formState.errors.wsibCode && (
             <p className="form-error">
-              {methods.formState.errors.wsibCode.message}
+              {translateFormMessage(
+                t,
+                methods.formState.errors.wsibCode.message
+              )}
             </p>
           )}
-          <p className="form-hint">
-            Format: 1 letter followed by 1 number (e.g., A1, B2)
-          </p>
+          <p className="form-hint">{t("clientForm.hints.wsibFormat")}</p>
         </div>
       </div>
     </>

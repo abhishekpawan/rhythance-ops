@@ -1,4 +1,5 @@
 import { FormProvider } from "react-hook-form";
+import { useLanguage } from "../../contexts/language/language-provider";
 import "../../styles/pages/ClientManagement.css";
 import "../../styles/components/form.css";
 import "../../styles/components/header.css";
@@ -27,15 +28,17 @@ export function ClientCreate({
   isEditMode = false,
   isEditDraftMode = false,
 }: ClientCreateProps) {
+  const { t } = useLanguage();
   const r_useClientCreateState = useClientCreateState();
   const r_useClientCreateForm = useClientCreateForm();
   const r_useClientDropdownOptionsLoader = useClientDropdownOptionsLoader({
     ...r_useClientCreateState,
   });
-  const r_createClientStaticOptions = createClientStaticOptions();
+  const r_createClientStaticOptions = createClientStaticOptions(t);
   const r_createClientHandlers = createClientHandlers({
     isEditMode,
     isEditDraftMode,
+    t,
     ...r_useClientCreateState,
     ...r_useClientCreateForm,
   });
@@ -104,7 +107,7 @@ export function ClientCreate({
             <div className="form-card">
               {/* Basic Details Section */}
               <div className="form-section">
-                <h2>Basic Details</h2>
+                <h2>{t("clientForm.sections.basicDetails")}</h2>
                 <BasicDetailsIdentity
                   getValues={view.getValues}
                   listNameOptions={view.listNameOptions}
@@ -134,7 +137,7 @@ export function ClientCreate({
 
               {/* Contact Details Section */}
               <div className="form-section">
-                <h2>Contact Details</h2>
+                <h2>{t("clientForm.sections.contactDetails")}</h2>
 
                 <ContactPrimarySecondary methods={methods} />
 
@@ -148,7 +151,7 @@ export function ClientCreate({
 
               {/* Address Details Section */}
               <div className="form-section">
-                <h2>Address Details</h2>
+                <h2>{t("clientForm.sections.addressDetails")}</h2>
 
                 <AddressPrimarySecondary
                   getValues={view.getValues}
@@ -167,7 +170,7 @@ export function ClientCreate({
 
               {/* Payment & Billings Section */}
               <div className="form-section">
-                <h2>Payment & Billings</h2>
+                <h2>{t("clientForm.sections.paymentBillings")}</h2>
                 <PaymentBillingFields
                   getValues={view.getValues}
                   methods={methods}

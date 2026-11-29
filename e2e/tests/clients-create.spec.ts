@@ -7,7 +7,8 @@
 // request body the browser sends, written here by hand: every key and value the form holds when the person presses the
 // button. The invoice screens read these fields (the tax region, the contacts and their copy flags, the currency, the
 // payment terms), so the body is the proof the split of the form changes none of them. After each save the row the
-// database holds is read back. The screens are English only (inbox 44), so the language changes the page's frame only.
+// database holds is read back. The words on the screens come in both languages (inbox 44); what is sent to the server is
+// the same in both (the invoice language dropdown shows "Français" in French and sends "French").
 //
 // The tests run one after the other (they write clients and drafts, and the list journeys read them): everything a test
 // made is removed after it (`sweepClients`).

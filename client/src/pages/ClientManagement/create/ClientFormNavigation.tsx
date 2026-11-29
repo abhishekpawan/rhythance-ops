@@ -1,3 +1,4 @@
+import { useLanguage } from "../../../contexts/language/language-provider";
 import type { ClientCreateProps } from "./clientCreateProps";
 import type { createClientHandlers } from "./createClientHandlers";
 import type { useClientCreateState } from "./useClientCreateState";
@@ -7,6 +8,7 @@ export function ClientFormNavigation(
     Pick<ReturnType<typeof createClientHandlers>, "handleCancel"> &
     Pick<ReturnType<typeof useClientCreateState>, "loading">
 ) {
+  const { t } = useLanguage();
   const { handleCancel, isEditMode, loading } = props;
   return (
     <>
@@ -16,16 +18,16 @@ export function ClientFormNavigation(
           className="button secondary"
           onClick={handleCancel}
         >
-          Cancel
+          {t("clientForm.buttons.cancel")}
         </button>
         <button type="submit" className="button primary" disabled={loading}>
           {loading
             ? isEditMode
-              ? "Updating..."
-              : "Creating..."
+              ? t("clientForm.buttons.updating")
+              : t("clientForm.buttons.creating")
             : isEditMode
-              ? "Update Client"
-              : "Create Client"}
+              ? t("clientForm.buttons.updateClient")
+              : t("clientForm.buttons.createClient")}
         </button>
       </div>
     </>

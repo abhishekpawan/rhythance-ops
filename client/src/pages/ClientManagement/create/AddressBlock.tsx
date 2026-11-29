@@ -2,6 +2,8 @@ import {
   CustomDropdown,
   DropdownOption,
 } from "../../../components/CustomDropdown";
+import { useLanguage } from "../../../contexts/language/language-provider";
+import { translateFormMessage } from "./translateFormMessage";
 import type { useClientCreateForm } from "./useClientCreateForm";
 import type { createClientStaticOptions } from "./createClientStaticOptions";
 
@@ -20,6 +22,7 @@ export function AddressBlock(
       required?: boolean;
     }
 ) {
+  const { t } = useLanguage();
   const {
     getValues,
     heading,
@@ -41,36 +44,42 @@ export function AddressBlock(
         <div className="form-row">
           <div className="form-group">
             <label htmlFor={street} className="form-label" data-required={mark}>
-              Street Address {n}
+              {t("clientForm.labels.streetAddress", { n })}
             </label>
             <input
               type="text"
               id={street}
               className="form-input"
-              placeholder="Enter street address"
+              placeholder={t("clientForm.placeholders.enterStreetAddress")}
               {...methods.register(street)}
             />
             {methods.formState.errors[street] && (
               <p className="form-error">
-                {methods.formState.errors[street]?.message}
+                {translateFormMessage(
+                  t,
+                  methods.formState.errors[street]?.message
+                )}
               </p>
             )}
           </div>
 
           <div className="form-group">
             <label htmlFor={city} className="form-label" data-required={mark}>
-              City {n}
+              {t("clientForm.labels.city", { n })}
             </label>
             <input
               type="text"
               id={city}
               className="form-input"
-              placeholder="Enter city"
+              placeholder={t("clientForm.placeholders.enterCity")}
               {...methods.register(city)}
             />
             {methods.formState.errors[city] && (
               <p className="form-error">
-                {methods.formState.errors[city]?.message}
+                {translateFormMessage(
+                  t,
+                  methods.formState.errors[city]?.message
+                )}
               </p>
             )}
           </div>
@@ -83,7 +92,7 @@ export function AddressBlock(
               className="form-label"
               data-required={mark}
             >
-              Province {n}
+              {t("clientForm.labels.province", { n })}
             </label>
             <CustomDropdown
               options={provinceOptions}
@@ -97,14 +106,17 @@ export function AddressBlock(
                   shouldValidate: true,
                 });
               }}
-              placeholder="Select a province"
+              placeholder={t("clientForm.placeholders.selectProvince")}
               searchable={true}
               clearable={true}
               onClear={() => setValue(province, "", { shouldValidate: true })}
             />
             {methods.formState.errors[province] && (
               <p className="form-error">
-                {methods.formState.errors[province]?.message}
+                {translateFormMessage(
+                  t,
+                  methods.formState.errors[province]?.message
+                )}
               </p>
             )}
           </div>
@@ -115,18 +127,21 @@ export function AddressBlock(
               className="form-label"
               data-required={mark}
             >
-              Postal Code {n}
+              {t("clientForm.labels.postalCode", { n })}
             </label>
             <input
               type="text"
               id={postalCode}
               className="form-input"
-              placeholder="Enter postal code"
+              placeholder={t("clientForm.placeholders.enterPostalCode")}
               {...methods.register(postalCode)}
             />
             {methods.formState.errors[postalCode] && (
               <p className="form-error">
-                {methods.formState.errors[postalCode]?.message}
+                {translateFormMessage(
+                  t,
+                  methods.formState.errors[postalCode]?.message
+                )}
               </p>
             )}
           </div>

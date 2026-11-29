@@ -9,11 +9,12 @@ import { ClientFormData } from "./clientFormSchema";
 import type { useClientCreateState } from "./useClientCreateState";
 import type { useClientCreateForm } from "./useClientCreateForm";
 import type { ClientCreateProps } from "./clientCreateProps";
+import type { FormT } from "./translateFormMessage";
 
 export function createClientHandlers(
   ctx: Required<ClientCreateProps> &
     ReturnType<typeof useClientCreateState> &
-    ReturnType<typeof useClientCreateForm>
+    ReturnType<typeof useClientCreateForm> & { t: FormT }
 ) {
   const {
     clientId,
@@ -33,6 +34,7 @@ export function createClientHandlers(
     setSaving,
     setShowExitConfirmation,
     setSuccess,
+    t,
   } = ctx;
   const handleSaveDraft = async () => {
     if (!hasUnsavedChanges || isEditMode) return;
@@ -55,13 +57,15 @@ export function createClientHandlers(
         setDraftId(draft.id as string);
         setLastSaved(lastUpdated);
         setHasUnsavedChanges(false);
-        setSuccess("Draft saved successfully");
+        setSuccess(t("clientForm.messages.draftSaved"));
         setTimeout(() => setSuccess(null), 3000);
       }
     } catch (err: unknown) {
       console.error("Error saving draft:", err);
       const errorMessage =
-        err instanceof Error ? err.message : "Failed to save draft";
+        err instanceof Error
+          ? err.message
+          : t("clientForm.messages.draftSaveFailed");
       setError(errorMessage);
       setTimeout(() => setError(null), 3000);
     } finally {
@@ -76,18 +80,18 @@ export function createClientHandlers(
         // Update existing client
         const clientIdToUse = clientId || id;
         await updateClient(clientIdToUse, nulls.restore(data) as ClientData);
-        setSuccess("Client updated successfully");
+        setSuccess(t("clientForm.messages.clientUpdated"));
 
         // Navigate back to client management after short delay
         setTimeout(() => {
           navigate("/client-management", {
-            state: { message: "Client updated successfully" },
+            state: { message: t("clientForm.messages.clientUpdated") },
           });
         }, 2000);
       } else {
         // Create new client
         await createClient(nulls.restore(data) as ClientData);
-        setSuccess("Client created successfully");
+        setSuccess(t("clientForm.messages.clientCreated"));
         setHasUnsavedChanges(false);
 
         // If we were editing a draft, delete it after successful submission
@@ -104,14 +108,16 @@ export function createClientHandlers(
         // Navigate back to client management after short delay
         setTimeout(() => {
           navigate("/client-management", {
-            state: { message: "Client created successfully" },
+            state: { message: t("clientForm.messages.clientCreated") },
           });
         }, 2000);
       }
     } catch (err: unknown) {
       console.error("Error processing client:", err);
       const errorMessage =
-        err instanceof Error ? err.message : "Failed to process client";
+        err instanceof Error
+          ? err.message
+          : t("clientForm.messages.clientProcessFailed");
       setError(errorMessage);
     } finally {
       setLoading(false);

@@ -1,5 +1,6 @@
 import { AppHeader } from "../../../components/AppHeader";
 import { Save, ArrowLeft } from "lucide-react";
+import { useLanguage } from "../../../contexts/language/language-provider";
 import type { ClientCreateProps } from "./clientCreateProps";
 import type { useClientCreateState } from "./useClientCreateState";
 import type { createClientHandlers } from "./createClientHandlers";
@@ -15,6 +16,7 @@ export function ClientCreateHeader(
       "handleSaveDraft" | "handleCancel"
     >
 ) {
+  const { t } = useLanguage();
   const {
     error,
     handleCancel,
@@ -38,12 +40,16 @@ export function ClientCreateHeader(
                 disabled={saving || !hasUnsavedChanges}
               >
                 <Save size={16} />
-                <span>{saving ? "Saving..." : "Save Draft"}</span>
+                <span>
+                  {saving
+                    ? t("clientForm.buttons.saving")
+                    : t("clientForm.buttons.saveDraft")}
+                </span>
               </button>
             )}
             <button className="button button-icon" onClick={handleCancel}>
               <ArrowLeft size={16} />
-              <span>Back To Client Management</span>
+              <span>{t("clientForm.buttons.backToClientManagement")}</span>
             </button>
           </>
         }

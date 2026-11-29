@@ -1,3 +1,4 @@
+import { useLanguage } from "../../../contexts/language/language-provider";
 import { AddressBlock } from "./AddressBlock";
 import type { useClientCreateForm } from "./useClientCreateForm";
 import type { createClientStaticOptions } from "./createClientStaticOptions";
@@ -9,5 +10,12 @@ export function AddressAdditional(
   > &
     Pick<ReturnType<typeof createClientStaticOptions>, "provinceOptions">
 ) {
-  return <AddressBlock {...props} n={3} heading="Additional Address" />;
+  const { t } = useLanguage();
+  return (
+    <AddressBlock
+      {...props}
+      n={3}
+      heading={t("clientForm.sections.additionalAddress")}
+    />
+  );
 }

@@ -1,1 +1,134 @@
-{ "clientForm": {} }
+{
+  "clientForm": {
+    "titles": {
+      "createClient": "Créer un client",
+      "editClient": "Modifier le client",
+      "editClientDraft": "Modifier le brouillon du client"
+    },
+    "sections": {
+      "basicDetails": "Détails de base",
+      "contactDetails": "Coordonnées",
+      "addressDetails": "Détails de l'adresse",
+      "paymentBillings": "Paiement et facturation",
+      "primaryContact": "Contact principal",
+      "secondaryContact": "Contact secondaire",
+      "additionalContact": "Contact supplémentaire",
+      "departmentEmails": "Courriels des départements",
+      "primaryAddress": "Adresse principale",
+      "secondaryAddress": "Adresse secondaire",
+      "additionalAddress": "Adresse supplémentaire"
+    },
+    "labels": {
+      "companyName": "Nom de l'entreprise",
+      "billingName": "Nom de facturation",
+      "shortCode": "Code court (2 à 5 lettres)",
+      "listName": "Nom de la liste",
+      "website": "Site web",
+      "clientManager": "Gestionnaire client",
+      "clientRepresentative": "Représentant du client",
+      "salesPerson": "Représentant des ventes",
+      "accountingPerson": "Responsable de la comptabilité",
+      "accountingManager": "Gestionnaire de la comptabilité",
+      "mergeInvoice": "Fusionner les factures",
+      "currency": "Devise",
+      "workProvince": "Province de travail",
+      "wsibCode": "Code WSIB",
+      "contactPersonName": "Nom de la personne-ressource {{n}}",
+      "emailAddress": "Adresse courriel {{n}}",
+      "mobile": "Téléphone mobile {{n}}",
+      "invoiceCC": "Copie de la facture (CC)",
+      "streetAddress": "Adresse {{n}}",
+      "city": "Ville {{n}}",
+      "province": "Province {{n}}",
+      "postalCode": "Code postal {{n}}",
+      "dispatchDeptEmail": "Courriel du service de répartition",
+      "accountsDeptEmail": "Courriel du service de comptabilité",
+      "invoiceLanguage": "Langue de la facture",
+      "preferredPaymentMethod": "Méthode de paiement préférée",
+      "terms": "Conditions",
+      "payCycle": "Cycle de paie",
+      "creditLimit": "Limite de crédit",
+      "notes": "Notes"
+    },
+    "placeholders": {
+      "enterCompanyName": "Entrer le nom de l'entreprise",
+      "enterBillingName": "Entrer le nom de facturation",
+      "selectListName": "Sélectionner un nom de liste",
+      "selectClientManager": "Sélectionner un gestionnaire client",
+      "selectClientRepresentative": "Sélectionner un représentant du client",
+      "selectSalesPerson": "Sélectionner un représentant des ventes",
+      "selectAccountingPerson": "Sélectionner un responsable de la comptabilité",
+      "selectAccountingManager": "Sélectionner un gestionnaire de la comptabilité",
+      "selectCurrency": "Sélectionner une devise",
+      "selectProvince": "Sélectionner une province",
+      "enterStreetAddress": "Entrer l'adresse",
+      "enterCity": "Entrer la ville",
+      "enterPostalCode": "Entrer le code postal",
+      "enterContactName": "Entrer le nom du contact",
+      "enterEmailAddress": "Entrer l'adresse courriel",
+      "enterMobileNumber": "Entrer le numéro de téléphone mobile",
+      "enterDispatchEmail": "Entrer le courriel de répartition",
+      "enterAccountsEmail": "Entrer le courriel de comptabilité",
+      "selectLanguage": "Sélectionner une langue",
+      "selectPaymentMethod": "Sélectionner une méthode de paiement",
+      "selectTerms": "Sélectionner des conditions",
+      "selectPayCycle": "Sélectionner un cycle de paie",
+      "enterCreditLimit": "Entrer la limite de crédit",
+      "enterNotes": "Entrer des notes supplémentaires au sujet de ce client"
+    },
+    "hints": {
+      "wsibFormat": "Format : 1 lettre suivie de 1 chiffre (p. ex., A1, B2)"
+    },
+    "options": {
+      "english": "Anglais",
+      "french": "Français"
+    },
+    "buttons": {
+      "saveDraft": "Enregistrer le brouillon",
+      "saving": "Enregistrement...",
+      "backToClientManagement": "Retour à la gestion des clients",
+      "cancel": "Annuler",
+      "creating": "Création...",
+      "updating": "Mise à jour...",
+      "createClient": "Créer le client",
+      "updateClient": "Mettre à jour le client"
+    },
+    "modal": {
+      "unsavedChangesTitle": "Modifications non enregistrées",
+      "unsavedChangesMessage": "Vous avez des modifications non enregistrées. Voulez-vous enregistrer votre brouillon avant de quitter?",
+      "saveDraft": "Enregistrer le brouillon",
+      "discard": "Abandonner"
+    },
+    "messages": {
+      "lastSaved": "Dernier enregistrement : {{date}}",
+      "draftSaved": "Brouillon enregistré avec succès",
+      "draftSaveFailed": "Échec de l'enregistrement du brouillon",
+      "clientUpdated": "Client mis à jour avec succès",
+      "clientCreated": "Client créé avec succès",
+      "clientProcessFailed": "Échec du traitement du client",
+      "clientLoadFailed": "Erreur lors du chargement du client",
+      "draftLoadFailed": "Erreur lors du chargement du brouillon"
+    },
+    "errors": {
+      "required": "Ce champ est obligatoire",
+      "companyNameRequired": "Le nom de l'entreprise est obligatoire",
+      "billingNameRequired": "Le nom de facturation est obligatoire",
+      "shortCodeMin": "Le code court doit contenir au moins 2 caractères",
+      "shortCodeMax": "Le code court doit contenir 5 caractères ou moins",
+      "invalidUrl": "Doit être une URL valide",
+      "workProvinceRequired": "La province de travail est obligatoire",
+      "wsibCodeFormat": "Le code WSIB doit comporter 1 lettre suivie de 1 chiffre (p. ex., A1)",
+      "contactPersonNameRequired": "Le nom de la personne-ressource est obligatoire",
+      "validEmailRequired": "Une adresse courriel valide est obligatoire",
+      "mobileRequired": "Le numéro de téléphone mobile est obligatoire",
+      "streetAddressRequired": "L'adresse est obligatoire",
+      "cityRequired": "La ville est obligatoire",
+      "provinceRequired": "La province est obligatoire",
+      "postalCodeRequired": "Le code postal est obligatoire",
+      "paymentMethodRequired": "La méthode de paiement est obligatoire",
+      "termsRequired": "Les conditions sont obligatoires",
+      "payCycleRequired": "Le cycle de paie est obligatoire",
+      "creditLimitRequired": "La limite de crédit est obligatoire"
+    }
+  }
+}

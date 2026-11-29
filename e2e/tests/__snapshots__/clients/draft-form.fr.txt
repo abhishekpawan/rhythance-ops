@@ -30,18 +30,18 @@ city3:
 postalCode3: 
 creditLimit: 
 notes: 
-listName: Select a list name
-clientManager: Select a client manager
-clientRep: Select a client representative
-salesPerson: Select a sales person
-accountingPerson: Select an accounting person
-accountingManager: Select an accounting manager
-currency: Select currency
-workProvince: Select a province
-invoiceLanguage: English
-province1: Select a province
-province2: Select a province
-province3: Select a province
-preferredPaymentMethod: Select payment method
-terms: Select terms
-payCycle: Select pay cycle
+listName: Sélectionner un nom de liste
+clientManager: Sélectionner un gestionnaire client
+clientRep: Sélectionner un représentant du client
+salesPerson: Sélectionner un représentant des ventes
+accountingPerson: Sélectionner un responsable de la comptabilité
+accountingManager: Sélectionner un gestionnaire de la comptabilité
+currency: Sélectionner une devise
+workProvince: Sélectionner une province
+invoiceLanguage: Anglais
+province1: Sélectionner une province
+province2: Sélectionner une province
+province3: Sélectionner une province
+preferredPaymentMethod: Sélectionner une méthode de paiement
+terms: Sélectionner des conditions
+payCycle: Sélectionner un cycle de paie

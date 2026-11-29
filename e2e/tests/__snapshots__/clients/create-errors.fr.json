@@ -1,26 +1,26 @@
 {
   "empty": [
-    "Company name is required",
-    "Billing name is required",
-    "Short code must be at least 2 characters",
-    "Required",
-    "Contact person name is required",
-    "Valid email is required",
-    "Mobile number is required",
-    "Street address is required",
-    "City is required",
-    "Required",
-    "Postal code is required",
-    "Required",
-    "Required",
-    "Required",
-    "Credit limit is required"
+    "Le nom de l'entreprise est obligatoire",
+    "Le nom de facturation est obligatoire",
+    "Le code court doit contenir au moins 2 caractères",
+    "Ce champ est obligatoire",
+    "Le nom de la personne-ressource est obligatoire",
+    "Une adresse courriel valide est obligatoire",
+    "Le numéro de téléphone mobile est obligatoire",
+    "L'adresse est obligatoire",
+    "La ville est obligatoire",
+    "Ce champ est obligatoire",
+    "Le code postal est obligatoire",
+    "Ce champ est obligatoire",
+    "Ce champ est obligatoire",
+    "Ce champ est obligatoire",
+    "La limite de crédit est obligatoire"
   ],
   "bad": [
-    "Short code must be at least 2 characters",
-    "Must be a valid URL",
-    "WSIB code must be 1 letter followed by 1 number (e.g., A1)",
-    "Valid email is required",
-    "Valid email is required"
+    "Le code court doit contenir au moins 2 caractères",
+    "Doit être une URL valide",
+    "Le code WSIB doit comporter 1 lettre suivie de 1 chiffre (p. ex., A1)",
+    "Une adresse courriel valide est obligatoire",
+    "Une adresse courriel valide est obligatoire"
   ]
 }

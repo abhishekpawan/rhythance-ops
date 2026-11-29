@@ -1,1 +1,134 @@
-{ "clientForm": {} }
+{
+  "clientForm": {
+    "titles": {
+      "createClient": "Create Client",
+      "editClient": "Edit Client",
+      "editClientDraft": "Edit Client Draft"
+    },
+    "sections": {
+      "basicDetails": "Basic Details",
+      "contactDetails": "Contact Details",
+      "addressDetails": "Address Details",
+      "paymentBillings": "Payment & Billings",
+      "primaryContact": "Primary Contact",
+      "secondaryContact": "Secondary Contact",
+      "additionalContact": "Additional Contact",
+      "departmentEmails": "Department Emails",
+      "primaryAddress": "Primary Address",
+      "secondaryAddress": "Secondary Address",
+      "additionalAddress": "Additional Address"
+    },
+    "labels": {
+      "companyName": "Company Name",
+      "billingName": "Billing Name",
+      "shortCode": "Short Code (2-5 letters)",
+      "listName": "List Name",
+      "website": "Website",
+      "clientManager": "Client Manager",
+      "clientRepresentative": "Client Representative",
+      "salesPerson": "Sales Person",
+      "accountingPerson": "Accounting Person",
+      "accountingManager": "Accounting Manager",
+      "mergeInvoice": "Merge Invoice",
+      "currency": "Currency",
+      "workProvince": "Work Province",
+      "wsibCode": "WSIB Code",
+      "contactPersonName": "Contact Person Name {{n}}",
+      "emailAddress": "Email Address {{n}}",
+      "mobile": "Mobile {{n}}",
+      "invoiceCC": "Invoice CC",
+      "streetAddress": "Street Address {{n}}",
+      "city": "City {{n}}",
+      "province": "Province {{n}}",
+      "postalCode": "Postal Code {{n}}",
+      "dispatchDeptEmail": "Dispatch Dept. Email",
+      "accountsDeptEmail": "Accounts Dept. Email",
+      "invoiceLanguage": "Invoice Language",
+      "preferredPaymentMethod": "Preferred Payment Method",
+      "terms": "Terms",
+      "payCycle": "Pay Cycle",
+      "creditLimit": "Credit Limit",
+      "notes": "Notes"
+    },
+    "placeholders": {
+      "enterCompanyName": "Enter company name",
+      "enterBillingName": "Enter billing name",
+      "selectListName": "Select a list name",
+      "selectClientManager": "Select a client manager",
+      "selectClientRepresentative": "Select a client representative",
+      "selectSalesPerson": "Select a sales person",
+      "selectAccountingPerson": "Select an accounting person",
+      "selectAccountingManager": "Select an accounting manager",
+      "selectCurrency": "Select currency",
+      "selectProvince": "Select a province",
+      "enterStreetAddress": "Enter street address",
+      "enterCity": "Enter city",
+      "enterPostalCode": "Enter postal code",
+      "enterContactName": "Enter contact name",
+      "enterEmailAddress": "Enter email address",
+      "enterMobileNumber": "Enter mobile number",
+      "enterDispatchEmail": "Enter dispatch email",
+      "enterAccountsEmail": "Enter accounts email",
+      "selectLanguage": "Select language",
+      "selectPaymentMethod": "Select payment method",
+      "selectTerms": "Select terms",
+      "selectPayCycle": "Select pay cycle",
+      "enterCreditLimit": "Enter credit limit",
+      "enterNotes": "Enter any additional notes about this client"
+    },
+    "hints": {
+      "wsibFormat": "Format: 1 letter followed by 1 number (e.g., A1, B2)"
+    },
+    "options": {
+      "english": "English",
+      "french": "French"
+    },
+    "buttons": {
+      "saveDraft": "Save Draft",
+      "saving": "Saving...",
+      "backToClientManagement": "Back To Client Management",
+      "cancel": "Cancel",
+      "creating": "Creating...",
+      "updating": "Updating...",
+      "createClient": "Create Client",
+      "updateClient": "Update Client"
+    },
+    "modal": {
+      "unsavedChangesTitle": "Unsaved Changes",
+      "unsavedChangesMessage": "You have unsaved changes. Do you want to save your draft before leaving?",
+      "saveDraft": "Save Draft",
+      "discard": "Discard"
+    },
+    "messages": {
+      "lastSaved": "Last saved: {{date}}",
+      "draftSaved": "Draft saved successfully",
+      "draftSaveFailed": "Failed to save draft",
+      "clientUpdated": "Client updated successfully",
+      "clientCreated": "Client created successfully",
+      "clientProcessFailed": "Failed to process client",
+      "clientLoadFailed": "Error loading client",
+      "draftLoadFailed": "Error loading draft"
+    },
+    "errors": {
+      "required": "Required",
+      "companyNameRequired": "Company name is required",
+      "billingNameRequired": "Billing name is required",
+      "shortCodeMin": "Short code must be at least 2 characters",
+      "shortCodeMax": "Short code must be 5 characters or less",
+      "invalidUrl": "Must be a valid URL",
+      "workProvinceRequired": "Work province is required",
+      "wsibCodeFormat": "WSIB code must be 1 letter followed by 1 number (e.g., A1)",
+      "contactPersonNameRequired": "Contact person name is required",
+      "validEmailRequired": "Valid email is required",
+      "mobileRequired": "Mobile number is required",
+      "streetAddressRequired": "Street address is required",
+      "cityRequired": "City is required",
+      "provinceRequired": "Province is required",
+      "postalCodeRequired": "Postal code is required",
+      "paymentMethodRequired": "Payment method is required",
+      "termsRequired": "Terms are required",
+      "payCycleRequired": "Pay cycle is required",
+      "creditLimitRequired": "Credit limit is required"
+    }
+  }
+}

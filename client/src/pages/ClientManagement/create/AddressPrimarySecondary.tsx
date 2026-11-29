@@ -1,3 +1,4 @@
+import { useLanguage } from "../../../contexts/language/language-provider";
 import { AddressBlock } from "./AddressBlock";
 import type { useClientCreateForm } from "./useClientCreateForm";
 import type { createClientStaticOptions } from "./createClientStaticOptions";
@@ -9,10 +10,20 @@ export function AddressPrimarySecondary(
   > &
     Pick<ReturnType<typeof createClientStaticOptions>, "provinceOptions">
 ) {
+  const { t } = useLanguage();
   return (
     <>
-      <AddressBlock {...props} n={1} heading="Primary Address" required />
-      <AddressBlock {...props} n={2} heading="Secondary Address" />
+      <AddressBlock
+        {...props}
+        n={1}
+        heading={t("clientForm.sections.primaryAddress")}
+        required
+      />
+      <AddressBlock
+        {...props}
+        n={2}
+        heading={t("clientForm.sections.secondaryAddress")}
+      />
     </>
   );
 }

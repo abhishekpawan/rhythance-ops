@@ -236,10 +236,22 @@ export const DROPDOWNS = new Set([
   "payCycle",
 ]);
 
+const INVOICE_LANGUAGE_IN_FRENCH: Record<string, string> = {
+  English: "Anglais",
+  French: "Français",
+};
+
 /** Fills the form in the order of the screen: text fields typed, check boxes set, dropdowns chosen by text. */
 export async function fillForm(page: Page, values: FormValues) {
   for (const [id, value] of Object.entries(values)) {
     if (typeof value === "boolean") await tick(page, id, value);
+    else if (id === "invoiceLanguage" && typeof value === "string")
+      // the dropdown shows the language's name in the language of the screen and sends it in English
+      await pick(
+        page,
+        id,
+        new RegExp(`^(${value}|${INVOICE_LANGUAGE_IN_FRENCH[value] ?? value})$`)
+      );
     else if (DROPDOWNS.has(id)) await pick(page, id, value);
     else await type(page, id, String(value));
   }

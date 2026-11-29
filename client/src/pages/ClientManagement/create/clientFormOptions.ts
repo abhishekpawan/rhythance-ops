@@ -1,4 +1,5 @@
 import type { DropdownOption } from "../../../components/CustomDropdown";
+import type { FormT } from "./translateFormMessage";
 import {
   PAYMENT_METHODS,
   PAYMENT_TERMS,
@@ -33,11 +34,15 @@ export const createCurrencyOptions = (): DropdownOption[] => {
   ];
 };
 
-// Helper function to create invoice language options
-export const createInvoiceLanguageOptions = (): DropdownOption[] => {
+// Helper function to create invoice language options (the value goes to the server in English; only the label is translated)
+export const createInvoiceLanguageOptions = (t: FormT): DropdownOption[] => {
   return [
-    { id: "English", label: "English", value: "English" },
-    { id: "French", label: "French", value: "French" },
+    {
+      id: "English",
+      label: t("clientForm.options.english"),
+      value: "English",
+    },
+    { id: "French", label: t("clientForm.options.french"), value: "French" },
   ];
 };
 

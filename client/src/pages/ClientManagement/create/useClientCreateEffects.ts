@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { useLanguage } from "../../../contexts/language/language-provider";
 import { getClient, getClientDraftById } from "../../../services/api/client";
 import { prepareClientDataForForm } from "../clientFormData";
 import { ClientFormData } from "./clientFormSchema";
@@ -31,6 +32,10 @@ export function useClientCreateEffects(
     setPageTitle,
     watch,
   } = ctx;
+  const { t } = useLanguage();
+  // The load effects below must not run again when the language changes: they read the current `t` from here
+  const tRef = useRef(t);
+  tRef.current = t;
   // Watch for form changes
   useEffect(() => {
     if (isDirty) {
@@ -41,13 +46,13 @@ export function useClientCreateEffects(
   // Set page title based on mode
   useEffect(() => {
     if (isEditMode) {
-      setPageTitle("Edit Client");
+      setPageTitle(t("clientForm.titles.editClient"));
     } else if (isEditDraftMode) {
-      setPageTitle("Edit Client Draft");
+      setPageTitle(t("clientForm.titles.editClientDraft"));
     } else {
-      setPageTitle("Create Client");
+      setPageTitle(t("clientForm.titles.createClient"));
     }
-  }, [isEditMode, isEditDraftMode, setPageTitle]);
+  }, [isEditMode, isEditDraftMode, setPageTitle, t]);
 
   // Load client data if in edit mode
   useEffect(() => {
@@ -75,7 +80,9 @@ export function useClientCreateEffects(
         } catch (err) {
           console.error("Error loading client:", err);
           const errorMessage =
-            err instanceof Error ? err.message : "Error loading client";
+            err instanceof Error
+              ? err.message
+              : tRef.current("clientForm.messages.clientLoadFailed");
           setError(errorMessage);
           setTimeout(() => setError(null), 3000);
         } finally {
@@ -122,7 +129,9 @@ export function useClientCreateEffects(
         } catch (err) {
           console.error("Error loading draft:", err);
           const errorMessage =
-            err instanceof Error ? err.message : "Error loading draft";
+            err instanceof Error
+              ? err.message
+              : tRef.current("clientForm.messages.draftLoadFailed");
           setError(errorMessage);
           setTimeout(() => setError(null), 3000);
         } finally {

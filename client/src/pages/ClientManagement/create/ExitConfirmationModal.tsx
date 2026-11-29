@@ -1,3 +1,4 @@
+import { useLanguage } from "../../../contexts/language/language-provider";
 import { ConfirmationModal } from "../../../components/ConfirmationModal";
 import type { useClientCreateState } from "./useClientCreateState";
 import type { createClientHandlers } from "./createClientHandlers";
@@ -12,6 +13,7 @@ export function ExitConfirmationModal(
       "handleSaveDraft" | "navigateBack"
     >
 ) {
+  const { t } = useLanguage();
   const {
     handleSaveDraft,
     navigateBack,
@@ -23,10 +25,10 @@ export function ExitConfirmationModal(
       {showExitConfirmation && (
         <ConfirmationModal
           isOpen={showExitConfirmation}
-          title="Unsaved Changes"
-          message="You have unsaved changes. Do you want to save your draft before leaving?"
-          confirmText="Save Draft"
-          cancelText="Discard"
+          title={t("clientForm.modal.unsavedChangesTitle")}
+          message={t("clientForm.modal.unsavedChangesMessage")}
+          confirmText={t("clientForm.modal.saveDraft")}
+          cancelText={t("clientForm.modal.discard")}
           onConfirm={async () => {
             await handleSaveDraft();
             setShowExitConfirmation(false);
