@@ -144,7 +144,9 @@
   padding: 0;
   max-width: 85%;
   white-space: nowrap;
-  text-shadow: 0 0 2px rgba(255, 255, 255, 0.95), 0 0 4px rgba(255, 255, 255, 0.95);
+  text-shadow:
+    0 0 2px rgba(255, 255, 255, 0.95),
+    0 0 4px rgba(255, 255, 255, 0.95);
 }
 
 .template-field-marker.active {
@@ -156,7 +158,9 @@
 .dark .template-field-marker {
   background: transparent;
   color: #f3f3f3;
-  text-shadow: 0 0 2px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.95);
+  text-shadow:
+    0 0 2px rgba(0, 0, 0, 0.95),
+    0 0 4px rgba(0, 0, 0, 0.95);
 }
 
 .dark .template-field-marker.active {

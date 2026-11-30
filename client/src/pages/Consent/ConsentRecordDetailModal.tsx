@@ -1,5 +1,14 @@
 import React from "react";
-import { XCircle, User, Mail, Calendar, Info, ShieldCheck, Clock, Type } from "lucide-react";
+import {
+  XCircle,
+  User,
+  Mail,
+  Calendar,
+  Info,
+  ShieldCheck,
+  Clock,
+  Type,
+} from "lucide-react";
 import { ConsentRecord } from "../../services/api/consent";
 import { useLanguage } from "../../contexts/language/language-provider";
 import "../../styles/components/ConsentRecordDetailModal.css";
@@ -30,10 +39,18 @@ export function ConsentRecordDetailModal({
       <div className="record-detail-modal" onClick={(e) => e.stopPropagation()}>
         <div className="record-detail-header">
           <h3 className="record-detail-title">
-            <Info size={22} className="status-icon completed" style={{ color: "var(--primary)" }} />
+            <Info
+              size={22}
+              className="status-icon completed"
+              style={{ color: "var(--primary)" }}
+            />
             {t("consent.detail.recipientDetails")}
           </h3>
-          <button className="record-close-button" onClick={onClose} aria-label="Close">
+          <button
+            className="record-close-button"
+            onClick={onClose}
+            aria-label="Close"
+          >
             <XCircle size={24} />
           </button>
         </div>
@@ -87,11 +104,17 @@ export function ConsentRecordDetailModal({
               </div>
               <span className="record-detail-value">
                 {getStatusIcon(record.status)}
-                <span className={`status-text ${record.status}`} style={{ textTransform: "capitalize", margin: 0 }}>
-                  {record.status === 'completed' ? t("consent.detail.status.completed") :
-                    record.status === 'pending' ? t("consent.detail.status.pending") :
-                      record.status === 'expired' ? t("consent.detail.status.expired") :
-                        record.status}
+                <span
+                  className={`status-text ${record.status}`}
+                  style={{ textTransform: "capitalize", margin: 0 }}
+                >
+                  {record.status === "completed"
+                    ? t("consent.detail.status.completed")
+                    : record.status === "pending"
+                      ? t("consent.detail.status.pending")
+                      : record.status === "expired"
+                        ? t("consent.detail.status.expired")
+                        : record.status}
                 </span>
               </span>
             </div>
@@ -103,7 +126,9 @@ export function ConsentRecordDetailModal({
                   {t("consent.detail.table.sentDate")}
                 </span>
               </div>
-              <span className="record-detail-value">{formatDate(record.sentAt)}</span>
+              <span className="record-detail-value">
+                {formatDate(record.sentAt)}
+              </span>
             </div>
 
             <div className="record-detail-item">
@@ -128,7 +153,9 @@ export function ConsentRecordDetailModal({
                     {t("consent.detail.consentedName")}
                   </span>
                 </div>
-                <span className="record-detail-value">{record.consentedName}</span>
+                <span className="record-detail-value">
+                  {record.consentedName}
+                </span>
               </div>
             )}
           </div>
