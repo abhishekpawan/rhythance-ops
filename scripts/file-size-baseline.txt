@@ -12,7 +12,6 @@
 872 client/src/pages/Consent/ConsentDetailPage.tsx
 582 client/src/pages/Consent/ConsentListPage.tsx
 872 client/src/pages/Consent/ConsentPage.tsx
-957 client/src/pages/Consent/ConsentTemplatePage.tsx
 558 client/src/pages/Consent/OnboardingConsent.tsx
 928 client/src/pages/JobseekerManagement/JobSeekerManagement.tsx
 694 client/src/pages/JobseekerManagement/JobSeekerPositions.tsx
