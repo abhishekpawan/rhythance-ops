@@ -1,7 +1,7 @@
 import { Router, Request, Response, NextFunction } from 'express';
 import { createClient } from '@supabase/supabase-js';
 import { authenticateToken, authorizeRoles, hasAccessRole } from '../middleware/auth.js';
-import { sanitizeInputs, apiRateLimiter } from '../middleware/security.js';
+import { sanitizeInputs } from '../middleware/security.js';
 import { activityLogger } from '../middleware/activityLogger.js';
 import { entityRecordsAccess, withoutSigningSecrets } from './consentEntityAccess.js';
 import { emailNotifier } from '../middleware/emailNotifier.js';
@@ -337,9 +337,7 @@ function applyConsentDocumentFilters(query: any, filters: {
   const {
     search,
     fileNameFilter,
-    uploaderFilter,
     statusFilter,
-    recipientTypeFilter,
     dateFilter
   } = filters;
 
@@ -827,12 +825,6 @@ router.get('/documents',
           };
         })
       );
-
-      // Calculate pagination metadata
-      const totalFiltered = filteredCount || 0;
-      const totalPages = Math.ceil(totalFiltered / limitNum);
-      const hasNextPage = pageNum < totalPages;
-      const hasPrevPage = pageNum > 1;
 
       // Apply recipient type filter if provided
       let filteredDocuments = documentsWithUploaders;

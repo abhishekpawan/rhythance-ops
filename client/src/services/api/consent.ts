@@ -2,7 +2,7 @@ import axios from "axios";
 import { api, API_URL, clearCacheFor } from "./index";
 
 export type ConsentMode = "standard" | "autofill";
-export type ConsentAutofillFieldKey = "consentedName" | "consentDate";
+type ConsentAutofillFieldKey = "consentedName" | "consentDate";
 
 export interface ConsentAutofillField {
   id?: string;
