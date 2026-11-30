@@ -8,3 +8,5 @@ export { createRequest } from "./consent.request.js";
 export { resendRequest } from "./consent.resend.js";
 export { viewConsent } from "./consent.view.js";
 export { submitConsent } from "./consent.submit.js";
+export { listEntityRecords } from "./consent.entityRecords.js";
+export { getOnboardingConsent } from "./consent.onboarding.js";
