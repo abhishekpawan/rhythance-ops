@@ -30,7 +30,6 @@
 326 client/src/pages/PositionManagement/components/BasicDetailsSection.tsx
 515 client/src/pages/RecruiterHierarchy.tsx
 319 client/src/services/api/auth.ts
-462 client/src/services/api/consent.ts
 324 client/src/services/api/jobseeker.ts
 894 client/src/services/api/position.ts
 663 client/src/styles/components/CommonTable.css
