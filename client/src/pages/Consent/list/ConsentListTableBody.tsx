@@ -1,0 +1,176 @@
+import { getClickableRowProps } from "../../../hooks/useClickableTableRow";
+import { FileText, User, Calendar, Eye } from "lucide-react";
+import type { useConsentListState } from "./useConsentListState";
+import type { createConsentListActions } from "./createConsentListActions";
+import type { createConsentListDisplay } from "./createConsentListDisplay";
+
+export function ConsentListTableBody(
+  props: Pick<
+    ReturnType<typeof useConsentListState>,
+    "loading" | "pagination" | "documents" | "t" | "isSuperAdmin"
+  > &
+    Pick<
+      ReturnType<typeof createConsentListActions>,
+      "handleCreateConsent" | "handleViewDocument"
+    > &
+    Pick<
+      ReturnType<typeof createConsentListDisplay>,
+      | "getFieldValue"
+      | "getUploaderName"
+      | "getRecipientTypeDisplay"
+      | "getConsentModeDisplay"
+      | "formatDate"
+    >
+) {
+  const {
+    documents,
+    formatDate,
+    getConsentModeDisplay,
+    getFieldValue,
+    getRecipientTypeDisplay,
+    getUploaderName,
+    handleCreateConsent,
+    handleViewDocument,
+    isSuperAdmin,
+    loading,
+    pagination,
+    t,
+  } = props;
+  return (
+    <>
+      <tbody>
+        {loading ? (
+          // Skeleton loading rows
+          <>
+            {Array.from({ length: pagination.limit || 10 }, (_, index) => (
+              <tr key={`skeleton-${index}`} className="skeleton-row">
+                <td className="skeleton-cell">
+                  <div className="skeleton-text"></div>
+                </td>
+                <td className="skeleton-cell">
+                  <div className="skeleton-text"></div>
+                </td>
+                <td className="skeleton-cell">
+                  <div className="skeleton-text"></div>
+                </td>
+                <td className="skeleton-cell">
+                  <div className="skeleton-text"></div>
+                </td>
+                <td className="skeleton-cell">
+                  <div className="skeleton-text"></div>
+                </td>
+                <td className="skeleton-cell">
+                  <div className="skeleton-text"></div>
+                </td>
+                <td className="skeleton-cell">
+                  <div className="skeleton-text"></div>
+                </td>
+                <td className="skeleton-cell">
+                  <div className="skeleton-actions">
+                    <div className="skeleton-icon skeleton-action-btn"></div>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </>
+        ) : documents.length === 0 ? (
+          <tr>
+            <td colSpan={8} className="empty-state-cell">
+              <div className="empty-state">
+                <p>{t("consent.management.noDocumentsMatch")}</p>
+                {isSuperAdmin && (
+                  <button
+                    className="button primary"
+                    onClick={handleCreateConsent}
+                  >
+                    {t("consent.management.createFirstRequest")}
+                  </button>
+                )}
+              </div>
+            </td>
+          </tr>
+        ) : (
+          documents.map((document) => (
+            <tr
+              key={document.id}
+              {...getClickableRowProps(() =>
+                handleViewDocument(document.id, document.consentMode)
+              )}
+            >
+              <td className="name-cell">
+                <div className="file-info">
+                  <FileText size={16} className="file-icon" />
+                  <span>{getFieldValue(document, "fileName")}</span>
+                </div>
+              </td>
+              <td className="uploader-cell">
+                <div className="user-info">
+                  <User size={16} className="user-icon" />
+                  <span>{getUploaderName(document)}</span>
+                </div>
+              </td>
+              <td className="recipient-type-cell">
+                <div className="recipient-type-info">
+                  <span
+                    className={`recipient-type-badge ${document.recipientType}`}
+                  >
+                    {getRecipientTypeDisplay(document).icon}
+                    {getRecipientTypeDisplay(document).text}
+                  </span>
+                </div>
+              </td>
+              <td className="recipient-type-cell">
+                <div className="recipient-type-info">
+                  <span
+                    className={`recipient-type-badge ${document.consentMode}`}
+                  >
+                    {getConsentModeDisplay(document)}
+                  </span>
+                </div>
+              </td>
+              <td className="status-cell">
+                <span
+                  className={`status-badge ${document.isActive ? "active" : "inactive"}`}
+                >
+                  {document.isActive
+                    ? t("consent.filters.active")
+                    : t("consent.filters.inactive")}
+                </span>
+              </td>
+              <td className="consent-status-cell">
+                <div className="consent-status-info">
+                  <span
+                    className={`consent-progress ${document.completedRecipients === document.totalRecipients ? "complete" : "pending"}`}
+                  >
+                    {document.completedRecipients} / {document.totalRecipients}
+                  </span>
+                </div>
+              </td>
+              <td className="date-cell">
+                <div className="date-info">
+                  <Calendar size={16} className="date-icon" />
+                  <span>{formatDate(document.createdAt)}</span>
+                </div>
+              </td>
+              <td className="actions-cell">
+                <div className="action-buttons">
+                  <button
+                    className="action-icon-btn view-btn"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleViewDocument(document.id, document.consentMode);
+                    }}
+                    title={t("consent.common.viewConsentDetails")}
+                    aria-label={t("consent.common.viewConsentDetails")}
+                  >
+                    <Eye size={16} />
+                  </button>
+                </div>
+              </td>
+            </tr>
+          ))
+        )}
+      </tbody>
+    </>
+  );
+}

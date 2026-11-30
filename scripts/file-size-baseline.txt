@@ -9,7 +9,6 @@
 304 client/src/pages/Authentication/Login.tsx
 366 client/src/pages/Authentication/ResetPassword.tsx
 608 client/src/pages/Authentication/Signup.tsx
-582 client/src/pages/Consent/ConsentListPage.tsx
 558 client/src/pages/Consent/OnboardingConsent.tsx
 928 client/src/pages/JobseekerManagement/JobSeekerManagement.tsx
 694 client/src/pages/JobseekerManagement/JobSeekerPositions.tsx
