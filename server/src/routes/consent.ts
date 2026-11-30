@@ -1,14 +1,14 @@
 import { Router, Request, Response, NextFunction } from 'express';
-import { createClient } from '@supabase/supabase-js';
-import { authenticateToken, authorizeRoles, hasAccessRole } from '../middleware/auth.js';
+import { authenticateToken, authorizeRoles } from '../middleware/auth.js';
 import { sanitizeInputs } from '../middleware/security.js';
 import { activityLogger } from '../middleware/activityLogger.js';
 import { entityRecordsAccess, withoutSigningSecrets } from './consentEntityAccess.js';
 import { emailNotifier } from '../middleware/emailNotifier.js';
 import { consentHtmlTemplate, generateConsentTextTemplate } from '../email-templates/consent-html.js';
 import { employmentAgreementHtmlTemplate, employmentAgreementTextTemplate } from '../email-templates/employment-agreement-html.js';
-import dotenv from 'dotenv';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
+import { supabase } from '../services/consent.client.js';
+import { listTemplates, createTemplate, deleteTemplate } from '../controllers/consent.controller.js';
 import {
   hasUserMetadataRole,
   convertObjectToCamelCase,
@@ -23,20 +23,7 @@ import {
   type NormalizedConsentAutofillField
 } from '../services/consent.helpers.js';
 
-dotenv.config();
-
 const router = Router();
-
-// Initialize Supabase client
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseKey = process.env.SUPABASE_SERVICE_KEY;
-
-if (!supabaseUrl || !supabaseKey) {
-  console.error('Missing Supabase credentials');
-  process.exit(1);
-}
-
-const supabase = createClient(supabaseUrl, supabaseKey);
 
 function requireSuperAdmin(req: Request, res: Response, next: NextFunction) {
   if (!req.user) {
@@ -260,49 +247,7 @@ function applyConsentRecordFilters(query: any, filters: {
 router.get('/templates',
   authenticateToken,
   authorizeRoles(['admin', 'recruiter']),
-  async (req: Request, res: Response) => {
-    try {
-      const {
-        search = '',
-        includeInactive = 'false'
-      } = req.query as {
-        search?: string;
-        includeInactive?: string;
-      };
-
-      let query = supabase
-        .from('consent_document_templates')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (search.trim().length > 0) {
-        const searchTerm = search.trim();
-        query = query.or(
-          `template_name.ilike.%${searchTerm}%,template_description.ilike.%${searchTerm}%,file_name.ilike.%${searchTerm}%`
-        );
-      }
-
-      const shouldIncludeInactive =
-        includeInactive === 'true' && hasAccessRole(req.user, 'admin');
-      if (!shouldIncludeInactive) {
-        query = query.eq('is_active', true);
-      }
-
-      const { data: templates, error } = await query;
-
-      if (error) {
-        console.error('Error fetching consent templates:', error);
-        return res.status(500).json({ error: 'Failed to fetch consent templates' });
-      }
-
-      return res.status(200).json({
-        templates: convertObjectToCamelCase(templates || [])
-      });
-    } catch (error) {
-      console.error('Unexpected error fetching consent templates:', error);
-      return res.status(500).json({ error: 'An unexpected error occurred' });
-    }
-  }
+  listTemplates
 );
 
 /**
@@ -314,76 +259,7 @@ router.post('/templates',
   authenticateToken,
   authorizeRoles(['admin']),
   sanitizeInputs,
-  async (req: Request, res: Response) => {
-    try {
-      if (!req.user?.id) {
-        return res.status(401).json({ error: 'Authentication required' });
-      }
-
-      const {
-        templateName,
-        templateDescription,
-        fileName,
-        filePath,
-        fieldMappings,
-        isActive
-      } = req.body;
-
-      if (!templateName || typeof templateName !== 'string' || templateName.trim().length < 2) {
-        return res.status(400).json({
-          error: 'Template name must be at least 2 characters'
-        });
-      }
-
-      if (!fileName || typeof fileName !== 'string' || !filePath || typeof filePath !== 'string') {
-        return res.status(400).json({ error: 'Template document file name and path are required' });
-      }
-
-      if (!fileName.toLowerCase().endsWith('.pdf')) {
-        return res.status(400).json({ error: 'Consent templates support PDF documents only' });
-      }
-
-      let parsedFieldMappings: NormalizedConsentAutofillField[];
-      try {
-        parsedFieldMappings = parseAutofillFields(fieldMappings);
-      } catch (error) {
-        return res.status(400).json({
-          error: error instanceof Error ? error.message : 'Invalid template field setup'
-        });
-      }
-
-      const { data: createdTemplate, error: insertError } = await supabase
-        .from('consent_document_templates')
-        .insert({
-          template_name: templateName.trim(),
-          template_description:
-            typeof templateDescription === 'string' && templateDescription.trim().length > 0
-              ? templateDescription.trim()
-              : null,
-          file_name: fileName,
-          file_path: filePath,
-          field_mappings: parsedFieldMappings,
-          is_active: isActive === false ? false : true,
-          created_by: req.user.id
-        })
-        .select()
-        .single();
-
-      if (insertError || !createdTemplate) {
-        console.error('Error creating consent template:', insertError);
-        return res.status(500).json({ error: 'Failed to create consent template' });
-      }
-
-      return res.status(201).json({
-        success: true,
-        message: 'Consent template created successfully',
-        template: convertObjectToCamelCase(createdTemplate)
-      });
-    } catch (error) {
-      console.error('Unexpected error creating consent template:', error);
-      return res.status(500).json({ error: 'An unexpected error occurred' });
-    }
-  }
+  createTemplate
 );
 
 /**
@@ -395,49 +271,7 @@ router.delete('/templates/:templateId',
   authenticateToken,
   authorizeRoles(['admin']),
   sanitizeInputs,
-  async (req: Request, res: Response) => {
-    try {
-      const { templateId } = req.params;
-
-      if (!templateId || templateId.trim().length === 0) {
-        return res.status(400).json({ error: 'Template ID is required' });
-      }
-
-      const { data: existingTemplate, error: fetchError } = await supabase
-        .from('consent_document_templates')
-        .select('id, template_name')
-        .eq('id', templateId.trim())
-        .maybeSingle();
-
-      if (fetchError) {
-        console.error('Error validating consent template before delete:', fetchError);
-        return res.status(500).json({ error: 'Failed to validate consent template' });
-      }
-
-      if (!existingTemplate) {
-        return res.status(404).json({ error: 'Consent template not found' });
-      }
-
-      const { error: deleteError } = await supabase
-        .from('consent_document_templates')
-        .delete()
-        .eq('id', templateId.trim());
-
-      if (deleteError) {
-        console.error('Error deleting consent template:', deleteError);
-        return res.status(500).json({ error: 'Failed to delete consent template' });
-      }
-
-      return res.status(200).json({
-        success: true,
-        message: 'Consent template deleted successfully',
-        deletedId: templateId.trim()
-      });
-    } catch (error) {
-      console.error('Unexpected error deleting consent template:', error);
-      return res.status(500).json({ error: 'An unexpected error occurred' });
-    }
-  }
+  deleteTemplate
 );
 
 /**
