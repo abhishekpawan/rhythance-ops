@@ -1,10 +1,26 @@
-import { Router } from 'express';
-import { authenticateToken, authorizeRoles } from '../middleware/auth.js';
-import { sanitizeInputs } from '../middleware/security.js';
-import { listTemplates, createTemplate, deleteTemplate, listDocuments, listRecords, createRequest, resendRequest, viewConsent, submitConsent, listEntityRecords, getOnboardingConsent } from '../controllers/consent.controller.js';
-import { requireSuperAdmin } from './consent.access.js';
-import { requestMail, resendMail } from './consent.mail.js';
-import { requestActivity, resendActivity, submitActivity } from './consent.activity.js';
+import { Router } from "express";
+import { authenticateToken, authorizeRoles } from "../middleware/auth.js";
+import { sanitizeInputs } from "../middleware/security.js";
+import {
+  listTemplates,
+  createTemplate,
+  deleteTemplate,
+  listDocuments,
+  listRecords,
+  createRequest,
+  resendRequest,
+  viewConsent,
+  submitConsent,
+  listEntityRecords,
+  getOnboardingConsent,
+} from "../controllers/consent.controller.js";
+import { requireSuperAdmin } from "./consent.access.js";
+import { requestMail, resendMail } from "./consent.mail.js";
+import {
+  requestActivity,
+  resendActivity,
+  submitActivity,
+} from "./consent.activity.js";
 
 const router = Router();
 
@@ -13,9 +29,10 @@ const router = Router();
  * GET /api/consent/templates
  * @access Private (Admin, Recruiter)
  */
-router.get('/templates',
+router.get(
+  "/templates",
   authenticateToken,
-  authorizeRoles(['admin', 'recruiter']),
+  authorizeRoles(["admin", "recruiter"]),
   listTemplates
 );
 
@@ -24,9 +41,10 @@ router.get('/templates',
  * POST /api/consent/templates
  * @access Private (Admin)
  */
-router.post('/templates',
+router.post(
+  "/templates",
   authenticateToken,
-  authorizeRoles(['admin']),
+  authorizeRoles(["admin"]),
   sanitizeInputs,
   createTemplate
 );
@@ -36,9 +54,10 @@ router.post('/templates',
  * DELETE /api/consent/templates/:templateId
  * @access Private (Admin)
  */
-router.delete('/templates/:templateId',
+router.delete(
+  "/templates/:templateId",
   authenticateToken,
-  authorizeRoles(['admin']),
+  authorizeRoles(["admin"]),
   sanitizeInputs,
   deleteTemplate
 );
@@ -48,9 +67,10 @@ router.delete('/templates/:templateId',
  * GET /api/consent/documents
  * @access Private (Admin, Recruiter)
  */
-router.get('/documents',
+router.get(
+  "/documents",
   authenticateToken,
-  authorizeRoles(['admin', 'recruiter']),
+  authorizeRoles(["admin", "recruiter"]),
   // apiRateLimiter,
   listDocuments
 );
@@ -60,9 +80,10 @@ router.get('/documents',
  * GET /api/consent/records/:documentId
  * @access Private (Admin, Recruiter)
  */
-router.get('/records/:documentId',
+router.get(
+  "/records/:documentId",
   authenticateToken,
-  authorizeRoles(['admin', 'recruiter']),
+  authorizeRoles(["admin", "recruiter"]),
   // apiRateLimiter,
   listRecords
 );
@@ -72,7 +93,8 @@ router.get('/records/:documentId',
  * POST /api/consent/request
  * @access Private (Super Admin only)
  */
-router.post('/request',
+router.post(
+  "/request",
   authenticateToken,
   requireSuperAdmin,
   sanitizeInputs,
@@ -86,9 +108,10 @@ router.post('/request',
  * POST /api/consent/resend
  * @access Private (Admin, Recruiter)
  */
-router.post('/resend',
+router.post(
+  "/resend",
   authenticateToken,
-  authorizeRoles(['admin', 'recruiter']),
+  authorizeRoles(["admin", "recruiter"]),
   sanitizeInputs,
   resendMail,
   resendActivity,
@@ -100,7 +123,8 @@ router.post('/resend',
  * GET /api/consent/view?token=<consent_token>
  * @access Public
  */
-router.get('/view', // apiRateLimiter,
+router.get(
+  "/view", // apiRateLimiter,
   viewConsent
 );
 
@@ -109,7 +133,8 @@ router.get('/view', // apiRateLimiter,
  * POST /api/consent/submit
  * @access Public
  */
-router.post('/submit', 
+router.post(
+  "/submit",
   // apiRateLimiter,
   sanitizeInputs,
   submitActivity,
@@ -118,7 +143,7 @@ router.post('/submit',
 
 // Get consent records by consentable_id (for jobseeker profile or client view)
 router.get(
-  '/entity-records/:consentableId',
+  "/entity-records/:consentableId",
   authenticateToken,
   listEntityRecords
 );
@@ -130,7 +155,8 @@ router.get(
  * GET /api/consent/jobseeker-onboarding-consent
  * @access Authenticated jobseekers only
  */
-router.get('/jobseeker-onboarding-consent',
+router.get(
+  "/jobseeker-onboarding-consent",
   authenticateToken,
   getOnboardingConsent
 );
