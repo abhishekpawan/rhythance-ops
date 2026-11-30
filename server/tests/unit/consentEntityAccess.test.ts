@@ -1,6 +1,15 @@
 // What a jobseeker receives of their own consent records (DEV-9): every field but the signing token and the IP address,
 // in the same order. Who may read whose records is pinned through the API (tests/pins/consent-entity.test.ts).
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+// The imports below reach `middleware/auth.ts` and `services/featureFlags.ts`, which exit the process when the
+// Supabase address or key is unset (CI runs the unit step with no environment). Fake local values, set before those
+// imports run, so the file loads anywhere and `dotenv` never fills them from `server/.env` (as in invoiceDates.test.ts).
+vi.hoisted(() => {
+  process.env.SUPABASE_URL = "http://127.0.0.1:9";
+  process.env.SUPABASE_SERVICE_KEY = "unit-test-fake-key";
+  process.env.SUPABASE_ANON_KEY = "unit-test-fake-key"; // middleware/auth.ts
+});
 import {
   SIGNING_SECRETS,
   withoutSigningSecrets,

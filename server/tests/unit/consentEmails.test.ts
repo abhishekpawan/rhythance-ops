@@ -4,7 +4,15 @@
 // version does not, because plain text has nothing to escape. The other consent logic (field setup, autofill, token and
 // date checks) is inline in the route file and is pinned through the API (tests/pins/consent-*.test.ts); the split
 // extracts it and adds its unit cases then.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+// The imports below reach `services/portalSettings.ts` or `services/featureFlags.ts`, which exit the process when the
+// Supabase address or key is unset (CI runs the unit step with no environment). Fake local values, set before those
+// imports run, so the file loads anywhere and `dotenv` never fills them from `server/.env` (as in invoiceDates.test.ts).
+vi.hoisted(() => {
+  process.env.SUPABASE_URL = "http://127.0.0.1:9";
+  process.env.SUPABASE_SERVICE_KEY = "unit-test-fake-key";
+});
 import {
   consentHtmlTemplate,
   generateConsentTextTemplate,
