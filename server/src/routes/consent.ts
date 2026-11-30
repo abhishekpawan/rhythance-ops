@@ -1,61 +1,26 @@
-import { Router, Request, Response, NextFunction } from 'express';
+import { Router, Request, Response } from 'express';
 import { authenticateToken, authorizeRoles } from '../middleware/auth.js';
 import { sanitizeInputs } from '../middleware/security.js';
 import { activityLogger } from '../middleware/activityLogger.js';
 import { entityRecordsAccess, withoutSigningSecrets } from './consentEntityAccess.js';
-import { emailNotifier } from '../middleware/emailNotifier.js';
-import { consentHtmlTemplate, generateConsentTextTemplate } from '../email-templates/consent-html.js';
 import { employmentAgreementHtmlTemplate, employmentAgreementTextTemplate } from '../email-templates/employment-agreement-html.js';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { supabase } from '../services/consent.client.js';
-import { listTemplates, createTemplate, deleteTemplate, listDocuments, listRecords } from '../controllers/consent.controller.js';
+import { listTemplates, createTemplate, deleteTemplate, listDocuments, listRecords, createRequest, resendRequest } from '../controllers/consent.controller.js';
+import { requireSuperAdmin } from './consent.access.js';
+import { requestMail, resendMail } from './consent.mail.js';
+import { requestActivity, resendActivity } from './consent.activity.js';
 import {
-  hasUserMetadataRole,
-  convertObjectToCamelCase,
   generateConsentToken,
   decodeStoragePath,
   sanitizeFileBaseName,
   formatConsentDateForTemplate,
-  parseConsentMode,
   parseAutofillFields,
-  type ConsentMode,
   type ConsentAutofillFieldType,
   type NormalizedConsentAutofillField
 } from '../services/consent.helpers.js';
 
 const router = Router();
-
-function requireSuperAdmin(req: Request, res: Response, next: NextFunction) {
-  if (!req.user) {
-    return res.status(401).json({ error: 'Authentication required' });
-  }
-
-  if (!hasUserMetadataRole(req.user, 'superadmin')) {
-    return res.status(403).json({
-      error: 'Access denied',
-      message: 'Only super admins can create consent requests'
-    });
-  }
-
-  return next();
-}
-
-/**
- * Generate consent email content
- */
-function generateConsentEmail(recipientName: string, documentName: string, consentUrl: string) {
-  const templateVars = {
-    recipientName,
-    documentName,
-    consentUrl
-  };
-
-  return {
-    subject: `Digital Consent Request: ${documentName}`,
-    html: consentHtmlTemplate(templateVars),
-    text: generateConsentTextTemplate(templateVars)
-  };
-}
 
 async function generateFilledConsentPdf(params: {
   templateFilePath: string;
@@ -210,242 +175,9 @@ router.post('/request',
   authenticateToken,
   requireSuperAdmin,
   sanitizeInputs,
-  emailNotifier({
-    onSuccessEmail: async (req, res) => {
-      const records = res.locals.consentRecords;
-      const document = res.locals.consentDocument;
-      const clientURL = process.env.CLIENT_URL || 'http://localhost:5173';
-      
-      if (!records || !document) return null;
-
-      const emailPromises = records.map(async (record: any) => {
-        let recipientName = 'Unknown';
-        let recipientEmail = '';
-        
-        try {
-          if (record.consentable_type === 'client') {
-            const { data: client } = await supabase
-              .from('clients')
-              .select('company_name, email_address1')
-              .eq('id', record.consentable_id)
-              .single();
-            
-            if (client) {
-              recipientName = client.company_name;
-              recipientEmail = client.email_address1;
-            }
-          } else if (record.consentable_type === 'jobseeker_profile') {
-            const { data: jobseeker } = await supabase
-              .from('jobseeker_profiles')
-              .select('first_name, last_name, email')
-              .eq('id', record.consentable_id)
-              .single();
-            
-            if (jobseeker) {
-              recipientName = `${jobseeker.first_name} ${jobseeker.last_name}`;
-              recipientEmail = jobseeker.email;
-            }
-          }
-        } catch (error) {
-          console.error('Error fetching recipient details:', error);
-        }
-
-        if (!recipientEmail) return null;
-
-        const consentUrl = `${clientURL}/consent?token=${record.consent_token}`;
-        const emailContent = generateConsentEmail(recipientName, document.file_name, consentUrl);
-        
-        return {
-          to: recipientEmail,
-          subject: emailContent.subject,
-          html: emailContent.html,
-          text: emailContent.text
-        };
-      });
-
-      const emails = await Promise.all(emailPromises);
-      return emails.filter((email: any) => email !== null);
-    }
-  }),
-  activityLogger({
-    onSuccess: (req, res) => ({
-      actionType: 'create_consent_request',
-      actionVerb: 'created',
-      primaryEntityType: 'consent_document',
-      primaryEntityId: res.locals.consentDocument?.id,
-      primaryEntityName: res.locals.consentDocument?.file_name || req.body.fileName || 'Consent Document',
-      displayMessage: `Created consent request "${res.locals.consentDocument?.file_name || req.body.fileName || 'Consent Document'}" for ${res.locals.recipientCount || 0} recipients`,
-      category: 'consent_management',
-      priority: 'normal',
-      metadata: {
-        fileName: res.locals.consentDocument?.file_name || req.body.fileName,
-        recipientCount: res.locals.recipientCount,
-        recipientType: req.body.recipientType,
-        consentMode: req.body.consentMode || 'standard',
-        templateId: req.body.templateId || null
-      }
-    })
-  }),
-  async (req: Request, res: Response) => {
-    try {
-      if (!req.user || !req.user.id) {
-        return res.status(401).json({ error: 'Authentication required' });
-      }
-
-      const userId = req.user.id;
-      const {
-        fileName: rawFileName,
-        filePath: rawFilePath,
-        recipientIds,
-        recipientType,
-        consentMode: rawConsentMode,
-        templateId: rawTemplateId,
-        autofillFields: rawAutofillFields
-      } = req.body;
-
-      // Validate required fields
-      if (!recipientIds || !recipientType) {
-        return res.status(400).json({ error: 'Missing required fields' });
-      }
-
-      if (!Array.isArray(recipientIds) || recipientIds.length === 0) {
-        return res.status(400).json({ error: 'Recipients must be a non-empty array' });
-      }
-
-      if (!['client', 'jobseeker_profile'].includes(recipientType)) {
-        return res.status(400).json({ error: 'Invalid recipient type' });
-      }
-
-      let consentMode: ConsentMode;
-      try {
-        consentMode = parseConsentMode(rawConsentMode);
-      } catch (error) {
-        return res.status(400).json({
-          error: error instanceof Error ? error.message : 'Invalid consent mode'
-        });
-      }
-
-      let fileName = typeof rawFileName === 'string' ? rawFileName : '';
-      let filePath = typeof rawFilePath === 'string' ? rawFilePath : '';
-      let templateId: string | null = null;
-      let autofillFields: NormalizedConsentAutofillField[] = [];
-      if (consentMode === 'standard') {
-        if (!fileName || !filePath) {
-          return res.status(400).json({ error: 'Missing required fields' });
-        }
-      } else {
-        if (typeof rawTemplateId === 'string' && rawTemplateId.trim().length > 0) {
-          templateId = rawTemplateId.trim();
-
-          const { data: selectedTemplate, error: templateError } = await supabase
-            .from('consent_document_templates')
-            .select('id, file_name, file_path, field_mappings, is_active')
-            .eq('id', templateId)
-            .maybeSingle();
-
-          if (templateError) {
-            console.error('Error validating consent template:', templateError);
-            return res.status(500).json({ error: 'Failed to validate consent template' });
-          }
-
-          if (!selectedTemplate) {
-            return res.status(400).json({ error: 'Selected consent template was not found' });
-          }
-
-          if (!selectedTemplate.is_active) {
-            return res.status(400).json({ error: 'Selected consent template is inactive' });
-          }
-
-          fileName = selectedTemplate.file_name;
-          filePath = selectedTemplate.file_path;
-
-          try {
-            autofillFields = parseAutofillFields(selectedTemplate.field_mappings);
-          } catch (error) {
-            return res.status(400).json({
-              error: error instanceof Error ? error.message : 'Invalid template field setup'
-            });
-          }
-        } else {
-          if (!fileName || !filePath) {
-            return res.status(400).json({
-              error: 'Auto-fill mode requires a selected template'
-            });
-          }
-
-          try {
-            autofillFields = parseAutofillFields(rawAutofillFields);
-          } catch (error) {
-            return res.status(400).json({
-              error: error instanceof Error ? error.message : 'Invalid template field setup'
-            });
-          }
-        }
-
-        if (!fileName.toLowerCase().endsWith('.pdf')) {
-          return res.status(400).json({
-            error: 'Auto-fill mode supports PDF documents only'
-          });
-        }
-      }
-
-      // Create consent document
-      const { data: consentDocument, error: docError } = await supabase
-        .from('consent_documents')
-        .insert({
-          file_name: fileName,
-          file_path: filePath,
-          consent_mode: consentMode,
-          autofill_fields: autofillFields,
-          template_id: templateId,
-          uploaded_by: userId,
-          is_active: true
-        })
-        .select()
-        .single();
-
-      if (docError) {
-        console.error('Error creating consent document:', docError);
-        return res.status(500).json({ error: 'Failed to create consent document' });
-      }
-
-      // Create consent records for each recipient
-      const consentRecords = recipientIds.map(recipientId => ({
-        document_id: consentDocument.id,
-        consentable_id: recipientId,
-        consentable_type: recipientType,
-        status: 'pending',
-        consent_token: generateConsentToken()
-      }));
-
-      const { data: records, error: recordsError } = await supabase
-        .from('consent_records')
-        .insert(consentRecords)
-        .select();
-
-      if (recordsError) {
-        console.error('Error creating consent records:', recordsError);
-        // Clean up document if records creation failed
-        await supabase.from('consent_documents').delete().eq('id', consentDocument.id);
-        return res.status(500).json({ error: 'Failed to create consent records' });
-      }
-
-      // Store data for activity logging and email notification
-      res.locals.consentDocument = consentDocument;
-      res.locals.consentRecords = records;
-      res.locals.recipientCount = recipientIds.length;
-
-      return res.status(201).json({
-        success: true,
-        message: 'Consent request created successfully',
-        document: convertObjectToCamelCase(consentDocument),
-        recordCount: records?.length || 0
-      });
-    } catch (error) {
-      console.error('Unexpected error creating consent request:', error);
-      return res.status(500).json({ error: 'An unexpected error occurred' });
-    }
-  }
+  requestMail,
+  requestActivity,
+  createRequest
 );
 
 /**
@@ -457,150 +189,9 @@ router.post('/resend',
   authenticateToken,
   authorizeRoles(['admin', 'recruiter']),
   sanitizeInputs,
-  emailNotifier({
-    onSuccessEmail: async (req, res) => {
-      const records = res.locals.consentRecordsWithDetails;
-      const clientURL = process.env.CLIENT_URL || 'http://localhost:5173';
-      
-      if (!records) return null;
-
-      const emails = records.map((record: any) => {
-        if (!record.entityEmail) return null;
-
-        const consentUrl = `${clientURL}/consent?token=${record.consent_token}`;
-        const emailContent = generateConsentEmail(record.entityName, record.document_name, consentUrl);
-        
-        return {
-          to: record.entityEmail,
-          subject: emailContent.subject,
-          html: emailContent.html,
-          text: emailContent.text
-        };
-      });
-
-      return emails.filter((email: any) => email !== null);
-    }
-  }),
-  activityLogger({
-    onSuccess: (req, res) => ({
-      actionType: 'resend_consent_request',
-      actionVerb: 'resent',
-      primaryEntityType: 'consent_record',
-      primaryEntityId: undefined,
-      primaryEntityName: `${req.body.recordIds?.length || 0} consent emails`,
-      displayMessage: `Resent ${req.body.recordIds?.length || 0} consent emails`,
-      category: 'consent_management',
-      priority: 'normal',
-      metadata: {
-        recordIds: req.body.recordIds,
-        recordCount: req.body.recordIds?.length || 0
-      }
-    })
-  }),
-  async (req: Request, res: Response) => {
-    try {
-      const { recordIds } = req.body;
-
-      // Validate required fields
-      if (!recordIds || !Array.isArray(recordIds) || recordIds.length === 0) {
-        return res.status(400).json({ error: 'Record IDs must be a non-empty array' });
-      }
-
-      // Get the consent records with document details
-      const { data: records, error: recordsError } = await supabase
-        .from('consent_records')
-        .select(`
-          *,
-          consent_documents!inner(
-            id,
-            file_name,
-            file_path,
-            consent_mode,
-            autofill_fields,
-            template_id,
-            version,
-            created_at,
-            is_active
-          )
-        `)
-        .in('id', recordIds);
-
-      if (recordsError) {
-        console.error('Error fetching consent records:', recordsError);
-        return res.status(500).json({ error: 'Failed to fetch consent records' });
-      }
-
-      if (!records || records.length === 0) {
-        return res.status(404).json({ error: 'No consent records found' });
-      }
-
-      // Get entity details for each record for email sending
-      const recordsWithDetails = await Promise.all(
-        records.map(async (record) => {
-          let entityName = 'Unknown';
-          let entityEmail = '';
-          
-          try {
-            if (record.consentable_type === 'client') {
-              const { data: client } = await supabase
-                .from('clients')
-                .select('company_name, email_address1')
-                .eq('id', record.consentable_id)
-                .single();
-              
-              if (client) {
-                entityName = client.company_name;
-                entityEmail = client.email_address1;
-              }
-            } else if (record.consentable_type === 'jobseeker_profile') {
-              const { data: jobseeker } = await supabase
-                .from('jobseeker_profiles')
-                .select('first_name, last_name, email')
-                .eq('id', record.consentable_id)
-                .single();
-              
-              if (jobseeker) {
-                entityName = `${jobseeker.first_name} ${jobseeker.last_name}`;
-                entityEmail = jobseeker.email;
-              }
-            }
-          } catch (error) {
-            console.error('Error fetching entity details:', error);
-          }
-
-          return {
-            ...record,
-            entityName,
-            entityEmail,
-            document_name: record.consent_documents.file_name
-          };
-        })
-      );
-
-      // Update sent_at timestamp for the records
-      const { error: updateError } = await supabase
-        .from('consent_records')
-        .update({ sent_at: new Date().toISOString() })
-        .in('id', recordIds);
-
-      if (updateError) {
-        console.error('Error updating consent records:', updateError);
-        return res.status(500).json({ error: 'Failed to update consent records' });
-      }
-
-      // Store data for email notification
-      res.locals.consentRecordsWithDetails = recordsWithDetails;
-
-      return res.status(200).json({
-        success: true,
-        message: `Successfully resent ${records.length} consent emails`,
-        resentCount: records.length
-      });
-    } catch (error) {
-      console.error('Unexpected error resending consent emails:', error);
-      return res.status(500).json({ error: 'An unexpected error occurred' });
-    }
-  }
+  resendMail,
+  resendActivity,
+  resendRequest
 );
 
 /**

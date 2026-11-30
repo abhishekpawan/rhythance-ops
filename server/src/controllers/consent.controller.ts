@@ -4,3 +4,5 @@ export { createTemplate } from "./consent.templateCreate.js";
 export { deleteTemplate } from "./consent.templateDelete.js";
 export { listDocuments } from "./consent.documentList.js";
 export { listRecords } from "./consent.recordList.js";
+export { createRequest } from "./consent.request.js";
+export { resendRequest } from "./consent.resend.js";
