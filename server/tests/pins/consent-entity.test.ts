@@ -1,27 +1,23 @@
-// API pins for the two consent endpoints that check only that somebody is signed in (R-7, recorded on the code as it is,
-// before the split):
+// API pins for the two consent endpoints that read the records of one person (R-7, DEV-9):
 //   GET /api/consent/entity-records/:consentableId   every consent record of one person (the jobseeker profile and the
 //                                                    client view call it)
 //   GET /api/consent/jobseeker-onboarding-consent    the signed-in jobseeker's employment agreement record; makes it, and
 //                                                    e-mails the jobseeker, the first time
 //
-// SECURITY (inbox 104): `entity-records` has `authenticateToken` and no role check, although docs/features/digital-consent.md
-// lists it for "admin, recruiter". Any signed-in account, a jobseeker too, gets the records of ANY person, for any id: the
-// secret signing token (`consent_token`), the address the person signed from, the name they typed and where the signed
-// copy is stored. A jobseeker reading another jobseeker's pending record holds the link that signs for them. These pins
-// store today's answers: the jobseeker's own id, another jobseeker's id and a client's id all answer 200 with everything.
-// A fix (a role check, and for a jobseeker only their own profile, without the token) changes the pins named in
-// ops/inbox.md row 104. Nothing is fixed here.
+// Who may read `entity-records` (routes/consentEntityAccess.ts): the eight staff accounts (admin and recruiter types) read
+// any person's records, of any type, with every column. A jobseeker reads only the records of their own jobseeker profile
+// (the default type), without the signing token (`consent_token`, which the public signing page accepts with no sign-in)
+// and without the IP address the person signed from. A jobseeker asking for anybody else's profile, for any other type,
+// or a jobseeker without a profile, gets a 403 before any consent record is read. No token is a 401.
 //
 // The onboarding endpoint is a GET that writes: it needs an active template named "employmentAgreement" (the seed has none
 // on purpose: the jobseeker screens read it on sign-in), so each pin makes it and `sweepConsent` removes it, the shared
 // onboarding document and the records. The mail goes to the account's own address through the outbound recorder.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { matrix, noTokenAnswers, pin, ROLES } from "./module-helpers";
+import { matrix, noTokenAnswers, pin, STAFF_ROLES } from "./module-helpers";
 import {
   answered,
   call,
-  CONSENT,
   CONSENT_PEOPLE,
   emailsSent,
   expectSeedUnchanged,
@@ -60,45 +56,76 @@ const entity = (id: string, q: Record<string, string> = {}) =>
   `/api/consent/entity-records/${id}?${qs(q)}`;
 
 describe("GET /api/consent/entity-records/:consentableId", () => {
-  it("every staff account gets the same records, newest first: the secret token, the address and the stored copy included; a jobseeker is NOT refused, and neither is any other signed-in account (security, inbox 104)", async () => {
-    const out = await matrix(entity(P.sin), ROLES);
-    // matrix fails when an allowed account differs: all nine are in `allowed` and got the same answer
-    expect(out.refused).toEqual({});
+  it("the eight staff accounts get the same records, newest first, with every column: the signing token, the address and the stored copy included", async () => {
+    const out = await matrix(entity(P.sin), STAFF_ROLES);
+    // matrix fails when a staff account differs: all eight got the same answer
     expect(out.answer.status).toBe(200);
     const seen = (out.answer.answer as any).records as any[];
     expect(seen.every((x) => x.consent_token)).toBe(true);
     expect(seen.some((x) => x.ip_address && x.filled_document_file_path)).toBe(
       true
     );
-    await pin(ENTITY, 1, "every account, a jobseeker too", {
-      ...out,
+    // the jobseeker of `matrix` (js:sin) is answered in the next test
+    await pin(ENTITY, 1, "the eight staff accounts", {
+      allowed: out.allowed,
+      answer: out.answer,
       ...(await noTokenAnswers(entity(P.sin))),
     });
   });
 
-  it("a jobseeker reads their own records and ANOTHER jobseeker's, and a client's: all 200 with every field, the signing token included (security)", async () => {
+  it("a jobseeker reads only their own profile's records, without the signing token and the address; anybody else's profile, another type or no profile is a 403", async () => {
+    const DENIED = { success: false, message: "Access denied" };
     const out: Record<string, unknown> = {};
-    // js:sin owns profile 41; the others' profiles and the client are not theirs
-    out["sin reads their own profile"] = await ask(entity(P.sin), "js:sin");
-    out["sin reads Casey's profile (pending: the token signs for Casey)"] =
-      await ask(entity(P.cash), "js:sin");
-    out["cash reads Sam's profile"] = await ask(entity(P.sin), "js:cash");
-    out["sin reads the client's records"] = await ask(
-      entity(P.pacific, { consentableType: "client" }),
-      "js:sin"
-    );
-    out["the jobseeker without a profile reads Hana's records"] = await ask(
-      entity(P.hybrid),
-      "js:signup"
-    );
-    const admin = await ask(entity(P.cash));
-    expect(
-      out["sin reads Casey's profile (pending: the token signs for Casey)"]
-    ).toEqual(admin);
-    // the token it returns is the one the public signing page accepts: a jobseeker could sign for Casey
-    const token = (admin as any).answer.records[0].consent_token as string;
-    expect(token).toBe(CONSENT.records.cashPending.token);
-    await pin(ENTITY, 2, "a jobseeker reads other people's records", out);
+    // js:sin owns profile 41; js:cash owns 42; js:signup has no profile
+    const own = await call("js:sin", entity(P.sin));
+    expect(own.status, own.text).toBe(200);
+    const admin = await call("admin", entity(P.sin));
+    const records = own.json.records as any[];
+    expect(records.length).toBeGreaterThan(0);
+    for (const r of records) {
+      expect(r).not.toHaveProperty("consent_token");
+      expect(r).not.toHaveProperty("ip_address");
+    }
+    // otherwise the admin's answer for the same id, field for field and in the same order
+    const stripped = {
+      ...admin.json,
+      records: (admin.json.records as any[]).map(
+        ({ consent_token, ip_address, ...rest }) => rest
+      ),
+    };
+    expect(JSON.stringify(own.json)).toBe(JSON.stringify(stripped));
+    out["sin, their own profile"] = answered(own);
+    const refused: Array<[string, Who, string]> = [
+      ["sin, Casey's profile", "js:sin", entity(P.cash)],
+      ["cash, Sam's profile", "js:cash", entity(P.sin)],
+      [
+        "sin, the client's records",
+        "js:sin",
+        entity(P.pacific, { consentableType: "client" }),
+      ],
+      [
+        "sin, their own profile's id as a client",
+        "js:sin",
+        entity(P.sin, { consentableType: "client" }),
+      ],
+      [
+        "the jobseeker without a profile, Hana's profile",
+        "js:signup",
+        entity(P.hybrid),
+      ],
+      [
+        "the jobseeker without a profile, Sam's profile",
+        "js:signup",
+        entity(P.sin),
+      ],
+    ];
+    for (const [name, who, path] of refused) {
+      const r = await call(who, path);
+      expect(r.status, name).toBe(403);
+      expect(r.json, name).toEqual(DENIED);
+      out[name] = answered(r);
+    }
+    await pin(ENTITY, 2, "a jobseeker, only their own profile", out);
   });
 
   it("the person a record is for: a jobseeker profile (the default), a client, an account (the onboarding kind) and a type nobody has", async () => {

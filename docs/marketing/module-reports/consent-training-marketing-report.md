@@ -178,7 +178,7 @@ flowchart TB
 | `GET /documents`, `GET /records/:id`, `POST /resend` | `authorizeRoles(['admin', 'recruiter'])` |
 | `POST /request` | `requireSuperAdmin` — `user_role` array must include **`superadmin`** |
 | `GET /view`, `POST /submit` | Public (token) |
-| `GET /entity-records/:id` | `authenticateToken` only — **no role check** |
+| `GET /entity-records/:id` | `admin`, `recruiter`: any record; a jobseeker: own profile only, without the signing token and the IP address (`consentEntityAccess.ts`) |
 | `GET /jobseeker-onboarding-consent` | Authenticated + `user_type === jobseeker` |
 
 **`authorizeRoles(['recruiter'])` expansion:** In [auth.ts](../../../server/src/middleware/auth.ts), `hasAccessRole(..., 'recruiter')` is true for `bookkeeper`, `recruiter_manager`, `accountant_manager`, `sales`, `recruiter_director` — so those roles **can call list/resend APIs** even when the hamburger menu hides Consent Management (menu uses **exact** role lists).
@@ -190,7 +190,6 @@ flowchart TB
 | **Create consent** | Recruiters/managers see Create page | **`POST /request` requires `superadmin` in `user_role`** — others get 403 |
 | **Templates** | Superadmin-only route | Create/delete requires **`admin`** (not superadmin-specific) |
 | **Recruiter umbrella** | Menu limited to 4 roles | API `recruiter` includes bookkeeper, sales, etc. |
-| **Entity records** | Used from profile pages | Any authenticated user with UUID can call endpoint |
 | **RLS policies** | N/A | Legacy `user_type IN ('admin','recruiter')`; server uses service role and bypasses RLS for API |
 
 ---
@@ -399,7 +398,7 @@ POST   /api/consent/request                [superadmin in user_role]
 POST   /api/consent/resend                 [admin, recruiter*]
 GET    /api/consent/view?token=            [public]
 POST   /api/consent/submit                 [public]
-GET    /api/consent/entity-records/:id     [authenticated, any role]
+GET    /api/consent/entity-records/:id     [admin, recruiter*; jobseeker: own profile, no token or IP]
 GET    /api/consent/jobseeker-onboarding-consent [jobseeker]
 
 * recruiter includes bookkeeper, recruiter_manager, accountant_manager, sales, recruiter_director via hasAccessRole

@@ -421,7 +421,7 @@ Primary required: `streetAddress1`, `city1`, `province1`, `postalCode1`; seconda
 - **Section:** “Digital Consent Records” on [`ClientView.tsx`](../../../client/src/pages/ClientManagement/ClientView.tsx).
 - **API:** `GET /api/consent/entity-records/:id?consentableType=client` — cards with file name, version, status (`pending` / `completed` / `expired`), dates, link to consent dashboard.
 - **Creating consent** is on Consent module (`CreateConsentPage`), not embedded on client profile.
-- **Auth gap:** entity-records endpoint is **`authenticateToken` only** (no role guard matching client pages).
+- **Access:** entity-records answers staff (admin, recruiter) for any person; a jobseeker only for their own profile, without the signing token and the IP address.
 
 ---
 

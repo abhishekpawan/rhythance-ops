@@ -34,7 +34,8 @@ Files are kept in Supabase Storage.
 | --- | --- |
 | `GET /templates` | admin, recruiter |
 | `POST /templates`, `DELETE /templates/:templateId` | admin (the page itself is super admin only) |
-| `GET /documents`, `GET /records/:documentId`, `GET /entity-records/:consentableId` | admin, recruiter |
+| `GET /documents`, `GET /records/:documentId` | admin, recruiter |
+| `GET /entity-records/:consentableId` | admin, recruiter: any record; a jobseeker: only their own profile's records, without the signing token and the IP address (anything else 403) |
 | `POST /request` | **super admin only** |
 | `POST /resend` | admin, recruiter |
 | `GET /view?token=`, `POST /submit` | public (token is the credential) |

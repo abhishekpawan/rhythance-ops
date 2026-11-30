@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import { authenticateToken, authorizeRoles, hasAccessRole } from '../middleware/auth.js';
 import { sanitizeInputs, apiRateLimiter } from '../middleware/security.js';
 import { activityLogger } from '../middleware/activityLogger.js';
+import { entityRecordsAccess, withoutSigningSecrets } from './consentEntityAccess.js';
 import { emailNotifier } from '../middleware/emailNotifier.js';
 import { consentHtmlTemplate, generateConsentTextTemplate } from '../email-templates/consent-html.js';
 import { employmentAgreementHtmlTemplate, employmentAgreementTextTemplate } from '../email-templates/employment-agreement-html.js';
@@ -1858,9 +1859,9 @@ router.get(
         statusFilter = '', 
         consentableType = 'jobseeker_profile' 
       } = req.query;
-
+      const access = await entityRecordsAccess(supabase, req.user, consentableId, consentableType);
+      if (access === 'denied') return res.status(403).json({ success: false, message: 'Access denied' });
       const offset = (Number(page) - 1) * Number(limit);
-
       // Build the base query with JOIN to get document details
       let query = supabase
         .from('consent_records')
@@ -1914,10 +1915,9 @@ router.get(
       }
 
       const totalPages = Math.ceil((totalCount || 0) / Number(limit));
-
       res.json({
         success: true,
-        records: records || [],
+        records: access === 'own' ? withoutSigningSecrets(records || []) : records || [],
         pagination: {
           page: Number(page),
           limit: Number(limit),
