@@ -55,9 +55,10 @@ Note the mismatch: the Create page is open to the roles above, but the API only 
 
 | Part | Location |
 | --- | --- |
-| Pages | `client/src/pages/Consent/` (`ConsentListPage`, `ConsentDetailPage`, `ConsentRecordDetailModal`, `CreateConsentPage`, `ConsentTemplatePage`, `ConsentPage`, `OnboardingConsent`) |
-| API client | `client/src/services/api/consent.ts` |
-| Server | `server/src/routes/consent.ts` |
+| Pages | `client/src/pages/Consent/` (`ConsentListPage`, `ConsentDetailPage`, `ConsentRecordDetailModal`, `CreateConsentPage`, `ConsentTemplatePage`, `ConsentPage`, `OnboardingConsent`); each page's hooks, handlers and sections are in a folder beside it (`list/`, `detail/`, `create/`, `template/`, `signing/`, `onboarding/`) |
+| API client | `client/src/services/api/consent.ts` (re-exports the files in `consent/`: types, templates, documents, requests, public, entity, onboarding) |
+| Server | `server/src/routes/consent.ts` (the router: the eleven routes in their original order), `routes/consentEntityAccess.ts`; handlers in `server/src/controllers/consent.*.ts`; helpers, filters, the Supabase client, the request mail and the signed-copy PDF in `server/src/services/consent.*.ts` |
+| Styles | `client/src/styles/pages/ConsentListAndDetailPage.css`, `CreateConsentPage.css`, `ConsentPage.css` (each imports its parts), `ConsentTemplatePage.css`, `OnboardingConsent.css` |
 | Email | `server/src/email-templates/consent-html.ts`, `employment-agreement-html.ts` |
 
 ## Limits to keep in mind
