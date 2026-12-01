@@ -18,13 +18,51 @@ import { ConsentTemplateExisting } from "./template/ConsentTemplateExisting";
 
 export function ConsentTemplatePage() {
   const r_useConsentTemplateState = useConsentTemplateState();
-  const r_useConsentTemplateData = useConsentTemplateData({ ...r_useConsentTemplateState });
-  const r_useConsentTemplateEffects = useConsentTemplateEffects({ ...r_useConsentTemplateState, ...r_useConsentTemplateData });
-  const r_createConsentTemplateMapper = createConsentTemplateMapper({ ...r_useConsentTemplateState, ...r_useConsentTemplateData });
-  const r_createConsentTemplateDocumentHandlers = createConsentTemplateDocumentHandlers({ ...r_useConsentTemplateState, ...r_useConsentTemplateData });
-  const r_createConsentTemplateSubmit = createConsentTemplateSubmit({ ...r_useConsentTemplateState, ...r_useConsentTemplateData });
-  const view1 = { ...r_useConsentTemplateState, ...r_useConsentTemplateData, ...r_useConsentTemplateEffects, ...r_createConsentTemplateMapper, ...r_createConsentTemplateDocumentHandlers, ...r_createConsentTemplateSubmit };
-  const { deletingTemplateId, error, handleCreateTemplate, handleDeleteTemplate, isTemplateReady, loading, message, navigate, pdfUrl, selectedDocumentName, setShowPdfModal, setTemplateToDelete, showPdfModal, t, templateToDelete } = view1;
+  const r_useConsentTemplateData = useConsentTemplateData({
+    ...r_useConsentTemplateState,
+  });
+  const r_useConsentTemplateEffects = useConsentTemplateEffects({
+    ...r_useConsentTemplateState,
+    ...r_useConsentTemplateData,
+  });
+  const r_createConsentTemplateMapper = createConsentTemplateMapper({
+    ...r_useConsentTemplateState,
+    ...r_useConsentTemplateData,
+  });
+  const r_createConsentTemplateDocumentHandlers =
+    createConsentTemplateDocumentHandlers({
+      ...r_useConsentTemplateState,
+      ...r_useConsentTemplateData,
+    });
+  const r_createConsentTemplateSubmit = createConsentTemplateSubmit({
+    ...r_useConsentTemplateState,
+    ...r_useConsentTemplateData,
+  });
+  const view1 = {
+    ...r_useConsentTemplateState,
+    ...r_useConsentTemplateData,
+    ...r_useConsentTemplateEffects,
+    ...r_createConsentTemplateMapper,
+    ...r_createConsentTemplateDocumentHandlers,
+    ...r_createConsentTemplateSubmit,
+  };
+  const {
+    deletingTemplateId,
+    error,
+    handleCreateTemplate,
+    handleDeleteTemplate,
+    isTemplateReady,
+    loading,
+    message,
+    navigate,
+    pdfUrl,
+    selectedDocumentName,
+    setShowPdfModal,
+    setTemplateToDelete,
+    showPdfModal,
+    t,
+    templateToDelete,
+  } = view1;
   const view = view1;
 
   return (
@@ -52,7 +90,9 @@ export function ConsentTemplatePage() {
             <span>{t("consent.templates.badge")}</span>
           </div>
         </div>
-        <p className="dashboard-subtitle">{t("consent.templates.description")}</p>
+        <p className="dashboard-subtitle">
+          {t("consent.templates.description")}
+        </p>
 
         <div className="card create-consent-card">
           <div className="card-header">
@@ -103,7 +143,9 @@ export function ConsentTemplatePage() {
       {showPdfModal && pdfUrl && (
         <PDFViewerModal
           pdfUrl={pdfUrl}
-          documentName={selectedDocumentName || t("consent.create.defaultDocumentName")}
+          documentName={
+            selectedDocumentName || t("consent.create.defaultDocumentName")
+          }
           isOpen={showPdfModal}
           onClose={() => setShowPdfModal(false)}
         />

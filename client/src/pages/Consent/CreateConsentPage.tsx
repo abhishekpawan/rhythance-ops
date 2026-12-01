@@ -20,15 +20,54 @@ import { ConsentRecipientModal } from "./create/ConsentRecipientModal";
 
 export function CreateConsentPage() {
   const r_useConsentCreateState = useConsentCreateState();
-  const r_useConsentCreateResetEffects = useConsentCreateResetEffects({ ...r_useConsentCreateState });
-  const r_useConsentDocumentsData = useConsentDocumentsData({ ...r_useConsentCreateState });
-  const r_useConsentRecipientsFetch = useConsentRecipientsFetch({ ...r_useConsentCreateState });
-  const r_useConsentCreateEffects = useConsentCreateEffects({ ...r_useConsentCreateState, ...r_useConsentDocumentsData, ...r_useConsentRecipientsFetch });
-  const r_createConsentFileHandlers = createConsentFileHandlers({ ...r_useConsentCreateState });
-  const r_createConsentRecipientHandlers = createConsentRecipientHandlers({ ...r_useConsentCreateState });
-  const r_createConsentStepHandlers = createConsentStepHandlers({ ...r_useConsentCreateState, ...r_useConsentDocumentsData });
-  const view1 = { ...r_useConsentCreateState, ...r_useConsentCreateResetEffects, ...r_useConsentDocumentsData, ...r_useConsentRecipientsFetch, ...r_useConsentCreateEffects, ...r_createConsentFileHandlers, ...r_createConsentRecipientHandlers, ...r_createConsentStepHandlers };
-  const { consentMode, currentStep, error, handleBack, handleStep2Next, isStep2Ready, message, previewDocumentName, previewUrl, setShowPdfModal, showPdfModal, t } = view1;
+  const r_useConsentCreateResetEffects = useConsentCreateResetEffects({
+    ...r_useConsentCreateState,
+  });
+  const r_useConsentDocumentsData = useConsentDocumentsData({
+    ...r_useConsentCreateState,
+  });
+  const r_useConsentRecipientsFetch = useConsentRecipientsFetch({
+    ...r_useConsentCreateState,
+  });
+  const r_useConsentCreateEffects = useConsentCreateEffects({
+    ...r_useConsentCreateState,
+    ...r_useConsentDocumentsData,
+    ...r_useConsentRecipientsFetch,
+  });
+  const r_createConsentFileHandlers = createConsentFileHandlers({
+    ...r_useConsentCreateState,
+  });
+  const r_createConsentRecipientHandlers = createConsentRecipientHandlers({
+    ...r_useConsentCreateState,
+  });
+  const r_createConsentStepHandlers = createConsentStepHandlers({
+    ...r_useConsentCreateState,
+    ...r_useConsentDocumentsData,
+  });
+  const view1 = {
+    ...r_useConsentCreateState,
+    ...r_useConsentCreateResetEffects,
+    ...r_useConsentDocumentsData,
+    ...r_useConsentRecipientsFetch,
+    ...r_useConsentCreateEffects,
+    ...r_createConsentFileHandlers,
+    ...r_createConsentRecipientHandlers,
+    ...r_createConsentStepHandlers,
+  };
+  const {
+    consentMode,
+    currentStep,
+    error,
+    handleBack,
+    handleStep2Next,
+    isStep2Ready,
+    message,
+    previewDocumentName,
+    previewUrl,
+    setShowPdfModal,
+    showPdfModal,
+    t,
+  } = view1;
   const view = view1;
 
   return (
@@ -59,34 +98,30 @@ export function CreateConsentPage() {
             <span>{t("consent.create.uploadDocumentSelectRecipients")}</span>
           </div>
         </div>
-        <p className="dashboard-subtitle">
-          {t("consent.create.description")}
-        </p>
+        <p className="dashboard-subtitle">{t("consent.create.description")}</p>
         <div className="consent-creation-container">
           <ConsentProgressIndicator {...view} />
 
           <ConsentStep1 {...view} />
 
-           {/* Step 2: Upload/Select Document */}
-           {currentStep === 2 && (
-             <div className="step-container animate-slide-in">
-               <div className="card create-consent-card">
-                 <div className="card-header">
-                   <div>
-                     <h2>{t("consent.create.step2.title")}</h2>
-                     <p>
-                       {t("consent.create.step2.description")}
-                     </p>
-                   </div>
-                    <button
-                      className="button primary button-icon"
-                      onClick={handleStep2Next}
-                      disabled={!isStep2Ready}
-                    >
-                     <span>{t("consent.create.step2.next")}</span>
-                     <ArrowRight size={16} />
-                   </button>
-                 </div>
+          {/* Step 2: Upload/Select Document */}
+          {currentStep === 2 && (
+            <div className="step-container animate-slide-in">
+              <div className="card create-consent-card">
+                <div className="card-header">
+                  <div>
+                    <h2>{t("consent.create.step2.title")}</h2>
+                    <p>{t("consent.create.step2.description")}</p>
+                  </div>
+                  <button
+                    className="button primary button-icon"
+                    onClick={handleStep2Next}
+                    disabled={!isStep2Ready}
+                  >
+                    <span>{t("consent.create.step2.next")}</span>
+                    <ArrowRight size={16} />
+                  </button>
+                </div>
                 <div className="card-body">
                   <div className="step2-layout-container">
                     {/* Left Side - Document Selection */}

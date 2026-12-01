@@ -19,13 +19,59 @@ import { ConsentRecordsPaginationBottom } from "./detail/ConsentRecordsPaginatio
 
 export function ConsentDetailPage() {
   const r_useConsentDetailState = useConsentDetailState();
-  const r_createConsentDetailFormat = createConsentDetailFormat({ ...r_useConsentDetailState });
-  const r_createConsentDetailPreview = createConsentDetailPreview({ ...r_useConsentDetailState });
-  const r_createConsentDetailTable = createConsentDetailTable({ ...r_useConsentDetailState });
-  const r_useConsentDetailRecords = useConsentDetailRecords({ ...r_useConsentDetailState });
-  const r_createConsentDetailActions = createConsentDetailActions({ ...r_useConsentDetailState, ...r_useConsentDetailRecords });
-  const view1 = { ...r_useConsentDetailState, ...r_createConsentDetailFormat, ...r_createConsentDetailPreview, ...r_createConsentDetailTable, ...r_useConsentDetailRecords, ...r_createConsentDetailActions };
-  const { document, documentId, error, formatDate, getStatusIcon, getTypeDisplay, handleBack, handleResendEmails, isRecordDetailModalOpen, isResendModalOpen, isResending, message, pdfDocumentName, pdfUrl, resetFilters, searchTerm, selectedRecordForDetail, selectedRecords, setIsRecordDetailModalOpen, setIsResendModalOpen, setPdfDocumentName, setPdfUrl, setSearchTerm, setSelectedRecordForDetail, setShowPdfModal, showPdfModal, t } = view1;
+  const r_createConsentDetailFormat = createConsentDetailFormat({
+    ...r_useConsentDetailState,
+  });
+  const r_createConsentDetailPreview = createConsentDetailPreview({
+    ...r_useConsentDetailState,
+  });
+  const r_createConsentDetailTable = createConsentDetailTable({
+    ...r_useConsentDetailState,
+  });
+  const r_useConsentDetailRecords = useConsentDetailRecords({
+    ...r_useConsentDetailState,
+  });
+  const r_createConsentDetailActions = createConsentDetailActions({
+    ...r_useConsentDetailState,
+    ...r_useConsentDetailRecords,
+  });
+  const view1 = {
+    ...r_useConsentDetailState,
+    ...r_createConsentDetailFormat,
+    ...r_createConsentDetailPreview,
+    ...r_createConsentDetailTable,
+    ...r_useConsentDetailRecords,
+    ...r_createConsentDetailActions,
+  };
+  const {
+    document,
+    documentId,
+    error,
+    formatDate,
+    getStatusIcon,
+    getTypeDisplay,
+    handleBack,
+    handleResendEmails,
+    isRecordDetailModalOpen,
+    isResendModalOpen,
+    isResending,
+    message,
+    pdfDocumentName,
+    pdfUrl,
+    resetFilters,
+    searchTerm,
+    selectedRecordForDetail,
+    selectedRecords,
+    setIsRecordDetailModalOpen,
+    setIsResendModalOpen,
+    setPdfDocumentName,
+    setPdfUrl,
+    setSearchTerm,
+    setSelectedRecordForDetail,
+    setShowPdfModal,
+    showPdfModal,
+    t,
+  } = view1;
   const view = view1;
 
   if (!documentId) {
@@ -45,7 +91,9 @@ export function ConsentDetailPage() {
                 disabled={isResending}
               >
                 <Send size={16} />
-                <span>{t("consent.detail.resendEmails")} ({selectedRecords.size})</span>
+                <span>
+                  {t("consent.detail.resendEmails")} ({selectedRecords.size})
+                </span>
               </button>
             )}
             <button
@@ -104,8 +152,14 @@ export function ConsentDetailPage() {
       <ConfirmationModal
         isOpen={isResendModalOpen}
         title={t("consent.detail.resendEmailsModal.title")}
-        message={t("consent.detail.resendEmailsModal.message", { count: selectedRecords.size })}
-        confirmText={isResending ? t("consent.detail.loading") : t("consent.detail.resendEmails")}
+        message={t("consent.detail.resendEmailsModal.message", {
+          count: selectedRecords.size,
+        })}
+        confirmText={
+          isResending
+            ? t("consent.detail.loading")
+            : t("consent.detail.resendEmails")
+        }
         cancelText={t("consent.detail.resendEmailsModal.cancel")}
         confirmButtonClass="primary"
         onConfirm={handleResendEmails}
