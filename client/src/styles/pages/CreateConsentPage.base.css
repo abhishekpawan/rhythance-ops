@@ -1,0 +1,157 @@
+.content-container.consent-management {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-8) var(--spacing-6);
+  overflow-x: auto; /* Allow horizontal scrolling on smaller screens */
+}
+/* Progress Indicator */
+.progress-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--spacing-8);
+  padding: var(--spacing-5);
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0.5;
+  transition: opacity var(--transition-normal);
+}
+
+.progress-step.active {
+  opacity: 1;
+}
+
+.step-number {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-body);
+  margin-bottom: var(--spacing-2);
+  transition: all var(--transition-normal);
+}
+
+.progress-step.active .step-number {
+  background: var(--primary);
+  color: var(--background);
+}
+
+.step-label {
+  font-size: var(--font-size-small);
+  color: var(--text-muted);
+  font-weight: var(--font-weight-medium);
+}
+
+.progress-step.active .step-label {
+  color: var(--text);
+}
+
+.progress-line {
+  width: 100px;
+  height: 2px;
+  background: var(--border);
+  margin: 0 var(--spacing-4);
+  margin-top: -20px;
+}
+
+/* Consent Creation Container */
+.consent-creation-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.step-container {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Create Consent Card Specific Styling */
+.card.create-consent-card {
+  padding: var(--spacing-4) var(--spacing-6);
+  width: 100%;
+  max-width: none;
+}
+
+.create-consent-card .card-header {
+  align-items: start;
+  flex-direction: row;
+  justify-content: space-between;
+  text-align: left;
+  padding: var(--spacing-2);
+  border-bottom: 1px solid var(--border);
+  gap: var(--spacing-4);
+}
+
+.create-consent-card .card-header > div:first-child {
+  flex: 1;
+}
+
+.create-consent-card .card-header .button {
+  width: fit-content;
+  flex-shrink: 0;
+}
+
+.create-consent-card .card-header h2 {
+  margin: 0 0 var(--spacing-2) 0;
+  color: var(--text);
+  font-size: var(--font-size-header);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+}
+
+.create-consent-card .card-header p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-body);
+  line-height: 1.4;
+}
+
+.create-consent-card .form-actions {
+  display: flex;
+  gap: var(--spacing-3);
+  justify-content: center;
+  margin-top: var(--spacing-6);
+  padding-top: var(--spacing-4);
+  border-top: 1px solid var(--border);
+}
+
+.create-consent-card .form-actions .button {
+  width: fit-content;
+  padding: var(--spacing-3) var(--spacing-5);
+  font-weight: var(--font-weight-medium);
+}
+
+.recipient-submit-button {
+  justify-content: center !important;
+}
+
+.recipient-submit-button .button.primary {
+  background: linear-gradient(135deg, #009900 0%, #33cc33 100%);
+  border: none;
+  color: white;
+  font-weight: var(--font-weight-semibold);
+  box-shadow: 0 4px 12px rgba(0, 153, 0, 0.3);
+  transition: all var(--transition-normal);
+}
+
+.recipient-submit-button .button.primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #007700 0%, #28a828 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 153, 0, 0.4);
+}
+
+.recipient-submit-button .button.primary:disabled {
+  background: linear-gradient(135deg, #cccccc 0%, #dddddd 100%);
+  color: #999999;
+  box-shadow: none;
+  transform: none;
+}

@@ -1,0 +1,156 @@
+/* Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes chipSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dark mode specific adjustments */
+.dark .file-upload-label {
+  background: linear-gradient(135deg, #1a1a1a 0%, #0a2a0a 100%);
+  border-color: #4a8a4a;
+}
+
+.dark .file-upload-label:hover {
+  background: linear-gradient(135deg, #0a2a0a 0%, #1a3a1a 100%);
+  border-color: #66ff66;
+}
+
+.dark .file-upload-label svg {
+  color: #66ff66;
+}
+
+.dark .secondary-text {
+  color: #66ff66;
+}
+
+.dark .selected-recipients {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.dark .recipient-chip {
+  background: linear-gradient(135deg, #1a2a3a 0%, #2a3a4a 100%);
+  border-color: #66b3ff;
+  box-shadow: 0 2px 8px rgba(102, 179, 255, 0.3);
+}
+
+.dark .recipient-option:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.dark .recipient-option.selected {
+  background: linear-gradient(135deg, #0a2a0a 0%, #1a3a1a 100%);
+  border-left-color: #66ff66;
+  border-bottom-color: #4a8a4a;
+}
+
+.dark .selected-indicator {
+  color: #66ff66;
+  background: linear-gradient(135deg, #1a3a1a 0%, #2a4a2a 100%);
+  box-shadow: 0 2px 6px rgba(102, 255, 102, 0.3);
+}
+
+.dark .select-all-btn {
+  background: linear-gradient(135deg, #0a2a0a 0%, #1a3a1a 100%);
+  border-color: #4a8a4a;
+  color: #66ff66;
+}
+
+.dark .select-all-btn:hover {
+  background: linear-gradient(135deg, #1a3a1a 0%, #2a4a2a 100%);
+  border-color: #66ff66;
+}
+
+.dark .remove-recipient-btn:hover {
+  background: rgba(220, 20, 60, 0.15);
+  color: #ff6b6b;
+}
+
+.dark .modal-close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Dark mode step 2 sections */
+.dark .recipients-form-section {
+  background: linear-gradient(135deg, #0a1a2a 0%, #1a2a3a 100%);
+  border-color: #4a6a8a;
+  box-shadow: 0 4px 12px rgba(106, 138, 170, 0.2);
+}
+
+.dark .recipients-form-section:hover {
+  border-color: #6a8aaa;
+  box-shadow: 0 8px 20px rgba(106, 138, 170, 0.3);
+}
+
+.dark .recipients-form-section .form-label svg {
+  color: #66b3ff;
+}
+
+.dark .recipients-section-header button {
+  background: linear-gradient(135deg, #66b3ff 0%, #3399ff 100%);
+}
+
+.dark .recipients-section-header button:hover {
+  background: linear-gradient(135deg, #4da6ff 0%, #1a8cff 100%);
+}
+
+.dark .document-form-section {
+  background: linear-gradient(135deg, #0a2a0a 0%, #1a3a1a 100%);
+  border-color: #4a8a4a;
+  box-shadow: 0 4px 12px rgba(106, 170, 106, 0.2);
+}
+
+.dark .document-form-section:hover {
+  border-color: #6aaa6a;
+  box-shadow: 0 8px 20px rgba(106, 170, 106, 0.3);
+}
+
+.dark .document-form-section .form-label svg {
+  color: #66ff66;
+}
+
+/* Dark mode submit button */
+.dark .recipient-submit-button .button.primary {
+  background: linear-gradient(135deg, #66ff66 0%, #33cc33 100%);
+  color: #000000;
+}
+
+.dark .recipient-submit-button .button.primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #4dff4d 0%, #29a329 100%);
+}

@@ -1,0 +1,144 @@
+/* PDF Preview Section */
+.pdf-preview-section {
+  margin-top: var(--spacing-6);
+  padding: var(--spacing-5);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+}
+
+.pdf-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-4);
+}
+
+.pdf-preview-header h4 {
+  margin: 0;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text);
+}
+
+.pdf-preview-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f8f9fa;
+  border-radius: var(--border-radius);
+  border: 2px dashed var(--border);
+  transition: all var(--transition-fast);
+}
+
+.pdf-preview-container:hover {
+  border-color: var(--primary);
+  background: rgba(217, 119, 6, 0.05);
+}
+
+.dark .pdf-preview-container {
+  background: #1a1a1a;
+}
+
+.dark .pdf-preview-container:hover {
+  background: rgba(217, 119, 6, 0.1);
+}
+
+/* Search Section */
+.search-section {
+  margin-bottom: var(--spacing-4);
+}
+
+.select-all-section {
+  margin-top: var(--spacing-3);
+  display: flex;
+}
+
+.select-all-btn {
+  font-size: var(--font-size-small);
+  padding: var(--spacing-2) var(--spacing-4);
+}
+
+/* When in "Unselect All" mode (items are selected) */
+.select-all-btn {
+  background: linear-gradient(135deg, #f0fff4 0%, #e6ffe6 100%);
+  border: 1px solid #b3ffb3;
+  color: #009900;
+  font-weight: var(--font-weight-medium);
+}
+
+.select-all-btn:hover {
+  background: linear-gradient(135deg, #e6ffe6 0%, #ccffcc 100%);
+  border-color: #66ff66;
+  transform: translateY(-1px);
+}
+
+/* Recipients List */
+.recipients-list {
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+}
+
+.recipient-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-4);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.recipient-option:last-child {
+  border-bottom: none;
+}
+
+.recipient-option:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.recipient-option.selected {
+  background: linear-gradient(135deg, #f0fff4 0%, #e6ffe6 100%);
+  border-left: 4px solid #009900;
+  border-bottom-color: #e6ffe6;
+}
+
+.recipient-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+
+.recipient-name {
+  color: var(--text);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-body);
+}
+
+.recipient-email {
+  color: var(--text-muted);
+  font-size: var(--font-size-small);
+}
+
+.selected-indicator {
+  color: #009900;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-subheader);
+  background: linear-gradient(135deg, #e6ffe6 0%, #ccffcc 100%);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 153, 0, 0.2);
+}
+
+.loading-state,
+.empty-state {
+  padding: var(--spacing-6);
+  text-align: center;
+  color: var(--text-muted);
+}

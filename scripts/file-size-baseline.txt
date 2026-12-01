@@ -38,7 +38,6 @@
 797 client/src/styles/components/hamburgerMenu.css
 391 client/src/styles/components/header.css
 362 client/src/styles/pages/AllUsersManagement.css
-1583 client/src/styles/pages/CreateConsentPage.css
 840 client/src/styles/pages/Dashboard.css
 343 client/src/styles/pages/JobSeekerManagement.css
 1290 client/src/styles/pages/JobSeekerPositions.css

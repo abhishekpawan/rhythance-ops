@@ -1,0 +1,115 @@
+/* Step 2 Layout - Two Column Design */
+.step2-layout-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-8);
+  margin: var(--spacing-5) 0;
+  width: 100%;
+}
+
+.step2-left-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.step2-right-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.step2-right-section .form-label,
+.step2-left-section .form-label {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: var(--spacing-2);
+  color: var(--text);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Recipients Section - Blue Theme */
+.recipients-form-section {
+  background: linear-gradient(135deg, #f8fbff 0%, #f0f8ff 100%);
+  border: 2px solid #e6f3ff;
+  border-radius: var(--border-radius);
+  padding: var(--spacing-5);
+  height: fit-content;
+  min-height: 218px;
+  box-shadow: 0 4px 12px rgba(102, 179, 255, 0.1);
+  transition: all var(--transition-normal);
+}
+
+.recipients-form-section:hover {
+  border-color: #b3d9ff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 179, 255, 0.15);
+}
+
+.recipients-form-section .form-label svg {
+  color: #0066cc;
+}
+
+.recipients-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.recipients-section-header button {
+  width: fit-content;
+  background: linear-gradient(135deg, #0066cc 0%, #3399ff 100%);
+  border: none;
+  color: white;
+}
+
+.recipients-section-header button:hover {
+  background: linear-gradient(135deg, #0052a3 0%, #2688e6 100%);
+  transform: translateY(-1px);
+}
+
+/* Document Section - Green Theme */
+.document-form-section {
+  background: linear-gradient(135deg, #f8fff8 0%, #f0fff4 100%);
+  border: 2px solid #e6ffe6;
+  border-radius: var(--border-radius);
+  padding: var(--spacing-5);
+  height: fit-content;
+  box-shadow: 0 4px 12px rgba(102, 255, 102, 0.1);
+  transition: all var(--transition-normal);
+}
+
+.document-form-section:hover {
+  border-color: #b3ffb3;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 255, 102, 0.15);
+}
+
+.document-form-section .form-label svg {
+  color: #009900;
+}
+
+/* Responsive adjustments for step 2 layout */
+@media (max-width: 1024px) {
+  .step2-layout-container {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-6);
+  }
+
+  .recipients-form-section,
+  .document-form-section {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .step2-layout-container {
+    gap: var(--spacing-4);
+  }
+
+  .recipients-form-section,
+  .document-form-section {
+    padding: var(--spacing-4);
+  }
+}
