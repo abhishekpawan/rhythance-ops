@@ -1,0 +1,115 @@
+/* Search and Filter Components */
+.filter-container {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+/* .card-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+} */
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: var(--spacing-3);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  padding: var(--spacing-2) var(--spacing-2) var(--spacing-2)
+    calc(var(--spacing-2) + 24px);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: var(--font-size-small);
+  transition: all var(--transition-fast);
+  min-width: 300px;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.2);
+}
+
+.dark .search-input:focus {
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.2);
+}
+
+.reset-filters-btn {
+  margin-left: var(--spacing-2);
+}
+
+/* Status Badges - Common */
+.status-badge {
+  padding: var(--spacing-1) var(--spacing-3);
+  border-radius: 12px;
+  font-size: var(--font-size-tiny);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.status-badge.active {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.status-badge.inactive {
+  background: var(--pending-bg);
+  color: var(--pending);
+}
+
+.type-badge {
+  padding: var(--spacing-1) var(--spacing-3);
+  border-radius: 12px;
+  font-size: var(--font-size-tiny);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-muted);
+}
+
+.type-badge.client {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.type-badge.jobseeker_profile {
+  background: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+}
+
+/* Table Icon Components - Common */
+.file-info,
+.user-info,
+.date-info,
+.entity-info,
+.status-info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.file-icon,
+.user-icon,
+.date-icon,
+.entity-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}

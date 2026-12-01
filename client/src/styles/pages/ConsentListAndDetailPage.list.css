@@ -1,0 +1,114 @@
+/* === CONSENT LIST PAGE SPECIFIC STYLES === */
+
+/* List Page Table Cell Styles */
+.name-cell,
+.uploader-cell,
+.recipient-type-cell,
+.status-cell,
+.consent-status-cell,
+.date-cell,
+.actions-cell {
+  padding: var(--spacing-3);
+}
+
+/* Recipient Type Badge */
+.recipient-type-info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.recipient-type-badge {
+  padding: var(--spacing-1) var(--spacing-3);
+  border-radius: 12px;
+  font-size: var(--font-size-tiny);
+  font-weight: var(--font-weight-medium);
+  text-transform: capitalize;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.recipient-type-badge.client {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.recipient-type-badge.jobseeker_profile {
+  background: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+}
+
+.recipient-type-badge.standard {
+  background: rgba(107, 114, 128, 0.12);
+  color: #4b5563;
+}
+
+.recipient-type-badge.autofill {
+  background: rgba(14, 165, 233, 0.14);
+  color: #0369a1;
+}
+
+.recipient-type-badge:not(.client):not(.jobseeker_profile):not(.standard):not(
+    .autofill
+  ) {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-muted);
+}
+
+/* Consent Status Column */
+.consent-status-info {
+  display: flex;
+  align-items: center;
+  min-width: 80px;
+}
+
+.consent-progress {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  color: var(--text);
+}
+
+.consent-progress.complete {
+  color: var(--success);
+}
+
+.consent-progress.pending {
+  color: #f59e0b;
+}
+
+/* Actions Info for List Page */
+.actions-info {
+  display: flex;
+  align-items: center;
+}
+
+.actions-help-text {
+  color: var(--text-muted);
+  font-size: var(--font-size-tiny);
+  font-style: italic;
+}
+
+/* Skeleton Loading for List Page Actions */
+.skeleton-actions {
+  display: flex;
+  gap: var(--spacing-2);
+  justify-content: start;
+}
+
+/* Center align action buttons in consent list page */
+.actions-cell .action-buttons {
+  justify-content: center;
+  padding-right: 0;
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}

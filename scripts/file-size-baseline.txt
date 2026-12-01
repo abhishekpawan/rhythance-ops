@@ -38,7 +38,6 @@
 797 client/src/styles/components/hamburgerMenu.css
 391 client/src/styles/components/header.css
 362 client/src/styles/pages/AllUsersManagement.css
-456 client/src/styles/pages/ConsentListAndDetailPage.css
 923 client/src/styles/pages/ConsentPage.css
 1583 client/src/styles/pages/CreateConsentPage.css
 840 client/src/styles/pages/Dashboard.css
