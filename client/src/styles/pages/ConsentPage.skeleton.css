@@ -1,0 +1,67 @@
+/* ===== CONSENT PAGE SKELETON LOADING STYLES ===== */
+.ccp-skeleton-text {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: ccp-skeleton-loading 1.5s infinite;
+  border-radius: 4px;
+  display: block;
+}
+
+.ccp-skeleton-icon {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: ccp-skeleton-loading 1.5s infinite;
+  border-radius: 50%;
+  display: block;
+}
+
+.ccp-skeleton-badge {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: ccp-skeleton-loading 1.5s infinite;
+  border-radius: 15px;
+  display: block;
+}
+
+@keyframes ccp-skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Dark mode skeleton adjustments */
+.dark .ccp-skeleton-text,
+.dark .ccp-skeleton-icon,
+.dark .ccp-skeleton-badge {
+  background: linear-gradient(90deg, #333 25%, #444 50%, #333 75%);
+  background-size: 200% 100%;
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  .ccp-page {
+    background: white;
+    color: black;
+  }
+
+  .ccp-pdf-controls,
+  .ccp-pdf-pagination,
+  .ccp-form-section,
+  .ccp-footer {
+    display: none;
+  }
+
+  .ccp-main-layout {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+
+  .ccp-pdf-panel {
+    max-height: none;
+    box-shadow: none;
+    border: none;
+  }
+}

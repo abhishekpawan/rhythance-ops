@@ -1,0 +1,120 @@
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1200px) {
+  .ccp-main-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    gap: var(--spacing-5);
+    max-width: 1200px;
+  }
+
+  .ccp-pdf-panel {
+    order: 2;
+    max-height: 60vh;
+    min-height: 500px;
+  }
+
+  .ccp-content-panel {
+    order: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .ccp-page {
+    padding: 0;
+  }
+
+  .ccp-header-content {
+    flex-direction: column;
+    gap: var(--spacing-4);
+    text-align: center;
+  }
+
+  .ccp-header-center {
+    order: 2;
+  }
+
+  .ccp-header-actions {
+    order: 3;
+  }
+
+  .ccp-logo {
+    order: 1;
+  }
+
+  .ccp-status-text {
+    text-align: center;
+  }
+
+  .ccp-main-layout {
+    padding: var(--spacing-4);
+    gap: var(--spacing-4);
+  }
+
+  .ccp-pdf-controls {
+    gap: var(--spacing-1);
+  }
+
+  .ccp-pdf-control-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .ccp-zoom-indicator {
+    font-size: var(--font-size-tiny);
+    min-width: 35px;
+  }
+
+  .ccp-info-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-2);
+  }
+
+  .ccp-info-value {
+    text-align: left;
+  }
+
+  .ccp-completion-item {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .ccp-completion-info {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .ccp-header {
+    padding: var(--spacing-4);
+  }
+
+  .ccp-main-layout {
+    padding: var(--spacing-3);
+  }
+
+  .ccp-consent-form,
+  .ccp-form-header {
+    padding: var(--spacing-4);
+  }
+
+  .ccp-pdf-header {
+    padding: var(--spacing-3);
+  }
+
+  .ccp-pdf-title {
+    font-size: var(--font-size-small);
+  }
+
+  .ccp-pdf-pagination {
+    padding: var(--spacing-3);
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .ccp-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
