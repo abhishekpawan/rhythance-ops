@@ -4,17 +4,19 @@ import {
   entityRecordsAccess,
   withoutSigningSecrets,
 } from "../routes/consentEntityAccess.js";
+import { containsTextOr } from "../services/consent.filters.js";
+import { containsText, queryText } from "../services/client.filters.js";
+import { readPaging } from "../services/client.paging.js";
 
 export const listEntityRecords = async (req: Request, res: Response) => {
   try {
     const { consentableId } = req.params;
-    const {
-      page = 1,
-      limit = 10,
-      search = "",
-      statusFilter = "",
-      consentableType = "jobseeker_profile",
-    } = req.query;
+    const { consentableType = "jobseeker_profile" } = req.query;
+    // A text that is not text (sent twice) counts as empty, and a page or size that is not a whole number of 1 or more
+    // is the default (R-7b step 2, inbox 106)
+    const search = queryText(req.query.search);
+    const statusFilter = queryText(req.query.statusFilter);
+    const { page, limit, offset } = readPaging(req.query);
     const access = await entityRecordsAccess(
       supabase,
       req.user,
@@ -23,7 +25,6 @@ export const listEntityRecords = async (req: Request, res: Response) => {
     );
     if (access === "denied")
       return res.status(403).json({ success: false, message: "Access denied" });
-    const offset = (Number(page) - 1) * Number(limit);
     // Build the base query with JOIN to get document details
     let query = supabase
       .from("consent_records")
@@ -54,8 +55,49 @@ export const listEntityRecords = async (req: Request, res: Response) => {
     }
 
     if (search) {
-      query = query.or(
-        `consent_documents.file_name.ilike.%${search}%,consented_name.ilike.%${search}%`
+      // The text is looked for in the name signed and in the file name of the document. The document is a joined table,
+      // where a filter inside `or(...)` is not valid, so the documents of this person whose file name has the text are
+      // found first, in a second query (R-7b step 2, inbox 106 a).
+      const { data: ofThisPerson, error: ofThisPersonError } = await supabase
+        .from("consent_records")
+        .select("document_id")
+        .eq("consentable_id", consentableId)
+        .eq("consentable_type", consentableType);
+      if (ofThisPersonError) {
+        console.error("Error fetching consent records:", ofThisPersonError);
+        return res.status(500).json({
+          success: false,
+          message: "Failed to fetch consent records",
+          error: ofThisPersonError.message,
+        });
+      }
+      const documentIds = [
+        ...new Set((ofThisPerson || []).map((r) => r.document_id as string)),
+      ];
+      let matchingDocumentIds: string[] = [];
+      if (documentIds.length > 0) {
+        const { data: documents, error: documentsError } = await containsText(
+          supabase.from("consent_documents").select("id").in("id", documentIds),
+          "file_name",
+          search
+        );
+        if (documentsError) {
+          console.error("Error fetching consent documents:", documentsError);
+          return res.status(500).json({
+            success: false,
+            message: "Failed to fetch consent records",
+            error: documentsError.message,
+          });
+        }
+        matchingDocumentIds = (documents || []).map((d) => d.id as string);
+      }
+      query = containsTextOr(
+        query,
+        ["consented_name"],
+        search,
+        matchingDocumentIds.length > 0
+          ? [`document_id.in.(${matchingDocumentIds.join(",")})`]
+          : []
       );
     }
 
@@ -69,7 +111,7 @@ export const listEntityRecords = async (req: Request, res: Response) => {
     // Get paginated results
     const { data: records, error } = await query
       .order("sent_at", { ascending: false })
-      .range(offset, offset + Number(limit) - 1);
+      .range(offset, offset + limit - 1);
 
     if (error) {
       console.error("Error fetching consent records:", error);
@@ -80,18 +122,18 @@ export const listEntityRecords = async (req: Request, res: Response) => {
       });
     }
 
-    const totalPages = Math.ceil((totalCount || 0) / Number(limit));
+    const totalPages = Math.ceil((totalCount || 0) / limit);
     res.json({
       success: true,
       records:
         access === "own" ? withoutSigningSecrets(records || []) : records || [],
       pagination: {
-        page: Number(page),
-        limit: Number(limit),
+        page,
+        limit,
         total: totalCount || 0,
         totalPages,
-        hasNextPage: Number(page) < totalPages,
-        hasPrevPage: Number(page) > 1,
+        hasNextPage: page < totalPages,
+        hasPrevPage: page > 1,
       },
     });
   } catch (error) {

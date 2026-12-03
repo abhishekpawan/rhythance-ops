@@ -2,13 +2,13 @@ import { Request, Response } from "express";
 import { supabase } from "../services/consent.client.js";
 import { hasAccessRole } from "../middleware/auth.js";
 import { convertObjectToCamelCase } from "../services/consent.helpers.js";
+import { anyContainsText, queryText } from "../services/client.filters.js";
 
 export const listTemplates = async (req: Request, res: Response) => {
   try {
-    const { search = "", includeInactive = "false" } = req.query as {
-      search?: string;
-      includeInactive?: string;
-    };
+    // A text that is not text (sent twice) counts as empty (R-7b step 2, inbox 106)
+    const search = queryText(req.query.search);
+    const includeInactive = queryText(req.query.includeInactive) || "false";
 
     let query = supabase
       .from("consent_document_templates")
@@ -17,8 +17,10 @@ export const listTemplates = async (req: Request, res: Response) => {
 
     if (search.trim().length > 0) {
       const searchTerm = search.trim();
-      query = query.or(
-        `template_name.ilike.%${searchTerm}%,template_description.ilike.%${searchTerm}%,file_name.ilike.%${searchTerm}%`
+      query = anyContainsText(
+        query,
+        ["template_name", "template_description", "file_name"],
+        searchTerm
       );
     }
 

@@ -1,0 +1,180 @@
+{
+  ",": {
+    "search": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ],
+    "fileName": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ]
+  },
+  "(": {
+    "search": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ],
+    "fileName": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ]
+  },
+  ")": {
+    "search": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ],
+    "fileName": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ]
+  },
+  "\"": {
+    "search": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ],
+    "fileName": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ]
+  },
+  "\\": {
+    "search": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ],
+    "fileName": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ]
+  },
+  "%": {
+    "search": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ],
+    "fileName": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ]
+  },
+  "_": {
+    "search": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ],
+    "fileName": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ]
+  },
+  "*": {
+    "search": [],
+    "fileName": []
+  },
+  ".": {
+    "search": [
+      "R7 zzz.pdf",
+      "R7 acme inc other.pdf",
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf",
+      "autofill-agreement.pdf",
+      "client-terms.pdf",
+      "test-consent.pdf",
+      "retired-consent.pdf"
+    ],
+    "fileName": [
+      "R7 zzz.pdf",
+      "R7 acme inc other.pdf",
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf",
+      "autofill-agreement.pdf",
+      "client-terms.pdf",
+      "test-consent.pdf",
+      "retired-consent.pdf"
+    ]
+  },
+  "Acme, Inc": {
+    "search": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ],
+    "fileName": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ]
+  },
+  "(West)": {
+    "search": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ],
+    "fileName": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ]
+  },
+  "\"Q\"": {
+    "search": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ],
+    "fileName": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ]
+  },
+  "100%": {
+    "search": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ],
+    "fileName": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ]
+  },
+  "a_b": {
+    "search": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ],
+    "fileName": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ]
+  },
+  "\\ end": {
+    "search": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ],
+    "fileName": [
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ]
+  },
+  "r7 ACME": {
+    "search": [
+      "R7 acme inc other.pdf",
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ],
+    "fileName": [
+      "R7 acme inc other.pdf",
+      "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf"
+    ]
+  },
+  "R7%": {
+    "search": [],
+    "fileName": []
+  },
+  "R7_": {
+    "search": [],
+    "fileName": []
+  },
+  "a%b": {
+    "search": [],
+    "fileName": []
+  },
+  "Pat O'Neil, Jr.": {
+    "search": [],
+    "fileName": []
+  },
+  "(Sr)": {
+    "search": [],
+    "fileName": []
+  },
+  "50%": {
+    "search": [],
+    "fileName": []
+  },
+  "x_y \\ z": {
+    "search": [],
+    "fileName": []
+  },
+  "R7 zzz,id.not.is.null": {
+    "search": [],
+    "fileName": []
+  },
+  "zzz,consented_name.not.is.null": {
+    "search": [],
+    "fileName": []
+  },
+  "zzz),(id.not.is.null": {
+    "search": [],
+    "fileName": []
+  }
+}

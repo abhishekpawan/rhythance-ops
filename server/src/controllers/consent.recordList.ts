@@ -2,33 +2,23 @@ import { Request, Response } from "express";
 import { supabase } from "../services/consent.client.js";
 import { applyConsentRecordFilters } from "../services/consent.filters.js";
 import { convertObjectToCamelCase } from "../services/consent.helpers.js";
+import { queryText } from "../services/client.filters.js";
+import { readPaging } from "../services/client.paging.js";
 
 export const listRecords = async (req: Request, res: Response) => {
   try {
     const { documentId } = req.params;
 
-    // Extract pagination and filter parameters from query
-    const {
-      page = "1",
-      limit = "10",
-      search = "",
-      statusFilter = "",
-      typeFilter = "",
-      nameFilter = "",
-      dateFilter = "",
-    } = req.query as {
-      page?: string;
-      limit?: string;
-      search?: string;
-      statusFilter?: string;
-      typeFilter?: string;
-      nameFilter?: string;
-      dateFilter?: string;
-    };
+    // Extract pagination and filter parameters from query. A text that is not text (sent twice) counts as empty, and a
+    // page or size that is not a whole number of 1 or more is the default (R-7b step 2, inbox 106).
+    const text = (name: string) => queryText(req.query[name]);
+    const search = text("search");
+    const statusFilter = text("statusFilter");
+    const typeFilter = text("typeFilter");
+    const nameFilter = text("nameFilter");
+    const dateFilter = text("dateFilter");
 
-    const pageNum = parseInt(page);
-    const limitNum = parseInt(limit);
-    const offset = (pageNum - 1) * limitNum;
+    const { page: pageNum, limit: limitNum, offset } = readPaging(req.query);
 
     // Check if document exists
     const { data: document, error: docError } = await supabase

@@ -12,7 +12,8 @@ export const literalRegex = (text: string) =>
   text.replace(/[\\^$.|?*+()[\]{}]/g, "\\$&");
 
 /** A filter value inside `or(...)`: in double quotes, so commas, brackets, dots and colons in it are plain text. */
-const quotedForOr = (value: string) => `"${value.replace(/[\\"]/g, "\\$&")}"`;
+export const quotedForOr = (value: string) =>
+  `"${value.replace(/[\\"]/g, "\\$&")}"`;
 
 /** What a query string holds for a text parameter: its text, or nothing when it came more than once or as an object. */
 export const queryText = (value: unknown) =>

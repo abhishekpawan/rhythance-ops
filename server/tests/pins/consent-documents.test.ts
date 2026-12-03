@@ -155,30 +155,30 @@ describe("GET /api/consent/documents", () => {
     expect(r.json.documents.map((d: any) => d.id)).toEqual([empty.id]);
     expect(r.json.documents[0].recipientType).toBeNull();
     expect(r.json.documents[0].totalRecipients).toBe(0);
-    // the total counts the onboarding document too (the count query has no such filter), the list does not
+    // no count includes the onboarding document either (R-7b step 2): 4 seeded documents and "R7 no records"
     const all = await call("admin", "/api/consent/documents?limit=500");
     expect(all.json.documents.some((d: any) => d.id === onboarding.id)).toBe(
       false
     );
-    await pin(
-      LIST,
-      5,
-      "the totals count the onboarding document, the list does not",
-      {
-        searchR7: answered({
-          ...r,
-          json: {
-            ...r.json,
-            documents: r.json.documents.map((d: any) => ({
-              ...d,
-              id: "<id>",
-            })),
-          },
-        }),
-        listedWithOnboarding: all.json.documents.length,
-        pagination: all.json.pagination,
-      }
-    );
+    expect(r.json.pagination.total).toBe(5);
+    expect(r.json.pagination.totalFiltered).toBe(1);
+    expect(all.json.documents).toHaveLength(5);
+    expect(all.json.pagination.total).toBe(5);
+    expect(all.json.pagination.totalFiltered).toBe(5);
+    await pin(LIST, 5, "no count includes the onboarding document", {
+      searchR7: answered({
+        ...r,
+        json: {
+          ...r.json,
+          documents: r.json.documents.map((d: any) => ({
+            ...d,
+            id: "<id>",
+          })),
+        },
+      }),
+      listedWithOnboarding: all.json.documents.length,
+      pagination: all.json.pagination,
+    });
   });
 });
 

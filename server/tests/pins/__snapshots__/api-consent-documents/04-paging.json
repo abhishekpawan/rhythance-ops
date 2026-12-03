@@ -354,55 +354,556 @@
   "page 0": {
     "status": 200,
     "answer": {
-      "documents": [],
+      "documents": [
+        {
+          "id": "00000000-0000-4000-8000-000000002012",
+          "fileName": "autofill-agreement.pdf",
+          "filePath": "originals/autofill-agreement.pdf",
+          "consentMode": "autofill",
+          "autofillFields": [
+            {
+              "id": "field_1",
+              "page": 1,
+              "size": 14,
+              "xPct": 0.2,
+              "yPct": 0.3,
+              "label": "Full name",
+              "fieldType": "consentedName"
+            },
+            {
+              "id": "field_2",
+              "page": 1,
+              "size": 12,
+              "xPct": 0.2,
+              "yPct": 0.4,
+              "label": "Consent date",
+              "fieldType": "consentDate"
+            }
+          ],
+          "templateId": "00000000-0000-4000-8000-000000002001",
+          "uploadedBy": "00000000-0000-4000-8000-000000000002",
+          "createdAt": "2026-10-10T14:00:00+00:00",
+          "updatedAt": "2026-10-10T14:00:00+00:00",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false,
+          "recipientType": "jobseeker_profile",
+          "totalRecipients": 3,
+          "completedRecipients": 1,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "email": "superadmin@example.test",
+            "name": "Test Super Admin"
+          },
+          "consentTemplate": {
+            "id": "00000000-0000-4000-8000-000000002001",
+            "templateName": "Seed Waiver Template"
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000002011",
+          "fileName": "client-terms.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "uploadedBy": "00000000-0000-4000-8000-000000000002",
+          "createdAt": "2026-10-05T14:00:00+00:00",
+          "updatedAt": "2026-10-05T14:00:00+00:00",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false,
+          "recipientType": "client",
+          "totalRecipients": 1,
+          "completedRecipients": 0,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "email": "superadmin@example.test",
+            "name": "Test Super Admin"
+          },
+          "consentTemplate": null
+        }
+      ],
       "pagination": {
-        "page": 0,
+        "page": 1,
         "limit": 2,
         "total": 4,
         "totalFiltered": 4,
         "totalPages": 2,
-        "hasNextPage": false,
+        "hasNextPage": true,
         "hasPrevPage": false
       }
     }
   },
   "a negative page": {
-    "status": 500,
+    "status": 200,
     "answer": {
-      "error": "Failed to fetch consent documents"
+      "documents": [
+        {
+          "id": "00000000-0000-4000-8000-000000002012",
+          "fileName": "autofill-agreement.pdf",
+          "filePath": "originals/autofill-agreement.pdf",
+          "consentMode": "autofill",
+          "autofillFields": [
+            {
+              "id": "field_1",
+              "page": 1,
+              "size": 14,
+              "xPct": 0.2,
+              "yPct": 0.3,
+              "label": "Full name",
+              "fieldType": "consentedName"
+            },
+            {
+              "id": "field_2",
+              "page": 1,
+              "size": 12,
+              "xPct": 0.2,
+              "yPct": 0.4,
+              "label": "Consent date",
+              "fieldType": "consentDate"
+            }
+          ],
+          "templateId": "00000000-0000-4000-8000-000000002001",
+          "uploadedBy": "00000000-0000-4000-8000-000000000002",
+          "createdAt": "2026-10-10T14:00:00+00:00",
+          "updatedAt": "2026-10-10T14:00:00+00:00",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false,
+          "recipientType": "jobseeker_profile",
+          "totalRecipients": 3,
+          "completedRecipients": 1,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "email": "superadmin@example.test",
+            "name": "Test Super Admin"
+          },
+          "consentTemplate": {
+            "id": "00000000-0000-4000-8000-000000002001",
+            "templateName": "Seed Waiver Template"
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000002011",
+          "fileName": "client-terms.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "uploadedBy": "00000000-0000-4000-8000-000000000002",
+          "createdAt": "2026-10-05T14:00:00+00:00",
+          "updatedAt": "2026-10-05T14:00:00+00:00",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false,
+          "recipientType": "client",
+          "totalRecipients": 1,
+          "completedRecipients": 0,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "email": "superadmin@example.test",
+            "name": "Test Super Admin"
+          },
+          "consentTemplate": null
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 2,
+        "total": 4,
+        "totalFiltered": 4,
+        "totalPages": 2,
+        "hasNextPage": true,
+        "hasPrevPage": false
+      }
     }
   },
   "limit 0": {
     "status": 200,
     "answer": {
-      "documents": [],
+      "documents": [
+        {
+          "id": "00000000-0000-4000-8000-000000002012",
+          "fileName": "autofill-agreement.pdf",
+          "filePath": "originals/autofill-agreement.pdf",
+          "consentMode": "autofill",
+          "autofillFields": [
+            {
+              "id": "field_1",
+              "page": 1,
+              "size": 14,
+              "xPct": 0.2,
+              "yPct": 0.3,
+              "label": "Full name",
+              "fieldType": "consentedName"
+            },
+            {
+              "id": "field_2",
+              "page": 1,
+              "size": 12,
+              "xPct": 0.2,
+              "yPct": 0.4,
+              "label": "Consent date",
+              "fieldType": "consentDate"
+            }
+          ],
+          "templateId": "00000000-0000-4000-8000-000000002001",
+          "uploadedBy": "00000000-0000-4000-8000-000000000002",
+          "createdAt": "2026-10-10T14:00:00+00:00",
+          "updatedAt": "2026-10-10T14:00:00+00:00",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false,
+          "recipientType": "jobseeker_profile",
+          "totalRecipients": 3,
+          "completedRecipients": 1,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "email": "superadmin@example.test",
+            "name": "Test Super Admin"
+          },
+          "consentTemplate": {
+            "id": "00000000-0000-4000-8000-000000002001",
+            "templateName": "Seed Waiver Template"
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000002011",
+          "fileName": "client-terms.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "uploadedBy": "00000000-0000-4000-8000-000000000002",
+          "createdAt": "2026-10-05T14:00:00+00:00",
+          "updatedAt": "2026-10-05T14:00:00+00:00",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false,
+          "recipientType": "client",
+          "totalRecipients": 1,
+          "completedRecipients": 0,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "email": "superadmin@example.test",
+            "name": "Test Super Admin"
+          },
+          "consentTemplate": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000081",
+          "fileName": "test-consent.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "uploadedBy": "00000000-0000-4000-8000-000000000003",
+          "createdAt": "2026-10-01T14:00:00+00:00",
+          "updatedAt": "<timestamp>",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false,
+          "recipientType": "jobseeker_profile",
+          "totalRecipients": 2,
+          "completedRecipients": 1,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter"
+          },
+          "consentTemplate": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000002013",
+          "fileName": "retired-consent.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "uploadedBy": "00000000-0000-4000-8000-000000000003",
+          "createdAt": "2026-09-15T14:00:00+00:00",
+          "updatedAt": "2026-09-15T14:00:00+00:00",
+          "version": 1,
+          "isActive": false,
+          "isJobseekerOnboarding": false,
+          "recipientType": "jobseeker_profile",
+          "totalRecipients": 1,
+          "completedRecipients": 0,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter"
+          },
+          "consentTemplate": null
+        }
+      ],
       "pagination": {
         "page": 1,
-        "limit": 0,
+        "limit": 10,
         "total": 4,
         "totalFiltered": 4,
-        "totalPages": null,
+        "totalPages": 1,
         "hasNextPage": false,
         "hasPrevPage": false
       }
     }
   },
   "a negative limit": {
-    "status": 500,
+    "status": 200,
     "answer": {
-      "error": "Failed to fetch consent documents"
+      "documents": [
+        {
+          "id": "00000000-0000-4000-8000-000000002012",
+          "fileName": "autofill-agreement.pdf",
+          "filePath": "originals/autofill-agreement.pdf",
+          "consentMode": "autofill",
+          "autofillFields": [
+            {
+              "id": "field_1",
+              "page": 1,
+              "size": 14,
+              "xPct": 0.2,
+              "yPct": 0.3,
+              "label": "Full name",
+              "fieldType": "consentedName"
+            },
+            {
+              "id": "field_2",
+              "page": 1,
+              "size": 12,
+              "xPct": 0.2,
+              "yPct": 0.4,
+              "label": "Consent date",
+              "fieldType": "consentDate"
+            }
+          ],
+          "templateId": "00000000-0000-4000-8000-000000002001",
+          "uploadedBy": "00000000-0000-4000-8000-000000000002",
+          "createdAt": "2026-10-10T14:00:00+00:00",
+          "updatedAt": "2026-10-10T14:00:00+00:00",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false,
+          "recipientType": "jobseeker_profile",
+          "totalRecipients": 3,
+          "completedRecipients": 1,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "email": "superadmin@example.test",
+            "name": "Test Super Admin"
+          },
+          "consentTemplate": {
+            "id": "00000000-0000-4000-8000-000000002001",
+            "templateName": "Seed Waiver Template"
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000002011",
+          "fileName": "client-terms.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "uploadedBy": "00000000-0000-4000-8000-000000000002",
+          "createdAt": "2026-10-05T14:00:00+00:00",
+          "updatedAt": "2026-10-05T14:00:00+00:00",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false,
+          "recipientType": "client",
+          "totalRecipients": 1,
+          "completedRecipients": 0,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "email": "superadmin@example.test",
+            "name": "Test Super Admin"
+          },
+          "consentTemplate": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000081",
+          "fileName": "test-consent.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "uploadedBy": "00000000-0000-4000-8000-000000000003",
+          "createdAt": "2026-10-01T14:00:00+00:00",
+          "updatedAt": "<timestamp>",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false,
+          "recipientType": "jobseeker_profile",
+          "totalRecipients": 2,
+          "completedRecipients": 1,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter"
+          },
+          "consentTemplate": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000002013",
+          "fileName": "retired-consent.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "uploadedBy": "00000000-0000-4000-8000-000000000003",
+          "createdAt": "2026-09-15T14:00:00+00:00",
+          "updatedAt": "2026-09-15T14:00:00+00:00",
+          "version": 1,
+          "isActive": false,
+          "isJobseekerOnboarding": false,
+          "recipientType": "jobseeker_profile",
+          "totalRecipients": 1,
+          "completedRecipients": 0,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter"
+          },
+          "consentTemplate": null
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 4,
+        "totalFiltered": 4,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
     }
   },
   "limit not a number": {
     "status": 200,
     "answer": {
-      "documents": [],
+      "documents": [
+        {
+          "id": "00000000-0000-4000-8000-000000002012",
+          "fileName": "autofill-agreement.pdf",
+          "filePath": "originals/autofill-agreement.pdf",
+          "consentMode": "autofill",
+          "autofillFields": [
+            {
+              "id": "field_1",
+              "page": 1,
+              "size": 14,
+              "xPct": 0.2,
+              "yPct": 0.3,
+              "label": "Full name",
+              "fieldType": "consentedName"
+            },
+            {
+              "id": "field_2",
+              "page": 1,
+              "size": 12,
+              "xPct": 0.2,
+              "yPct": 0.4,
+              "label": "Consent date",
+              "fieldType": "consentDate"
+            }
+          ],
+          "templateId": "00000000-0000-4000-8000-000000002001",
+          "uploadedBy": "00000000-0000-4000-8000-000000000002",
+          "createdAt": "2026-10-10T14:00:00+00:00",
+          "updatedAt": "2026-10-10T14:00:00+00:00",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false,
+          "recipientType": "jobseeker_profile",
+          "totalRecipients": 3,
+          "completedRecipients": 1,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "email": "superadmin@example.test",
+            "name": "Test Super Admin"
+          },
+          "consentTemplate": {
+            "id": "00000000-0000-4000-8000-000000002001",
+            "templateName": "Seed Waiver Template"
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000002011",
+          "fileName": "client-terms.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "uploadedBy": "00000000-0000-4000-8000-000000000002",
+          "createdAt": "2026-10-05T14:00:00+00:00",
+          "updatedAt": "2026-10-05T14:00:00+00:00",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false,
+          "recipientType": "client",
+          "totalRecipients": 1,
+          "completedRecipients": 0,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "email": "superadmin@example.test",
+            "name": "Test Super Admin"
+          },
+          "consentTemplate": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000081",
+          "fileName": "test-consent.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "uploadedBy": "00000000-0000-4000-8000-000000000003",
+          "createdAt": "2026-10-01T14:00:00+00:00",
+          "updatedAt": "<timestamp>",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false,
+          "recipientType": "jobseeker_profile",
+          "totalRecipients": 2,
+          "completedRecipients": 1,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter"
+          },
+          "consentTemplate": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000002013",
+          "fileName": "retired-consent.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "uploadedBy": "00000000-0000-4000-8000-000000000003",
+          "createdAt": "2026-09-15T14:00:00+00:00",
+          "updatedAt": "2026-09-15T14:00:00+00:00",
+          "version": 1,
+          "isActive": false,
+          "isJobseekerOnboarding": false,
+          "recipientType": "jobseeker_profile",
+          "totalRecipients": 1,
+          "completedRecipients": 0,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter"
+          },
+          "consentTemplate": null
+        }
+      ],
       "pagination": {
         "page": 1,
-        "limit": null,
+        "limit": 10,
         "total": 4,
         "totalFiltered": 4,
-        "totalPages": null,
+        "totalPages": 1,
         "hasNextPage": false,
         "hasPrevPage": false
       }
@@ -411,9 +912,124 @@
   "page not a number": {
     "status": 200,
     "answer": {
-      "documents": [],
+      "documents": [
+        {
+          "id": "00000000-0000-4000-8000-000000002012",
+          "fileName": "autofill-agreement.pdf",
+          "filePath": "originals/autofill-agreement.pdf",
+          "consentMode": "autofill",
+          "autofillFields": [
+            {
+              "id": "field_1",
+              "page": 1,
+              "size": 14,
+              "xPct": 0.2,
+              "yPct": 0.3,
+              "label": "Full name",
+              "fieldType": "consentedName"
+            },
+            {
+              "id": "field_2",
+              "page": 1,
+              "size": 12,
+              "xPct": 0.2,
+              "yPct": 0.4,
+              "label": "Consent date",
+              "fieldType": "consentDate"
+            }
+          ],
+          "templateId": "00000000-0000-4000-8000-000000002001",
+          "uploadedBy": "00000000-0000-4000-8000-000000000002",
+          "createdAt": "2026-10-10T14:00:00+00:00",
+          "updatedAt": "2026-10-10T14:00:00+00:00",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false,
+          "recipientType": "jobseeker_profile",
+          "totalRecipients": 3,
+          "completedRecipients": 1,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "email": "superadmin@example.test",
+            "name": "Test Super Admin"
+          },
+          "consentTemplate": {
+            "id": "00000000-0000-4000-8000-000000002001",
+            "templateName": "Seed Waiver Template"
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000002011",
+          "fileName": "client-terms.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "uploadedBy": "00000000-0000-4000-8000-000000000002",
+          "createdAt": "2026-10-05T14:00:00+00:00",
+          "updatedAt": "2026-10-05T14:00:00+00:00",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false,
+          "recipientType": "client",
+          "totalRecipients": 1,
+          "completedRecipients": 0,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "email": "superadmin@example.test",
+            "name": "Test Super Admin"
+          },
+          "consentTemplate": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000081",
+          "fileName": "test-consent.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "uploadedBy": "00000000-0000-4000-8000-000000000003",
+          "createdAt": "2026-10-01T14:00:00+00:00",
+          "updatedAt": "<timestamp>",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false,
+          "recipientType": "jobseeker_profile",
+          "totalRecipients": 2,
+          "completedRecipients": 1,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter"
+          },
+          "consentTemplate": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000002013",
+          "fileName": "retired-consent.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "uploadedBy": "00000000-0000-4000-8000-000000000003",
+          "createdAt": "2026-09-15T14:00:00+00:00",
+          "updatedAt": "2026-09-15T14:00:00+00:00",
+          "version": 1,
+          "isActive": false,
+          "isJobseekerOnboarding": false,
+          "recipientType": "jobseeker_profile",
+          "totalRecipients": 1,
+          "completedRecipients": 0,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter"
+          },
+          "consentTemplate": null
+        }
+      ],
       "pagination": {
-        "page": null,
+        "page": 1,
         "limit": 10,
         "total": 4,
         "totalFiltered": 4,

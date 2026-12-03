@@ -283,149 +283,27 @@
     }
   },
   "a comma": {
-    "status": 500,
+    "status": 200,
     "answer": {
-      "error": "Failed to fetch consent templates"
+      "templates": []
     }
   },
   "a comma and a filter written into the text": {
-    "status": 500,
+    "status": 200,
     "answer": {
-      "error": "Failed to fetch consent templates"
+      "templates": []
     }
   },
   "a percent sign": {
     "status": 200,
     "answer": {
-      "templates": [
-        {
-          "id": "00000000-0000-4000-8000-000000002001",
-          "templateName": "Seed Waiver Template",
-          "templateDescription": "Synthetic template: a name and a date on page 1.",
-          "fileName": "autofill-agreement.pdf",
-          "filePath": "originals/autofill-agreement.pdf",
-          "fieldMappings": [
-            {
-              "id": "field_1",
-              "page": 1,
-              "size": 14,
-              "xPct": 0.2,
-              "yPct": 0.3,
-              "label": "Full name",
-              "fieldType": "consentedName"
-            },
-            {
-              "id": "field_2",
-              "page": 1,
-              "size": 12,
-              "xPct": 0.2,
-              "yPct": 0.4,
-              "label": "Consent date",
-              "fieldType": "consentDate"
-            }
-          ],
-          "isActive": true,
-          "createdBy": "00000000-0000-4000-8000-000000000002",
-          "createdAt": "2026-10-05T14:00:00+00:00",
-          "updatedAt": "2026-10-05T14:00:00+00:00"
-        },
-        {
-          "id": "00000000-0000-4000-8000-000000002002",
-          "templateName": "Seed Retired Template",
-          "templateDescription": null,
-          "fileName": "old-waiver.pdf",
-          "filePath": "originals/old-waiver.pdf",
-          "fieldMappings": [
-            {
-              "id": "field_1",
-              "page": 1,
-              "size": 14,
-              "xPct": 0.1,
-              "yPct": 0.1,
-              "fieldType": "consentedName"
-            },
-            {
-              "id": "field_2",
-              "page": 1,
-              "size": 14,
-              "xPct": 0.1,
-              "yPct": 0.2,
-              "fieldType": "consentDate"
-            }
-          ],
-          "isActive": false,
-          "createdBy": "00000000-0000-4000-8000-000000000002",
-          "createdAt": "2026-09-20T14:00:00+00:00",
-          "updatedAt": "2026-09-20T14:00:00+00:00"
-        }
-      ]
+      "templates": []
     }
   },
   "an underscore": {
     "status": 200,
     "answer": {
-      "templates": [
-        {
-          "id": "00000000-0000-4000-8000-000000002001",
-          "templateName": "Seed Waiver Template",
-          "templateDescription": "Synthetic template: a name and a date on page 1.",
-          "fileName": "autofill-agreement.pdf",
-          "filePath": "originals/autofill-agreement.pdf",
-          "fieldMappings": [
-            {
-              "id": "field_1",
-              "page": 1,
-              "size": 14,
-              "xPct": 0.2,
-              "yPct": 0.3,
-              "label": "Full name",
-              "fieldType": "consentedName"
-            },
-            {
-              "id": "field_2",
-              "page": 1,
-              "size": 12,
-              "xPct": 0.2,
-              "yPct": 0.4,
-              "label": "Consent date",
-              "fieldType": "consentDate"
-            }
-          ],
-          "isActive": true,
-          "createdBy": "00000000-0000-4000-8000-000000000002",
-          "createdAt": "2026-10-05T14:00:00+00:00",
-          "updatedAt": "2026-10-05T14:00:00+00:00"
-        },
-        {
-          "id": "00000000-0000-4000-8000-000000002002",
-          "templateName": "Seed Retired Template",
-          "templateDescription": null,
-          "fileName": "old-waiver.pdf",
-          "filePath": "originals/old-waiver.pdf",
-          "fieldMappings": [
-            {
-              "id": "field_1",
-              "page": 1,
-              "size": 14,
-              "xPct": 0.1,
-              "yPct": 0.1,
-              "fieldType": "consentedName"
-            },
-            {
-              "id": "field_2",
-              "page": 1,
-              "size": 14,
-              "xPct": 0.1,
-              "yPct": 0.2,
-              "fieldType": "consentDate"
-            }
-          ],
-          "isActive": false,
-          "createdBy": "00000000-0000-4000-8000-000000000002",
-          "createdAt": "2026-09-20T14:00:00+00:00",
-          "updatedAt": "2026-09-20T14:00:00+00:00"
-        }
-      ]
+      "templates": []
     }
   },
   "a bracket": {
@@ -443,68 +321,7 @@
   "a dot and a star": {
     "status": 200,
     "answer": {
-      "templates": [
-        {
-          "id": "00000000-0000-4000-8000-000000002001",
-          "templateName": "Seed Waiver Template",
-          "templateDescription": "Synthetic template: a name and a date on page 1.",
-          "fileName": "autofill-agreement.pdf",
-          "filePath": "originals/autofill-agreement.pdf",
-          "fieldMappings": [
-            {
-              "id": "field_1",
-              "page": 1,
-              "size": 14,
-              "xPct": 0.2,
-              "yPct": 0.3,
-              "label": "Full name",
-              "fieldType": "consentedName"
-            },
-            {
-              "id": "field_2",
-              "page": 1,
-              "size": 12,
-              "xPct": 0.2,
-              "yPct": 0.4,
-              "label": "Consent date",
-              "fieldType": "consentDate"
-            }
-          ],
-          "isActive": true,
-          "createdBy": "00000000-0000-4000-8000-000000000002",
-          "createdAt": "2026-10-05T14:00:00+00:00",
-          "updatedAt": "2026-10-05T14:00:00+00:00"
-        },
-        {
-          "id": "00000000-0000-4000-8000-000000002002",
-          "templateName": "Seed Retired Template",
-          "templateDescription": null,
-          "fileName": "old-waiver.pdf",
-          "filePath": "originals/old-waiver.pdf",
-          "fieldMappings": [
-            {
-              "id": "field_1",
-              "page": 1,
-              "size": 14,
-              "xPct": 0.1,
-              "yPct": 0.1,
-              "fieldType": "consentedName"
-            },
-            {
-              "id": "field_2",
-              "page": 1,
-              "size": 14,
-              "xPct": 0.1,
-              "yPct": 0.2,
-              "fieldType": "consentDate"
-            }
-          ],
-          "isActive": false,
-          "createdBy": "00000000-0000-4000-8000-000000000002",
-          "createdAt": "2026-09-20T14:00:00+00:00",
-          "updatedAt": "2026-09-20T14:00:00+00:00"
-        }
-      ]
+      "templates": []
     }
   }
 }

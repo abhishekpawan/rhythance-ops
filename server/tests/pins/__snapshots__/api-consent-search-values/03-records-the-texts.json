@@ -1,0 +1,102 @@
+{
+  "search: ,": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "nameFilter: ,": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "search: (": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "nameFilter: (": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "search: )": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "nameFilter: )": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "search: \"": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "nameFilter: \"": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "search: \\": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "nameFilter: \\": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "search: %": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "nameFilter: %": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "search: _": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "nameFilter: _": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "search: *": [],
+  "nameFilter: *": [],
+  "search: .": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "nameFilter: .": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "search: Acme, Inc": [],
+  "nameFilter: Acme, Inc": [],
+  "search: (West)": [],
+  "nameFilter: (West)": [],
+  "search: \"Q\"": [],
+  "nameFilter: \"Q\"": [],
+  "search: 100%": [],
+  "nameFilter: 100%": [],
+  "search: a_b": [],
+  "nameFilter: a_b": [],
+  "search: \\ end": [],
+  "nameFilter: \\ end": [],
+  "search: r7 ACME": [],
+  "nameFilter: r7 ACME": [],
+  "search: R7%": [],
+  "nameFilter: R7%": [],
+  "search: R7_": [],
+  "nameFilter: R7_": [],
+  "search: a%b": [],
+  "nameFilter: a%b": [],
+  "search: Pat O'Neil, Jr.": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "nameFilter: Pat O'Neil, Jr.": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "search: (Sr)": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "nameFilter: (Sr)": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "search: 50%": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "nameFilter: 50%": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "search: x_y \\ z": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "nameFilter: x_y \\ z": [
+    "Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "search: R7 zzz,id.not.is.null": [],
+  "nameFilter: R7 zzz,id.not.is.null": [],
+  "search: zzz,consented_name.not.is.null": [],
+  "nameFilter: zzz,consented_name.not.is.null": [],
+  "search: zzz),(id.not.is.null": [],
+  "nameFilter: zzz),(id.not.is.null": []
+}

@@ -1,4 +1,35 @@
-// The filters of the consent documents list and of the consent records list (moved out of routes/consent.ts unchanged).
+// The filters of the consent documents list and of the consent records list. The text of a search box or a column filter
+// is matched as text (R-7b step 2, inbox 106; the same helpers as the clients lists), and a date that is not a date is
+// ignored.
+import {
+  anyContainsText,
+  containsText,
+  literalRegex,
+  quotedForOr,
+} from "./client.filters.js";
+
+/** The day a date filter names, or null when it is not a date (the filter is then ignored). */
+export function dayOf(filter: string | undefined) {
+  if (!filter) return null;
+  const day = new Date(filter);
+  return Number.isNaN(day.getTime()) ? null : day;
+}
+
+/**
+ * The rows where any of `columns` contains `text` (as text, in any capitals) or one of the `extra` filters holds
+ * (filters written for `or(...)`, for example `uploaded_by.in.(...)`).
+ */
+export function containsTextOr<Q>(
+  query: { or(filters: string): Q },
+  columns: string[],
+  text: string,
+  extra: string[] = []
+): Q {
+  const value = quotedForOr(literalRegex(text));
+  return query.or(
+    [...columns.map((c) => `${c}.imatch.${value}`), ...extra].join(",")
+  );
+}
 
 /**
  * Helper function to apply filters to a Supabase query for consent documents
@@ -18,15 +49,12 @@ export function applyConsentDocumentFilters(
 
   // Global search across multiple fields
   if (search && search.trim().length > 0) {
-    const searchTerm = search.trim();
-    query = query.or(
-      `file_name.ilike.%${searchTerm}%,file_path.ilike.%${searchTerm}%`
-    );
+    query = anyContainsText(query, ["file_name", "file_path"], search.trim());
   }
 
   // Individual column filters
   if (fileNameFilter && fileNameFilter.trim().length > 0) {
-    query = query.ilike("file_name", `%${fileNameFilter.trim()}%`);
+    query = containsText(query, "file_name", fileNameFilter.trim());
   }
 
   if (statusFilter && statusFilter.trim().length > 0) {
@@ -34,11 +62,11 @@ export function applyConsentDocumentFilters(
     query = query.eq("is_active", status);
   }
 
-  // Note: recipientTypeFilter will be handled in the main query with join
+  // Note: recipientTypeFilter is handled in the list's own query (a join on the records)
 
   // Date filters
-  if (dateFilter) {
-    const filterDate = new Date(dateFilter);
+  const filterDate = dayOf(dateFilter);
+  if (filterDate) {
     const nextDay = new Date(filterDate);
     nextDay.setDate(nextDay.getDate() + 1);
     query = query
@@ -66,8 +94,7 @@ export function applyConsentRecordFilters(
 
   // Global search
   if (search && search.trim().length > 0) {
-    const searchTerm = search.trim();
-    query = query.or(`consented_name.ilike.%${searchTerm}%`);
+    query = containsText(query, "consented_name", search.trim());
   }
 
   // Status filter
@@ -82,12 +109,12 @@ export function applyConsentRecordFilters(
 
   // Name filter
   if (nameFilter && nameFilter.trim().length > 0) {
-    query = query.ilike("consented_name", `%${nameFilter.trim()}%`);
+    query = containsText(query, "consented_name", nameFilter.trim());
   }
 
   // Date filter
-  if (dateFilter) {
-    const filterDate = new Date(dateFilter);
+  const filterDate = dayOf(dateFilter);
+  if (filterDate) {
     const nextDay = new Date(filterDate);
     nextDay.setDate(nextDay.getDate() + 1);
     query = query

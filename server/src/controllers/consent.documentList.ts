@@ -1,6 +1,11 @@
 import { Request, Response } from "express";
 import { supabase } from "../services/consent.client.js";
-import { applyConsentDocumentFilters } from "../services/consent.filters.js";
+import {
+  applyConsentDocumentFilters,
+  containsTextOr,
+} from "../services/consent.filters.js";
+import { queryText } from "../services/client.filters.js";
+import { readPaging } from "../services/client.paging.js";
 import { convertObjectToCamelCase } from "../services/consent.helpers.js";
 
 /** A document row without the records the recipient type filter joined to it. */
@@ -13,30 +18,17 @@ const withoutJoinedRecords = (row: any) => {
 
 export const listDocuments = async (req: Request, res: Response) => {
   try {
-    // Extract pagination and filter parameters from query
-    const {
-      page = "1",
-      limit = "10",
-      search = "",
-      fileNameFilter = "",
-      uploaderFilter = "",
-      statusFilter = "",
-      recipientTypeFilter = "",
-      dateFilter = "",
-    } = req.query as {
-      page?: string;
-      limit?: string;
-      search?: string;
-      fileNameFilter?: string;
-      uploaderFilter?: string;
-      statusFilter?: string;
-      recipientTypeFilter?: string;
-      dateFilter?: string;
-    };
+    // Extract pagination and filter parameters from query. A text that is not text (sent twice) counts as empty, and a
+    // page or size that is not a whole number of 1 or more is the default (R-7b step 2, inbox 106).
+    const text = (name: string) => queryText(req.query[name]);
+    const search = text("search");
+    const fileNameFilter = text("fileNameFilter");
+    const uploaderFilter = text("uploaderFilter");
+    const statusFilter = text("statusFilter");
+    const recipientTypeFilter = text("recipientTypeFilter");
+    const dateFilter = text("dateFilter");
 
-    const pageNum = parseInt(page);
-    const limitNum = parseInt(limit);
-    const offset = (pageNum - 1) * limitNum;
+    const { page: pageNum, limit: limitNum, offset } = readPaging(req.query);
 
     // The recipient type filter is applied in the database, before the page is cut (inbox 105, 43): a document counts
     // when one of its records is for that type (inner join; the joined rows are dropped from the answer).
@@ -101,19 +93,22 @@ export const listDocuments = async (req: Request, res: Response) => {
     // If we found matching uploaders, add them to the query
     if (uploaderUserIds.length > 0 && search && search.trim().length > 0) {
       // Combine document field search with uploader search
-      const searchTerm = search.trim();
-      baseQuery = baseQuery.or(
-        `file_name.ilike.%${searchTerm}%,file_path.ilike.%${searchTerm}%,uploaded_by.in.(${uploaderUserIds.join(",")})`
+      baseQuery = containsTextOr(
+        baseQuery,
+        ["file_name", "file_path"],
+        search.trim(),
+        [`uploaded_by.in.(${uploaderUserIds.join(",")})`]
       );
     } else if (uploaderUserIds.length > 0) {
       // Only uploader search (no document field search)
       baseQuery = baseQuery.in("uploaded_by", uploaderUserIds);
     }
 
-    // Get total count (unfiltered)
+    // Get total count (unfiltered; the shared onboarding document is not listed, so it is not counted either)
     const { count: totalCount, error: countError } = await supabase
       .from("consent_documents")
-      .select("*", { count: "exact", head: true });
+      .select("*", { count: "exact", head: true })
+      .eq("is_jobseeker_onboarding", false);
 
     if (countError) {
       console.error("Error getting total count:", countError);
@@ -147,9 +142,11 @@ export const listDocuments = async (req: Request, res: Response) => {
 
     // Apply the same uploader search logic to filtered count query
     if (uploaderUserIds.length > 0 && search && search.trim().length > 0) {
-      const searchTerm = search.trim();
-      filteredCountQuery = filteredCountQuery.or(
-        `file_name.ilike.%${searchTerm}%,file_path.ilike.%${searchTerm}%,uploaded_by.in.(${uploaderUserIds.join(",")})`
+      filteredCountQuery = containsTextOr(
+        filteredCountQuery,
+        ["file_name", "file_path"],
+        search.trim(),
+        [`uploaded_by.in.(${uploaderUserIds.join(",")})`]
       );
     } else if (uploaderUserIds.length > 0) {
       filteredCountQuery = filteredCountQuery.in(

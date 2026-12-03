@@ -1,0 +1,70 @@
+{
+  ",": [
+    "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf | Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "(": [
+    "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf | Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  ")": [
+    "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf | Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "\"": [
+    "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf | Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "\\": [
+    "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf | Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "%": [
+    "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf | Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "_": [
+    "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf | Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "*": [],
+  ".": [
+    "R7 acme inc other.pdf | null",
+    "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf | Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z",
+    "autofill-agreement.pdf | null",
+    "test-consent.pdf | Sam Sinclair"
+  ],
+  "Acme, Inc": [
+    "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf | Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "(West)": [
+    "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf | Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "\"Q\"": [
+    "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf | Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "100%": [
+    "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf | Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "a_b": [
+    "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf | Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "\\ end": [
+    "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf | Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "r7 ACME": [
+    "R7 acme inc other.pdf | null",
+    "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf | Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "R7%": [],
+  "R7_": [],
+  "a%b": [],
+  "Pat O'Neil, Jr.": [
+    "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf | Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "(Sr)": [
+    "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf | Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "50%": [
+    "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf | Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "x_y \\ z": [
+    "R7 Acme, Inc (West) \"Q\" 100% a_b \\ end.pdf | Pat O'Neil, Jr. (Sr) \"P\" 50% x_y \\ z"
+  ],
+  "R7 zzz,id.not.is.null": [],
+  "zzz,consented_name.not.is.null": [],
+  "zzz),(id.not.is.null": []
+}
