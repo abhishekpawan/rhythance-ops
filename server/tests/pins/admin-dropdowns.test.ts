@@ -42,14 +42,15 @@ const clean = async () => {
 
 /**
  * Each successful write here also logs a `change_dropdown_option` row (dropdownOptions.activity.ts), written after the
- * answer: remove this file's log rows until two passes in a row find none, so the activity feed is back to the seed
+ * answer, including the deletes of an id that does not exist (200 today, logged as "unknown"). The seed has no row of
+ * that type: remove them all until two passes in a row find none, so the activity feed is back to the seed
  * (tests/access/by-role.test.ts counts it).
  */
 const cleanLog = async () => {
   const s = stack();
   for (let quiet = 0, i = 0; quiet < 2 && i < 40; i++) {
     const r = await supabase(
-      `/rest/v1/recent_activities?action_type=eq.change_dropdown_option&primary_entity_name=like.*Pin%20Test*`,
+      `/rest/v1/recent_activities?action_type=eq.change_dropdown_option`,
       {
         method: "DELETE",
         token: s.serviceKey,
