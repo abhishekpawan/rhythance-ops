@@ -5,7 +5,8 @@
 #     their code equals multiple-login-demo, this catches a cherry-pick that applies but does not compile.
 #   multiple-login-demo (push and pull request), only when the client or the browser harness changed (or by hand):
 #     the browser journeys (job "journeys", Playwright, Chromium) against a local Supabase, the real server and the
-#     client, all on the runner (refactor plan D4.3, D7).
+#     client, all on the runner (refactor plan D4.3, D7). Three parts run in parallel, each on its own runner and
+#     database (E2E_PART in e2e/playwright.config.ts); together they are every journey.
 # It does not run on the public mirror: that repository's branch is `main`, which is not listed here.
 # No secrets: the tests run against a local database with fake vendor keys and every outbound message recorded.
 name: CI
@@ -178,11 +179,17 @@ jobs:
           fi
 
   journeys:
-    name: Browser journeys (Playwright)
+    name: Browser journeys (${{ matrix.part }})
     needs: changes
     if: needs.changes.outputs.browser == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 50  # 380 journeys took 30+ minutes on the runner once the Clients journeys (R-6) joined; 298 took 20
+    # all 461 in one job took 48.7 of 50 minutes (R-7s); expected per part: core about 19,
+    # invoices-clients about 24, consent about 10 minutes, each with its own setup
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false  # one part failing still lets the other two finish and report
+      matrix:
+        part: [core, invoices-clients, consent]
     steps:
       - uses: actions/checkout@v4
 
@@ -241,12 +248,14 @@ jobs:
       # drives Chromium through sign-in for every role and every Reports screen, in English and French
       - name: Browser journeys
         working-directory: e2e
+        env:
+          E2E_PART: ${{ matrix.part }}
         run: pnpm test:e2e
 
       - name: Traces and screenshots (only when something failed)
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: journey-results
+          name: journey-results-${{ matrix.part }}
           path: e2e/test-results
           retention-days: 7
