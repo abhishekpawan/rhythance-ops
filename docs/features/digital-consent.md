@@ -45,11 +45,12 @@ Files are kept in Supabase Storage.
 
 | Page | Roles |
 | --- | --- |
-| All Consent Documents, Create Consent Document | admin, recruiter, recruiter manager, recruiter director |
+| All Consent Documents | admin, recruiter, recruiter manager, recruiter director |
+| Create Consent Document | super admin |
 | Consent Templates | super admin |
 | Public signing page `/consent` | anyone with a token |
 
-Note the mismatch: the Create page is open to the roles above, but the API only lets a super admin create requests, so other roles get a 403 on submit. See [codebase-audit.md](../codebase-audit.md) and [../TODO.md](../TODO.md).
+The Create page is offered to the super admin only, like the API, which lets only a super admin create requests (until R-7b the page was offered to four roles and the others got a 403 on submit). See [codebase-audit.md](../codebase-audit.md) and [../TODO.md](../TODO.md).
 
 ## Code
 

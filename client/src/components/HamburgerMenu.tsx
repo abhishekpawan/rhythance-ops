@@ -52,7 +52,6 @@ import {
   CLIENT_CREATE_ROLES,
   CLIENT_DRAFT_ROLES,
   CLIENT_LIST_ROLES,
-  CONSENT_CREATE_ROLES,
   CONSENT_LIST_ROLES,
   DASHBOARD_ROLES,
   DROPDOWN_OPTIONS_ROLES,
@@ -697,7 +696,7 @@ export function HamburgerMenu({ isOpen, onClose, onOpen }: HamburgerMenuProps) {
       label: t("navigation.consentManagement"),
       icon: <FileText size={16} />,
       requiresAuth: true,
-      roles: [...CONSENT_LIST_ROLES, ...CONSENT_CREATE_ROLES],
+      roles: CONSENT_LIST_ROLES,
       submenu: [
         {
           label: t("navigation.allConsentDocuments"),
@@ -711,7 +710,8 @@ export function HamburgerMenu({ isOpen, onClose, onOpen }: HamburgerMenuProps) {
           path: "/consent-dashboard/new",
           icon: <FilePlus size={16} />,
           exact: true,
-          roles: CONSENT_CREATE_ROLES,
+          roles: ["admin"],
+          requiresSuperAdmin: true,
         },
         {
           label: t("navigation.consentTemplates"),

@@ -54,7 +54,6 @@ import {
   CLIENT_CREATE_ROLES,
   CLIENT_DRAFT_ROLES,
   CLIENT_LIST_ROLES,
-  CONSENT_CREATE_ROLES,
   CONSENT_LIST_ROLES,
   DROPDOWN_OPTIONS_ROLES,
   INVOICE_MANAGEMENT_ROLES,
@@ -423,15 +422,6 @@ function App() {
                 </Route>
 
                 <Route
-                  element={<RoleRoute allowedRoles={CONSENT_CREATE_ROLES} />}
-                >
-                  <Route
-                    path="/consent-dashboard/new"
-                    element={<CreateConsentPage />}
-                  />
-                </Route>
-
-                <Route
                   element={<RoleRoute allowedRoles={DROPDOWN_OPTIONS_ROLES} />}
                 >
                   <Route
@@ -458,6 +448,10 @@ function App() {
                 </Route>
 
                 <Route element={<SuperAdminRoute />}>
+                  <Route
+                    path="/consent-dashboard/new"
+                    element={<CreateConsentPage />}
+                  />
                   <Route
                     path="/consent-dashboard/templates"
                     element={<ConsentTemplatePage />}

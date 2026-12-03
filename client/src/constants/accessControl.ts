@@ -117,8 +117,6 @@ export const CONSENT_LIST_ROLES: AccessRole[] = [
   "recruiter_director",
 ];
 
-export const CONSENT_CREATE_ROLES: AccessRole[] = [...CONSENT_LIST_ROLES];
-
 export const TIMESHEET_MANAGEMENT_ROLES: AccessRole[] = [
   "admin",
   "recruiter",

@@ -73,7 +73,7 @@ These rules map directly to the hamburger menu pages and route guards.
 | Page | Allowed roles |
 | --- | --- |
 | All Consent Documents | `admin`, `recruiter`, `recruiter_manager`, `recruiter_director` |
-| Create Consent Document | `admin`, `recruiter`, `recruiter_manager`, `recruiter_director` |
+| Create Consent Document | super admin (menu entry and route; it used to be offered to four roles, and the server refused all but the super admin after the last step: R-7b) |
 | Consent Templates | super admin |
 
 ### System & Administration
@@ -198,7 +198,7 @@ The tables above describe the **UI**. On the server, `authorizeRoles(["recruiter
 
 | Area | UI | API |
 | --- | --- | --- |
-| Create consent request | admin, recruiter, recruiter manager, recruiter director | super admin only (others get 403 on submit) |
+| Create consent request | super admin | super admin only (the same since R-7b; before, the UI offered it to four roles and the others were refused with a 403 after the last step) |
 | Dropdown options (add, change, delete) | admin, recruiter manager, accountant manager, recruiter director | admin only; reading is open to every internal role |
 | Invite / resend invitation | admin, recruiter manager, accountant manager, recruiter director | admin only |
 | Consent templates (create, delete) | super admin | admin |

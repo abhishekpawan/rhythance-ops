@@ -70,7 +70,6 @@ const byRole: [AccessRole[], object[]][] = [
   ],
   [roles.RECRUITER_HIERARCHY_ROLES, [p.RecruiterHierarchy]],
   [roles.CONSENT_LIST_ROLES, [p.ConsentListPage, p.ConsentDetailPage]],
-  [roles.CONSENT_CREATE_ROLES, [p.CreateConsentPage]],
   [roles.DROPDOWN_OPTIONS_ROLES, [p.DropdownOptionsManagement]],
   [roles.INVITE_INTERNAL_USER_ROLES, [p.InviteRecruiter]],
   [roles.SUPPORT_ROLES, [p.SupportList, p.SupportNew, p.SupportTicketPage]],
@@ -84,6 +83,7 @@ const byRole: [AccessRole[], object[]][] = [
   ],
 ];
 const superAdminOnly = [
+  p.CreateConsentPage,
   p.ConsentTemplatePage,
   p.EmailTemplatePreviewPage,
   p.FeatureFlagsPage,

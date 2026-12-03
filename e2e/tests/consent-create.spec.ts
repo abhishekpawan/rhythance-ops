@@ -7,9 +7,8 @@
 // Both are worked as a person works them (clicking the cards, choosing the file, picking the people, clicking on the page
 // of the PDF), and each save is pinned by the request body the browser sends, written here by hand: every key and value.
 // After each save the rows the database holds (and the file the browser uploaded) are read back. The request is the
-// super admin's (the only account the server lets make one); one journey shows what the admin, who is offered the same
-// screen, gets: a refusal after all three steps. Everything a journey made is removed after it (`sweepConsent`); no
-// mail is sent (the server's recorder takes it).
+// super admin's (the only account the server lets make one, and the only one offered the page). Everything a journey made
+// is removed after it (`sweepConsent`); no mail is sent (the server's recorder takes it).
 import { type Page } from "@playwright/test";
 import { expect, signIn, test as base } from "../support/fixtures";
 import { staff } from "../support/accounts";
@@ -227,43 +226,35 @@ for (const language of ["en", "fr"] as const) {
   });
 }
 
-// The recruiter director is offered the same screen (the page lists it for four roles) and the server answers every one of
-// them but the super admin with a 403 after the last step (docs/role-access-control.md).
+// The Create page is for the super admin only, like the server's refusal (R-7b step 4, inbox 109 a): the other staff roles
+// are not offered it, and its address sends them to the dashboard. Nothing is sent. (Until then the page was offered to
+// four roles, the server refused all but the super admin after the last step, and the refusal signed the person out.)
 for (const language of ["en", "fr"] as const) {
-  base.describe(`a request by a recruiter director in ${language}`, () => {
+  base.describe(`the create page for other roles in ${language}`, () => {
     base.use({ language });
     base.beforeAll(sweepConsent);
     base.afterEach(sweepConsent);
 
-    base(
-      "a recruiter director goes through the three steps and is refused (and signed out)",
-      async ({ page }) => {
-        // signed in afresh: the refusal below signs the person out of every session they have
-        await signIn(page, staff.recruiter_director, true);
-        const calls = watchConsentCalls(page);
+    base("a recruiter director is sent to the dashboard", async ({ page }) => {
+      await signIn(page, staff.recruiter_director, true);
+      const calls = watchConsentCalls(page);
+      await page.goto(NEW);
+      await page.waitForURL("**/dashboard");
+      expect(calls.requests).toHaveLength(0);
+      expect(await madeRows()).toEqual({
+        templates: [],
+        documents: [],
+        records: [],
+      });
+    });
+
+    base.describe("an admin", () => {
+      base.use({ storageState: ".auth/admin.json" });
+      base("is sent to the dashboard", async ({ page }) => {
         await page.goto(NEW);
-        await typeCard(page, "client").click();
-        await page.locator(".source-toggle-btn").first().click();
-        await page
-          .locator(".file-upload-area input[type=file]")
-          .setInputFiles(await pdf("R7 Journey Director.pdf"));
-        await nextStep(page);
-        await pickPeople(page, "Northwind Test Staffing Client");
-        await createButton(page).click();
-        await expect(async () => {
-          expect(calls.requests.length).toBe(1);
-          expect((await calls.requests[0].response())?.status()).toBe(403);
-        }).toPass({ timeout: 30_000 });
-        // the client signs a person out on any 401 or 403 from the API (services/api/index.ts): the refusal does not
-        // show as a message, the person lands on the sign-in page (inbox, R-7b)
-        await page.waitForURL("**/login");
-        expect(await madeRows()).toEqual({
-          templates: [],
-          documents: [],
-          records: [],
-        });
-      }
-    );
+        await page.waitForURL("**/dashboard");
+      });
+    });
   });
 }
 
