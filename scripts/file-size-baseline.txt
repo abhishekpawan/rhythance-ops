@@ -46,7 +46,7 @@
 1230 client/src/styles/pages/PositionMatching.css
 478 client/src/styles/pages/RecruiterHierarchy.css
 393 client/src/styles/pages/userProfile.css
-448 server/src/middleware/activityLogger.ts
+435 server/src/middleware/activityLogger.ts
 850 server/src/routes/auth.ts
 2766 server/src/routes/jobseekers.ts
 998 server/src/routes/positionDrafts.ts

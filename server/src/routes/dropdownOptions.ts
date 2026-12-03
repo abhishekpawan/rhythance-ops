@@ -2,6 +2,7 @@ import { Router, Request, Response } from 'express';
 import { createClient } from '@supabase/supabase-js';
 import { authenticateToken, authorizeRoles } from '../middleware/auth.js';
 import dotenv from 'dotenv';
+import { dropdownOptionActivity, type DropdownOptionRow } from './dropdownOptions.activity.js';
 
 dotenv.config();
 
@@ -29,6 +30,16 @@ const DROPDOWN_LIST_TYPES = [
 ] as const;
 
 type DropdownListType = (typeof DROPDOWN_LIST_TYPES)[number];
+
+/** The option as it is now, for the activity log (an error, such as a malformed id, just means "not found" here). */
+const loadOption = async (id: string): Promise<DropdownOptionRow | undefined> => {
+  const { data } = await supabase
+    .from('client_dropdown_options')
+    .select('id, list_type, name, display_order')
+    .eq('id', id)
+    .maybeSingle();
+  return data ?? undefined;
+};
 
 /**
  * Get all dropdown options, optionally filtered by list_type
@@ -117,6 +128,7 @@ router.post(
   '/',
   authenticateToken,
   authorizeRoles(['admin']),
+  dropdownOptionActivity('added'),
   async (req: Request, res: Response) => {
     try {
       const { listType, name, displayOrder } = req.body as {
@@ -161,6 +173,7 @@ router.post(
         return res.status(500).json({ error: 'Failed to create dropdown option' });
       }
 
+      res.locals.dropdownOption = data;
       res.status(201).json(data);
     } catch (err) {
       console.error('Error in dropdown options POST:', err);
@@ -178,6 +191,7 @@ router.put(
   '/:id',
   authenticateToken,
   authorizeRoles(['admin']),
+  dropdownOptionActivity('updated'),
   async (req: Request, res: Response) => {
     try {
       const { id } = req.params;
@@ -201,6 +215,8 @@ router.put(
         updates.display_order = displayOrder;
       }
 
+      res.locals.dropdownBefore = await loadOption(id);
+
       const { data, error } = await supabase
         .from('client_dropdown_options')
         .update(updates)
@@ -221,6 +237,7 @@ router.put(
         return res.status(500).json({ error: 'Failed to update dropdown option' });
       }
 
+      res.locals.dropdownOption = data;
       res.json(data);
     } catch (err) {
       console.error('Error in dropdown options PUT:', err);
@@ -238,9 +255,12 @@ router.delete(
   '/:id',
   authenticateToken,
   authorizeRoles(['admin']),
+  dropdownOptionActivity('deleted'),
   async (req: Request, res: Response) => {
     try {
       const { id } = req.params;
+
+      res.locals.dropdownBefore = await loadOption(id);
 
       const { error } = await supabase
         .from('client_dropdown_options')

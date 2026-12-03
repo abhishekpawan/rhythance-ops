@@ -1,7 +1,7 @@
 # Activity logging
 
 Every significant user operation on the server is written to the `recent_activities` table, which feeds the dashboard's Recent Activities card.
-Checked against the code: November 2026.
+Checked against the code: December 2026.
 
 ## Adding it to a route
 
@@ -35,6 +35,7 @@ router.post(
 - Registration has no logged-in user, so the `/register` route sets a system user (id `00000000-0000-0000-0000-000000000000`) on `req` inside its `onSuccess`; see `server/src/routes/auth.ts`. Without a user the logger skips the record (and only prints a warning).
 - Don't hard-code a sentence in the route beyond `displayMessage`; the dashboard builds the readable text from the fields (below).
 - `logActivityDirect` exists in the middleware but no route uses it; use `activityLogger`.
+- **Team-only rows:** the `system` category is hidden from the dashboard card (`HIDDEN_CATEGORY` in `client/src/hooks/useRecentActivities.ts`, applied to the first load, "load more" and live updates). Use it for a trail the clients should not see. The only user today: dropdown option changes (`change_dropdown_option`, `server/src/routes/dropdownOptions.activity.ts`: who added, renamed, re-ordered or deleted which option, with the actor's email in `metadata`). The rows are still readable by staff through the data API; the hiding is in the UI only. Read them with `select created_at, actor_name, display_message, metadata from recent_activities where category = 'system' order by created_at desc`.
 - Feature flag and portal settings changes are deliberately **not** logged (their action types exist but are unused).
 
 ## Adding a new activity type

@@ -188,7 +188,8 @@ export interface ActivityData {
   | "resend_consent_request"
   | "user_consent_given"
   | "update_feature_flag"
-  | "update_portal_settings";
+  | "update_portal_settings"
+  | "change_dropdown_option";
   actionVerb: string;
   primaryEntityType: string;
   primaryEntityId?: string;
@@ -371,14 +372,6 @@ export const logActivityDirect = async (req: Request, activityData: ActivityData
  */
 async function logActivity(req: Request, activityData: ActivityData): Promise<void> {
   try {
-    // console.log('📋 ActivityLogger: Processing activity data:', {
-    //   actionType: activityData.actionType,
-    //   actionVerb: activityData.actionVerb,
-    //   primaryEntity: `${activityData.primaryEntityType}:${activityData.primaryEntityId}`,
-    //   displayMessage: activityData.displayMessage,
-    //   category: activityData.category
-    // });
-
     // Extract actor information from request
     const user = req.user;
     if (!user || !user.id) {
@@ -394,12 +387,6 @@ async function logActivity(req: Request, activityData: ActivityData): Promise<vo
 
     // Get actor type from user metadata
     const actorType = user.user_metadata?.user_type || 'user';
-
-    // console.log('👤 ActivityLogger: Actor info:', {
-    //   actorId: user.id,
-    //   actorName,
-    //   actorType
-    // });
 
     // Prepare activity record
     const activityRecord = {

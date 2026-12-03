@@ -10,6 +10,9 @@ import type {
 
 export type { RecentActivity } from './recentActivityTypes';
 
+/** Rows in this category are the team's own log (e.g. dropdown option changes) and never show on the dashboard. */
+const HIDDEN_CATEGORY = 'system';
+
 export function useRecentActivities(options: UseRecentActivitiesOptions = {}): UseRecentActivitiesReturn {
   const {
     limit = 10,
@@ -46,6 +49,7 @@ export function useRecentActivities(options: UseRecentActivitiesOptions = {}): U
         .from('recent_activities')
         .select('*')
         .eq('is_deleted', false)
+        .neq('category', HIDDEN_CATEGORY)
         .order('created_at', { ascending: false })
         .limit(limit);
       
@@ -96,6 +100,7 @@ export function useRecentActivities(options: UseRecentActivitiesOptions = {}): U
         .from('recent_activities')
         .select('*')
         .eq('is_deleted', false)
+        .neq('category', HIDDEN_CATEGORY)
         .order('created_at', { ascending: false })
         .range(currentOffset, currentOffset + 19); // Load 20 more
       
@@ -150,6 +155,7 @@ export function useRecentActivities(options: UseRecentActivitiesOptions = {}): U
     switch (eventType) {
       case 'INSERT':
         if (newRecord && !newRecord.is_deleted) {
+          if (newRecord.category === HIDDEN_CATEGORY) return;
           // Apply client-side filtering
           if (category && newRecord.category !== category) return;
           if (actorId && newRecord.actor_id !== actorId) return;
@@ -169,13 +175,14 @@ export function useRecentActivities(options: UseRecentActivitiesOptions = {}): U
         break;
         
       case 'UPDATE':
-        if (newRecord) {
+        if (newRecord && newRecord.category !== HIDDEN_CATEGORY) {
           setActivities(prev => {
             return prev.map(activity => 
               activity.id === newRecord.id ? newRecord : activity
             ).filter(activity => {
               // Remove if deleted or doesn't match filters
               if (activity.is_deleted) return false;
+              if (activity.category === HIDDEN_CATEGORY) return false;
               if (category && activity.category !== category) return false;
               if (actorId && activity.actor_id !== actorId) return false;
               return true;
