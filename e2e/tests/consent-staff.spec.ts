@@ -158,7 +158,7 @@ for (const language of ["en", "fr"] as const) {
     });
 
     base(
-      "sixteen documents, ten to a page: the count line says 16 and the page buttons are drawn (inbox 105)",
+      "sixteen documents, ten to a page: the count line says 16, page 2 holds the other six, a filter sends the list back to page 1 (inbox 105)",
       async ({ page }) => {
         for (let i = 1; i <= 12; i++) {
           await insertDocument({
@@ -176,13 +176,27 @@ for (const language of ["en", "fr"] as const) {
         ).toHaveCount(10);
         const text = await listText(page, 10);
         // the page draws its page buttons when the server says there is more than one page: it counts the pages of
-        // everything the filters match, so the buttons are there (R-7b step 1, inbox 105). Clicking a page number does
-        // not move the list yet: its reset-to-first-page effect also depends on the page, so the page bounces back to 1
+        // everything the filters match, so the buttons are there (R-7b step 1, inbox 105)
         const buttons = await page.locator(".pagination-btn").count();
         expect(`${text}PAGE BUTTONS: ${buttons}\n`).toMatchSnapshot([
           "consent",
           `list-paging-ten.${language}.txt`,
         ]);
+        // a page number moves the list (before R-7b step 1b the list's reset-to-first-page effect also depended on the
+        // page, so the page bounced back to 1 at once)
+        await page.locator(".page-number-btn", { hasText: /^2$/ }).click();
+        await expect(page.locator(".page-number-btn.active")).toHaveText("2");
+        expect(await listText(page, 6)).toMatchSnapshot([
+          "consent",
+          `list-paging-ten-page-2.${language}.txt`,
+        ]);
+        // a filter changed on page 2 still sends the list back to page 1 (what that effect is for): twelve documents
+        // match the file name, so page 1 holds ten of them
+        await page.locator("input.column-search-input").first().fill("R7 Page");
+        await expect(page.locator(".page-number-btn.active")).toHaveText("1");
+        await expect(
+          page.locator(".common-table tbody tr:not(.skeleton-row)")
+        ).toHaveCount(10);
       }
     );
   });

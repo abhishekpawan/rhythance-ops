@@ -79,7 +79,6 @@ export function useConsentListDocuments(
     statusFilter,
     recipientTypeFilter,
     dateFilter,
-    pagination.page,
   ]);
 
   return { fetchDocuments };
