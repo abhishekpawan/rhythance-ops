@@ -33,12 +33,19 @@ base.describe.configure({ mode: "serial" });
 
 const DATE = /[A-Z][a-z]+ \d{1,2}, \d{4}(,| at) \d{1,2}:\d{2}\s?[AP]M/g;
 
+/**
+ * The details of the document as the loaded page draws them. The loading skeleton has an info grid too (made of skeleton
+ * blocks), so a wait for `.ccp-info-grid` alone is over while the page is still loading: with a slow answer the next
+ * line then waited 30 s for a PDF the error screen never draws (inbox 111, the French "document switched off" case).
+ */
+const LOADED_INFO = ".ccp-info-grid:not(:has(.ccp-skeleton-text))";
+
 /** The signing page once it has settled: the details are drawn and the PDF is either shown or has failed. */
 async function signingPage(page: Page) {
   await expect(
-    page.locator(".ccp-info-grid, .ccp-error-container").first()
+    page.locator(`${LOADED_INFO}, .ccp-error-container`).first()
   ).toBeVisible();
-  if (await page.locator(".ccp-info-grid").count()) {
+  if (await page.locator(LOADED_INFO).count()) {
     // the PDF viewer settles one way or the other
     await expect(
       page.locator(".ccp-pdf-viewer canvas, .ccp-pdf-error").first()
