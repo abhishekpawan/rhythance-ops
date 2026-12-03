@@ -3,7 +3,7 @@ Created <date>
 •
 ACTIVE
 Preview
-Showing 1 to 3 of 3 entries ((filtered from 3 total entries)
+Showing 1 to 1 of 1 entries (filtered from 3 total entries)
 TABLE 1
 HEADER: Recipient Name | Email Contact information | Consent Document Available after consent | Type All Client Jobseeker | Status All Pending Completed Expired | Sent Date | Completed Date When consent was given
 ROW: Hana Hybrid | jobseeker.hybrid@example.test | Available after consent | JOBSEEKER | Pending | Oct 11, 2026, 10:20 a.m. | Not completed

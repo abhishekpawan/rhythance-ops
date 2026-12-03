@@ -10,6 +10,8 @@ export function useConsentSigningState() {
   // State
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // a failure of the name form (the page stays); `error` is a failure to load the document (it replaces the page)
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [consentData, setConsentData] = useState<ConsentData | null>(null);
   const [consentedName, setConsentedName] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -37,6 +39,8 @@ export function useConsentSigningState() {
     setLoading,
     error,
     setError,
+    submitError,
+    setSubmitError,
     consentData,
     setConsentData,
     consentedName,

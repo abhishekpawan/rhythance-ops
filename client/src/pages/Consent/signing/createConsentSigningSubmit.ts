@@ -1,4 +1,9 @@
 import { submitConsent } from "../../../services/api/consent";
+import {
+  CONSENT_ALREADY_PROVIDED,
+  consentSigningMessage,
+  serverMessageOf,
+} from "./createConsentSigningErrors";
 import type { useConsentSigningState } from "./useConsentSigningState";
 
 export function createConsentSigningSubmit(
@@ -8,8 +13,8 @@ export function createConsentSigningSubmit(
     consentData,
     consentedName,
     setConsentData,
-    setError,
     setIsSubmitted,
+    setSubmitError,
     setSubmitting,
     t,
     token,
@@ -19,18 +24,18 @@ export function createConsentSigningSubmit(
     e.preventDefault();
 
     if (!token || !consentedName.trim()) {
-      setError(t("consent.nameRequired"));
+      setSubmitError(t("consent.nameRequired"));
       return;
     }
 
     if (consentedName.trim().length < 2) {
-      setError(t("consent.nameInvalid"));
+      setSubmitError(t("consent.nameInvalid"));
       return;
     }
 
     try {
       setSubmitting(true);
-      setError(null);
+      setSubmitError(null);
 
       const response = await submitConsent(token, consentedName.trim());
 
@@ -46,21 +51,14 @@ export function createConsentSigningSubmit(
           });
         }
       } else {
-        setError(t("consent.submitFailed"));
+        setSubmitError(t("consent.submitFailed"));
       }
     } catch (err) {
       console.error("Error submitting consent:", err);
-      if (
-        err instanceof Error &&
-        err.message.includes("already been provided")
-      ) {
-        setError(t("consent.alreadyProvided"));
+      setSubmitError(consentSigningMessage(err, t, "consent.submitFailed"));
+      if (serverMessageOf(err) === CONSENT_ALREADY_PROVIDED) {
         // Reload the page to show the completion state
         window.location.reload();
-      } else {
-        setError(
-          err instanceof Error ? err.message : t("consent.submitFailed")
-        );
       }
     } finally {
       setSubmitting(false);

@@ -1,4 +1,4 @@
-Affichage de 1 à 4 sur 4 entrées ((filtré à partir de 4 entrées totales))
+Affichage de 1 à 3 sur 3 entrées (filtré à partir de 4 entrées totales)
 TABLE 1
 HEADER: Nom du document | Téléchargé par | Type de destinataire Tous Client Demandeur d'emploi | Type de consentement Voir les détails | Statut Tous Actif Inactif | Statut du consentement Terminé / Total | Date de création | Actions Voir les détails
 ROW: autofill-agreement.pdf | Test Super Admin - superadmin@example.test | Jobseeker | Remplissage Auto PDF | ACTIF | 1 / 3 | Oct 10, 2026, 10:00 a.m. | 

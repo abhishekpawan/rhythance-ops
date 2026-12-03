@@ -9,17 +9,17 @@ export function ConsentForm(
     | "consentedName"
     | "setConsentedName"
     | "submitting"
-    | "error"
+    | "submitError"
     | "isSubmitted"
   > &
     Pick<ReturnType<typeof createConsentSigningSubmit>, "handleSubmitConsent">
 ) {
   const {
     consentedName,
-    error,
     handleSubmitConsent,
     isSubmitted,
     setConsentedName,
+    submitError,
     submitting,
     t,
   } = props;
@@ -66,10 +66,10 @@ export function ConsentForm(
             </label>
           </div>
 
-          {error && (
+          {submitError && (
             <div className="ccp-error-message">
               <AlertCircle size={16} />
-              <span>{error}</span>
+              <span>{submitError}</span>
             </div>
           )}
 

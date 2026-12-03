@@ -18,6 +18,7 @@ import {
   insertRecord,
   insertTemplate,
   madeRows,
+  patchRows,
   PEOPLE,
   rows,
   signupUserId,
@@ -85,7 +86,7 @@ for (const language of ["en", "fr"] as const) {
     });
 
     base(
-      "a name that is too short is refused by the page and nothing is sent",
+      "a name that is too short is refused by the page, by the field, and nothing is sent",
       async ({ page }) => {
         const doc = await insertDocument({ file_name: "R7 Journey short.pdf" });
         const rec = await insertRecord(doc.id);
@@ -95,15 +96,80 @@ for (const language of ["en", "fr"] as const) {
         await page.locator("#consentedName").fill("C");
         await page.locator(".ccp-checkbox-label input").check();
         await page.locator("button.ccp-button-primary").click();
-        // the page treats the refusal like a failed load: the whole page is replaced by the error screen (R-7b)
-        await expect(page.locator(".ccp-error-container")).toBeVisible();
-        expect(
-          await textOf(page.locator(".ccp-error-container"))
-        ).toMatchSnapshot(["consent", `sign-short-name.${language}.txt`]);
+        // the refusal is said by the name field and the page stays (R-7b step 4)
+        const refusal = page.locator(".ccp-form-section .ccp-error-message");
+        await expect(refusal).toBeVisible();
+        await expect(page.locator(".ccp-error-container")).toHaveCount(0);
+        await expect(page.locator("#consentedName")).toBeVisible();
+        expect(await textOf(refusal)).toMatchSnapshot([
+          "consent",
+          `sign-short-name.${language}.txt`,
+        ]);
         expect(calls.submits).toHaveLength(0);
         expect(
           (await rows("consent_records", `id=eq.${rec.id}`))[0].status
         ).toBe("pending");
+      }
+    );
+
+    base(
+      "the document switched off after the page was opened: the server refuses, the field says so and the page stays",
+      async ({ page }) => {
+        const doc = await insertDocument({ file_name: "R7 Journey off.pdf" });
+        const rec = await insertRecord(doc.id, {
+          consent_token: "r7-journey-switched-off-late",
+        });
+        const calls = watchConsentCalls(page);
+        await page.goto(`/consent?token=${rec.consent_token}`);
+        await signingPage(page);
+        await patchRows("consent_documents", `id=eq.${doc.id}`, {
+          is_active: false,
+        });
+        await page.locator("#consentedName").fill("Casey Cashman");
+        await page.locator(".ccp-checkbox-label input").check();
+        await page.locator("button.ccp-button-primary").click();
+        const refusal = page.locator(".ccp-form-section .ccp-error-message");
+        await expect(refusal).toBeVisible();
+        expect(calls.submits).toHaveLength(1);
+        expect((await calls.submits[0].response())?.status()).toBe(400);
+        await expect(page.locator(".ccp-error-container")).toHaveCount(0);
+        await expect(page.locator("#consentedName")).toHaveValue(
+          "Casey Cashman"
+        );
+        expect(await textOf(refusal)).toMatchSnapshot([
+          "consent",
+          `sign-refused-switched-off.${language}.txt`,
+        ]);
+        expect(
+          (await rows("consent_records", `id=eq.${rec.id}`))[0].status
+        ).toBe("pending");
+      }
+    );
+
+    base(
+      "signed somewhere else after the page was opened: the server says so and the page reloads to show it signed",
+      async ({ page }) => {
+        const doc = await insertDocument({ file_name: "R7 Journey twice.pdf" });
+        const rec = await insertRecord(doc.id, {
+          consent_token: "r7-journey-signed-elsewhere",
+        });
+        await page.goto(`/consent?token=${rec.consent_token}`);
+        await signingPage(page);
+        await patchRows("consent_records", `id=eq.${rec.id}`, {
+          status: "completed",
+          consented_name: "Already Signed",
+          completed_at: "2026-11-01T10:00:00Z",
+        });
+        await page.locator("#consentedName").fill("Casey Cashman");
+        await page.locator(".ccp-checkbox-label input").check();
+        await page.locator("button.ccp-button-primary").click();
+        await expect(page.locator(".ccp-completion-section")).toBeVisible();
+        await expect(page.locator(".ccp-status-label")).toHaveText(
+          WORDS[language].signed
+        );
+        expect(
+          (await rows("consent_records", `id=eq.${rec.id}`))[0].consented_name
+        ).toBe("Already Signed");
       }
     );
 

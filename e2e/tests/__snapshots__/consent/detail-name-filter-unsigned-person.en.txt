@@ -3,7 +3,7 @@ Created <date>
 •
 ACTIVE
 Preview
-Showing 1 to 3 of 3 entries ((filtered from 3 total entries)
+No entries found (filtered from 3 total entries)
 TABLE 1
 HEADER: Recipient Name | Email Contact information | Consent Document | Type All Client Jobseeker | Status All Pending Completed Expired | Sent Date | Completed Date When consent was given
 ROW: 

@@ -370,10 +370,8 @@ for (const language of ["en", "fr"] as const) {
           is_active: true,
           created_by: STAFF.superadmin.id,
         });
-        // the list under the form is read through the client's one-minute request cache, which the save does not clear:
-        // it still shows the two it had, and shows three after the page is opened again (R-7b)
-        await expect(page.locator(".template-existing-item")).toHaveCount(2);
-        await page.reload();
+        // the save clears the client's request cache of the template lists, so the list under the form shows the new one
+        // at once (R-7b step 4, inbox 109 c; it used to show the old two until the page was opened again)
         await expect(page.locator(".template-existing-item")).toHaveCount(3);
       }
     );
@@ -422,12 +420,9 @@ for (const language of ["en", "fr"] as const) {
       expect(new URL(sent.url()).pathname).toBe(
         `/api/consent/templates/${made.id}`
       );
-      // like the save, the delete leaves the list under the form as the request cache has it: the row is still drawn
-      // until the page is opened again (R-7b)
-      await expect(item).toHaveCount(1);
-      await page.reload();
-      await expect(page.locator(".template-existing-item")).toHaveCount(2);
+      // like the save, the delete clears the template lists' cache: the row is gone from the list at once (R-7b step 4)
       await expect(item).toHaveCount(0);
+      await expect(page.locator(".template-existing-item")).toHaveCount(2);
       expect(
         await rows("consent_document_templates", `id=eq.${made.id}`)
       ).toEqual([]);

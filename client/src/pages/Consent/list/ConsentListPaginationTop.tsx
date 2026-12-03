@@ -2,33 +2,36 @@ import type { useConsentListState } from "./useConsentListState";
 import type { createConsentListPaging } from "./createConsentListPaging";
 
 export function ConsentListPaginationTop(
-  props: Pick<ReturnType<typeof useConsentListState>, "t" | "pagination"> &
+  props: Pick<
+    ReturnType<typeof useConsentListState>,
+    "t" | "pagination" | "loading"
+  > &
     Pick<ReturnType<typeof createConsentListPaging>, "handleLimitChange">
 ) {
-  const { handleLimitChange, pagination, t } = props;
+  const { handleLimitChange, loading, pagination, t } = props;
   return (
     <>
       {/* Pagination Controls - Top */}
       <div className="pagination-controls top">
         <div className="pagination-info">
           <span className="pagination-text">
-            {t("pagination.showing", {
-              start: Math.min(
-                (pagination.page - 1) * pagination.limit + 1,
-                pagination.total
-              ),
-              end: Math.min(
-                pagination.page * pagination.limit,
-                pagination.total
-              ),
-              total: pagination.total,
-            })}
+            {!loading && pagination.totalFiltered === 0
+              ? t("consent.pagination.noEntries")
+              : t("pagination.showing", {
+                  start: Math.min(
+                    (pagination.page - 1) * pagination.limit + 1,
+                    pagination.totalFiltered
+                  ),
+                  end: Math.min(
+                    pagination.page * pagination.limit,
+                    pagination.totalFiltered
+                  ),
+                  total: pagination.totalFiltered,
+                })}
             {pagination.totalFiltered !== pagination.total && (
               <span className="filtered-info">
                 {" "}
-                (
                 {t("pagination.filteredFromTotal", { total: pagination.total })}
-                )
               </span>
             )}
           </span>

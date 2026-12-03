@@ -1,5 +1,5 @@
 import axios from "axios";
-import { api, API_URL } from "../index";
+import { api, API_URL, clearCacheFor } from "../index";
 import type { ConsentAutofillField, ConsentTemplate } from "./consentTypes";
 
 export interface ConsentTemplateParams {
@@ -60,6 +60,8 @@ export const createConsentTemplate = async (
 ): Promise<ConsentTemplateCreateResponse> => {
   try {
     const response = await api.post("/api/consent/templates", requestData);
+    // the lists of templates (the template page's and the create page's) must be read again
+    clearCacheFor("/api/consent/templates");
     return response.data;
   } catch (error) {
     if (axios.isAxiosError(error) && error.response) {
@@ -79,6 +81,7 @@ export const deleteConsentTemplate = async (
 ): Promise<ConsentTemplateDeleteResponse> => {
   try {
     const response = await api.delete(`/api/consent/templates/${templateId}`);
+    clearCacheFor("/api/consent/templates");
     return response.data;
   } catch (error) {
     if (axios.isAxiosError(error) && error.response) {

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { viewConsentByToken } from "../../../services/api/consent";
+import { consentSigningMessage } from "./createConsentSigningErrors";
 import type { useConsentSigningState } from "./useConsentSigningState";
 import type { useConsentSigningSignedUrl } from "./useConsentSigningSignedUrl";
 
@@ -72,7 +73,7 @@ export function useConsentSigningLoad(
         }
       } catch (err) {
         console.error("Error loading consent data:", err);
-        setError(err instanceof Error ? err.message : t("consent.loadFailed"));
+        setError(consentSigningMessage(err, t, "consent.loadFailed"));
       } finally {
         setLoading(false);
       }

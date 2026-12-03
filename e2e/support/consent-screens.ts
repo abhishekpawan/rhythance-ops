@@ -159,6 +159,19 @@ export async function insertTemplate(over: Record<string, unknown> = {}) {
   return ((await r.json()) as any[])[0] as Record<string, any>;
 }
 
+/** Changes rows straight in the table (a journey that needs the document switched off, or the record signed, mid-way). */
+export async function patchRows(
+  table: string,
+  query: string,
+  body: Record<string, unknown>
+) {
+  const r = await rest(`/rest/v1/${table}?${query}`, {
+    method: "PATCH",
+    body: JSON.stringify(body),
+  });
+  expect(r.status, await r.clone().text()).toBeLessThan(300);
+}
+
 export async function rows(table: string, query = "select=*") {
   const r = await rest(`/rest/v1/${table}?${query}`);
   expect(r.status).toBe(200);
