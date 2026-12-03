@@ -158,7 +158,7 @@ for (const language of ["en", "fr"] as const) {
     });
 
     base(
-      "sixteen documents, ten to a page: the count line says 16 and there is no way to the second page (inbox 43)",
+      "sixteen documents, ten to a page: the count line says 16 and the page buttons are drawn (inbox 105)",
       async ({ page }) => {
         for (let i = 1; i <= 12; i++) {
           await insertDocument({
@@ -175,8 +175,9 @@ for (const language of ["en", "fr"] as const) {
           page.locator(".common-table tbody tr:not(.skeleton-row)")
         ).toHaveCount(10);
         const text = await listText(page, 10);
-        // the page draws its page buttons only when the server says there is more than one page, and the server counts the
-        // pages of the ten rows it sent: there are no buttons, and the other six documents cannot be reached (inbox 43)
+        // the page draws its page buttons when the server says there is more than one page: it counts the pages of
+        // everything the filters match, so the buttons are there (R-7b step 1, inbox 105). Clicking a page number does
+        // not move the list yet: its reset-to-first-page effect also depends on the page, so the page bounces back to 1
         const buttons = await page.locator(".pagination-btn").count();
         expect(`${text}PAGE BUTTONS: ${buttons}\n`).toMatchSnapshot([
           "consent",

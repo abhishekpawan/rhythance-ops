@@ -1,0 +1,42 @@
+{
+  "page1": {
+    "names": [
+      "R7 paging 01.pdf",
+      "R7 paging 02.pdf",
+      "R7 paging 03.pdf",
+      "R7 paging 04.pdf",
+      "R7 paging 05.pdf",
+      "R7 paging 06.pdf",
+      "R7 paging 07.pdf",
+      "R7 paging 08.pdf",
+      "R7 paging 09.pdf",
+      "R7 paging 10.pdf"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "totalFiltered": 16,
+      "totalPages": 2,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "page2": {
+    "names": [
+      "R7 paging 11.pdf",
+      "R7 paging 12.pdf",
+      "R7 paging 13.pdf",
+      "R7 paging 14.pdf",
+      "R7 paging 15.pdf",
+      "R7 paging 16.pdf"
+    ],
+    "pagination": {
+      "page": 2,
+      "limit": 10,
+      "totalFiltered": 16,
+      "totalPages": 2,
+      "hasNextPage": false,
+      "hasPrevPage": true
+    }
+  }
+}

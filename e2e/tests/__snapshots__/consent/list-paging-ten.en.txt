@@ -1,4 +1,4 @@
-Showing 1 to 10 of 16 entries ((filtered from 16 total entries))
+Showing 1 to 10 of 16 entries
 TABLE 1
 HEADER: Document Name | Uploaded By | Recipient Type All Client Jobseeker | Consent Type View Details | Status All Active Inactive | Consent Status Completed / Total | Created Date | Actions View Details
 ROW: R7 Page 12.pdf | Test Recruiter - recruiter@example.test | Unknown | Standard | ACTIVE | 0 / 0 | Nov 12, 2026, 07:00 a.m. | 
@@ -11,4 +11,4 @@ ROW: R7 Page 06.pdf | Test Recruiter - recruiter@example.test | Unknown | Standa
 ROW: R7 Page 05.pdf | Test Recruiter - recruiter@example.test | Unknown | Standard | ACTIVE | 0 / 0 | Nov 5, 2026, 07:00 a.m. | 
 ROW: R7 Page 04.pdf | Test Recruiter - recruiter@example.test | Unknown | Standard | ACTIVE | 0 / 0 | Nov 4, 2026, 07:00 a.m. | 
 ROW: R7 Page 03.pdf | Test Recruiter - recruiter@example.test | Unknown | Standard | ACTIVE | 0 / 0 | Nov 3, 2026, 07:00 a.m. | 
-PAGE BUTTONS: 0
+PAGE BUTTONS: 2

@@ -1,0 +1,74 @@
+{
+  "client, page 1 of 10": {
+    "names": [
+      "R7 paging 11.pdf",
+      "R7 paging 12.pdf",
+      "R7 paging 13.pdf",
+      "R7 paging 14.pdf",
+      "R7 paging 15.pdf"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "totalFiltered": 5,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "client, page 2 of 2": {
+    "names": [
+      "R7 paging 13.pdf",
+      "R7 paging 14.pdf"
+    ],
+    "pagination": {
+      "page": 2,
+      "limit": 2,
+      "totalFiltered": 5,
+      "totalPages": 3,
+      "hasNextPage": true,
+      "hasPrevPage": true
+    }
+  },
+  "jobseeker, page 1 of 4": {
+    "names": [
+      "R7 paging 01.pdf",
+      "R7 paging 02.pdf",
+      "R7 paging 03.pdf",
+      "R7 paging 04.pdf"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 4,
+      "totalFiltered": 10,
+      "totalPages": 3,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "jobseeker, page 3 of 4": {
+    "names": [
+      "R7 paging 09.pdf",
+      "R7 paging 10.pdf"
+    ],
+    "pagination": {
+      "page": 3,
+      "limit": 4,
+      "totalFiltered": 10,
+      "totalPages": 3,
+      "hasNextPage": false,
+      "hasPrevPage": true
+    }
+  },
+  "client, a file name that is a jobseeker's": {
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  }
+}

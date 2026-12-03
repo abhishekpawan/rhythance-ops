@@ -1,0 +1,39 @@
+{
+  "status": 200,
+  "answer": {
+    "documents": [
+      {
+        "id": "<id>",
+        "fileName": "R7 paging 11.pdf",
+        "filePath": "originals/test-consent.pdf",
+        "consentMode": "standard",
+        "autofillFields": [],
+        "templateId": null,
+        "uploadedBy": "00000000-0000-4000-8000-000000000003",
+        "createdAt": "2026-09-01T02:00:00+00:00",
+        "updatedAt": "<timestamp>",
+        "version": 1,
+        "isActive": true,
+        "isJobseekerOnboarding": false,
+        "recipientType": "client",
+        "totalRecipients": 1,
+        "completedRecipients": 0,
+        "uploader": {
+          "id": "00000000-0000-4000-8000-000000000003",
+          "email": "recruiter@example.test",
+          "name": "Test Recruiter"
+        },
+        "consentTemplate": null
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 1,
+      "total": 20,
+      "totalFiltered": 5,
+      "totalPages": 5,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  }
+}

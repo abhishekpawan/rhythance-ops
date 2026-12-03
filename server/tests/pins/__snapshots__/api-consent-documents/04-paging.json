@@ -76,9 +76,9 @@
         "page": 1,
         "limit": 2,
         "total": 4,
-        "totalFiltered": 2,
-        "totalPages": 1,
-        "hasNextPage": false,
+        "totalFiltered": 4,
+        "totalPages": 2,
+        "hasNextPage": true,
         "hasPrevPage": false
       }
     }
@@ -138,8 +138,8 @@
         "page": 2,
         "limit": 2,
         "total": 4,
-        "totalFiltered": 2,
-        "totalPages": 1,
+        "totalFiltered": 4,
+        "totalPages": 2,
         "hasNextPage": false,
         "hasPrevPage": true
       }
@@ -214,9 +214,9 @@
         "page": 1,
         "limit": 1,
         "total": 4,
-        "totalFiltered": 1,
-        "totalPages": 1,
-        "hasNextPage": false,
+        "totalFiltered": 4,
+        "totalPages": 4,
+        "hasNextPage": true,
         "hasPrevPage": false
       }
     }
@@ -500,9 +500,9 @@
         "page": 1,
         "limit": 2,
         "total": 4,
-        "totalFiltered": 2,
-        "totalPages": 1,
-        "hasNextPage": false,
+        "totalFiltered": 4,
+        "totalPages": 2,
+        "hasNextPage": true,
         "hasPrevPage": false
       }
     }
@@ -562,29 +562,14 @@
         "page": 2,
         "limit": 2,
         "total": 4,
-        "totalFiltered": 2,
-        "totalPages": 1,
+        "totalFiltered": 4,
+        "totalPages": 2,
         "hasNextPage": false,
         "hasPrevPage": true
       }
     }
   },
   "inbox 43: recipient type client on page 1 of 1-document pages": {
-    "status": 200,
-    "answer": {
-      "documents": [],
-      "pagination": {
-        "page": 1,
-        "limit": 1,
-        "total": 4,
-        "totalFiltered": 0,
-        "totalPages": 0,
-        "hasNextPage": false,
-        "hasPrevPage": false
-      }
-    }
-  },
-  "inbox 43: recipient type client on page 2 of 1-document pages": {
     "status": 200,
     "answer": {
       "documents": [
@@ -613,13 +598,28 @@
         }
       ],
       "pagination": {
+        "page": 1,
+        "limit": 1,
+        "total": 4,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "inbox 43: recipient type client on page 2 of 1-document pages": {
+    "status": 200,
+    "answer": {
+      "documents": [],
+      "pagination": {
         "page": 2,
         "limit": 1,
         "total": 4,
         "totalFiltered": 1,
         "totalPages": 1,
         "hasNextPage": false,
-        "hasPrevPage": true
+        "hasPrevPage": false
       }
     }
   },
@@ -671,15 +671,38 @@
             "id": "00000000-0000-4000-8000-000000002001",
             "templateName": "Seed Waiver Template"
           }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000081",
+          "fileName": "test-consent.pdf",
+          "filePath": "originals/test-consent.pdf",
+          "consentMode": "standard",
+          "autofillFields": [],
+          "templateId": null,
+          "uploadedBy": "00000000-0000-4000-8000-000000000003",
+          "createdAt": "2026-10-01T14:00:00+00:00",
+          "updatedAt": "<timestamp>",
+          "version": 1,
+          "isActive": true,
+          "isJobseekerOnboarding": false,
+          "recipientType": "jobseeker_profile",
+          "totalRecipients": 2,
+          "completedRecipients": 1,
+          "uploader": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter"
+          },
+          "consentTemplate": null
         }
       ],
       "pagination": {
         "page": 1,
         "limit": 2,
         "total": 4,
-        "totalFiltered": 1,
-        "totalPages": 1,
-        "hasNextPage": false,
+        "totalFiltered": 3,
+        "totalPages": 2,
+        "hasNextPage": true,
         "hasPrevPage": false
       }
     }

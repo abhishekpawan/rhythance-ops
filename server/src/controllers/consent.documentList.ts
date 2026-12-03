@@ -3,6 +3,14 @@ import { supabase } from "../services/consent.client.js";
 import { applyConsentDocumentFilters } from "../services/consent.filters.js";
 import { convertObjectToCamelCase } from "../services/consent.helpers.js";
 
+/** A document row without the records the recipient type filter joined to it. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- the row's type is not known when the columns are chosen at run time
+const withoutJoinedRecords = (row: any) => {
+  const doc = { ...row };
+  delete doc.consent_records;
+  return doc;
+};
+
 export const listDocuments = async (req: Request, res: Response) => {
   try {
     // Extract pagination and filter parameters from query
@@ -30,10 +38,17 @@ export const listDocuments = async (req: Request, res: Response) => {
     const limitNum = parseInt(limit);
     const offset = (pageNum - 1) * limitNum;
 
+    // The recipient type filter is applied in the database, before the page is cut (inbox 105, 43): a document counts
+    // when one of its records is for that type (inner join; the joined rows are dropped from the answer).
+    const typeFilter = recipientTypeFilter.trim();
+    const documentColumns = typeFilter
+      ? "*, consent_records!inner(consentable_type)"
+      : "*";
+
     // Build the base query
     let baseQuery = supabase
       .from("consent_documents")
-      .select("*")
+      .select(documentColumns)
       .eq("is_jobseeker_onboarding", false);
 
     // Handle search for uploader emails/names separately since we can't JOIN with auth.users
@@ -77,6 +92,12 @@ export const listDocuments = async (req: Request, res: Response) => {
       dateFilter,
     });
 
+    if (typeFilter) {
+      baseQuery = baseQuery
+        .eq("consent_records.consentable_type", typeFilter)
+        .limit(1, { foreignTable: "consent_records" });
+    }
+
     // If we found matching uploaders, add them to the query
     if (uploaderUserIds.length > 0 && search && search.trim().length > 0) {
       // Combine document field search with uploader search
@@ -102,9 +123,11 @@ export const listDocuments = async (req: Request, res: Response) => {
     }
 
     // Get filtered count
+    // (it leaves out the shared onboarding document like the list does, or the page count would reach for rows the list never shows)
     let filteredCountQuery = supabase
       .from("consent_documents")
-      .select("*", { count: "exact", head: true });
+      .select(documentColumns, { count: "exact", head: true })
+      .eq("is_jobseeker_onboarding", false);
 
     filteredCountQuery = applyConsentDocumentFilters(filteredCountQuery, {
       search: uploaderUserIds.length > 0 ? "" : search, // Don't apply search in filter if we're handling uploader search
@@ -114,6 +137,13 @@ export const listDocuments = async (req: Request, res: Response) => {
       recipientTypeFilter: "", // Don't apply this filter at DB level
       dateFilter,
     });
+
+    if (typeFilter) {
+      filteredCountQuery = filteredCountQuery.eq(
+        "consent_records.consentable_type",
+        typeFilter
+      );
+    }
 
     // Apply the same uploader search logic to filtered count query
     if (uploaderUserIds.length > 0 && search && search.trim().length > 0) {
@@ -167,7 +197,8 @@ export const listDocuments = async (req: Request, res: Response) => {
 
     // Get uploader details and process recipient type for each document
     const documentsWithUploaders = await Promise.all(
-      documents.map(async (doc) => {
+      documents.map(async (row) => {
+        const doc = withoutJoinedRecords(row);
         let uploaderName = "Unknown";
         let uploaderEmail = "";
         let consentTemplate: { id: string; template_name: string } | null =
@@ -239,18 +270,12 @@ export const listDocuments = async (req: Request, res: Response) => {
       })
     );
 
-    // Apply recipient type filter if provided
-    let filteredDocuments = documentsWithUploaders;
-    if (recipientTypeFilter && recipientTypeFilter.trim().length > 0) {
-      filteredDocuments = documentsWithUploaders.filter(
-        (doc) => doc.recipient_type === recipientTypeFilter.trim()
-      );
-    }
-
     // Convert snake_case to camelCase for frontend
-    const formattedDocuments = filteredDocuments.map((doc) =>
+    const formattedDocuments = documentsWithUploaders.map((doc) =>
       convertObjectToCamelCase(doc)
     );
+
+    const totalPages = Math.ceil((filteredCount || 0) / limitNum);
 
     return res.status(200).json({
       documents: formattedDocuments,
@@ -258,9 +283,9 @@ export const listDocuments = async (req: Request, res: Response) => {
         page: pageNum,
         limit: limitNum,
         total: totalCount || 0,
-        totalFiltered: filteredDocuments.length,
-        totalPages: Math.ceil(filteredDocuments.length / limitNum),
-        hasNextPage: pageNum < Math.ceil(filteredDocuments.length / limitNum),
+        totalFiltered: filteredCount || 0,
+        totalPages,
+        hasNextPage: pageNum < totalPages,
         hasPrevPage: pageNum > 1,
       },
     });
