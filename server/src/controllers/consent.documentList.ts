@@ -6,6 +6,7 @@ import {
 } from "../services/consent.filters.js";
 import { queryText } from "../services/client.filters.js";
 import { readPaging } from "../services/client.paging.js";
+import { listAllUsers } from "../services/authUsers.js";
 import { convertObjectToCamelCase } from "../services/consent.helpers.js";
 
 /** A document row without the records the recipient type filter joined to it. */
@@ -49,7 +50,7 @@ export const listDocuments = async (req: Request, res: Response) => {
       try {
         // Search for users whose email or name contains the search term
         const { data: matchingUsers, error: userSearchError } =
-          await supabase.auth.admin.listUsers();
+          await listAllUsers(supabase);
 
         if (!userSearchError && matchingUsers?.users) {
           const searchTerm = search.trim().toLowerCase();
