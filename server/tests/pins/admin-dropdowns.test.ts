@@ -39,8 +39,34 @@ const clean = async () => {
   );
   expect(r.status, r.text).toBeLessThan(300);
 };
+
+/**
+ * Each successful write here also logs a `change_dropdown_option` row (dropdownOptions.activity.ts), written after the
+ * answer: remove this file's log rows until two passes in a row find none, so the activity feed is back to the seed
+ * (tests/access/by-role.test.ts counts it).
+ */
+const cleanLog = async () => {
+  const s = stack();
+  for (let quiet = 0, i = 0; quiet < 2 && i < 40; i++) {
+    const r = await supabase(
+      `/rest/v1/recent_activities?action_type=eq.change_dropdown_option&primary_entity_name=like.*Pin%20Test*`,
+      {
+        method: "DELETE",
+        token: s.serviceKey,
+        key: s.serviceKey,
+        headers: { Prefer: "return=representation" },
+      }
+    );
+    expect(r.status, r.text).toBeLessThan(300);
+    quiet = (r.json as unknown[]).length === 0 ? quiet + 1 : 0;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+};
 beforeAll(clean);
-afterAll(clean);
+afterAll(async () => {
+  await clean();
+  await cleanLog();
+});
 
 /**
  * Rows with the same display order and name (the same name in two lists) come back in no fixed order: the query sorts by
