@@ -24,6 +24,16 @@ const SEED_UUID = /^00000000-0000-4000-8000-\d{12}$/;
 // timestamps have a fixed value and stay in the snapshot as they are.
 const ISO_STAMP = /\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3,6}(?:Z|[+-]\d\d:\d\d)/g;
 const SEED_STAMP = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.000(?:Z|\+00:00)$/;
+// A run-time timestamp whose millisecond was exactly 0 comes back from the database with no fraction at all
+// (`2026-12-03T13:42:08+00:00`, inbox 110). The seed's timestamps come back the same way, but they are fixed dates far
+// from the moment the tests run: only a stamp with no fraction within an hour of this run is masked.
+const BARE_STAMP = /\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:Z|[+-]\d\d:\d\d)/g;
+const HOUR = 60 * 60 * 1000;
+const LOADED_AT = Date.now();
+const madeDuringThisRun = (stamp: string) => {
+  const t = Date.parse(stamp);
+  return t >= LOADED_AT - HOUR && t <= Date.now() + HOUR;
+};
 
 /** Ids and timestamps that were made at run time become placeholders; everything the seed fixed stays. */
 export function normalise(value: unknown): unknown {
@@ -32,7 +42,10 @@ export function normalise(value: unknown): unknown {
       if (typeof v !== "string") return v;
       return v
         .replace(UUID, (m) => (SEED_UUID.test(m) ? m : "<uuid>"))
-        .replace(ISO_STAMP, (m) => (SEED_STAMP.test(m) ? m : "<timestamp>"));
+        .replace(ISO_STAMP, (m) =>
+          SEED_STAMP.test(m) && !madeDuringThisRun(m) ? m : "<timestamp>"
+        )
+        .replace(BARE_STAMP, (m) => (madeDuringThisRun(m) ? "<timestamp>" : m));
     })
   );
 }
