@@ -53,7 +53,7 @@ export function ConsentListPage() {
   return (
     <div className="page-container">
       <AppHeader
-        title="Consent Management"
+        title={t("consent.management.title")}
         actions={
           isSuperAdmin ? (
             <button

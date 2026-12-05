@@ -14,7 +14,7 @@ export function createConsentListDisplay(
     const value = document[field];
 
     if (value === null || value === undefined) {
-      return "N/A";
+      return t("consent.common.notAvailable");
     }
 
     if (typeof value === "string") {
@@ -25,14 +25,14 @@ export function createConsentListDisplay(
   };
 
   const formatDate = (dateString: string): string =>
-    formatConsentDate(dateString, "N/A");
+    formatConsentDate(dateString, t("consent.common.notAvailable"));
 
   const getUploaderName = (document: ConsentDocument): string => {
     if (document.uploader?.name && document.uploader?.email) {
       return document.uploader?.name + " - " + document.uploader?.email;
     }
 
-    return "Unknown";
+    return t("consent.common.unknown");
   };
 
   const getRecipientTypeDisplay = (
@@ -40,11 +40,17 @@ export function createConsentListDisplay(
   ): { text: string; icon: JSX.Element } => {
     switch (document.recipientType) {
       case "client":
-        return { text: "Client", icon: <Building2 size={14} /> };
+        return {
+          text: t("consent.filters.client"),
+          icon: <Building2 size={14} />,
+        };
       case "jobseeker_profile":
-        return { text: "Jobseeker", icon: <UserCircle size={14} /> };
+        return {
+          text: t("consent.filters.jobseeker"),
+          icon: <UserCircle size={14} />,
+        };
       default:
-        return { text: "Unknown", icon: <User size={14} /> };
+        return { text: t("consent.common.unknown"), icon: <User size={14} /> };
     }
   };
 

@@ -36,7 +36,9 @@ export function OnboardingConsent() {
   const r_createOnboardingConsentSubmit = createOnboardingConsentSubmit({
     ...r_useOnboardingConsentState,
   });
-  const r_createConsentSigningFormat = createConsentSigningFormat();
+  const r_createConsentSigningFormat = createConsentSigningFormat(
+    r_useOnboardingConsentState.language
+  );
   const view1 = {
     ...r_useOnboardingConsentState,
     ...r_useOnboardingConsentRedirect,

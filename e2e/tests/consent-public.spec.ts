@@ -5,7 +5,7 @@
 // The seeded tokens (server/tests/seed/data.sql) are opened as they are; every journey that signs makes its own record
 // (and removes it after), so a seeded record stays as it was. What is sent when a person signs is written here by hand
 // (`{ token, consentedName }`) and compared with the request the browser made; the row the database holds is read back.
-// Dates the page writes at run time are masked; the screens write them in English whatever the language (inbox, R-7b).
+// Dates the page writes at run time are masked, in both languages.
 // The PDF itself is not read (the viewer draws it on a canvas): the page's own text is.
 import { type Page } from "@playwright/test";
 import { expect, test as base } from "../support/fixtures";
@@ -31,7 +31,9 @@ import {
 
 base.describe.configure({ mode: "serial" });
 
-const DATE = /[A-Z][a-z]+ \d{1,2}, \d{4}(,| at) \d{1,2}:\d{2}\s?[AP]M/g;
+// the page writes its dates in the page's language: "November 1, 2026 at 10:00 AM" and "1 novembre 2026 à 10 h 00"
+const DATE =
+  /[A-Z][a-z]+ \d{1,2}, \d{4}(,| at) \d{1,2}:\d{2}\s?[AP]M|\d{1,2} \p{L}+ \d{4} à \d{1,2} h \d{2}/gu;
 
 /**
  * The details of the document as the loaded page draws them. The loading skeleton has an info grid too (made of skeleton
@@ -83,6 +85,20 @@ for (const language of ["en", "fr"] as const) {
         expect((await madeRows()).records).toEqual([]);
       });
     }
+
+    base(
+      "the date a record was signed is written in the page language",
+      async ({ page }) => {
+        await page.goto(`/consent?token=${CONSENT.records.sinCompleted.token}`);
+        await signingPage(page);
+        const completion = page.locator(".ccp-completion-value").last();
+        await expect(completion).toHaveText(
+          language === "fr"
+            ? /^\d{1,2} octobre 2026 à \d{1,2} h \d{2}$/
+            : /^October \d{1,2}, 2026 at \d{1,2}:\d{2} [AP]M$/
+        );
+      }
+    );
 
     base("no token in the address", async ({ page }) => {
       await page.goto("/consent");

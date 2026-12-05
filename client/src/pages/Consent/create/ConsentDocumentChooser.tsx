@@ -1,3 +1,4 @@
+import { formatConsentListDate } from "../consentDates";
 import { DocumentSourceToggle } from "../shared/DocumentSourceToggle";
 import { ExistingItemsPicker } from "../shared/ExistingItemsPicker";
 import { PdfUploadArea } from "../shared/PdfUploadArea";
@@ -9,6 +10,7 @@ export function ConsentDocumentChooser(
   props: Pick<
     ReturnType<typeof useConsentCreateState>,
     | "consentMode"
+    | "language"
     | "documentSource"
     | "setDocumentSource"
     | "setStep2Data"
@@ -44,6 +46,7 @@ export function ConsentDocumentChooser(
     handleFileChange,
     handleSelectExistingDocument,
     handleSelectTemplate,
+    language,
     loadingDocuments,
     loadingTemplates,
     selectedTemplateId,
@@ -106,7 +109,7 @@ export function ConsentDocumentChooser(
               selectedId={step2Data.selectedDocumentId}
               onSelect={handleSelectExistingDocument}
               title={(doc) => doc.fileName}
-              detail={(doc) => new Date(doc.createdAt).toLocaleDateString()}
+              detail={(doc) => formatConsentListDate(doc.createdAt, language)}
             />
           )}
 

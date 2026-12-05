@@ -4,7 +4,7 @@ Français
 test-consent.pdf
 100%
 Échec du chargement du document PDF
-Failed to load PDF file.
+Échec du chargement du fichier PDF.
 Détails du document
 Nom du document:
 test-consent.pdf

@@ -1,4 +1,5 @@
 import { Upload } from "lucide-react";
+import { formatConsentListDate } from "../consentDates";
 import { DocumentSourceToggle } from "../shared/DocumentSourceToggle";
 import { ExistingItemsPicker } from "../shared/ExistingItemsPicker";
 import { PdfUploadArea } from "../shared/PdfUploadArea";
@@ -11,6 +12,7 @@ export function ConsentTemplateDocument(
   props: Pick<
     ReturnType<typeof useConsentTemplateState>,
     | "t"
+    | "language"
     | "documentSource"
     | "setDocumentSource"
     | "setSelectedDocumentId"
@@ -38,6 +40,7 @@ export function ConsentTemplateDocument(
     filteredDocuments,
     handleFileChange,
     handleSelectExistingDocument,
+    language,
     loadingDocuments,
     resetMapper,
     selectedDocumentId,
@@ -99,7 +102,7 @@ export function ConsentTemplateDocument(
             selectedId={selectedDocumentId}
             onSelect={handleSelectExistingDocument}
             title={(doc) => doc.fileName}
-            detail={(doc) => new Date(doc.createdAt).toLocaleDateString()}
+            detail={(doc) => formatConsentListDate(doc.createdAt, language)}
           />
         )}
 

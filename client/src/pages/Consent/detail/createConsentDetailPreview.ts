@@ -86,7 +86,7 @@ export function createConsentDetailPreview(
       setPdfUrl(signedUrl);
       setPdfDocumentName(
         record.filledDocumentFileName ||
-          `${record.entityName || t("consent.common.unknown")} - ${document?.fileName || "Consent"}`
+          `${record.entityName || t("consent.common.unknown")} - ${document?.fileName || t("consent.common.consent")}`
       );
       setShowPdfModal(true);
     } catch (err) {

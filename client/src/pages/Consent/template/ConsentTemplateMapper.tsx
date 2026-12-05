@@ -107,9 +107,14 @@ export function ConsentTemplateMapper(
               onLoadSuccess={onTemplateLoadSuccess}
               onLoadError={onTemplateLoadError}
               loading={null}
+              error={t("consent.pdfViewer.pdfError")}
+              noData={t("consent.pdfViewer.noPdf")}
               className="template-pdf-document"
             >
               <Page
+                loading={t("consent.pdfViewer.loadingPage")}
+                error={t("consent.pdfViewer.pageError")}
+                noData={t("consent.pdfViewer.noPage")}
                 pageNumber={templatePageNumber}
                 renderTextLayer={false}
                 renderAnnotationLayer={false}

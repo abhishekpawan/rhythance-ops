@@ -137,6 +137,13 @@ for (const language of ["en", "fr"] as const) {
       });
     }
 
+    base("the page title is in the page language", async ({ page }) => {
+      await page.goto(LIST);
+      await expect(page.locator(".page-title")).toHaveText(
+        language === "fr" ? "Gestion du consentement" : "Consent Management"
+      );
+    });
+
     base("the reset button", async ({ page }) => {
       await page.goto(LIST);
       await listText(page, 4);

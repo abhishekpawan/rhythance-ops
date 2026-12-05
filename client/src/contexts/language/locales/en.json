@@ -1401,6 +1401,14 @@
     "loadFailed": "Failed to load consent document",
     "documentInactive": "This consent document is no longer active",
     "pdfLoadError": "Failed to load PDF document",
+    "pdfViewer": {
+      "loadingPdf": "Loading PDF…",
+      "noPdf": "No PDF file specified.",
+      "pdfError": "Failed to load PDF file.",
+      "loadingPage": "Loading page…",
+      "noPage": "No page specified.",
+      "pageError": "Failed to load the page."
+    },
     "loadingPdf": "Loading PDF...",
     "documentNotAvailable": "Document not available for preview",
     "digitalConsentRequest": "Digital Consent Request",
@@ -1475,6 +1483,7 @@
       "autofill": "Auto-fill PDF"
     },
     "common": {
+      "consent": "Consent",
       "unknown": "Unknown",
       "notAvailable": "N/A",
       "viewConsentDetails": "View consent details",

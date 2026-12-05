@@ -11,7 +11,7 @@ import {
 export function useConsentTemplateState() {
   const navigate = useNavigate();
   const { user, isAdmin } = useAuth();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -63,6 +63,7 @@ export function useConsentTemplateState() {
     user,
     isAdmin,
     t,
+    language,
     loading,
     setLoading,
     error,

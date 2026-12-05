@@ -49,7 +49,7 @@ export function ConsentRecordDetailModal({
           <button
             className="record-close-button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={t("common.close")}
           >
             <XCircle size={24} />
           </button>

@@ -16,7 +16,7 @@ import { ConsentMode } from "../../../services/api/consent";
 export function useConsentCreateState() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(1);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -78,6 +78,7 @@ export function useConsentCreateState() {
     navigate,
     user,
     t,
+    language,
     currentStep,
     setCurrentStep,
     loading,

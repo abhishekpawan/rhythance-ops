@@ -1,3 +1,4 @@
+import { dateLocale } from "../../components/dashboard/utils";
 import {
   formatCalendarDate,
   formatDateTimeCanada,
@@ -23,13 +24,14 @@ export function formatConsentDate(
 }
 
 /**
- * The date format of the public consent pages (the signing page and the jobseeker's onboarding page): the long
- * English form with the time, for example "November 1, 2026 at 10:00 AM"; a text that is not a date is shown as it is.
+ * The date format of the public consent pages (the signing page and the jobseeker's onboarding page): the long form
+ * with the time in the page's language ("November 1, 2026 at 10:00 AM", in French "1 novembre 2026 à 10:00"); a text
+ * that is not a date is shown as it is.
  */
-export function createConsentSigningFormat() {
+export function createConsentSigningFormat(language: string) {
   const formatDate = (dateString: string) => {
     try {
-      return new Date(dateString).toLocaleDateString("en-US", {
+      return new Date(dateString).toLocaleDateString(dateLocale(language), {
         year: "numeric",
         month: "long",
         day: "numeric",
@@ -43,3 +45,12 @@ export function createConsentSigningFormat() {
 
   return { formatDate };
 }
+
+/**
+ * The date of a document or a template in the pickers and the template list: the browser's own format in English
+ * (as it always was) and the French Canadian format in French.
+ */
+export const formatConsentListDate = (dateString: string, language: string) =>
+  new Date(dateString).toLocaleDateString(
+    language === "fr" ? dateLocale(language) : undefined
+  );

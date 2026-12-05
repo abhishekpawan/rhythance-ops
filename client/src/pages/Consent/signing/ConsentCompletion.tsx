@@ -40,7 +40,7 @@ export function ConsentCompletion(
               <span className="ccp-completion-value">
                 {consentData.completedAt
                   ? formatDate(consentData.completedAt)
-                  : "N/A"}
+                  : t("consent.common.notAvailable")}
               </span>
             </div>
           </div>

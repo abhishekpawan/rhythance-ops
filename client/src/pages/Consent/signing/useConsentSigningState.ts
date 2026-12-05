@@ -5,7 +5,7 @@ import { ConsentData } from "./consentSigningTypes";
 
 export function useConsentSigningState() {
   const location = useLocation();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   // State
   const [loading, setLoading] = useState(true);
@@ -35,6 +35,7 @@ export function useConsentSigningState() {
   return {
     location,
     t,
+    language,
     loading,
     setLoading,
     error,

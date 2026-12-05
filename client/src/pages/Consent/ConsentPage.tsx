@@ -32,7 +32,9 @@ export function ConsentPage() {
   const r_createConsentSigningSubmit = createConsentSigningSubmit({
     ...r_useConsentSigningState,
   });
-  const r_createConsentSigningFormat = createConsentSigningFormat();
+  const r_createConsentSigningFormat = createConsentSigningFormat(
+    r_useConsentSigningState.language
+  );
   const view1 = {
     ...r_useConsentSigningState,
     ...r_useConsentSigningWindow,

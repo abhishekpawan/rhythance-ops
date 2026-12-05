@@ -6,7 +6,7 @@ import { OnboardingConsentData } from "./onboardingConsentTypes";
 
 export function useOnboardingConsentState() {
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { user, hasProfile, employmentAgreementSigned } = useAuth();
 
   // State
@@ -34,6 +34,7 @@ export function useOnboardingConsentState() {
   return {
     navigate,
     t,
+    language,
     user,
     hasProfile,
     employmentAgreementSigned,

@@ -121,9 +121,15 @@ export function ConsentPdfPanel(
               options={pdfDocumentOptions}
               onLoadSuccess={onDocumentLoadSuccess}
               onLoadError={onDocumentLoadError}
+              loading={t("consent.pdfViewer.loadingPdf")}
+              error={t("consent.pdfViewer.pdfError")}
+              noData={t("consent.pdfViewer.noPdf")}
               className="ccp-pdf-document"
             >
               <Page
+                loading={t("consent.pdfViewer.loadingPage")}
+                error={t("consent.pdfViewer.pageError")}
+                noData={t("consent.pdfViewer.noPage")}
                 pageNumber={pageNumber}
                 renderTextLayer={false}
                 renderAnnotationLayer={false}

@@ -1401,6 +1401,14 @@
     "loadFailed": "Échec du chargement du document de consentement",
     "documentInactive": "Ce document de consentement n'est plus actif",
     "pdfLoadError": "Échec du chargement du document PDF",
+    "pdfViewer": {
+      "loadingPdf": "Chargement du PDF…",
+      "noPdf": "Aucun fichier PDF spécifié.",
+      "pdfError": "Échec du chargement du fichier PDF.",
+      "loadingPage": "Chargement de la page…",
+      "noPage": "Aucune page spécifiée.",
+      "pageError": "Échec du chargement de la page."
+    },
     "loadingPdf": "Chargement du PDF...",
     "documentNotAvailable": "Document non disponible pour l'aperçu",
     "digitalConsentRequest": "Demande de consentement numérique",
@@ -1475,6 +1483,7 @@
       "autofill": "Remplissage auto PDF"
     },
     "common": {
+      "consent": "Consentement",
       "unknown": "Inconnu",
       "notAvailable": "N/A",
       "viewConsentDetails": "Voir les détails du consentement",

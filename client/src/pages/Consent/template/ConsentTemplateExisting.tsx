@@ -1,10 +1,12 @@
 import { Trash2 } from "lucide-react";
+import { formatConsentListDate } from "../consentDates";
 import type { useConsentTemplateState } from "./useConsentTemplateState";
 
 export function ConsentTemplateExisting(
   props: Pick<
     ReturnType<typeof useConsentTemplateState>,
     | "t"
+    | "language"
     | "loadingTemplates"
     | "existingTemplates"
     | "setTemplateToDelete"
@@ -15,6 +17,7 @@ export function ConsentTemplateExisting(
     deletingTemplateId,
     existingTemplates,
     loadingTemplates,
+    language,
     setTemplateToDelete,
     t,
   } = props;
@@ -48,7 +51,7 @@ export function ConsentTemplateExisting(
                       <span>{template.fileName}</span>
                       <span>
                         {t("consent.detail.created")}{" "}
-                        {new Date(template.createdAt).toLocaleDateString()}
+                        {formatConsentListDate(template.createdAt, language)}
                       </span>
                       <span>
                         {t("consent.templates.fieldCount", {
