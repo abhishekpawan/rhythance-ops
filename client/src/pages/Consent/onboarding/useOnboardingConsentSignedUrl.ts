@@ -1,18 +1,8 @@
 import { useCallback } from "react";
 import { supabase } from "../../../lib/supabaseClient";
+import { decodeFilePath } from "../decodeFilePath";
 
 export function useOnboardingConsentSignedUrl() {
-  // Helper function to decode HTML entities from file paths
-  const decodeFilePath = (filePath: string): string => {
-    return filePath
-      .replace(/&#x2F;/g, "/")
-      .replace(/&#x5C;/g, "\\")
-      .replace(/&amp;/g, "&")
-      .replace(/&lt;/g, "<")
-      .replace(/&gt;/g, ">")
-      .replace(/&quot;/g, '"');
-  };
-
   // Function to generate signed URL for document preview
   const getSignedUrl = useCallback(
     async (filePath: string): Promise<string | null> => {
@@ -35,5 +25,5 @@ export function useOnboardingConsentSignedUrl() {
     []
   );
 
-  return { decodeFilePath, getSignedUrl };
+  return { getSignedUrl };
 }

@@ -1,5 +1,6 @@
 import { supabase } from "../../../lib/supabaseClient";
 import { ConsentRecord } from "../../../services/api/consent";
+import { decodeFilePath } from "../decodeFilePath";
 import type { useConsentDetailState } from "./useConsentDetailState";
 
 export function createConsentDetailPreview(
@@ -15,18 +16,6 @@ export function createConsentDetailPreview(
     setShowPdfModal,
     t,
   } = ctx;
-  // Helper function to decode HTML entities from file paths
-  const decodeFilePath = (filePath: string): string => {
-    // Decode HTML entities like &#x2F; back to /
-    return filePath
-      .replace(/&#x2F;/g, "/")
-      .replace(/&#x5C;/g, "\\")
-      .replace(/&amp;/g, "&")
-      .replace(/&lt;/g, "<")
-      .replace(/&gt;/g, ">")
-      .replace(/&quot;/g, '"');
-  };
-
   // Function to generate signed URL for document preview
   const getSignedUrl = async (filePath: string): Promise<string | null> => {
     try {
@@ -108,7 +97,6 @@ export function createConsentDetailPreview(
   };
 
   return {
-    decodeFilePath,
     getSignedUrl,
     handlePreviewDocument,
     handlePreviewRecipientDocument,

@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { FieldType } from "./consentTemplateTypes";
-import { decodeFilePath } from "./decodeFilePath";
+import { decodeFilePath } from "../decodeFilePath";
 import { supabase } from "../../../lib/supabaseClient";
 import {
   getConsentDocuments,

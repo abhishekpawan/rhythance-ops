@@ -93,6 +93,25 @@ for (const language of ["en", "fr"] as const) {
     });
 
     base(
+      "a stored file path written with HTML entities still shows its PDF (the page decodes it before asking storage)",
+      async ({ page }) => {
+        const doc = await insertDocument({
+          file_name: "R7 Journey entities.pdf",
+          file_path: "originals&#x2F;autofill-agreement.pdf",
+        });
+        const rec = await insertRecord(doc.id, {
+          consent_token: "r7-journey-entity-path",
+        });
+        await page.goto(`/consent?token=${rec.consent_token}`);
+        await signingPage(page);
+        await expect(
+          page.locator(".ccp-pdf-viewer canvas").first()
+        ).toBeVisible();
+        await expect(page.locator(".ccp-pdf-error")).toHaveCount(0);
+      }
+    );
+
+    base(
       "a name that is too short is refused by the page, by the field, and nothing is sent",
       async ({ page }) => {
         const doc = await insertDocument({ file_name: "R7 Journey short.pdf" });
