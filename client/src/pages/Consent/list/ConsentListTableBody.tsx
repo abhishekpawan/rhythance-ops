@@ -1,4 +1,5 @@
 import { getClickableRowProps } from "../../../hooks/useClickableTableRow";
+import { EmptyState } from "../../../components/EmptyState";
 import { FileText, User, Calendar, Eye } from "lucide-react";
 import type { useConsentListState } from "./useConsentListState";
 import type { createConsentListActions } from "./createConsentListActions";
@@ -76,17 +77,20 @@ export function ConsentListTableBody(
         ) : documents.length === 0 ? (
           <tr>
             <td colSpan={8} className="empty-state-cell">
-              <div className="empty-state">
-                <p>{t("consent.management.noDocumentsMatch")}</p>
-                {isSuperAdmin && (
-                  <button
-                    className="button primary"
-                    onClick={handleCreateConsent}
-                  >
-                    {t("consent.management.createFirstRequest")}
-                  </button>
-                )}
-              </div>
+              <EmptyState
+                className="empty-state"
+                description={t("consent.management.noDocumentsMatch")}
+                action={
+                  isSuperAdmin && (
+                    <button
+                      className="button primary"
+                      onClick={handleCreateConsent}
+                    >
+                      {t("consent.management.createFirstRequest")}
+                    </button>
+                  )
+                }
+              />
             </td>
           </tr>
         ) : (

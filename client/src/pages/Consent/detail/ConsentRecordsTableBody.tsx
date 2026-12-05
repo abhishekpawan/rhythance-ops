@@ -1,4 +1,5 @@
 import { User, Clock, Calendar } from "lucide-react";
+import { EmptyState } from "../../../components/EmptyState";
 import type { useConsentDetailState } from "./useConsentDetailState";
 import type { createConsentDetailTable } from "./createConsentDetailTable";
 import type { createConsentDetailPreview } from "./createConsentDetailPreview";
@@ -86,9 +87,10 @@ export function ConsentRecordsTableBody(
               colSpan={isAutofillConsent ? 8 : 7}
               className="empty-state-cell"
             >
-              <div className="empty-state">
-                <p>{t("consent.detail.emptyState")}</p>
-              </div>
+              <EmptyState
+                className="empty-state"
+                description={t("consent.detail.emptyState")}
+              />
             </td>
           </tr>
         ) : (
