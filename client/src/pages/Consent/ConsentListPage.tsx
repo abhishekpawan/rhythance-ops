@@ -75,7 +75,6 @@ export function ConsentListPage() {
 
         <div className="card">
           <div className="card-header">
-            <h2>{t("consent.management.documents")}</h2>
             <div className="filter-container">
               <div className="search-box">
                 <Search size={14} className="search-icon" />

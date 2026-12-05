@@ -112,3 +112,8 @@
     background-position: calc(200px + 100%) 0;
   }
 }
+
+/* The document list card no longer repeats the top bar's title (layout standard 3, R-7b): its search box stays at the right */
+.card-header > .filter-container:only-child {
+  margin-left: auto;
+}

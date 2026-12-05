@@ -1451,7 +1451,6 @@
     "management": {
       "title": "Consent Management",
       "newRequest": "New Consent Request",
-      "documents": "Consent Documents",
       "globalSearch": "Global search...",
       "resetFilters": "Reset Filters",
       "noDocumentsMatch": "No consent documents match your search criteria.",

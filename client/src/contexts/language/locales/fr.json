@@ -1451,7 +1451,6 @@
     "management": {
       "title": "Gestion du consentement",
       "newRequest": "Nouvelle demande de consentement",
-      "documents": "Documents de consentement",
       "globalSearch": "Recherche globale...",
       "resetFilters": "Réinitialiser les filtres",
       "noDocumentsMatch": "Aucun document de consentement ne correspond à vos critères de recherche.",
