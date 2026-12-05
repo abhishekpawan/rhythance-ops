@@ -1,6 +1,6 @@
 import type { ConsentTemplate } from "../../../services/api/consent";
 
-export type RecipientType = "client" | "jobseeker_profile";
+type RecipientType = "client" | "jobseeker_profile";
 
 export interface Step1Data {
   recipientType: RecipientType | null;
