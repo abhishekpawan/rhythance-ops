@@ -1,8 +1,5 @@
 import { ConsentDocument } from "../../../services/api/consent";
-import {
-  formatDateTimeCanada,
-  formatCalendarDate,
-} from "../../../utils/dateUtils";
+import { formatConsentDate } from "../consentDates";
 import { Building2, UserCircle, User } from "lucide-react";
 import type { useConsentListState } from "./useConsentListState";
 
@@ -27,17 +24,8 @@ export function createConsentListDisplay(
     return String(value);
   };
 
-  const formatDate = (dateString: string): string => {
-    if (!dateString) return "N/A";
-    if (dateString.includes("T")) {
-      return formatDateTimeCanada(dateString, {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-      });
-    }
-    return formatCalendarDate(dateString);
-  };
+  const formatDate = (dateString: string): string =>
+    formatConsentDate(dateString, "N/A");
 
   const getUploaderName = (document: ConsentDocument): string => {
     if (document.uploader?.name && document.uploader?.email) {
