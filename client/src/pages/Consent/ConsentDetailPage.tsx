@@ -1,5 +1,7 @@
 import { ArrowLeft, Send, Search } from "lucide-react";
 import { AppHeader } from "../../components/AppHeader";
+import { Pagination } from "../../components/Pagination";
+import { consentPageLabel, consentPaginationLabels } from "./consentPagination";
 import { ConfirmationModal } from "../../components/ConfirmationModal";
 import PDFViewerModal from "../../components/PDFViewerModal";
 import { ConsentRecordDetailModal } from "./ConsentRecordDetailModal";
@@ -12,10 +14,8 @@ import { createConsentDetailTable } from "./detail/createConsentDetailTable";
 import { useConsentDetailRecords } from "./detail/useConsentDetailRecords";
 import { createConsentDetailActions } from "./detail/createConsentDetailActions";
 import { ConsentDocumentCard } from "./detail/ConsentDocumentCard";
-import { ConsentRecordsPaginationTop } from "./detail/ConsentRecordsPaginationTop";
 import { ConsentRecordsTableHead } from "./detail/ConsentRecordsTableHead";
 import { ConsentRecordsTableBody } from "./detail/ConsentRecordsTableBody";
-import { ConsentRecordsPaginationBottom } from "./detail/ConsentRecordsPaginationBottom";
 
 export function ConsentDetailPage() {
   const r_useConsentDetailState = useConsentDetailState();
@@ -51,11 +51,15 @@ export function ConsentDetailPage() {
     getStatusIcon,
     getTypeDisplay,
     handleBack,
+    handleLimitChange,
+    handlePageChange,
     handleResendEmails,
     isRecordDetailModalOpen,
     isResendModalOpen,
     isResending,
+    loading,
     message,
+    pagination,
     pdfDocumentName,
     pdfUrl,
     resetFilters,
@@ -73,6 +77,7 @@ export function ConsentDetailPage() {
     t,
   } = view1;
   const view = view1;
+  const paginationLabels = consentPaginationLabels(t, pagination, loading);
 
   if (!documentId) {
     return <div>{t("consent.detail.invalidDocumentId")}</div>;
@@ -135,7 +140,12 @@ export function ConsentDetailPage() {
             </div>
           </div>
 
-          <ConsentRecordsPaginationTop {...view} />
+          <Pagination
+            position="top"
+            pagination={pagination}
+            labels={paginationLabels}
+            onLimitChange={handleLimitChange}
+          />
 
           <div className="table-container">
             <table className="common-table">
@@ -144,7 +154,15 @@ export function ConsentDetailPage() {
             </table>
           </div>
 
-          <ConsentRecordsPaginationBottom {...view} />
+          {!loading && (
+            <Pagination
+              position="bottom"
+              pagination={pagination}
+              labels={paginationLabels}
+              onPageChange={handlePageChange}
+              pageLabel={consentPageLabel(t)}
+            />
+          )}
         </div>
       </div>
 

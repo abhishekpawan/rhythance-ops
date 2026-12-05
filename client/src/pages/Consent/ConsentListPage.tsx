@@ -1,5 +1,7 @@
 import { Plus, Search } from "lucide-react";
 import { AppHeader } from "../../components/AppHeader";
+import { Pagination } from "../../components/Pagination";
+import { consentPageLabel, consentPaginationLabels } from "./consentPagination";
 import "../../styles/components/CommonTable.css";
 import "../../styles/pages/ConsentListAndDetailPage.css";
 import { useConsentListState } from "./list/useConsentListState";
@@ -7,10 +9,8 @@ import { createConsentListDisplay } from "./list/createConsentListDisplay";
 import { createConsentListPaging } from "./list/createConsentListPaging";
 import { useConsentListDocuments } from "./list/useConsentListDocuments";
 import { createConsentListActions } from "./list/createConsentListActions";
-import { ConsentListPaginationTop } from "./list/ConsentListPaginationTop";
 import { ConsentListTableHead } from "./list/ConsentListTableHead";
 import { ConsentListTableBody } from "./list/ConsentListTableBody";
-import { ConsentListPaginationBottom } from "./list/ConsentListPaginationBottom";
 
 export function ConsentListPage() {
   const r_useConsentListState = useConsentListState();
@@ -36,14 +36,19 @@ export function ConsentListPage() {
   const {
     error,
     handleCreateConsent,
+    handleLimitChange,
+    handlePageChange,
     isSuperAdmin,
+    loading,
     message,
+    pagination,
     resetFilters,
     searchTerm,
     setSearchTerm,
     t,
   } = view1;
   const view = view1;
+  const paginationLabels = consentPaginationLabels(t, pagination, loading);
 
   return (
     <div className="page-container">
@@ -91,7 +96,12 @@ export function ConsentListPage() {
             </div>
           </div>
 
-          <ConsentListPaginationTop {...view} />
+          <Pagination
+            position="top"
+            pagination={pagination}
+            labels={paginationLabels}
+            onLimitChange={handleLimitChange}
+          />
 
           <div className="table-container">
             <table className="common-table">
@@ -100,7 +110,15 @@ export function ConsentListPage() {
             </table>
           </div>
 
-          <ConsentListPaginationBottom {...view} />
+          {!loading && (
+            <Pagination
+              position="bottom"
+              pagination={pagination}
+              labels={paginationLabels}
+              onPageChange={handlePageChange}
+              pageLabel={consentPageLabel(t)}
+            />
+          )}
         </div>
       </div>
     </div>

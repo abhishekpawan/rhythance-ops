@@ -2,7 +2,7 @@ import { useLanguage } from "../../../contexts/language/language-provider";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { ConsentDocument, ConsentRecord } from "../../../services/api/consent";
-import { PaginationInfo } from "./consentDetailTypes";
+import { PaginationInfo } from "../consentPagination";
 
 export function useConsentDetailState() {
   const { t } = useLanguage();

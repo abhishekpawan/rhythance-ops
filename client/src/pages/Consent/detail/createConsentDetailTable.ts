@@ -6,7 +6,6 @@ export function createConsentDetailTable(
   const {
     document,
     location,
-    pagination,
     records,
     selectedRecords,
     setDateFilter,
@@ -33,18 +32,6 @@ export function createConsentDetailTable(
 
   const handleLimitChange = (newLimit: number) => {
     setPagination((prev) => ({ ...prev, limit: newLimit, page: 1 }));
-  };
-
-  const handlePreviousPage = () => {
-    if (pagination.hasPrevPage) {
-      setPagination((prev) => ({ ...prev, page: prev.page - 1 }));
-    }
-  };
-
-  const handleNextPage = () => {
-    if (pagination.hasNextPage) {
-      setPagination((prev) => ({ ...prev, page: prev.page + 1 }));
-    }
   };
 
   // Selection handlers
@@ -85,8 +72,6 @@ export function createConsentDetailTable(
     resetFilters,
     handlePageChange,
     handleLimitChange,
-    handlePreviousPage,
-    handleNextPage,
     handleSelectRecord,
     handleSelectAll,
     isAllSelected,

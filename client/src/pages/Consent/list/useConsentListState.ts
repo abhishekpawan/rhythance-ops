@@ -3,7 +3,7 @@ import { useAuth } from "../../../contexts/AuthContext";
 import { useState } from "react";
 import { ConsentDocument } from "../../../services/api/consent";
 import { useNavigate } from "react-router-dom";
-import { PaginationInfo } from "./consentListTypes";
+import { PaginationInfo } from "../consentPagination";
 
 export function useConsentListState() {
   const { t } = useLanguage();

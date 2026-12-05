@@ -4,7 +4,6 @@ export function createConsentListPaging(
   ctx: ReturnType<typeof useConsentListState>
 ) {
   const {
-    pagination,
     setDateFilter,
     setFileNameFilter,
     setPagination,
@@ -32,23 +31,9 @@ export function createConsentListPaging(
     setPagination((prev) => ({ ...prev, limit: newLimit, page: 1 }));
   };
 
-  const handlePreviousPage = () => {
-    if (pagination.hasPrevPage) {
-      setPagination((prev) => ({ ...prev, page: prev.page - 1 }));
-    }
-  };
-
-  const handleNextPage = () => {
-    if (pagination.hasNextPage) {
-      setPagination((prev) => ({ ...prev, page: prev.page + 1 }));
-    }
-  };
-
   return {
     resetFilters,
     handlePageChange,
     handleLimitChange,
-    handlePreviousPage,
-    handleNextPage,
   };
 }
