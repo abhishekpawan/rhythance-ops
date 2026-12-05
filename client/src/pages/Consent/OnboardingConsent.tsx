@@ -5,14 +5,14 @@ import "../../styles/pages/OnboardingConsent.css";
 import { useOnboardingConsentState } from "./onboarding/useOnboardingConsentState";
 import { useOnboardingConsentRedirect } from "./onboarding/useOnboardingConsentRedirect";
 import { useOnboardingConsentWindow } from "./onboarding/useOnboardingConsentWindow";
-import { createOnboardingConsentPdf } from "./onboarding/createOnboardingConsentPdf";
+import { createConsentPdf } from "./shared/createConsentPdf";
 import { useOnboardingConsentSignedUrl } from "./onboarding/useOnboardingConsentSignedUrl";
 import { useOnboardingConsentLoad } from "./onboarding/useOnboardingConsentLoad";
 import { createOnboardingConsentSubmit } from "./onboarding/createOnboardingConsentSubmit";
 import { createConsentSigningFormat } from "./consentDates";
 import { createOnboardingConsentStatus } from "./onboarding/createOnboardingConsentStatus";
 import { OnboardingConsentSkeleton } from "./onboarding/OnboardingConsentSkeleton";
-import { OnboardingPdfPanel } from "./onboarding/OnboardingPdfPanel";
+import { ConsentPdfPanel } from "./shared/ConsentPdfPanel";
 import { OnboardingDocumentInfo } from "./onboarding/OnboardingDocumentInfo";
 import { OnboardingCompletion } from "./onboarding/OnboardingCompletion";
 import { OnboardingForm } from "./onboarding/OnboardingForm";
@@ -25,7 +25,7 @@ export function OnboardingConsent() {
   const r_useOnboardingConsentWindow = useOnboardingConsentWindow({
     ...r_useOnboardingConsentState,
   });
-  const r_createOnboardingConsentPdf = createOnboardingConsentPdf({
+  const r_createConsentPdf = createConsentPdf({
     ...r_useOnboardingConsentState,
   });
   const r_useOnboardingConsentSignedUrl = useOnboardingConsentSignedUrl();
@@ -41,7 +41,7 @@ export function OnboardingConsent() {
     ...r_useOnboardingConsentState,
     ...r_useOnboardingConsentRedirect,
     ...r_useOnboardingConsentWindow,
-    ...r_createOnboardingConsentPdf,
+    ...r_createConsentPdf,
     ...r_useOnboardingConsentSignedUrl,
     ...r_useOnboardingConsentLoad,
     ...r_createOnboardingConsentSubmit,
@@ -98,7 +98,7 @@ export function OnboardingConsent() {
       </div>
 
       <div className="ccp-main-layout">
-        <OnboardingPdfPanel {...view} />
+        <ConsentPdfPanel {...view} />
 
         {/* Content Panel */}
         <div className="ccp-content-panel">

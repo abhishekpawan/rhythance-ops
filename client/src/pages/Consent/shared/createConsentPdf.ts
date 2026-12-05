@@ -1,8 +1,21 @@
-import type { useConsentSigningState } from "./useConsentSigningState";
+import type { Dispatch, SetStateAction } from "react";
+import type { useLanguage } from "../../../contexts/language/language-provider";
 
-export function createConsentSigningPdf(
-  ctx: ReturnType<typeof useConsentSigningState>
-) {
+/** What the PDF viewer of the signing page and of the onboarding page reads and sets (both pages keep this state). */
+export interface ConsentPdfState {
+  t: ReturnType<typeof useLanguage>["t"];
+  numPages: number | null;
+  scale: number;
+  windowSize: { width: number; height: number };
+  setNumPages: Dispatch<SetStateAction<number | null>>;
+  setPageNumber: Dispatch<SetStateAction<number>>;
+  setPdfError: Dispatch<SetStateAction<string | null>>;
+  setPdfLoading: Dispatch<SetStateAction<boolean>>;
+  setScale: Dispatch<SetStateAction<number>>;
+}
+
+/** The viewer's handlers (shared by the signing page and the onboarding page, R-7b step 7). */
+export function createConsentPdf(ctx: ConsentPdfState) {
   const {
     numPages,
     scale,

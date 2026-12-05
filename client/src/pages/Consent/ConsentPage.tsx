@@ -2,7 +2,7 @@ import { AlertCircle } from "lucide-react";
 import "../../styles/pages/ConsentPage.css";
 import { useConsentSigningState } from "./signing/useConsentSigningState";
 import { useConsentSigningWindow } from "./signing/useConsentSigningWindow";
-import { createConsentSigningPdf } from "./signing/createConsentSigningPdf";
+import { createConsentPdf } from "./shared/createConsentPdf";
 import { useConsentSigningSignedUrl } from "./signing/useConsentSigningSignedUrl";
 import { useConsentSigningLoad } from "./signing/useConsentSigningLoad";
 import { createConsentSigningSubmit } from "./signing/createConsentSigningSubmit";
@@ -10,7 +10,7 @@ import { createConsentSigningFormat } from "./consentDates";
 import { createConsentSigningStatus } from "./signing/createConsentSigningStatus";
 import { ConsentLoadingSkeleton } from "./signing/ConsentLoadingSkeleton";
 import { ConsentSigningHeader } from "./signing/ConsentSigningHeader";
-import { ConsentPdfPanel } from "./signing/ConsentPdfPanel";
+import { ConsentPdfPanel } from "./shared/ConsentPdfPanel";
 import { ConsentDocumentInfo } from "./signing/ConsentDocumentInfo";
 import { ConsentCompletion } from "./signing/ConsentCompletion";
 import { ConsentExpired } from "./signing/ConsentExpired";
@@ -21,7 +21,7 @@ export function ConsentPage() {
   const r_useConsentSigningWindow = useConsentSigningWindow({
     ...r_useConsentSigningState,
   });
-  const r_createConsentSigningPdf = createConsentSigningPdf({
+  const r_createConsentPdf = createConsentPdf({
     ...r_useConsentSigningState,
   });
   const r_useConsentSigningSignedUrl = useConsentSigningSignedUrl();
@@ -36,7 +36,7 @@ export function ConsentPage() {
   const view1 = {
     ...r_useConsentSigningState,
     ...r_useConsentSigningWindow,
-    ...r_createConsentSigningPdf,
+    ...r_createConsentPdf,
     ...r_useConsentSigningSignedUrl,
     ...r_useConsentSigningLoad,
     ...r_createConsentSigningSubmit,

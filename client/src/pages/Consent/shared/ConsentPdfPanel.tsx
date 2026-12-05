@@ -1,25 +1,18 @@
 import { FileText, ZoomOut, ZoomIn, RotateCw, AlertCircle } from "lucide-react";
 import { Document, Page } from "react-pdf";
 import { pdfDocumentOptions } from "../../../utils/pdfViewer";
-import type { useConsentSigningState } from "./useConsentSigningState";
-import type { createConsentSigningPdf } from "./createConsentSigningPdf";
+import type { ConsentPdfState, createConsentPdf } from "./createConsentPdf";
 
+/** The PDF panel of the signing page and of the onboarding page (their markup was the same). */
 export function ConsentPdfPanel(
-  props: Pick<
-    ReturnType<typeof useConsentSigningState>,
-    | "t"
-    | "scale"
-    | "pdfLoading"
-    | "pdfUrl"
-    | "pdfError"
-    | "pageNumber"
-    | "numPages"
-  > & {
-    consentData: NonNullable<
-      ReturnType<typeof useConsentSigningState>["consentData"]
-    >;
+  props: Pick<ConsentPdfState, "t" | "scale" | "numPages"> & {
+    pdfLoading: boolean;
+    pdfUrl: string | null;
+    pdfError: string | null;
+    pageNumber: number;
+    consentData: { document: { fileName: string } };
   } & Pick<
-      ReturnType<typeof createConsentSigningPdf>,
+      ReturnType<typeof createConsentPdf>,
       | "zoomOut"
       | "zoomIn"
       | "resetZoom"
