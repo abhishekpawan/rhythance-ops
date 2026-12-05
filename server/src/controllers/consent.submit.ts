@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { supabase } from "../services/consent.client.js";
 import { generateFilledConsentPdf } from "../services/consent.pdf.js";
+import { lookupConsentEntity } from "../services/consent.entity.js";
 import {
   parseAutofillFields,
   type NormalizedConsentAutofillField,
@@ -66,46 +67,10 @@ export const submitConsent = async (req: Request, res: Response) => {
     }
 
     // Get entity details for activity logging
-    let entityName = "Unknown";
-    let entityEmail = "";
-
-    try {
-      if (record.consentable_type === "client") {
-        const { data: client } = await supabase
-          .from("clients")
-          .select("company_name, email_address1")
-          .eq("id", record.consentable_id)
-          .single();
-
-        if (client) {
-          entityName = client.company_name;
-          entityEmail = client.email_address1;
-        }
-      } else if (record.consentable_type === "jobseeker_profile") {
-        const { data: jobseeker } = await supabase
-          .from("jobseeker_profiles")
-          .select("first_name, last_name, email")
-          .eq("id", record.consentable_id)
-          .single();
-
-        if (jobseeker) {
-          entityName = `${jobseeker.first_name} ${jobseeker.last_name}`;
-          entityEmail = jobseeker.email;
-        }
-      } else if (record.consentable_type === "user") {
-        const { data: userData } = await supabase.auth.admin.getUserById(
-          record.consentable_id
-        );
-        if (userData?.user) {
-          entityName =
-            ((userData.user.user_metadata as Record<string, unknown>)
-              ?.name as string) || "Unknown";
-          entityEmail = userData.user.email || "";
-        }
-      }
-    } catch (error) {
-      console.error("Error fetching entity details:", error);
-    }
+    const { name: entityName, email: entityEmail } = await lookupConsentEntity(
+      record,
+      { includeUsers: true }
+    );
 
     // Get client IP address with fallbacks
     const getClientIP = (req: Request): string => {

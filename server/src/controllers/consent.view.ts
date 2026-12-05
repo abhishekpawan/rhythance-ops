@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { supabase } from "../services/consent.client.js";
+import { lookupConsentEntity } from "../services/consent.entity.js";
 
 export const viewConsent = async (req: Request, res: Response) => {
   try {
@@ -44,47 +45,11 @@ export const viewConsent = async (req: Request, res: Response) => {
         .json({ error: "This consent document is no longer active" });
     }
 
-    // Get entity details based on type
-    let entityName = "Unknown";
-    let entityEmail = "";
-
-    try {
-      if (record.consentable_type === "client") {
-        const { data: client } = await supabase
-          .from("clients")
-          .select("company_name, email_address1")
-          .eq("id", record.consentable_id)
-          .single();
-
-        if (client) {
-          entityName = client.company_name;
-          entityEmail = client.email_address1;
-        }
-      } else if (record.consentable_type === "jobseeker_profile") {
-        const { data: jobseeker } = await supabase
-          .from("jobseeker_profiles")
-          .select("first_name, last_name, email")
-          .eq("id", record.consentable_id)
-          .single();
-
-        if (jobseeker) {
-          entityName = `${jobseeker.first_name} ${jobseeker.last_name}`;
-          entityEmail = jobseeker.email;
-        }
-      } else if (record.consentable_type === "user") {
-        const { data: userData } = await supabase.auth.admin.getUserById(
-          record.consentable_id
-        );
-        if (userData?.user) {
-          entityName =
-            ((userData.user.user_metadata as Record<string, unknown>)
-              ?.name as string) || "Unknown";
-          entityEmail = userData.user.email || "";
-        }
-      }
-    } catch (error) {
-      console.error("Error fetching entity details:", error);
-    }
+    // Who the record is for
+    const { name: entityName, email: entityEmail } = await lookupConsentEntity(
+      record,
+      { includeUsers: true }
+    );
 
     const shouldUseFilledDocument =
       record.status === "completed" && !!record.filled_document_file_path;
