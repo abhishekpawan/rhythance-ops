@@ -5,8 +5,8 @@ import {
   withoutSigningSecrets,
 } from "../routes/consentEntityAccess.js";
 import { containsTextOr } from "../services/consent.filters.js";
-import { containsText, queryText } from "../services/client.filters.js";
-import { readPaging } from "../services/client.paging.js";
+import { containsText, queryText } from "../services/textFilters.js";
+import { readPaging } from "../services/listPaging.js";
 
 export const listEntityRecords = async (req: Request, res: Response) => {
   try {

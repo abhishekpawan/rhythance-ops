@@ -5,8 +5,8 @@ import {
   anyContainsText,
   containsText,
   queryText,
-} from "../services/client.filters.js";
-import { pagingAnswer, readPaging } from "../services/client.paging.js";
+} from "../services/textFilters.js";
+import { pagingAnswer, readPaging } from "../services/listPaging.js";
 
 export const getClientDrafts = async (req: Request, res: Response) => {
   try {

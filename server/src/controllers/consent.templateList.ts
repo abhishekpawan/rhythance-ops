@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import { supabase } from "../services/consent.client.js";
 import { hasAccessRole } from "../middleware/auth.js";
 import { convertObjectToCamelCase } from "../services/consent.helpers.js";
-import { anyContainsText, queryText } from "../services/client.filters.js";
+import { anyContainsText, queryText } from "../services/textFilters.js";
 
 export const listTemplates = async (req: Request, res: Response) => {
   try {

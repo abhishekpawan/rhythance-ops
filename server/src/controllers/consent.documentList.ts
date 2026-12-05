@@ -4,8 +4,8 @@ import {
   applyConsentDocumentFilters,
   containsTextOr,
 } from "../services/consent.filters.js";
-import { queryText } from "../services/client.filters.js";
-import { readPaging } from "../services/client.paging.js";
+import { queryText } from "../services/textFilters.js";
+import { readPaging } from "../services/listPaging.js";
 import { listAllUsers } from "../services/authUsers.js";
 import { convertObjectToCamelCase } from "../services/consent.helpers.js";
 

@@ -1,8 +1,8 @@
 import { Request, Response } from "express";
 import { supabase } from "../services/client.client.js";
 import { convertObjectToCamelCase } from "../services/client.case.js";
-import { applyClientFilters, queryText } from "../services/client.filters.js";
-import { pagingAnswer, readPaging } from "../services/client.paging.js";
+import { applyClientFilters, queryText } from "../services/textFilters.js";
+import { pagingAnswer, readPaging } from "../services/listPaging.js";
 
 export const getClients = async (req: Request, res: Response) => {
   try {
