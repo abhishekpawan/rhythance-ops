@@ -15,6 +15,7 @@ import {
 const READ_BY_THE_BROWSER = [
   "ai_chat",
   "hide_jobseeker_pay_rate",
+  "jobseeker_pay_table",
   "jobseeker_payroll_summary",
   "jobseeker_profile_godspeed_rules",
   "subcategory_positions",

@@ -1,6 +1,6 @@
 Indicateurs de fonctionnalités
 Interrupteurs propres à chaque portail. Cette liste permet aussi de suivre les différences entre les portails.
-7
+8
 Total des indicateurs
 2
 Actuellement activés
@@ -30,6 +30,22 @@ Désactivé
 Ce portail : Activé
 Rétablir par défaut
 Modifié par Test Super Admin le <date>
+Jobseeker pay table
+jobseeker_pay_table
+Shows the "Pay by job" table (week ending, job, hours paid, gross pay) under the cards on the Jobseeker dashboard.
+Separate from the payroll cards flag so it can go portal by portal. On for CanHire only for now; turn it on from this page for another portal when its client asks. Shows the jobseeker's own pay only, never bill rates or invoice amounts.
+CONTRÔLE LE COMPORTEMENT
+PAR DÉFAUT
+Prévu (pas le réglage actuel)
+Godspeed
+Désactivé
+GD Workforce
+Désactivé
+CanHire
+Activé
+All Staff
+Désactivé
+Ce portail : Désactivé
 POSTES
 Subcategory positions
 subcategory_positions

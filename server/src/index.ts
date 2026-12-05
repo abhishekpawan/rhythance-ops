@@ -15,6 +15,7 @@ import positionsDraftRoutes from "./routes/positionDrafts.js";
 import timesheetsRoutes from "./routes/timesheet.routes.js";
 import invoicesRoutes from "./routes/invoices.js";
 import jobseekerMetricsRoutes from "./routes/jobseekerMetrics.js";
+import jobseekerPayTableRoutes from "./routes/jobseekerPayTable.js";
 import recruiterMetricsRoutes from "./routes/recruiterMetrics.js";
 import aiInsightsRoutes from "./routes/aiInsights.js";
 import timesheetMetricsRoutes from "./routes/timesheetMetrics.js";
@@ -128,6 +129,7 @@ app.use("/api/invoices", invoicesRoutes);
 
 // Jobseeker metrics routes
 app.use("/api/metrics/jobseekers", jobseekerMetricsRoutes);
+app.use("/api/metrics/jobseekers", jobseekerPayTableRoutes);
 
 // Recruiter metrics routes
 app.use("/api/metrics/recruiters", recruiterMetricsRoutes);

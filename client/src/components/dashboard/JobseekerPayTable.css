@@ -1,0 +1,156 @@
+/* "Pay by job" card of the jobseeker dashboard (JobseekerPayTable.tsx) */
+.pay-table-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-top: var(--spacing-6);
+  padding: var(--spacing-6);
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.pay-table-title {
+  margin: 0 0 var(--spacing-4);
+  font-size: var(--font-size-subheader);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text);
+}
+
+/* The table scrolls inside the card; the page never gets wider. */
+.pay-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pay-table {
+  width: 100%;
+  min-width: 460px;
+  border-collapse: collapse;
+  font-size: var(--font-size-body);
+}
+
+.pay-table-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pay-table th,
+.pay-table td {
+  padding: var(--spacing-3) var(--spacing-4);
+  text-align: left;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+}
+
+.pay-table th {
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  border-bottom-width: 2px;
+}
+
+.pay-table td {
+  vertical-align: middle;
+}
+
+.pay-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.pay-table th.pay-table-number,
+.pay-table td.pay-table-number {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.pay-table-card .pay-table-pagination {
+  margin-top: var(--spacing-3);
+}
+
+.pay-table-footnote {
+  margin: var(--spacing-3) 0 0;
+  font-size: var(--font-size-small);
+  color: var(--text-muted);
+}
+
+.pay-table-loading {
+  margin: 0;
+  padding: var(--spacing-6) 0;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.pay-table-card .pay-table-empty {
+  padding: var(--spacing-8) var(--spacing-4);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.pay-table-card .pay-table-empty h3 {
+  margin: var(--spacing-2) 0;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text);
+}
+
+.pay-table-card .pay-table-empty p {
+  margin: 0 auto;
+  max-width: 420px;
+}
+
+.pay-table-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-5);
+  text-align: center;
+  color: var(--failure);
+  background: var(--failure-bg);
+  border: 1px solid var(--failure);
+  border-radius: var(--border-radius);
+}
+
+.pay-table-error-text {
+  margin: 0;
+}
+
+.pay-table-retry {
+  padding: var(--spacing-2) var(--spacing-4);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  color: var(--failure);
+  background: transparent;
+  border: 1px solid var(--failure);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+}
+
+.pay-table-retry:hover {
+  color: var(--card);
+  background: var(--failure);
+}
+
+@media (max-width: 768px) {
+  .pay-table-card {
+    padding: var(--spacing-4);
+  }
+
+  .pay-table-card .pay-table-pagination {
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
+  }
+}

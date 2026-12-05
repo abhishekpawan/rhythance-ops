@@ -82,6 +82,24 @@ export const FEATURE_FLAGS: ReadonlyArray<FeatureFlagDefinition> = [
       "Requested for CanHire and GD Workforce only. Turn it on from this page for those portals. Hours = regular + overtime; Gross Amount = pay before deductions.",
   },
   {
+    key: "jobseeker_pay_table",
+    clientVisible: true,
+    title: "Jobseeker pay table",
+    description:
+      'Shows the "Pay by job" table (week ending, job, hours paid, gross pay) under the cards on the Jobseeker dashboard.',
+    category: "dashboard",
+    defaultEnabled: false,
+    wired: true,
+    intended: {
+      canhire: true,
+      gdworkforce: false,
+      godspeed: false,
+      allstaff: false,
+    },
+    notes:
+      "Separate from the payroll cards flag so it can go portal by portal. On for CanHire only for now; turn it on from this page for another portal when its client asks. Shows the jobseeker's own pay only, never bill rates or invoice amounts.",
+  },
+  {
     key: "subcategory_positions",
     clientVisible: true,
     title: "Subcategory positions",

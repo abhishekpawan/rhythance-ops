@@ -40,7 +40,7 @@ for (const language of ["en", "fr"] as const) {
         page,
       }) => {
         await open(page, "/feature-flags", language);
-        await expect(page.locator(".ff-card")).toHaveCount(7);
+        await expect(page.locator(".ff-card")).toHaveCount(8);
         expect(await screenText(page, ".ff-page")).toMatchSnapshot(
           snap("flags-list", language)
         );

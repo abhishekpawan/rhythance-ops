@@ -60,6 +60,7 @@ import "./components/dashboard/MetricCard.states.css";
 import "./components/dashboard/RecentActivities.css";
 import "./components/dashboard/RecentActivities.entities.css";
 import "./components/dashboard/RecentActivities.skeleton.css";
+import "./components/dashboard/JobseekerPayTable.css";
 import "./components/dashboard/ExpiryStatusOverview.css";
 import "./components/dashboard/ExpiryStatusOverview.footer.css";
 import "./styles/pages/BulkTimesheetManagement.css";

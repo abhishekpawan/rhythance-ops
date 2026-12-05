@@ -3,6 +3,34 @@
     "metrics": {
       "total_hours": "Total No. Hours",
       "gross_amount": "Gross Amount"
+    },
+    "payTable": {
+      "title": "Pay by job",
+      "caption": "Pay by job: week ending, job, hours paid and gross pay",
+      "columns": {
+        "date": "Date (week ending)",
+        "job": "Job",
+        "hours": "Hours Paid",
+        "grossPay": "Gross Pay"
+      },
+      "footnote": "All pay is subject to statutory deductions.",
+      "loading": "Loading pay details...",
+      "empty": {
+        "title": "No pay to show yet",
+        "description": "Your pay for each job will appear here once your timesheets are in."
+      },
+      "error": {
+        "message": "We could not load your pay details.",
+        "retry": "Try again"
+      },
+      "pagination": {
+        "pageInfo": "Page {{page}} of {{totalPages}}",
+        "previous": "Previous",
+        "next": "Next",
+        "previousPage": "Previous page",
+        "nextPage": "Next page",
+        "goToPage": "Go to page"
+      }
     }
   }
 }

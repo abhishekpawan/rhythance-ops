@@ -3,6 +3,34 @@
     "metrics": {
       "total_hours": "Nombre total d'heures",
       "gross_amount": "Montant brut"
+    },
+    "payTable": {
+      "title": "Paie par emploi",
+      "caption": "Paie par emploi : semaine se terminant le, emploi, heures payées et paie brute",
+      "columns": {
+        "date": "Date (fin de semaine)",
+        "job": "Emploi",
+        "hours": "Heures payées",
+        "grossPay": "Paie brute"
+      },
+      "footnote": "Toute la paie est assujettie aux retenues légales.",
+      "loading": "Chargement des détails de la paie...",
+      "empty": {
+        "title": "Aucune paie à afficher pour le moment",
+        "description": "Votre paie pour chaque emploi apparaîtra ici dès que vos feuilles de temps seront saisies."
+      },
+      "error": {
+        "message": "Nous n'avons pas pu charger les détails de votre paie.",
+        "retry": "Réessayer"
+      },
+      "pagination": {
+        "pageInfo": "Page {{page}} sur {{totalPages}}",
+        "previous": "Précédent",
+        "next": "Suivant",
+        "previousPage": "Page précédente",
+        "nextPage": "Page suivante",
+        "goToPage": "Aller à la page"
+      }
     }
   }
 }

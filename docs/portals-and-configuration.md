@@ -43,7 +43,7 @@ An on/off switch for behaviour that only some portals want.
 - **Storage:** table `feature_flags` (key, enabled, config, updated_by, updated_at) in each portal's database. Migrations `029_feature_flags.sql` and `030_feature_flags_config.sql`. Row-level security is on with no policies, so only the server (service role) can read or write it.
 - **Server:** `isFeatureEnabled(key)` in `server/src/services/featureFlags.ts` (30-second cache). Use it to **refuse** sensitive data when a flag is off; hiding in the UI is not security.
 - **Client:** `useFeatureFlag("key")` and the `<FeatureGate flag="..." />` route guard (`FeatureFlagsContext`). A gated page that is off redirects to `/login`, like any unknown address.
-- **API:** `GET /api/feature-flags` (any logged-in user; sends only the flags the browser reads, those marked `clientVisible` in the registry: `jobseeker_payroll_summary`, `subcategory_positions`, `hide_jobseeker_pay_rate`, `jobseeker_profile_godspeed_rules`, `ai_chat`; a flag the server alone reads is never sent), admin routes under the same path for **super admins only** (`requireSuperAdmin`).
+- **API:** `GET /api/feature-flags` (any logged-in user; sends only the flags the browser reads, those marked `clientVisible` in the registry: `jobseeker_payroll_summary`, `jobseeker_pay_table`, `subcategory_positions`, `hide_jobseeker_pay_rate`, `jobseeker_profile_godspeed_rules`, `ai_chat`; a flag the server alone reads is never sent), admin routes under the same path for **super admins only** (`requireSuperAdmin`).
 - **Page:** `/feature-flags`, visible to super admins only: each flag with its state, where the value comes from (default or this portal's override), who changed it and when, a toggle, a reset button, and the flag's text settings.
 - Flag and settings changes are deliberately **not written to the activity log** (decision: these are hidden switches).
 
@@ -52,6 +52,7 @@ An on/off switch for behaviour that only some portals want.
 | Flag | What it does | Default | On for |
 | --- | --- | --- | --- |
 | `jobseeker_payroll_summary` | "Total No. Hours" and "Gross Amount" cards on the jobseeker dashboard (hours = regular + overtime; gross = pay before deductions). The API refuses the numbers when off. | off | intended for CanHire and GD Workforce; **to be switched on by the owner** (see [TODO.md](TODO.md)) |
+| `jobseeker_pay_table` | The "Pay by job" table under the cards on the jobseeker dashboard: one row per timesheet with week ending, position name, hours paid and gross pay (the jobseeker's own pay only; never bill rates, invoice amounts or client names). The API (`GET /api/metrics/jobseekers/:id/pay-table`) answers 404 when off. Separate from the cards flag so it can go portal by portal. | off | **on for CanHire only** (seed `canhire.sql`); AllStaff, Godspeed and GD Workforce stay off until their client asks, then the owner switches it on |
 | `subcategory_positions` | Subcategory position pages, menu entry and the dropdown-management option | on | all portals |
 | `attach_handbook_to_assignment_email` | Attaches the employee handbook PDF to the assignment email; bucket, path and attachment name are flag settings | off | Godspeed |
 | `hide_jobseeker_pay_rate` | Hides pay rate and bill rate in the jobseeker Compensation step | off | GD Workforce |

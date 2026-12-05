@@ -1,6 +1,6 @@
 Feature Flags
 Per-portal switches. This list also tracks how the portals differ from each other.
-7
+8
 Total flags
 2
 Currently on
@@ -30,6 +30,22 @@ Off
 This portal: On
 Reset to default
 Changed by Test Super Admin on <date>
+Jobseeker pay table
+jobseeker_pay_table
+Shows the "Pay by job" table (week ending, job, hours paid, gross pay) under the cards on the Jobseeker dashboard.
+Separate from the payroll cards flag so it can go portal by portal. On for CanHire only for now; turn it on from this page for another portal when its client asks. Shows the jobseeker's own pay only, never bill rates or invoice amounts.
+CONTROLS BEHAVIOUR
+DEFAULT
+Planned (not the current setting)
+Godspeed
+Off
+GD Workforce
+Off
+CanHire
+On
+All Staff
+Off
+This portal: Off
 POSITIONS
 Subcategory positions
 subcategory_positions

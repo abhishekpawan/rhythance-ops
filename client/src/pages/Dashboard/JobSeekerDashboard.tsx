@@ -14,6 +14,7 @@ import "../../styles/pages/Dashboard.css";
 import { AppHeader } from "../../components/AppHeader";
 import { UserRoleBadges } from "../../components/dashboard/UserRoleBadges";
 import { ProfileCompletion } from "../../components/dashboard/ProfileCompletion";
+import { JobseekerPayTable } from "../../components/dashboard/JobseekerPayTable";
 import { MetricGrid } from "./shared/DashboardWidgets";
 import { getJobseekerMetrics } from "../../services/api/jobseekerMetrics";
 import { MetricData } from "../../components/dashboard/types";
@@ -44,6 +45,8 @@ export function JobSeekerDashboard() {
   const { t } = useLanguage();
   // "Total No. Hours" and "Gross Amount" cards are switched on per portal.
   const payrollSummaryEnabled = useFeatureFlag("jobseeker_payroll_summary");
+  // The "Pay by job" table has its own flag (on for CanHire only for now).
+  const payTableEnabled = useFeatureFlag("jobseeker_pay_table");
   // Once loaded, show exactly what the server sent; before that, reserve the
   // right number of placeholder cards.
   const metricsGridSize =
@@ -247,6 +250,8 @@ export function JobSeekerDashboard() {
           {/* Profile Completion Status Card on the right */}
           <ProfileCompletion userId={userData.id} />
         </div>
+
+        {payTableEnabled && <JobseekerPayTable userId={userData.id} />}
       </main>
     </div>
   );

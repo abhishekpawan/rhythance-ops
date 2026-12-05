@@ -13,6 +13,7 @@ const ALL_PROJECTS: Project[] = [
       /invoices-.*\.spec\.ts/,
       /clients-.*\.spec\.ts/,
       /consent-.*\.spec\.ts/,
+      /jobseeker-pay-table\.spec\.ts/,
     ],
     dependencies: ["setup"],
   },
@@ -80,6 +81,13 @@ const ALL_PROJECTS: Project[] = [
     testMatch: /consent-create\.spec\.ts/,
     dependencies: ["consent-staff"],
   },
+  // The jobseeker pay table journey switches the flag jobseeker_payroll_summary through the Feature Flags screen (the
+  // admin pages journey does too) and reads Sam Sinclair's timesheets: it runs last, alone.
+  {
+    name: "jobseeker-pay-table",
+    testMatch: /jobseeker-pay-table\.spec\.ts/,
+    dependencies: ["consent-create"],
+  },
 ];
 
 // Which journeys run. Unset (or "all"): every project above, as on one machine. CI runs the parts below in parallel,
@@ -99,7 +107,12 @@ const PARTS: Record<string, string[]> = {
     "clients-create",
     "clients-list-view",
   ],
-  consent: ["consent-public", "consent-staff", "consent-create"],
+  consent: [
+    "consent-public",
+    "consent-staff",
+    "consent-create",
+    "jobseeker-pay-table",
+  ],
 };
 
 function projectsOfPart(part: string): Project[] {
