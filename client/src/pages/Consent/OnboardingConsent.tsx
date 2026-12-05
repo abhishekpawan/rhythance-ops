@@ -9,7 +9,7 @@ import { createOnboardingConsentPdf } from "./onboarding/createOnboardingConsent
 import { useOnboardingConsentSignedUrl } from "./onboarding/useOnboardingConsentSignedUrl";
 import { useOnboardingConsentLoad } from "./onboarding/useOnboardingConsentLoad";
 import { createOnboardingConsentSubmit } from "./onboarding/createOnboardingConsentSubmit";
-import { createOnboardingConsentFormat } from "./onboarding/createOnboardingConsentFormat";
+import { createConsentSigningFormat } from "./consentDates";
 import { createOnboardingConsentStatus } from "./onboarding/createOnboardingConsentStatus";
 import { OnboardingConsentSkeleton } from "./onboarding/OnboardingConsentSkeleton";
 import { OnboardingPdfPanel } from "./onboarding/OnboardingPdfPanel";
@@ -36,7 +36,7 @@ export function OnboardingConsent() {
   const r_createOnboardingConsentSubmit = createOnboardingConsentSubmit({
     ...r_useOnboardingConsentState,
   });
-  const r_createOnboardingConsentFormat = createOnboardingConsentFormat();
+  const r_createConsentSigningFormat = createConsentSigningFormat();
   const view1 = {
     ...r_useOnboardingConsentState,
     ...r_useOnboardingConsentRedirect,
@@ -45,7 +45,7 @@ export function OnboardingConsent() {
     ...r_useOnboardingConsentSignedUrl,
     ...r_useOnboardingConsentLoad,
     ...r_createOnboardingConsentSubmit,
-    ...r_createOnboardingConsentFormat,
+    ...r_createConsentSigningFormat,
   };
   const { consentData, error, isSubmitted, loading, t } = view1;
 

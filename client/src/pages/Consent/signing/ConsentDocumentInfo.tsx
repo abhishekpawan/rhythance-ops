@@ -1,6 +1,6 @@
 import { FileText } from "lucide-react";
 import type { useConsentSigningState } from "./useConsentSigningState";
-import type { createConsentSigningFormat } from "./createConsentSigningFormat";
+import type { createConsentSigningFormat } from "../consentDates";
 
 export function ConsentDocumentInfo(
   props: Pick<ReturnType<typeof useConsentSigningState>, "t"> & {

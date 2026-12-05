@@ -1,13 +1,13 @@
 import { FileText } from "lucide-react";
 import type { useOnboardingConsentState } from "./useOnboardingConsentState";
-import type { createOnboardingConsentFormat } from "./createOnboardingConsentFormat";
+import type { createConsentSigningFormat } from "../consentDates";
 
 export function OnboardingDocumentInfo(
   props: Pick<ReturnType<typeof useOnboardingConsentState>, "t" | "user"> & {
     consentData: NonNullable<
       ReturnType<typeof useOnboardingConsentState>["consentData"]
     >;
-  } & Pick<ReturnType<typeof createOnboardingConsentFormat>, "formatDate">
+  } & Pick<ReturnType<typeof createConsentSigningFormat>, "formatDate">
 ) {
   const { consentData, formatDate, t, user } = props;
   return (

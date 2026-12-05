@@ -1,6 +1,6 @@
 import { CheckCircle, User, Calendar } from "lucide-react";
 import type { useConsentSigningState } from "./useConsentSigningState";
-import type { createConsentSigningFormat } from "./createConsentSigningFormat";
+import type { createConsentSigningFormat } from "../consentDates";
 
 export function ConsentCompletion(
   props: Pick<ReturnType<typeof useConsentSigningState>, "t"> & {

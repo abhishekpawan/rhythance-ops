@@ -6,7 +6,7 @@ import { createConsentSigningPdf } from "./signing/createConsentSigningPdf";
 import { useConsentSigningSignedUrl } from "./signing/useConsentSigningSignedUrl";
 import { useConsentSigningLoad } from "./signing/useConsentSigningLoad";
 import { createConsentSigningSubmit } from "./signing/createConsentSigningSubmit";
-import { createConsentSigningFormat } from "./signing/createConsentSigningFormat";
+import { createConsentSigningFormat } from "./consentDates";
 import { createConsentSigningStatus } from "./signing/createConsentSigningStatus";
 import { ConsentLoadingSkeleton } from "./signing/ConsentLoadingSkeleton";
 import { ConsentSigningHeader } from "./signing/ConsentSigningHeader";
