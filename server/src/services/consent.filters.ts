@@ -9,7 +9,7 @@ import {
 } from "./textFilters.js";
 
 /** The day a date filter names, or null when it is not a date (the filter is then ignored). */
-export function dayOf(filter: string | undefined) {
+function dayOf(filter: string | undefined) {
   if (!filter) return null;
   const day = new Date(filter);
   return Number.isNaN(day.getTime()) ? null : day;
