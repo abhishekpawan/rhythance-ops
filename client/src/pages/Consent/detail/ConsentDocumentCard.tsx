@@ -1,4 +1,5 @@
 import { Eye } from "lucide-react";
+import { StatusBadge } from "../../../components/StatusBadge";
 import type { useConsentDetailState } from "./useConsentDetailState";
 import type { createConsentDetailFormat } from "./createConsentDetailFormat";
 import type { createConsentDetailPreview } from "./createConsentDetailPreview";
@@ -48,15 +49,16 @@ export function ConsentDocumentCard(
                     {formatDate(document.createdAt)}
                   </span>
                   <span className="modern-doc-divider">•</span>
-                  <span
-                    className={`modern-doc-status ${
-                      document.isActive ? "active" : "inactive"
-                    }`}
-                  >
-                    {document.isActive
-                      ? t("consent.filters.active")
-                      : t("consent.filters.inactive")}
-                  </span>
+                  <StatusBadge
+                    variant="plain"
+                    baseClass="modern-doc-status"
+                    tone={document.isActive ? "active" : "inactive"}
+                    label={
+                      document.isActive
+                        ? t("consent.filters.active")
+                        : t("consent.filters.inactive")
+                    }
+                  />
                 </div>
               </div>
               <button

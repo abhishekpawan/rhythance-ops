@@ -1,5 +1,6 @@
 import { getClickableRowProps } from "../../../hooks/useClickableTableRow";
 import { EmptyState } from "../../../components/EmptyState";
+import { StatusBadge } from "../../../components/StatusBadge";
 import { FileText, User, Calendar, Eye } from "lucide-react";
 import type { useConsentListState } from "./useConsentListState";
 import type { createConsentListActions } from "./createConsentListActions";
@@ -115,31 +116,36 @@ export function ConsentListTableBody(
               </td>
               <td className="recipient-type-cell">
                 <div className="recipient-type-info">
-                  <span
-                    className={`recipient-type-badge ${document.recipientType}`}
-                  >
-                    {getRecipientTypeDisplay(document).icon}
-                    {getRecipientTypeDisplay(document).text}
-                  </span>
+                  <StatusBadge
+                    variant="plain"
+                    baseClass="recipient-type-badge"
+                    tone={String(document.recipientType)}
+                    icon={getRecipientTypeDisplay(document).icon}
+                    label={getRecipientTypeDisplay(document).text}
+                  />
                 </div>
               </td>
               <td className="recipient-type-cell">
                 <div className="recipient-type-info">
-                  <span
-                    className={`recipient-type-badge ${document.consentMode}`}
-                  >
-                    {getConsentModeDisplay(document)}
-                  </span>
+                  <StatusBadge
+                    variant="plain"
+                    baseClass="recipient-type-badge"
+                    tone={String(document.consentMode)}
+                    label={getConsentModeDisplay(document)}
+                  />
                 </div>
               </td>
               <td className="status-cell">
-                <span
-                  className={`status-badge ${document.isActive ? "active" : "inactive"}`}
-                >
-                  {document.isActive
-                    ? t("consent.filters.active")
-                    : t("consent.filters.inactive")}
-                </span>
+                <StatusBadge
+                  variant="plain"
+                  baseClass="status-badge"
+                  tone={document.isActive ? "active" : "inactive"}
+                  label={
+                    document.isActive
+                      ? t("consent.filters.active")
+                      : t("consent.filters.inactive")
+                  }
+                />
               </td>
               <td className="consent-status-cell">
                 <div className="consent-status-info">

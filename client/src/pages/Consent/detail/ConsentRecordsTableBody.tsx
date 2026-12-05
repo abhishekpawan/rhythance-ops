@@ -1,5 +1,6 @@
 import { User, Clock, Calendar } from "lucide-react";
 import { EmptyState } from "../../../components/EmptyState";
+import { StatusBadge } from "../../../components/StatusBadge";
 import type { useConsentDetailState } from "./useConsentDetailState";
 import type { createConsentDetailTable } from "./createConsentDetailTable";
 import type { createConsentDetailPreview } from "./createConsentDetailPreview";
@@ -151,22 +152,30 @@ export function ConsentRecordsTableBody(
                 </td>
               )}
               <td>
-                <span className={`type-badge ${record.consentableType}`}>
-                  {getTypeDisplay(record.consentableType)}
-                </span>
+                <StatusBadge
+                  variant="plain"
+                  baseClass="type-badge"
+                  tone={String(record.consentableType)}
+                  label={getTypeDisplay(record.consentableType)}
+                />
               </td>
               <td>
                 <div className="status-display">
                   {getStatusIcon(record.status)}
-                  <span className={`status-text ${record.status}`}>
-                    {record.status === "completed"
-                      ? t("consent.detail.status.completed")
-                      : record.status === "pending"
-                        ? t("consent.detail.status.pending")
-                        : record.status === "expired"
-                          ? t("consent.detail.status.expired")
-                          : record.status}
-                  </span>
+                  <StatusBadge
+                    variant="plain"
+                    baseClass="status-text"
+                    tone={String(record.status)}
+                    label={
+                      record.status === "completed"
+                        ? t("consent.detail.status.completed")
+                        : record.status === "pending"
+                          ? t("consent.detail.status.pending")
+                          : record.status === "expired"
+                            ? t("consent.detail.status.expired")
+                            : record.status
+                    }
+                  />
                 </div>
               </td>
               <td>
