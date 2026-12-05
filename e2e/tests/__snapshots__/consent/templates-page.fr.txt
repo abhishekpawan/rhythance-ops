@@ -1,4 +1,3 @@
-Modèles de consentement
 Configuration admin des modèles
 Créez des modèles réutilisables pour les consentements à remplissage automatique
 Créer un modèle

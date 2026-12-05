@@ -73,7 +73,7 @@ export function CreateConsentPage() {
   return (
     <div className="page-container">
       <AppHeader
-        title=""
+        title={t("consent.create.title")}
         actions={
           currentStep > 1 ? (
             <button
@@ -90,15 +90,16 @@ export function CreateConsentPage() {
       />
 
       <div className="content-container consent-management">
-        {/* Dashboard-style heading */}
-        <div className="dashboard-heading">
-          <h1 className="dashboard-title">{t("consent.create.title")}</h1>
+        {/* the top bar names the page: the badge and one line of text open it */}
+        <div className="page-intro">
           <div className="user-role-badge">
             <FileText className="role-icon" />
             <span>{t("consent.create.uploadDocumentSelectRecipients")}</span>
           </div>
+          <p className="dashboard-subtitle">
+            {t("consent.create.description")}
+          </p>
         </div>
-        <p className="dashboard-subtitle">{t("consent.create.description")}</p>
         <div className="consent-creation-container">
           <ConsentProgressIndicator {...view} />
 

@@ -4,6 +4,19 @@
   padding: var(--spacing-8) var(--spacing-6);
   overflow-x: auto; /* Allow horizontal scrolling on smaller screens */
 }
+/* the top bar names the page (layout standard 3, R-7b): the badge and one line of text open the create and template pages */
+.content-container.consent-management .page-intro {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-6);
+}
+
+.content-container.consent-management .page-intro .dashboard-subtitle {
+  margin-bottom: 0;
+}
+
 /* Progress Indicator */
 .progress-indicator {
   display: flex;

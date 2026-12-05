@@ -1,4 +1,3 @@
-Consent Templates
 Admin Template Setup
 Create reusable templates for auto-fill consent forms
 Create Template
