@@ -1,10 +1,13 @@
 # CI for the Godspeed Ops Portal (refactor plan D7, D8).
-#   multiple-login-demo (push and pull request): type checks, lint, file-size ratchet, unit tests, then a local
-#     Supabase built from migration_v2 and the full test suite (job "suite").
+# On every push and pull request only the quick job "static" runs (about 2 minutes). The full set (jobs "suite" and
+# "journeys") runs on the developer's machine with ops/scripts/full-check.sh, which ops/scripts/sync.sh requires before a
+# sync, so the organisation's free CI minutes are not spent (Abhishek, 2026-12-06). The full set still runs here when
+# started by hand (Actions, "Run workflow"):
+#   by hand (workflow_dispatch): type checks, lint, file-size ratchet, unit tests, then a local Supabase built from
+#     migration_v2 and the full test suite (job "suite").
 #   the four production branches (push): type checks and server lint only (job "static"); the drift check already proves
 #     their code equals multiple-login-demo, this catches a cherry-pick that applies but does not compile.
-#   multiple-login-demo (push and pull request), only when the client or the browser harness changed (or by hand):
-#     the browser journeys (job "journeys", Playwright, Chromium) against a local Supabase, the real server and the
+#   by hand (workflow_dispatch): the browser journeys (job "journeys", Playwright, Chromium) against a local Supabase, the real server and the
 #     client, all on the runner (refactor plan D4.3, D7). Three parts run in parallel, each on its own runner and
 #     database (E2E_PART in e2e/playwright.config.ts); together they are every journey.
 # It does not run on the public mirror: that repository's branch is `main`, which is not listed here.
@@ -91,7 +94,7 @@ jobs:
 
   suite:
     name: Unit tests and the full suite
-    if: github.ref_name == 'multiple-login-demo' || github.event_name != 'push'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -144,7 +147,7 @@ jobs:
   # client, the journeys themselves, or the test server and seed they run against), or when started by hand.
   changes:
     name: Did the client change?
-    if: github.ref_name == 'multiple-login-demo' || github.event_name != 'push'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
