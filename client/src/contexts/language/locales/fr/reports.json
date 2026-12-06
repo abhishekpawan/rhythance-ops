@@ -34,11 +34,11 @@
         "description": "Examinez l'analyse de marge et la rentabilité entre les clients et les services."
       },
       "envelopePrinting": {
-        "title": "Impression d'enveloppes (Détails du poste)",
+        "title": "Impression d'enveloppes : poste",
         "description": "Imprimez des enveloppes avec des informations détaillées sur le poste pour les utilisateurs sélectionnés."
       },
       "envelopePrintingByDueDate": {
-        "title": "Impression d'enveloppes (Par date d'échéance)",
+        "title": "Impression d'enveloppes : échéance",
         "description": "Imprimez des enveloppes avec des informations détaillées sur le poste filtrées par date d'échéance du paiement."
       },
       "clients": {
