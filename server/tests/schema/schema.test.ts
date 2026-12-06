@@ -1,5 +1,5 @@
 // The schema built from migration_v2 is production's schema (apart from what 032 lists as not covered and
-// files-ahead-of-production.txt), and 032 to 035 and 037 to 040 can run again without changing anything.
+// files-ahead-of-production.txt), and 032 to 035 and 037 to 042 can run again without changing anything.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -85,6 +85,34 @@ describe("schema comparison", () => {
     ).toEqual([fn]);
   });
 
+  it("accepts production's line of something the files drop only while production still has it", () => {
+    const policy = production.find((l) =>
+      l.startsWith(
+        'policy|public.recent_activities|"Users can update their own activities"'
+      )
+    ) as string;
+    const covered = production.filter(
+      (l) => !NOT_COVERED.some((re) => re.test(l))
+    );
+    const prefix = policy.split(" UPDATE")[0];
+    const local = covered.filter((l) => l !== policy);
+    expect(
+      compareListings(production, local, [], [`removed:${prefix}`])
+    ).toEqual({
+      missing: [],
+      extra: [],
+      staleAllowances: [],
+    });
+    // without the allowance the line is reported
+    expect(compareListings(production, local, [], []).missing).toEqual([
+      policy,
+    ]);
+    // once production has dropped it, the allowance is stale and must go
+    expect(
+      compareListings(local, local, [], [`removed:${prefix}`]).staleAllowances
+    ).toEqual([`removed:${prefix}`]);
+  });
+
   it("ignores exactly the items 032 lists as not covered", () => {
     const text = readFileSync(
       path.join(MIGRATIONS_DIR, "032_catch_up_to_production.sql"),
@@ -113,7 +141,7 @@ describe("schema comparison", () => {
   });
 });
 
-describe("migrations 032 to 035 and 037 to 040 run twice", () => {
+describe("migrations 032 to 035 and 037 to 042 run twice", () => {
   it("change nothing the second time, and nothing fails", async () => {
     const before = (await listLocal()).sort();
     for (const file of [
@@ -128,6 +156,8 @@ describe("migrations 032 to 035 and 037 to 040 run twice", () => {
       "039_staff_session_in_database_rules.sql",
       // 032 also puts back three invoice policies that read auth.users; 040 removes them again
       "040_drop_dead_staff_policies.sql",
+      // 032 also grants the activity table's write privileges again; 042 takes them away
+      "042_activity_log_tamper_proof.sql",
     ]) {
       const r = psql(stack().dbUrl, { file: path.join(MIGRATIONS_DIR, file) });
       expect(
@@ -224,11 +254,15 @@ describe("migration 032 refuses to run without an explicit opt-in", () => {
 
   it("runs with the opt-in", () => {
     expect(run("-c rhythence.catch_up=new-database").status).toBe(0);
-    // 032 put back the three invoice policies 040 drops; leave the database as the build leaves it
-    const r = psql(stack().dbUrl, {
-      file: path.join(MIGRATIONS_DIR, "040_drop_dead_staff_policies.sql"),
-    });
-    expect(r.status, r.stderr).toBe(0);
+    // 032 put back the three invoice policies 040 drops and the activity log's write privileges 042 takes away;
+    // leave the database as the build leaves it
+    for (const file of [
+      "040_drop_dead_staff_policies.sql",
+      "042_activity_log_tamper_proof.sql",
+    ]) {
+      const r = psql(stack().dbUrl, { file: path.join(MIGRATIONS_DIR, file) });
+      expect(r.status, r.stderr).toBe(0);
+    }
   });
 });
 

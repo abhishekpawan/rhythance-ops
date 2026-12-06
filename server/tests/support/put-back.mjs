@@ -104,7 +104,7 @@ const quoted = (ids) => ids.map((i) => `'${i}'`).join(", ");
  * The same for consent (R-7): every document and template that is not one the seed made (a request made from a template
  * takes the template's file name, so the name says nothing; the shared jobseeker onboarding document goes too), the
  * records of those documents (they go with them), and the activity rows the server logged for consent requests, resends
- * and signatures. The seeded templates, documents and records are never written by a test; the test that finishes a
+ * and signatures (both the card's line and the team-only one, 042). The seeded templates, documents and records are never written by a test; the test that finishes a
  * file compares them with how they were.
  */
 export function putBackConsentWrites(dbUrl) {
@@ -113,7 +113,7 @@ export function putBackConsentWrites(dbUrl) {
     DELETE FROM public.consent_records WHERE id NOT IN (${quoted(SEEDED_CONSENT_RECORDS)});
     DELETE FROM public.consent_document_templates WHERE id NOT IN (${quoted(SEEDED_CONSENT_TEMPLATES)});
     DELETE FROM public.recent_activities
-      WHERE action_type IN ('create_consent_request', 'resend_consent_request', 'user_consent_given', 'submit_consent');`;
+      WHERE action_type IN ('create_consent_request', 'resend_consent_request', 'user_consent_given', 'submit_consent', 'sign_consent');`;
   const r = psql(dbUrl, { sql, singleTransaction: false });
   if (r.status !== 0)
     throw new Error(`could not put the test database back: ${r.stderr}`);

@@ -20,6 +20,7 @@ import {
   requestActivity,
   resendActivity,
   submitActivity,
+  signActivity,
 } from "./consent.activity.js";
 
 const router = Router();
@@ -138,6 +139,7 @@ router.post(
   // apiRateLimiter,
   sanitizeInputs,
   submitActivity,
+  signActivity,
   submitConsent
 );
 

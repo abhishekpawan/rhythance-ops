@@ -189,7 +189,8 @@ export interface ActivityData {
   | "user_consent_given"
   | "update_feature_flag"
   | "update_portal_settings"
-  | "change_dropdown_option";
+  | "change_dropdown_option"
+  | "sign_consent";
   actionVerb: string;
   primaryEntityType: string;
   primaryEntityId?: string;
@@ -205,6 +206,8 @@ export interface ActivityData {
   displayMessage: string;
   category: "position_management" | "client_management" | "financial" | "system" | "candidate_management" | "user_management" | "consent_management";
   priority?: 'low' | 'normal' | 'high' | 'urgent';
+  /** Who did it, for a request with no signed-in user (the public consent link). Otherwise the signed-in user is the actor. */
+  actor?: { id: string; name: string; type: string };
 }
 
 // Interface for middleware options
@@ -372,27 +375,23 @@ export const logActivityDirect = async (req: Request, activityData: ActivityData
  */
 async function logActivity(req: Request, activityData: ActivityData): Promise<void> {
   try {
-    // Extract actor information from request
+    // The actor: named by the route (no sign-in), else the signed-in user (name from metadata or email)
     const user = req.user;
-    if (!user || !user.id) {
+    const actor = activityData.actor ?? (user?.id ? {
+      id: user.id,
+      name: user.user_metadata?.name || user.user_metadata?.full_name || user.email?.split('@')[0] || 'Unknown',
+      type: user.user_metadata?.user_type || 'user',
+    } : null);
+    if (!actor) {
       console.warn('⚠️ ActivityLogger: No user found in request, skipping activity log');
       return;
     }
 
-    // Get actor name from user metadata or email
-    const actorName = user.user_metadata?.name || 
-                     user.user_metadata?.full_name || 
-                     user.email?.split('@')[0] || 
-                     'Unknown';
-
-    // Get actor type from user metadata
-    const actorType = user.user_metadata?.user_type || 'user';
-
     // Prepare activity record
     const activityRecord = {
-      actor_id: user.id,
-      actor_name: actorName,
-      actor_type: actorType,
+      actor_id: actor.id,
+      actor_name: actor.name,
+      actor_type: actor.type,
       action_type: activityData.actionType,
       action_verb: activityData.actionVerb,
       primary_entity_type: activityData.primaryEntityType,
@@ -410,11 +409,6 @@ async function logActivity(req: Request, activityData: ActivityData): Promise<vo
       category: activityData.category,
       priority: activityData.priority || 'normal'
     };
-
-    // console.log('💾 ActivityLogger: Inserting activity record into database...');
-
-    // Log the complete activity record for debugging
-    // console.log('📋 ActivityLogger: Complete activity record object:', JSON.stringify(activityRecord, null, 2));
 
     // Insert activity into database
     const { error } = await supabaseAdmin

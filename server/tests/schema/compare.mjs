@@ -37,7 +37,13 @@ export function readAllowances(file) {
  * @param {string[]} ahead prefixes from files-ahead-of-production.txt
  * @returns {{missing: string[], extra: string[], staleAllowances: string[]}}
  */
-export function compareListings(production, local, ahead, changed = []) {
+export function compareListings(production, local, ahead, changedAll = []) {
+  // "removed:<prefix>": the files drop something production still has (a policy a migration drops, not yet applied
+  // there): production's line is accepted as missing. Stale once production no longer has it.
+  const removed = changedAll
+    .filter((p) => p.startsWith("removed:"))
+    .map((p) => p.slice(8));
+  const changed = changedAll.filter((p) => !p.startsWith("removed:"));
   const prod = new Set(
     production.filter((l) => !NOT_COVERED.some((re) => re.test(l)))
   );
@@ -47,12 +53,17 @@ export function compareListings(production, local, ahead, changed = []) {
   const isChanged = (l) => changed.some((p) => l.startsWith(p));
   // "changed": the files hold a newer definition of something production has (listed in
   // changed-ahead-of-production.txt): production's old line and the files' new line are both accepted.
-  const missing = missingAll.filter((l) => !isChanged(l));
+  const missing = missingAll.filter(
+    (l) => !isChanged(l) && !removed.some((p) => l.startsWith(p))
+  );
   const extra = extraAll.filter(
     (l) => !ahead.some((p) => l.startsWith(p)) && !isChanged(l)
   );
   const staleAllowances = [
     ...ahead.filter((p) => !extraAll.some((l) => l.startsWith(p))),
+    ...removed
+      .filter((p) => !missingAll.some((l) => l.startsWith(p)))
+      .map((p) => `removed:${p}`),
     ...changed.filter(
       (p) =>
         !(

@@ -87,3 +87,44 @@ export const submitActivity = activityLogger({
     };
   },
 });
+
+/** The system user, as `/register` uses it: the public signing page has no sign-in, so the signer is named in `actor.name`. */
+const SYSTEM_USER_ID = "00000000-0000-0000-0000-000000000000";
+
+/**
+ * Team-only trail of a signed consent (category `system`, hidden from the dashboard card). `user_consent_given` above
+ * cannot be written for a public signing (no signed-in user), so this one names the signer itself.
+ */
+export const signActivity = activityLogger({
+  onSuccess: (req, res) => {
+    const entity = res.locals.entityData;
+    const record = res.locals.recordData;
+    const consentedName = String(req.body.consentedName ?? "").trim();
+    return {
+      actionType: "sign_consent",
+      actionVerb: "signed",
+      actor: {
+        id: SYSTEM_USER_ID,
+        name: consentedName || "Unknown",
+        type: "consent_signer",
+      },
+      primaryEntityType:
+        record?.consentable_type === "client" ? "client" : "jobseeker_profile",
+      primaryEntityId: record?.consentable_id,
+      primaryEntityName: entity?.name || "Unknown",
+      secondaryEntityType: "consent_document",
+      secondaryEntityId: record?.document_id,
+      secondaryEntityName: record?.document?.file_name || "Unknown Document",
+      displayMessage: `"${consentedName}" signed "${record?.document?.file_name || "Unknown Document"}" for ${entity?.name || "Unknown"}`,
+      category: "system",
+      priority: "low",
+      metadata: {
+        recordId: record?.id,
+        consentedName,
+        consentableType: record?.consentable_type,
+        documentVersion: record?.document?.version,
+        ipAddress: res.locals.signerIp ?? null,
+      },
+    };
+  },
+});

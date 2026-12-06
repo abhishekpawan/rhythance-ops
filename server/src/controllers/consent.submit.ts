@@ -195,6 +195,7 @@ export const submitConsent = async (req: Request, res: Response) => {
 
     // Store data for activity logging
     res.locals.entityData = { name: entityName, email: entityEmail };
+    res.locals.signerIp = clientIP;
     res.locals.recordData = {
       ...record,
       document: record.consent_documents,
