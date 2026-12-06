@@ -1,0 +1,111 @@
+/* Common Header Component Styles: the bar and the page title (split from header.css, R-7b; the parts are imported in their original order) */
+
+.header-wrapper {
+  width: 100%;
+  position: relative;
+}
+
+.common-header {
+  background-color: var(--card);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+  padding: var(--spacing-2) var(--spacing-6);
+  position: fixed;
+  width: calc(100% - 68px);
+  top: 0;
+  z-index: 1000;
+  font-family: var(--font-family);
+  border-bottom: 0.1px solid #1b2024;
+  height: 60px;
+}
+
+.common-header.hide-hamburger-menu {
+  width: calc(100% - 0px);
+}
+
+.light .common-header {
+  border-bottom: 0.1px solid #fafdff;
+}
+
+.header-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  cursor: pointer;
+}
+
+.header-logo {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Dark mode adjustments for logo */
+.dark .header-logo {
+  filter: brightness(1.2);
+}
+
+.header-main button {
+  width: fit-content;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+/* Page Title Styles */
+.page-title-container {
+  position: fixed;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--spacing-6) var(--spacing-6) var(--spacing-4);
+  display: flex;
+  justify-content: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  z-index: 1000;
+}
+
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+  font-family: var(--font-family);
+  position: relative;
+}
+
+/* Status message styles removed - now using Toast component */
+
+/* Responsive adjustments for header */
+@media (max-width: 768px) {
+  .header-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-2);
+  }
+
+  .page-title-container {
+    padding: var(--spacing-4) var(--spacing-4) var(--spacing-2);
+  }
+
+  .page-title {
+    font-size: 1.5rem;
+  }
+}
