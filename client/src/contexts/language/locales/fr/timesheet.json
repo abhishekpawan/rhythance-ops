@@ -100,7 +100,7 @@
     "singlePageTitle": "Créer une feuille de temps individuelle"
   },
   "bulkTimesheetManagement": {
-    "title": "Créer une feuille de temps en lot (client)",
+    "title": "Feuilles de temps en lot (client)",
     "subcategoryBanner": "Ceci est un poste de sous-catégorie (facturation uniquement). Il n'a aucun chercheur d'emploi assigné. Utilisez la création de feuille de temps individuelle pour créer des feuilles de temps pour ce poste.",
     "selectionHint": "Lorsque vous choisissez un client et un poste, les demandeurs assignés à ce poste sont chargés automatiquement—vous ne les sélectionnez pas dans une liste.",
     "empty": {
@@ -222,7 +222,7 @@
     }
   },
   "bulkJobseekerTimesheetManagement": {
-    "title": "Créer une feuille de temps en lot (demandeurs d'emploi)",
+    "title": "Feuilles de temps en lot (demandeurs)",
     "labels": {
       "payDetails": "Détails de rémunération"
     },

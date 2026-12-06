@@ -369,7 +369,7 @@
     "emailAndNameRequired": "L'email et le nom sont requis"
   },
   "dropdownOptions": {
-    "title": "Gestion des options de listes déroulantes",
+    "title": "Options des listes déroulantes",
     "subtitle": "Gérer les valeurs des listes déroulantes utilisées dans les formulaires — options du personnel client (Gestionnaire, Représentant, Vendeur, Comptable) et options de postes (Titre).",
     "clientOptions": "Options client",
     "positionOptions": "Options de poste",
@@ -1259,7 +1259,7 @@
     "phone": "Téléphone"
   },
   "jobseekerDrafts": {
-    "title": "Brouillons de profils de demandeurs d'emploi",
+    "title": "Brouillons de profils",
     "backToManagement": "Retour à la gestion des demandeurs d'emploi",
     "yourSavedDrafts": "Vos brouillons sauvegardés",
     "globalSearch": "Recherche globale...",
