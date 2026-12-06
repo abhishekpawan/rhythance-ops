@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { AppHeader } from "../../components/AppHeader";
+import { PageHeader } from "../../components/PageHeader";
 import { useLanguage } from "../../contexts/language/language-provider";
 import {
   FileText,
@@ -107,16 +108,16 @@ export function Reports() {
     <div className="page-container">
       <AppHeader title={t("reports.title")} />
       <div className="reports-container">
-        <div className="dashboard-heading">
-          <h1 className="dashboard-title">
-            {t("navigation.reportsAnalytics")}
-          </h1>
-          <div className="user-role-badge">
-            <FileText className="role-icon" />
-            <span>{t("reports.portal")}</span>
-          </div>
-        </div>
-        <p className="dashboard-subtitle">{t("reports.subtitle")}</p>
+        <PageHeader
+          title={t("navigation.reportsAnalytics")}
+          badges={
+            <div className="user-role-badge">
+              <FileText className="role-icon" />
+              <span>{t("reports.portal")}</span>
+            </div>
+          }
+          subtitle={t("reports.subtitle")}
+        />
         {reportCategories.map((category) => (
           <div key={category.title} className="report-category-section">
             <h3 className="report-category-title">{category.title}</h3>

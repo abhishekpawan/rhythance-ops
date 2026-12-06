@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, FileText } from "lucide-react";
 import { AppHeader } from "../../components/AppHeader";
+import { PageHeader } from "../../components/PageHeader";
 import { ConfirmationModal } from "../../components/ConfirmationModal";
 import PDFViewerModal from "../../components/PDFViewerModal";
 import "../../styles/pages/CreateConsentPage.css";
@@ -83,16 +84,16 @@ export function ConsentTemplatePage() {
       />
 
       <div className="content-container consent-management">
-        <div className="dashboard-heading">
-          <h1 className="dashboard-title">{t("consent.templates.title")}</h1>
-          <div className="user-role-badge">
-            <FileText className="role-icon" />
-            <span>{t("consent.templates.badge")}</span>
-          </div>
-        </div>
-        <p className="dashboard-subtitle">
-          {t("consent.templates.description")}
-        </p>
+        <PageHeader
+          title={t("consent.templates.title")}
+          badges={
+            <div className="user-role-badge">
+              <FileText className="role-icon" />
+              <span>{t("consent.templates.badge")}</span>
+            </div>
+          }
+          subtitle={t("consent.templates.description")}
+        />
 
         <div className="card create-consent-card">
           <div className="card-header">

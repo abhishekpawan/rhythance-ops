@@ -1,5 +1,6 @@
 import { ArrowLeft, FileText, ArrowRight, Upload } from "lucide-react";
 import { AppHeader } from "../../components/AppHeader";
+import { PageHeader } from "../../components/PageHeader";
 import PDFViewerModal from "../../components/PDFViewerModal";
 import "../../styles/pages/CreateConsentPage.css";
 import { useConsentCreateState } from "./create/useConsentCreateState";
@@ -90,15 +91,16 @@ export function CreateConsentPage() {
       />
 
       <div className="content-container consent-management">
-        {/* Dashboard-style heading */}
-        <div className="dashboard-heading">
-          <h1 className="dashboard-title">{t("consent.create.title")}</h1>
-          <div className="user-role-badge">
-            <FileText className="role-icon" />
-            <span>{t("consent.create.uploadDocumentSelectRecipients")}</span>
-          </div>
-        </div>
-        <p className="dashboard-subtitle">{t("consent.create.description")}</p>
+        <PageHeader
+          title={t("consent.create.title")}
+          badges={
+            <div className="user-role-badge">
+              <FileText className="role-icon" />
+              <span>{t("consent.create.uploadDocumentSelectRecipients")}</span>
+            </div>
+          }
+          subtitle={t("consent.create.description")}
+        />
         <div className="consent-creation-container">
           <ConsentProgressIndicator {...view} />
 

@@ -12,6 +12,7 @@ import { supabase } from "../../lib/supabaseClient";
 import "../../styles/components/header.css";
 import "../../styles/pages/Dashboard.css";
 import { AppHeader } from "../../components/AppHeader";
+import { PageHeader } from "../../components/PageHeader";
 import { UserRoleBadges } from "../../components/dashboard/UserRoleBadges";
 import { ProfileCompletion } from "../../components/dashboard/ProfileCompletion";
 import { JobseekerPayTable } from "../../components/dashboard/JobseekerPayTable";
@@ -223,13 +224,15 @@ export function JobSeekerDashboard() {
 
       {/* Main content */}
       <main className="dashboard-main">
-        <div className="dashboard-heading">
-          <h1 className="dashboard-title">{t('welcome')}, {userData.name}!</h1>
-          <UserRoleBadges />
-        </div>
-        <p className="dashboard-subtitle">
-          {t('jobseeker_subtitle')}
-        </p>
+        <PageHeader
+          title={
+            <>
+              {t('welcome')}, {userData.name}!
+            </>
+          }
+          badges={<UserRoleBadges />}
+          subtitle={t('jobseeker_subtitle')}
+        />
 
         <div className="dashboard-grid">
           {/* Metrics Cards - 2x2 Grid with Individual Expansion */}

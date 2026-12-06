@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { inviteRecruiterAPI } from "../../services/api/user";
 import { AppHeader } from "../../components/AppHeader";
+import { PageHeader } from "../../components/PageHeader";
 import { useLanguage } from "../../contexts/language/language-provider";
 import "../../styles/components/form.css";
 import "../../styles/components/button.css";
@@ -41,17 +42,16 @@ export function InviteRecruiter() {
     <div className="page-container recruiter-hierarchy">
       <AppHeader title={t("recruiterManagement.inviteRecruiter")} />
       <div className="content-container">
-        {/* Dashboard-style heading */}
-        <div className="dashboard-heading">
-          <h1 className="dashboard-title">{t("recruiterManagement.inviteRecruiter")}</h1>
-          <div className="user-role-badge">
-            <UserPlus className="role-icon" />
-            <span>{t("recruiterManagement.inviteRecruiter")}</span>
-          </div>
-        </div>
-        <p className="dashboard-subtitle">
-          {t("recruiterManagement.sendInvitationTitle")}
-        </p>
+        <PageHeader
+          title={t("recruiterManagement.inviteRecruiter")}
+          badges={
+            <div className="user-role-badge">
+              <UserPlus className="role-icon" />
+              <span>{t("recruiterManagement.inviteRecruiter")}</span>
+            </div>
+          }
+          subtitle={t("recruiterManagement.sendInvitationTitle")}
+        />
 
         <div className="card invite-recruiter-container">
           <div className="card-body invite-recruiter-form">

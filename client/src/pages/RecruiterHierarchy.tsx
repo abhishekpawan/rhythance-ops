@@ -7,6 +7,7 @@ import {
   User,
 } from "lucide-react";
 import { AppHeader } from "../components/AppHeader";
+import { PageHeader } from "../components/PageHeader";
 import { useLanguage } from "../contexts/language/language-provider";
 import { useAuth } from "../contexts/AuthContext";
 import { getAllAuthUsersAPI } from "../services/api/user";
@@ -218,19 +219,16 @@ export function RecruiterHierarchy() {
     <div className="page-container recruiter-hierarchy">
       <AppHeader title={t("userManagement.recruiterHierarchy")} />
       <div className="content-container">
-        {/* Dashboard-style heading */}
-        <div className="dashboard-heading">
-          <h1 className="dashboard-title">
-            {t("userManagement.recruiterHierarchy")}
-          </h1>
-          <div className="user-role-badge">
-            <GitBranch className="role-icon" />
-            <span>{t("roles.recruiter")}</span>
-          </div>
-        </div>
-        <p className="dashboard-subtitle">
-          {isAdmin ? t("admin_subtitle") : t("recruiter_subtitle")}
-        </p>
+        <PageHeader
+          title={t("userManagement.recruiterHierarchy")}
+          badges={
+            <div className="user-role-badge">
+              <GitBranch className="role-icon" />
+              <span>{t("roles.recruiter")}</span>
+            </div>
+          }
+          subtitle={isAdmin ? t("admin_subtitle") : t("recruiter_subtitle")}
+        />
 
         {error && <div className="error-message">{error}</div>}
         

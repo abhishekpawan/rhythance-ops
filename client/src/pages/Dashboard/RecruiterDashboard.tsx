@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { useAuth } from "../../contexts/AuthContext";
 import { AppHeader } from "../../components/AppHeader";
+import { PageHeader } from "../../components/PageHeader";
 import { UserRoleBadges } from "../../components/dashboard/UserRoleBadges";
 import { formatDateTimeCanada } from "../../utils/dateUtils";
 import { MetricData } from "../../components/dashboard/types";
@@ -191,13 +192,15 @@ export function RecruiterDashboard() {
       <AppHeader title={t("dashboard.welcome")} showCompanySwitcher={true} />
 
       <main className="dashboard-main">
-        <div className="dashboard-heading">
-          <h1 className="dashboard-title">
-            {t("welcome")}, {userData.name}!
-          </h1>
-          <UserRoleBadges />
-        </div>
-        <p className="dashboard-subtitle">{t("recruiter_subtitle")}</p>
+        <PageHeader
+          title={
+            <>
+              {t("welcome")}, {userData.name}!
+            </>
+          }
+          badges={<UserRoleBadges />}
+          subtitle={t("recruiter_subtitle")}
+        />
 
         <div className="dashboard-grid">
           <div className="dashboard-left-side">
