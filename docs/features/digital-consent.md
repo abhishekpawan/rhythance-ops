@@ -50,15 +50,24 @@ Files are kept in Supabase Storage.
 | Consent Templates | super admin |
 | Public signing page `/consent` | anyone with a token |
 
-The Create page is offered to the super admin only, like the API, which lets only a super admin create requests (until R-7b the page was offered to four roles and the others got a 403 on submit). See [codebase-audit.md](../codebase-audit.md) and [../TODO.md](../TODO.md).
+The Create page is offered to the super admin only, like the API, which lets only a super admin create requests. See [codebase-audit.md](../codebase-audit.md) and [../TODO.md](../TODO.md).
+
+## What the screens do
+
+- **Document list.** Pages of 10, 25, 50 or 100; the count line and the page buttons follow the documents the filters match (the recipient type filter applies before paging), "No entries found" when none match, and the shared onboarding document is counted nowhere.
+- **Search boxes** (documents, templates, records, one person's records on a profile) match the text typed as text: a comma, brackets, `%` or `_` mean only themselves. The documents search also finds the uploader among all accounts. A date that is not a date is ignored; a page or size that is not a whole number of 1 or more is the default.
+- **Signing page.** A refused name shows its message by the name field and the page stays; a bad link and a switched-off document each say so; a consent already given elsewhere reloads the page to show it signed. Dates are written in the page's language.
+- **Template list** under the form is current after a save or a delete.
+- **French.** Every label of the consent screens, the PDF viewer's messages and the dates of the public pages are translated; the staff lists keep English month names like the other modules.
+- **Layout.** The document list has no card heading; the create and template pages are named in the top bar.
 
 ## Code
 
 | Part | Location |
 | --- | --- |
-| Pages | `client/src/pages/Consent/` (`ConsentListPage`, `ConsentDetailPage`, `ConsentRecordDetailModal`, `CreateConsentPage`, `ConsentTemplatePage`, `ConsentPage`, `OnboardingConsent`); each page's hooks, handlers and sections are in a folder beside it (`list/`, `detail/`, `create/`, `template/`, `signing/`, `onboarding/`) |
+| Pages | `client/src/pages/Consent/` (`ConsentListPage`, `ConsentDetailPage`, `ConsentRecordDetailModal`, `CreateConsentPage`, `ConsentTemplatePage`, `ConsentPage`, `OnboardingConsent`); each page's hooks, handlers and sections are in a folder beside it (`list/`, `detail/`, `create/`, `template/`, `signing/`, `onboarding/`), what two pages share in `shared/`, `consentPagination.ts`, `consentDates.ts` and `decodeFilePath.ts` |
 | API client | `client/src/services/api/consent.ts` (re-exports the files in `consent/`: types, templates, documents, requests, public, entity, onboarding) |
-| Server | `server/src/routes/consent.ts` (the router: the eleven routes in their original order), `routes/consentEntityAccess.ts`; handlers in `server/src/controllers/consent.*.ts`; helpers, filters, the Supabase client, the request mail and the signed-copy PDF in `server/src/services/consent.*.ts` |
+| Server | `server/src/routes/consent.ts` (the router: the eleven routes in their original order), `routes/consentEntityAccess.ts`; handlers in `server/src/controllers/consent.*.ts`; helpers, filters, the person lookup (`consent.entity.ts`), the Supabase client, the request mail and the signed-copy PDF in `server/src/services/consent.*.ts`; the shared text-filter and paging helpers in `textFilters.ts` and `listPaging.ts`, every auth account in `authUsers.ts` |
 | Styles | `client/src/styles/pages/ConsentListAndDetailPage.css`, `CreateConsentPage.css`, `ConsentPage.css` (each imports its parts), `ConsentTemplatePage.css`, `OnboardingConsent.css` |
 | Email | `server/src/email-templates/consent-html.ts`, `employment-agreement-html.ts` |
 
