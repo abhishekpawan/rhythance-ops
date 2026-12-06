@@ -68,7 +68,7 @@ export function ConsentTemplatePage() {
   return (
     <div className="page-container">
       <AppHeader
-        title={t("consent.templates.title")}
+        title=""
         actions={
           <button
             className="button secondary button-icon"
@@ -83,16 +83,16 @@ export function ConsentTemplatePage() {
       />
 
       <div className="content-container consent-management">
-        {/* the top bar names the page: the badge and one line of text open it */}
-        <div className="page-intro">
+        <div className="dashboard-heading">
+          <h1 className="dashboard-title">{t("consent.templates.title")}</h1>
           <div className="user-role-badge">
             <FileText className="role-icon" />
             <span>{t("consent.templates.badge")}</span>
           </div>
-          <p className="dashboard-subtitle">
-            {t("consent.templates.description")}
-          </p>
         </div>
+        <p className="dashboard-subtitle">
+          {t("consent.templates.description")}
+        </p>
 
         <div className="card create-consent-card">
           <div className="card-header">
