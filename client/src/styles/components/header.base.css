@@ -77,9 +77,15 @@
   padding: var(--spacing-6) var(--spacing-6) var(--spacing-4);
   display: flex;
   justify-content: center;
-  max-width: 1400px;
   margin: 0 auto;
   z-index: 1000;
+  /* The title is one line in the 60 px bar, centred on the window and never wider than the space between the logo and
+     the same distance from the right edge (the text, not its padding); a longer title ends in an ellipsis (R-7b).
+     Without a width, a title wider than half the window wrapped onto a second line that fell out of the bar (French,
+     1,024 px). */
+  width: max-content;
+  max-width: min(1400px, calc(100vw - 520px + 2 * var(--spacing-6)));
+  box-sizing: border-box;
 }
 
 .page-title {
@@ -89,6 +95,10 @@
   margin: 0;
   font-family: var(--font-family);
   position: relative;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Status message styles removed - now using Toast component */
