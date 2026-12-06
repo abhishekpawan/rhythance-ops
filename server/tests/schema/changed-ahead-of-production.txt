@@ -3,9 +3,3 @@
 # Stale entries fail the comparison: once the migration is applied to production (and production-listing.txt is
 # refreshed) the two lines are equal, and the entry must be deleted.
 #
-# 042 (activity log writable by the server only): production still has the two row policies and the full privileges
-# for anon and authenticated on recent_activities; the files drop the policies and revoke the writes.
-removed:policy|public.recent_activities|"Authenticated users can insert activities"
-removed:policy|public.recent_activities|"Users can update their own activities"
-grant|public.recent_activities|anon=
-grant|public.recent_activities|authenticated=

@@ -86,30 +86,24 @@ describe("schema comparison", () => {
   });
 
   it("accepts production's line of something the files drop only while production still has it", () => {
-    const policy = production.find((l) =>
-      l.startsWith(
-        'policy|public.recent_activities|"Users can update their own activities"'
-      )
-    ) as string;
+    const policy =
+      'policy|public.invented|"Old rule" UPDATE PERMISSIVE roles=public using=true check=';
+    const prefix = 'policy|public.invented|"Old rule"';
     const covered = production.filter(
       (l) => !NOT_COVERED.some((re) => re.test(l))
     );
-    const prefix = policy.split(" UPDATE")[0];
-    const local = covered.filter((l) => l !== policy);
-    expect(
-      compareListings(production, local, [], [`removed:${prefix}`])
-    ).toEqual({
+    const prod = [...covered, policy];
+    expect(compareListings(prod, covered, [], [`removed:${prefix}`])).toEqual({
       missing: [],
       extra: [],
       staleAllowances: [],
     });
     // without the allowance the line is reported
-    expect(compareListings(production, local, [], []).missing).toEqual([
-      policy,
-    ]);
+    expect(compareListings(prod, covered, [], []).missing).toEqual([policy]);
     // once production has dropped it, the allowance is stale and must go
     expect(
-      compareListings(local, local, [], [`removed:${prefix}`]).staleAllowances
+      compareListings(covered, covered, [], [`removed:${prefix}`])
+        .staleAllowances
     ).toEqual([`removed:${prefix}`]);
   });
 

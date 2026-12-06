@@ -9,6 +9,8 @@
 # query on the CanHire production database (only those objects); the rest is as of 2026-11-17.
 # 2026-11-20: migration 039 (applied that day to stage and all four production databases): has_role, has_user_role and has_scope
 # replaced and staff_session_ok added; body hashes compared on CanHire production (read-only).
+# 2026-12-06: migration 042 (applied that day to stage and all four production databases): the two own-row policies and the
+# write privileges of anon and authenticated on recent_activities are gone; checked on each with pg_policies and the grants view.
 # The comparison (compare.mjs) ignores the "not covered" items named in migration 032 and the entries in
 # files-ahead-of-production.txt, and nothing else. Refresh this file when production changes.
 bucket|consent-documents|public=false limit=52428800 mime=application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/jpeg,image/png
@@ -774,8 +776,8 @@ grant|public.position_drafts|service_role=adDrtwx
 grant|public.positions|anon=adDrtwx
 grant|public.positions|authenticated=adDrtwx
 grant|public.positions|service_role=adDrtwx
-grant|public.recent_activities|anon=adDrtwx
-grant|public.recent_activities|authenticated=adDrtwx
+grant|public.recent_activities|anon=rtx
+grant|public.recent_activities|authenticated=rtx
 grant|public.recent_activities|service_role=adDrtwx
 grant|public.staff_2fa_sessions|anon=
 grant|public.staff_2fa_sessions|authenticated=
@@ -954,10 +956,8 @@ policy|public.position_drafts|"Users can delete their own position drafts" DELET
 policy|public.position_drafts|"Users can insert their own position drafts" INSERT PERMISSIVE roles=public using= check=(auth.uid() = created_by_user_id)
 policy|public.position_drafts|"Users can update their own position drafts" UPDATE PERMISSIVE roles=public using=(auth.uid() = created_by_user_id) check=
 policy|public.position_drafts|"Users can view their own position drafts" SELECT PERMISSIVE roles=public using=(auth.uid() = created_by_user_id) check=
-policy|public.recent_activities|"Authenticated users can insert activities" INSERT PERMISSIVE roles=public using= check=((auth.role() = 'authenticated'::text) AND ((auth.uid())::text = (actor_id)::text))
 policy|public.recent_activities|"Service role has full access" ALL PERMISSIVE roles=public using=((auth.jwt() ->> 'role'::text) = 'service_role'::text) check=
 policy|public.recent_activities|"Staff can view activities" SELECT PERMISSIVE roles=authenticated using=(is_admin() OR is_recruiter()) check=
-policy|public.recent_activities|"Users can update their own activities" UPDATE PERMISSIVE roles=public using=((auth.uid())::text = (actor_id)::text) check=((auth.uid())::text = (actor_id)::text)
 policy|public.timesheets|"Jobseekers can insert own timesheets" INSERT PERMISSIVE roles=public using= check=((auth.uid() = jobseeker_user_id) OR (auth.uid() IN ( SELECT jobseeker_profiles.user_id FROM jobseeker_profiles WHERE (jobseeker_profiles.id = timesheets.jobseeker_profile_id))))
 policy|public.timesheets|"Jobseekers can update own timesheets" UPDATE PERMISSIVE roles=public using=((auth.uid() = jobseeker_user_id) OR (auth.uid() IN ( SELECT jobseeker_profiles.user_id FROM jobseeker_profiles WHERE (jobseeker_profiles.id = timesheets.jobseeker_profile_id)))) check=
 policy|public.timesheets|"Jobseekers can view own timesheets" SELECT PERMISSIVE roles=public using=((auth.uid() = jobseeker_user_id) OR (auth.uid() IN ( SELECT jobseeker_profiles.user_id FROM jobseeker_profiles WHERE (jobseeker_profiles.id = timesheets.jobseeker_profile_id)))) check=
