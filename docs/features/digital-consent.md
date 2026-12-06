@@ -59,7 +59,6 @@ The Create page is offered to the super admin only, like the API, which lets onl
 - **Signing page.** A refused name shows its message by the name field and the page stays; a bad link and a switched-off document each say so; a consent already given elsewhere reloads the page to show it signed. Dates are written in the page's language.
 - **Template list** under the form is current after a save or a delete.
 - **French.** Every label of the consent screens, the PDF viewer's messages and the dates of the public pages are translated; the staff lists keep English month names like the other modules.
-- **Layout.** The document list has no card heading; the create and template pages are named in the top bar.
 
 ## Code
 
