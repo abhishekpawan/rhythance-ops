@@ -11,6 +11,8 @@
 # replaced and staff_session_ok added; body hashes compared on CanHire production (read-only).
 # 2026-12-06: migration 042 (applied that day to stage and all four production databases): the two own-row policies and the
 # write privileges of anon and authenticated on recent_activities are gone; checked on each with pg_policies and the grants view.
+# 2026-12-06: migration 023 (applied that day to AllStaff, CanHire and Godspeed; stage had it, GD Workforce keeps its own daily job):
+# the cron line purge-cron-job-run-details added from a read-only run of the cron part of the query on CanHire production.
 # The comparison (compare.mjs) ignores the "not covered" items named in migration 032 and the entries in
 # files-ahead-of-production.txt, and nothing else. Refresh this file when production changes.
 bucket|consent-documents|public=false limit=52428800 mime=application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/jpeg,image/png
@@ -631,6 +633,7 @@ constraint|public.timesheets.timesheets_week_dates_check|CHECK week_end_date > w
 constraint|public.timesheets.timesheets_week_span_check|CHECK week_end_date - week_start_date = 6
 cron|daily_update_job_status|schedule=0 4 * * * command_md5=28697d9918c4fb4c155b905f375220b5
 cron|process-embeddings|schedule=10 seconds command_md5=d85457594fe0ed763ad8fce75a232c45
+cron|purge-cron-job-run-details|schedule=0 3 * * 0 command_md5=cca9108a0a27e8484b76dbd9fc39f9ed
 cron|support-auto-close|schedule=30 3 * * * command_md5=bd32dcce026f4bb14809b22a9eafd7c6
 extension|pg_cron|
 extension|pgcrypto|

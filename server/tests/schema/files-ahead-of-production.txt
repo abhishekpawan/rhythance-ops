@@ -13,8 +13,6 @@ trigger|public.recent_activities.activity_change_trigger|  # 006 notify
 function|public.update_timesheets_updated_at_column()|  # 005
 fngrant|public.update_timesheets_updated_at_column()|  # 005
 trigger|public.timesheets.update_timesheets_updated_at|  # 005
-# 023 weekly log-trim job: GD Workforce has its own (prune_cron_job_run_details), the others have none
-cron|purge-cron-job-run-details|  # 023
 # 037 AI chat read layer (AI-5a): table, four functions; the views, roles and runner functions live in other schemas the listing does not cover
 table|public.ai_chat_usage|  # 037
 column|public.ai_chat_usage.  # 037
