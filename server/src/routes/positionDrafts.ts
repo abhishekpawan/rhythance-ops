@@ -1,7 +1,7 @@
 import { Router, Request, Response } from "express";
 import { createClient } from "@supabase/supabase-js";
 import { authenticateToken, authorizeRoles } from "../middleware/auth.js";
-import { sanitizeInputs, apiRateLimiter } from "../middleware/security.js";
+import { sanitizeInputs } from "../middleware/security.js";
 import { activityLogger } from "../middleware/activityLogger.js";
 import dotenv from "dotenv";
 import { PositionData } from "../types.js";

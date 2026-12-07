@@ -15,7 +15,7 @@ function trimLabel(s: string): string {
  * Must not pass a raw string to code that does `(labels ?? []).map` — strings are
  * truthy so `("Miles").map` throws.
  */
-export function coerceSubcategoryPositionLabels(value: unknown): string[] {
+function coerceSubcategoryPositionLabels(value: unknown): string[] {
   if (value == null) return [];
   if (Array.isArray(value)) {
     return value.map((x) => trimLabel(String(x))).filter((s) => s.length > 0);
@@ -132,53 +132,4 @@ export function applyFirstSubcategoryDetailToMainPosition(
   target.premiumPayRate = first.premiumPayRate;
   target.markup = first.markup;
   target.billRate = first.billRate;
-}
-
-export function detailRowToDbInsert(
-  positionId: string,
-  row: SubcategoryPositionDetailInput
-): Record<string, unknown> {
-  return {
-    position_id: positionId,
-    subcategory_position: trimLabel(row.subcategoryPosition),
-    payrate_type: trimLabel(row.payrateType),
-    number_of_positions: Number(row.numberOfPositions),
-    regular_pay_rate: trimLabel(row.regularPayRate),
-    premium_pay_rate: row.premiumPayRate != null ? trimLabel(row.premiumPayRate) : null,
-    markup: row.markup != null ? trimLabel(row.markup) : null,
-    bill_rate: trimLabel(row.billRate),
-    updated_at: new Date().toISOString(),
-  };
-}
-
-export function dbDetailRowToApi(row: Record<string, unknown>): SubcategoryPositionDetailInput {
-  return {
-    subcategoryPosition: String(row.subcategory_position ?? ""),
-    payrateType: String(row.payrate_type ?? ""),
-    numberOfPositions: Number(row.number_of_positions ?? 0),
-    regularPayRate: String(row.regular_pay_rate ?? ""),
-    premiumPayRate:
-      row.premium_pay_rate != null ? String(row.premium_pay_rate) : undefined,
-    markup: row.markup != null ? String(row.markup) : undefined,
-    billRate: String(row.bill_rate ?? ""),
-  };
-}
-
-/** Order DB rows to match positions.subcategory_position[] when possible. */
-export function orderDetailRowsForResponse(
-  labels: unknown,
-  rawRows: Record<string, unknown>[]
-): SubcategoryPositionDetailInput[] {
-  const map = new Map(
-    rawRows.map((r) => [trimLabel(String(r.subcategory_position ?? "")), r])
-  );
-  const labelOrder = coerceSubcategoryPositionLabels(labels);
-  const keysToEmit =
-    labelOrder.length > 0 ? labelOrder : [...map.keys()].sort();
-  const result: SubcategoryPositionDetailInput[] = [];
-  for (const lab of keysToEmit) {
-    const row = map.get(lab);
-    if (row) result.push(dbDetailRowToApi(row));
-  }
-  return result;
 }

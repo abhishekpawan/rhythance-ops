@@ -6,7 +6,7 @@ import {
   authorizeExactRoles,
   authorizeRoles,
 } from "../middleware/auth.js";
-import { sanitizeInputs, apiRateLimiter } from "../middleware/security.js";
+import { sanitizeInputs } from "../middleware/security.js";
 import { activityLogger } from "../middleware/activityLogger.js";
 import {
   getFeatureFlagSetting,
@@ -17,9 +17,6 @@ import { PositionData, SubcategoryPositionDetailInput } from "../types.js";
 import {
   validateSubcategoryPositionDetails,
   applyFirstSubcategoryDetailToMainPosition,
-  detailRowToDbInsert,
-  dbDetailRowToApi,
-  orderDetailRowsForResponse,
 } from "../subcategoryPositionDetails.js";
 import {
   emailNotifier,
@@ -152,25 +149,6 @@ async function syncAssignedJobseekers(positionId: string): Promise<string[]> {
 /**
  * Helper function to update position's assigned_jobseekers array based on active assignments
  */
-async function replaceSubcategoryPositionDetailRows(
-  positionId: string,
-  rows: SubcategoryPositionDetailInput[]
-): Promise<{ error: { message: string } | null }> {
-  const { error: delErr } = await supabase
-    .from("position_subcategory_position_details")
-    .delete()
-    .eq("position_id", positionId);
-  if (delErr) return { error: delErr };
-
-  if (rows.length === 0) return { error: null };
-
-  const inserts = rows.map((r) => detailRowToDbInsert(positionId, r));
-  const { error: insErr } = await supabase
-    .from("position_subcategory_position_details")
-    .insert(inserts);
-  return { error: insErr };
-}
-
 async function updatePositionAssignedJobseekers(
   positionId: string
 ): Promise<void> {

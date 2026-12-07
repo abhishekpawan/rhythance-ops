@@ -6,7 +6,7 @@ import { PAYRATE_TYPES } from "../../constants/formOptions";
 import { normalizeSubcategoryPositionArray } from "../../utils/positionDisplay";
 import { PositionFormData } from "./positionCreateSchema";
 
-export function normalizeSubcategoryPositionToForm(value: unknown): string[] {
+function normalizeSubcategoryPositionToForm(value: unknown): string[] {
   return normalizeSubcategoryPositionArray(value);
 }
 

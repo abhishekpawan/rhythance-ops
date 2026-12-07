@@ -31,7 +31,7 @@
 513 client/src/pages/RecruiterHierarchy.tsx
 319 client/src/services/api/auth.ts
 324 client/src/services/api/jobseeker.ts
-894 client/src/services/api/position.ts
+875 client/src/services/api/position.ts
 663 client/src/styles/components/CommonTable.css
 323 client/src/styles/components/CustomDropdown.css
 513 client/src/styles/components/form.css
@@ -49,7 +49,7 @@
 850 server/src/routes/auth.ts
 2766 server/src/routes/jobseekers.ts
 998 server/src/routes/positionDrafts.ts
-3091 server/src/routes/positions.ts
+3069 server/src/routes/positions.ts
 986 server/src/routes/profile.ts
 765 server/src/routes/user.ts
-599 server/src/types.ts
+520 server/src/types.ts

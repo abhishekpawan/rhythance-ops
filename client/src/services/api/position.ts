@@ -165,16 +165,6 @@ export interface PaginatedPositionResponse {
   };
 }
 
-export interface PositionDraftPaginationParams {
-  page?: number;
-  limit?: number;
-  search?: string;
-  jobTitleFilter?: string;
-  creatorFilter?: string;
-  updaterFilter?: string;
-  dateFilter?: string;
-  createdDateFilter?: string;
-}
 export interface PositionDraftFilters {
   page?: number;
   limit?: number;
@@ -201,15 +191,6 @@ export interface PaginatedPositionDraftResponse {
     hasNextPage: boolean;
     hasPrevPage: boolean;
   };
-}
-
-export interface CandidatePaginationParams {
-  page?: number;
-  limit?: number;
-  search?: string;
-  statusFilter?: string;
-  positionFilter?: string;
-  dateFilter?: string;
 }
 
 export interface PaginatedCandidateResponse {
