@@ -1,0 +1,44 @@
+{
+  "end equals start": {
+    "status": 400,
+    "answer": {
+      "error": "End date must be after start date",
+      "field": "endDate"
+    }
+  },
+  "end before start": {
+    "status": 400,
+    "answer": {
+      "error": "End date must be after start date",
+      "field": "endDate"
+    }
+  },
+  "end before start, isDraft true": {
+    "status": 200,
+    "isDraftStored": false,
+    "dates": [
+      "2027-02-01",
+      "2027-01-01"
+    ]
+  },
+  "no end date: the old one stays": {
+    "status": 200,
+    "dates": [
+      "2027-03-01",
+      "2027-01-01"
+    ]
+  },
+  "an empty end date: the old one stays": {
+    "status": 200,
+    "dates": [
+      "2027-03-01",
+      "2027-01-01"
+    ]
+  },
+  "a date that is not a date": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to update position"
+    }
+  }
+}

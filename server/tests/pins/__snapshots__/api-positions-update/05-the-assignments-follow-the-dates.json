@@ -1,0 +1,140 @@
+{
+  "the end date moves later": {
+    "status": 200,
+    "position": {
+      "start_date": "2027-01-04",
+      "end_date": "2098-12-31",
+      "assigned_jobseekers": 2
+    },
+    "answerAssigned": 2,
+    "assignments": [
+      {
+        "who": "cash",
+        "start_date": "2027-01-04",
+        "end_date": "2098-12-31",
+        "status": "upcoming"
+      },
+      {
+        "who": "sin",
+        "start_date": "2027-01-04",
+        "end_date": "2098-12-31",
+        "status": "upcoming"
+      }
+    ]
+  },
+  "both dates move to the past: the assignments are completed": {
+    "status": 200,
+    "position": {
+      "start_date": "2020-01-06",
+      "end_date": "2020-06-01",
+      "assigned_jobseekers": 0
+    },
+    "answerAssigned": 0,
+    "assignments": [
+      {
+        "who": "cash",
+        "start_date": "2020-01-06",
+        "end_date": "2020-06-01",
+        "status": "completed"
+      },
+      {
+        "who": "sin",
+        "start_date": "2020-01-06",
+        "end_date": "2020-06-01",
+        "status": "completed"
+      }
+    ]
+  },
+  "both dates move far into the future: the assignments are upcoming": {
+    "status": 200,
+    "position": {
+      "start_date": "2099-01-04",
+      "end_date": "2099-12-31",
+      "assigned_jobseekers": 2
+    },
+    "answerAssigned": 2,
+    "assignments": [
+      {
+        "who": "cash",
+        "start_date": "2099-01-04",
+        "end_date": "2099-12-31",
+        "status": "upcoming"
+      },
+      {
+        "who": "sin",
+        "start_date": "2099-01-04",
+        "end_date": "2099-12-31",
+        "status": "upcoming"
+      }
+    ]
+  },
+  "the dates are sent but did not change": {
+    "status": 200,
+    "position": {
+      "start_date": "2098-01-05",
+      "end_date": "2098-06-30",
+      "assigned_jobseekers": 2
+    },
+    "answerAssigned": 2,
+    "assignments": [
+      {
+        "who": "cash",
+        "start_date": "2098-01-05",
+        "end_date": "2098-06-30",
+        "status": "upcoming"
+      },
+      {
+        "who": "sin",
+        "start_date": "2098-01-05",
+        "end_date": "2098-06-30",
+        "status": "upcoming"
+      }
+    ]
+  },
+  "an empty end date does not take the end date away": {
+    "status": 200,
+    "position": {
+      "start_date": "2027-01-04",
+      "end_date": "2098-06-30",
+      "assigned_jobseekers": 2
+    },
+    "answerAssigned": 2,
+    "assignments": [
+      {
+        "who": "cash",
+        "start_date": "2027-01-04",
+        "end_date": "2098-06-30",
+        "status": "upcoming"
+      },
+      {
+        "who": "sin",
+        "start_date": "2027-01-04",
+        "end_date": "2098-06-30",
+        "status": "upcoming"
+      }
+    ]
+  },
+  "a completed and a cancelled assignment stay as they were": {
+    "status": 200,
+    "position": {
+      "start_date": "2098-02-02",
+      "end_date": "2098-09-30",
+      "assigned_jobseekers": 0
+    },
+    "answerAssigned": 0,
+    "assignments": [
+      {
+        "who": "cash",
+        "start_date": "2098-01-05",
+        "end_date": "2098-06-30",
+        "status": "cancelled"
+      },
+      {
+        "who": "sin",
+        "start_date": "2098-01-05",
+        "end_date": "2098-06-30",
+        "status": "completed"
+      }
+    ]
+  }
+}

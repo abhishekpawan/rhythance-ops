@@ -1,0 +1,29 @@
+{
+  "line": {
+    "action_type": "delete_position",
+    "action_verb": "deleted",
+    "display_message": "Deleted position \"R8 log <n>\"",
+    "primary_entity_type": "position",
+    "primary_entity_id": "<id>",
+    "primary_entity_name": "R8 log <n>",
+    "secondary_entity_type": "client",
+    "secondary_entity_id": "<id>",
+    "secondary_entity_name": "Northwind Test Staffing Client",
+    "tertiary_entity_type": null,
+    "tertiary_entity_name": null,
+    "category": "position_management",
+    "priority": "high",
+    "status": "completed",
+    "metadata": {
+      "location": "Toronto, ON",
+      "startDate": "2027-01-04",
+      "clientName": "Northwind Test Staffing Client",
+      "positionCode": "R8P<n>",
+      "employmentTerm": "Temporary",
+      "employmentType": "Full-time",
+      "numberOfPositions": 2
+    },
+    "actor_id": "<who>",
+    "actor_name": "Test Recruiter Director"
+  }
+}

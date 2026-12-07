@@ -1,0 +1,202 @@
+{
+  "the ended position (one completed)": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "assignments": [
+        {
+          "id": "00000000-0000-4000-8000-000000000077",
+          "candidate_id": "00000000-0000-4000-8000-000000000011",
+          "start_date": "2026-08-15",
+          "end_date": "2026-10-31",
+          "status": "completed",
+          "created_at": "2026-08-10T14:00:00+00:00",
+          "updated_at": "2026-11-01T14:00:00+00:00",
+          "jobseekerProfile": {
+            "id": "00000000-0000-4000-8000-000000000041",
+            "user_id": "00000000-0000-4000-8000-000000000011",
+            "first_name": "Sam",
+            "last_name": "Sinclair",
+            "email": "jobseeker.sin@example.test",
+            "mobile": "+15555550111",
+            "employee_id": "E-0011",
+            "billing_email": null,
+            "payment_method": "SIN-Direct Deposit",
+            "cash_deduction": null,
+            "sin_payroll_hours_cap": null,
+            "hst_gst": null,
+            "last_activity_at": "2026-11-08T14:00:00+00:00",
+            "created_at": "2026-07-10T14:00:00+00:00",
+            "jobseeker_profile_id": "00000000-0000-4000-8000-000000000041",
+            "is_inactive": false
+          }
+        }
+      ]
+    }
+  },
+  "the completed ones": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "assignments": [
+        {
+          "id": "00000000-0000-4000-8000-000000000077",
+          "candidate_id": "00000000-0000-4000-8000-000000000011",
+          "start_date": "2026-08-15",
+          "end_date": "2026-10-31",
+          "status": "completed",
+          "created_at": "2026-08-10T14:00:00+00:00",
+          "updated_at": "2026-11-01T14:00:00+00:00",
+          "jobseekerProfile": {
+            "id": "00000000-0000-4000-8000-000000000041",
+            "user_id": "00000000-0000-4000-8000-000000000011",
+            "first_name": "Sam",
+            "last_name": "Sinclair",
+            "email": "jobseeker.sin@example.test",
+            "mobile": "+15555550111",
+            "employee_id": "E-0011",
+            "billing_email": null,
+            "payment_method": "SIN-Direct Deposit",
+            "cash_deduction": null,
+            "sin_payroll_hours_cap": null,
+            "hst_gst": null,
+            "last_activity_at": "2026-11-08T14:00:00+00:00",
+            "created_at": "2026-07-10T14:00:00+00:00",
+            "jobseeker_profile_id": "00000000-0000-4000-8000-000000000041",
+            "is_inactive": false
+          }
+        }
+      ]
+    }
+  },
+  "activeOnly drops the completed": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "assignments": []
+    }
+  },
+  "status wins over activeOnly": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "assignments": []
+    }
+  },
+  "a status nobody has": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "assignments": []
+    }
+  },
+  "activeOnly with a value that is not true": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "assignments": [
+        {
+          "id": "00000000-0000-4000-8000-000000000071",
+          "candidate_id": "00000000-0000-4000-8000-000000000011",
+          "start_date": "2026-09-01",
+          "end_date": "2027-03-31",
+          "status": "active",
+          "created_at": "2026-08-25T14:00:00+00:00",
+          "updated_at": "2026-08-25T14:00:00+00:00",
+          "jobseekerProfile": {
+            "id": "00000000-0000-4000-8000-000000000041",
+            "user_id": "00000000-0000-4000-8000-000000000011",
+            "first_name": "Sam",
+            "last_name": "Sinclair",
+            "email": "jobseeker.sin@example.test",
+            "mobile": "+15555550111",
+            "employee_id": "E-0011",
+            "billing_email": null,
+            "payment_method": "SIN-Direct Deposit",
+            "cash_deduction": null,
+            "sin_payroll_hours_cap": null,
+            "hst_gst": null,
+            "last_activity_at": "2026-11-08T14:00:00+00:00",
+            "created_at": "2026-07-10T14:00:00+00:00",
+            "jobseeker_profile_id": "00000000-0000-4000-8000-000000000041",
+            "is_inactive": false
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000073",
+          "candidate_id": "00000000-0000-4000-8000-000000000012",
+          "start_date": "2026-09-01",
+          "end_date": "2027-03-31",
+          "status": "active",
+          "created_at": "2026-08-25T14:00:00+00:00",
+          "updated_at": "2026-08-25T14:00:00+00:00",
+          "jobseekerProfile": {
+            "id": "00000000-0000-4000-8000-000000000042",
+            "user_id": "00000000-0000-4000-8000-000000000012",
+            "first_name": "Casey",
+            "last_name": "Cashman",
+            "email": "jobseeker.cash@example.test",
+            "mobile": "+15555550112",
+            "employee_id": "E-0012",
+            "billing_email": null,
+            "payment_method": "Cash",
+            "cash_deduction": "10",
+            "sin_payroll_hours_cap": null,
+            "hst_gst": null,
+            "last_activity_at": "2026-11-08T14:00:00+00:00",
+            "created_at": "2026-07-12T14:00:00+00:00",
+            "jobseeker_profile_id": "00000000-0000-4000-8000-000000000042",
+            "is_inactive": false
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000074",
+          "candidate_id": "00000000-0000-4000-8000-000000000013",
+          "start_date": "2026-09-01",
+          "end_date": "2027-03-31",
+          "status": "active",
+          "created_at": "2026-08-25T14:00:00+00:00",
+          "updated_at": "2026-08-25T14:00:00+00:00",
+          "jobseekerProfile": {
+            "id": "00000000-0000-4000-8000-000000000043",
+            "user_id": "00000000-0000-4000-8000-000000000013",
+            "first_name": "Hana",
+            "last_name": "Hybrid",
+            "email": "jobseeker.hybrid@example.test",
+            "mobile": "+15555550113",
+            "employee_id": "E-0013",
+            "billing_email": null,
+            "payment_method": "SIN and cash",
+            "cash_deduction": "10",
+            "sin_payroll_hours_cap": 20,
+            "hst_gst": null,
+            "last_activity_at": "2026-11-08T14:00:00+00:00",
+            "created_at": "2026-07-15T14:00:00+00:00",
+            "jobseeker_profile_id": "00000000-0000-4000-8000-000000000043",
+            "is_inactive": false
+          }
+        }
+      ]
+    }
+  },
+  "the invoicing-only position (none)": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "assignments": []
+    }
+  },
+  "a position nobody has": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "assignments": []
+    }
+  },
+  "not an id": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to fetch assignments"
+    }
+  }
+}

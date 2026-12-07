@@ -1,0 +1,793 @@
+{
+  "search": {
+    "status": 200,
+    "answer": {
+      "positions": [
+        {
+          "clientName": "Northwind Test Staffing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000032",
+          "positionCode": "NW002",
+          "positionNumber": null,
+          "title": "Forklift Operator",
+          "startDate": "2026-09-15",
+          "endDate": null,
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Warehouse",
+          "experience": "1 year",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-09-01T14:00:00+00:00",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000011"
+          ],
+          "numberOfPositions": 2,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "preferredPaymentMethod": "Direct Deposit",
+          "terms": "Net 30",
+          "markup": "75",
+          "overtimeEnabled": true,
+          "overtimeHours": "40",
+          "overtimeBillRate": "52.5",
+          "overtimePayRate": "30",
+          "city": "Toronto",
+          "province": "ON",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        }
+      ],
+      "client": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "companyName": "Northwind Test Staffing Client",
+        "clientManager": "Test Recruiter Manager",
+        "accountingPerson": "Test Bookkeeper",
+        "salesPerson": "Test Sales"
+      },
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 2,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "title": {
+    "status": 200,
+    "answer": {
+      "positions": [
+        {
+          "clientName": "Northwind Test Staffing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000031",
+          "positionCode": "NW001",
+          "positionNumber": null,
+          "title": "Warehouse Associate",
+          "startDate": "2026-09-01",
+          "endDate": "2027-03-31",
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Warehouse",
+          "experience": "None",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-08-20T14:00:00+00:00",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000011",
+            "00000000-0000-4000-8000-000000000012",
+            "00000000-0000-4000-8000-000000000013"
+          ],
+          "numberOfPositions": 3,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "preferredPaymentMethod": "Direct Deposit",
+          "terms": "Net 30",
+          "markup": "75",
+          "overtimeEnabled": false,
+          "overtimeHours": null,
+          "overtimeBillRate": null,
+          "overtimePayRate": null,
+          "city": "Toronto",
+          "province": "ON",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        }
+      ],
+      "client": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "companyName": "Northwind Test Staffing Client",
+        "clientManager": "Test Recruiter Manager",
+        "accountingPerson": "Test Bookkeeper",
+        "salesPerson": "Test Sales"
+      },
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 2,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "position code": {
+    "status": 200,
+    "answer": {
+      "positions": [
+        {
+          "clientName": "Northwind Test Staffing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000032",
+          "positionCode": "NW002",
+          "positionNumber": null,
+          "title": "Forklift Operator",
+          "startDate": "2026-09-15",
+          "endDate": null,
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Warehouse",
+          "experience": "1 year",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-09-01T14:00:00+00:00",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000011"
+          ],
+          "numberOfPositions": 2,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "preferredPaymentMethod": "Direct Deposit",
+          "terms": "Net 30",
+          "markup": "75",
+          "overtimeEnabled": true,
+          "overtimeHours": "40",
+          "overtimeBillRate": "52.5",
+          "overtimePayRate": "30",
+          "city": "Toronto",
+          "province": "ON",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        },
+        {
+          "clientName": "Northwind Test Staffing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000031",
+          "positionCode": "NW001",
+          "positionNumber": null,
+          "title": "Warehouse Associate",
+          "startDate": "2026-09-01",
+          "endDate": "2027-03-31",
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Warehouse",
+          "experience": "None",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-08-20T14:00:00+00:00",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000011",
+            "00000000-0000-4000-8000-000000000012",
+            "00000000-0000-4000-8000-000000000013"
+          ],
+          "numberOfPositions": 3,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "preferredPaymentMethod": "Direct Deposit",
+          "terms": "Net 30",
+          "markup": "75",
+          "overtimeEnabled": false,
+          "overtimeHours": null,
+          "overtimeBillRate": null,
+          "overtimePayRate": null,
+          "city": "Toronto",
+          "province": "ON",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        }
+      ],
+      "client": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "companyName": "Northwind Test Staffing Client",
+        "clientManager": "Test Recruiter Manager",
+        "accountingPerson": "Test Bookkeeper",
+        "salesPerson": "Test Sales"
+      },
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 2,
+        "totalFiltered": 2,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "location": {
+    "status": 200,
+    "answer": {
+      "positions": [
+        {
+          "clientName": "Northwind Test Staffing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000032",
+          "positionCode": "NW002",
+          "positionNumber": null,
+          "title": "Forklift Operator",
+          "startDate": "2026-09-15",
+          "endDate": null,
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Warehouse",
+          "experience": "1 year",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-09-01T14:00:00+00:00",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000011"
+          ],
+          "numberOfPositions": 2,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "preferredPaymentMethod": "Direct Deposit",
+          "terms": "Net 30",
+          "markup": "75",
+          "overtimeEnabled": true,
+          "overtimeHours": "40",
+          "overtimeBillRate": "52.5",
+          "overtimePayRate": "30",
+          "city": "Toronto",
+          "province": "ON",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        },
+        {
+          "clientName": "Northwind Test Staffing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000031",
+          "positionCode": "NW001",
+          "positionNumber": null,
+          "title": "Warehouse Associate",
+          "startDate": "2026-09-01",
+          "endDate": "2027-03-31",
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Warehouse",
+          "experience": "None",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-08-20T14:00:00+00:00",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000011",
+            "00000000-0000-4000-8000-000000000012",
+            "00000000-0000-4000-8000-000000000013"
+          ],
+          "numberOfPositions": 3,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "preferredPaymentMethod": "Direct Deposit",
+          "terms": "Net 30",
+          "markup": "75",
+          "overtimeEnabled": false,
+          "overtimeHours": null,
+          "overtimeBillRate": null,
+          "overtimePayRate": null,
+          "city": "Toronto",
+          "province": "ON",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        }
+      ],
+      "client": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "companyName": "Northwind Test Staffing Client",
+        "clientManager": "Test Recruiter Manager",
+        "accountingPerson": "Test Bookkeeper",
+        "salesPerson": "Test Sales"
+      },
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 2,
+        "totalFiltered": 2,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "a client filter is ignored here": {
+    "status": 200,
+    "answer": {
+      "positions": [
+        {
+          "clientName": "Northwind Test Staffing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000032",
+          "positionCode": "NW002",
+          "positionNumber": null,
+          "title": "Forklift Operator",
+          "startDate": "2026-09-15",
+          "endDate": null,
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Warehouse",
+          "experience": "1 year",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-09-01T14:00:00+00:00",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000011"
+          ],
+          "numberOfPositions": 2,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "preferredPaymentMethod": "Direct Deposit",
+          "terms": "Net 30",
+          "markup": "75",
+          "overtimeEnabled": true,
+          "overtimeHours": "40",
+          "overtimeBillRate": "52.5",
+          "overtimePayRate": "30",
+          "city": "Toronto",
+          "province": "ON",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        },
+        {
+          "clientName": "Northwind Test Staffing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000031",
+          "positionCode": "NW001",
+          "positionNumber": null,
+          "title": "Warehouse Associate",
+          "startDate": "2026-09-01",
+          "endDate": "2027-03-31",
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Warehouse",
+          "experience": "None",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-08-20T14:00:00+00:00",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000011",
+            "00000000-0000-4000-8000-000000000012",
+            "00000000-0000-4000-8000-000000000013"
+          ],
+          "numberOfPositions": 3,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "preferredPaymentMethod": "Direct Deposit",
+          "terms": "Net 30",
+          "markup": "75",
+          "overtimeEnabled": false,
+          "overtimeHours": null,
+          "overtimeBillRate": null,
+          "overtimePayRate": null,
+          "city": "Toronto",
+          "province": "ON",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        }
+      ],
+      "client": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "companyName": "Northwind Test Staffing Client",
+        "clientManager": "Test Recruiter Manager",
+        "accountingPerson": "Test Bookkeeper",
+        "salesPerson": "Test Sales"
+      },
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 2,
+        "totalFiltered": 2,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "every sibling shown": {
+    "status": 200,
+    "answer": {
+      "positions": [
+        {
+          "clientName": "Northwind Test Staffing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000032",
+          "positionCode": "NW002",
+          "positionNumber": null,
+          "title": "Forklift Operator",
+          "startDate": "2026-09-15",
+          "endDate": null,
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Warehouse",
+          "experience": "1 year",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-09-01T14:00:00+00:00",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000011"
+          ],
+          "numberOfPositions": 2,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "preferredPaymentMethod": "Direct Deposit",
+          "terms": "Net 30",
+          "markup": "75",
+          "overtimeEnabled": true,
+          "overtimeHours": "40",
+          "overtimeBillRate": "52.5",
+          "overtimePayRate": "30",
+          "city": "Toronto",
+          "province": "ON",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        },
+        {
+          "clientName": "Northwind Test Staffing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000031",
+          "positionCode": "NW001",
+          "positionNumber": null,
+          "title": "Warehouse Associate",
+          "startDate": "2026-09-01",
+          "endDate": "2027-03-31",
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Warehouse",
+          "experience": "None",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-08-20T14:00:00+00:00",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000011",
+            "00000000-0000-4000-8000-000000000012",
+            "00000000-0000-4000-8000-000000000013"
+          ],
+          "numberOfPositions": 3,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "preferredPaymentMethod": "Direct Deposit",
+          "terms": "Net 30",
+          "markup": "75",
+          "overtimeEnabled": false,
+          "overtimeHours": null,
+          "overtimeBillRate": null,
+          "overtimePayRate": null,
+          "city": "Toronto",
+          "province": "ON",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        },
+        {
+          "clientName": "Northwind Test Staffing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000033",
+          "positionCode": "NW003",
+          "positionNumber": null,
+          "title": "Warehouse Associate (training portion)",
+          "startDate": "2026-09-01",
+          "endDate": "2027-03-31",
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Warehouse",
+          "experience": "None",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-08-20T14:00:00+00:00",
+          "assignedJobseekers": [],
+          "numberOfPositions": 1,
+          "payrateType": "Hourly",
+          "regularPayRate": "18",
+          "premiumPayRate": null,
+          "billRate": "31.5",
+          "preferredPaymentMethod": "Direct Deposit",
+          "terms": "Net 30",
+          "markup": "75",
+          "overtimeEnabled": false,
+          "overtimeHours": null,
+          "overtimeBillRate": null,
+          "overtimePayRate": null,
+          "city": "Toronto",
+          "province": "ON",
+          "isSubcategory": true,
+          "subcategoryPosition": "Training"
+        }
+      ],
+      "client": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "companyName": "Northwind Test Staffing Client",
+        "clientManager": "Test Recruiter Manager",
+        "accountingPerson": "Test Bookkeeper",
+        "salesPerson": "Test Sales"
+      },
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 3,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "subcategory only": {
+    "status": 200,
+    "answer": {
+      "positions": [
+        {
+          "clientName": "Northwind Test Staffing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000033",
+          "positionCode": "NW003",
+          "positionNumber": null,
+          "title": "Warehouse Associate (training portion)",
+          "startDate": "2026-09-01",
+          "endDate": "2027-03-31",
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Warehouse",
+          "experience": "None",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-08-20T14:00:00+00:00",
+          "assignedJobseekers": [],
+          "numberOfPositions": 1,
+          "payrateType": "Hourly",
+          "regularPayRate": "18",
+          "premiumPayRate": null,
+          "billRate": "31.5",
+          "preferredPaymentMethod": "Direct Deposit",
+          "terms": "Net 30",
+          "markup": "75",
+          "overtimeEnabled": false,
+          "overtimeHours": null,
+          "overtimeBillRate": null,
+          "overtimePayRate": null,
+          "city": "Toronto",
+          "province": "ON",
+          "isSubcategory": true,
+          "subcategoryPosition": "Training"
+        }
+      ],
+      "client": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "companyName": "Northwind Test Staffing Client",
+        "clientManager": "Test Recruiter Manager",
+        "accountingPerson": "Test Bookkeeper",
+        "salesPerson": "Test Sales"
+      },
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "start date": {
+    "status": 200,
+    "answer": {
+      "positions": [
+        {
+          "clientName": "Northwind Test Staffing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000032",
+          "positionCode": "NW002",
+          "positionNumber": null,
+          "title": "Forklift Operator",
+          "startDate": "2026-09-15",
+          "endDate": null,
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Warehouse",
+          "experience": "1 year",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-09-01T14:00:00+00:00",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000011"
+          ],
+          "numberOfPositions": 2,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "preferredPaymentMethod": "Direct Deposit",
+          "terms": "Net 30",
+          "markup": "75",
+          "overtimeEnabled": true,
+          "overtimeHours": "40",
+          "overtimeBillRate": "52.5",
+          "overtimePayRate": "30",
+          "city": "Toronto",
+          "province": "ON",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        }
+      ],
+      "client": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "companyName": "Northwind Test Staffing Client",
+        "clientManager": "Test Recruiter Manager",
+        "accountingPerson": "Test Bookkeeper",
+        "salesPerson": "Test Sales"
+      },
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 2,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "page 2 of 2": {
+    "status": 200,
+    "answer": {
+      "positions": [
+        {
+          "clientName": "Northwind Test Staffing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000031",
+          "positionCode": "NW001",
+          "positionNumber": null,
+          "title": "Warehouse Associate",
+          "startDate": "2026-09-01",
+          "endDate": "2027-03-31",
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Warehouse",
+          "experience": "None",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-08-20T14:00:00+00:00",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000011",
+            "00000000-0000-4000-8000-000000000012",
+            "00000000-0000-4000-8000-000000000013"
+          ],
+          "numberOfPositions": 3,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "preferredPaymentMethod": "Direct Deposit",
+          "terms": "Net 30",
+          "markup": "75",
+          "overtimeEnabled": false,
+          "overtimeHours": null,
+          "overtimeBillRate": null,
+          "overtimePayRate": null,
+          "city": "Toronto",
+          "province": "ON",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        }
+      ],
+      "client": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "companyName": "Northwind Test Staffing Client",
+        "clientManager": "Test Recruiter Manager",
+        "accountingPerson": "Test Bookkeeper",
+        "salesPerson": "Test Sales"
+      },
+      "pagination": {
+        "page": 2,
+        "limit": 1,
+        "total": 2,
+        "totalFiltered": 2,
+        "totalPages": 2,
+        "hasNextPage": false,
+        "hasPrevPage": true
+      }
+    }
+  },
+  "past the end": {
+    "status": 200,
+    "answer": {
+      "positions": [],
+      "client": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "companyName": "Northwind Test Staffing Client",
+        "clientManager": "Test Recruiter Manager",
+        "accountingPerson": "Test Bookkeeper",
+        "salesPerson": "Test Sales"
+      },
+      "pagination": {
+        "page": 9,
+        "limit": 1,
+        "total": 2,
+        "totalFiltered": 2,
+        "totalPages": 2,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "page 0": {
+    "status": 200,
+    "answer": {
+      "positions": [],
+      "client": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "companyName": "Northwind Test Staffing Client",
+        "clientManager": "Test Recruiter Manager",
+        "accountingPerson": "Test Bookkeeper",
+        "salesPerson": "Test Sales"
+      },
+      "pagination": {
+        "page": 0,
+        "limit": 10,
+        "total": 2,
+        "totalFiltered": 2,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "limit not a number": {
+    "status": 200,
+    "answer": {
+      "positions": [],
+      "client": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "companyName": "Northwind Test Staffing Client",
+        "clientManager": "Test Recruiter Manager",
+        "accountingPerson": "Test Bookkeeper",
+        "salesPerson": "Test Sales"
+      },
+      "pagination": {
+        "page": 1,
+        "limit": null,
+        "total": 2,
+        "totalFiltered": 2,
+        "totalPages": null,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "a comma in the search text": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to get filtered count of positions"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "no such client": {
+    "status": 404,
+    "answer": {
+      "error": "Client not found"
+    }
+  },
+  "not an id": {
+    "status": 404,
+    "answer": {
+      "error": "Client not found"
+    }
+  },
+  "northwind": {
+    "clientName": "Northwind Test Staffing Client"
+  },
+  "quebec": {
+    "clientName": "Quebec Test Logistics Client"
+  },
+  "pacific": {
+    "clientName": "Pacific Test Warehousing Client"
+  },
+  "prairie": {
+    "clientName": "Prairie Test Foods Client"
+  }
+}

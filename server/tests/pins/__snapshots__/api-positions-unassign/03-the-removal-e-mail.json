@@ -1,0 +1,94 @@
+{
+  "no sendEmail": {
+    "status": 200,
+    "sent": [
+      {
+        "to": [
+          "jobseeker.hybrid@example.test"
+        ],
+        "cc": [],
+        "bcc": [],
+        "from": "Test Portal Ops Portal <assignments@example.test>",
+        "subject": "Position Assignment Update",
+        "attachments": [],
+        "hasHtml": true,
+        "hasText": true
+      }
+    ]
+  },
+  "query sendEmail=true": {
+    "status": 200,
+    "sent": [
+      {
+        "to": [
+          "jobseeker.hybrid@example.test"
+        ],
+        "cc": [],
+        "bcc": [],
+        "from": "Test Portal Ops Portal <assignments@example.test>",
+        "subject": "Position Assignment Update",
+        "attachments": [],
+        "hasHtml": true,
+        "hasText": true
+      }
+    ]
+  },
+  "query sendEmail=false": {
+    "status": 200,
+    "sent": []
+  },
+  "query sendEmail=0": {
+    "status": 200,
+    "sent": []
+  },
+  "query sendEmail=no (any other text sends)": {
+    "status": 200,
+    "sent": [
+      {
+        "to": [
+          "jobseeker.hybrid@example.test"
+        ],
+        "cc": [],
+        "bcc": [],
+        "from": "Test Portal Ops Portal <assignments@example.test>",
+        "subject": "Position Assignment Update",
+        "attachments": [],
+        "hasHtml": true,
+        "hasText": true
+      }
+    ]
+  },
+  "body sendEmail false": {
+    "status": 200,
+    "sent": []
+  },
+  "body sendEmail the text false": {
+    "status": 200,
+    "sent": []
+  },
+  "body sendEmail 0": {
+    "status": 200,
+    "sent": []
+  },
+  "query true, body false: the query wins": {
+    "status": 200,
+    "sent": [
+      {
+        "to": [
+          "jobseeker.hybrid@example.test"
+        ],
+        "cc": [],
+        "bcc": [],
+        "from": "Test Portal Ops Portal <assignments@example.test>",
+        "subject": "Position Assignment Update",
+        "attachments": [],
+        "hasHtml": true,
+        "hasText": true
+      }
+    ]
+  },
+  "query false, body true: the query wins": {
+    "status": 200,
+    "sent": []
+  }
+}

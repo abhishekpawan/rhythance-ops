@@ -1,0 +1,153 @@
+{
+  "client left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: client"
+    }
+  },
+  "title left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: title"
+    }
+  },
+  "startDate left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: startDate"
+    }
+  },
+  "description left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: description"
+    }
+  },
+  "streetAddress left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: streetAddress"
+    }
+  },
+  "city left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: city"
+    }
+  },
+  "province left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: province"
+    }
+  },
+  "postalCode left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: postalCode"
+    }
+  },
+  "employmentTerm left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: employmentTerm"
+    }
+  },
+  "employmentType left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: employmentType"
+    }
+  },
+  "positionCategory left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: positionCategory"
+    }
+  },
+  "experience left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: experience"
+    }
+  },
+  "payrateType left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: payrateType"
+    }
+  },
+  "numberOfPositions left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: numberOfPositions"
+    }
+  },
+  "regularPayRate left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: regularPayRate"
+    }
+  },
+  "billRate left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: billRate"
+    }
+  },
+  "preferredPaymentMethod left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: preferredPaymentMethod"
+    }
+  },
+  "terms left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: terms"
+    }
+  },
+  "notes left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: notes"
+    }
+  },
+  "numberOfPositions 0": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: numberOfPositions"
+    }
+  },
+  "no documents ticked": {
+    "status": 400,
+    "answer": {
+      "error": "At least one document must be required",
+      "field": "documentsRequired"
+    }
+  },
+  "no such position, with a good body": {
+    "status": 404,
+    "answer": {
+      "error": "Position not found"
+    }
+  },
+  "no such position, with an empty body": {
+    "status": 404,
+    "answer": {
+      "error": "Position not found"
+    }
+  },
+  "not an id": {
+    "status": 404,
+    "answer": {
+      "error": "Position not found"
+    }
+  },
+  "no such client": {
+    "status": 404,
+    "answer": {
+      "error": "Client not found"
+    }
+  }
+}

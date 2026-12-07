@@ -1,0 +1,139 @@
+{
+  "activeOnly": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "assignments": [
+        {
+          "id": "<id>",
+          "candidate_id": "00000000-0000-4000-8000-000000000012",
+          "start_date": "2026-11-02",
+          "end_date": "2027-06-30",
+          "status": "active",
+          "created_at": "<timestamp>",
+          "updated_at": "<timestamp>",
+          "jobseekerProfile": {
+            "id": "<id>",
+            "user_id": "00000000-0000-4000-8000-000000000012",
+            "first_name": "Casey",
+            "last_name": "Cashman",
+            "email": "jobseeker.cash@example.test",
+            "mobile": "+15555550112",
+            "employee_id": "E-0012",
+            "billing_email": null,
+            "payment_method": "Cash",
+            "cash_deduction": "10",
+            "sin_payroll_hours_cap": null,
+            "hst_gst": null,
+            "last_activity_at": "<timestamp>",
+            "created_at": "2026-07-12T14:00:00+00:00",
+            "jobseeker_profile_id": "<id>",
+            "is_inactive": false
+          }
+        },
+        {
+          "id": "<id>",
+          "candidate_id": "00000000-0000-4000-8000-000000000013",
+          "start_date": "2098-01-05",
+          "end_date": "2098-06-30",
+          "status": "upcoming",
+          "created_at": "<timestamp>",
+          "updated_at": "<timestamp>",
+          "jobseekerProfile": {
+            "id": "<id>",
+            "user_id": "00000000-0000-4000-8000-000000000013",
+            "first_name": "Hana",
+            "last_name": "Hybrid",
+            "email": "jobseeker.hybrid@example.test",
+            "mobile": "+15555550113",
+            "employee_id": "E-0013",
+            "billing_email": null,
+            "payment_method": "SIN and cash",
+            "cash_deduction": "10",
+            "sin_payroll_hours_cap": 20,
+            "hst_gst": null,
+            "last_activity_at": "<timestamp>",
+            "created_at": "2026-07-15T14:00:00+00:00",
+            "jobseeker_profile_id": "<id>",
+            "is_inactive": false
+          }
+        },
+        {
+          "id": "<id>",
+          "candidate_id": "00000000-0000-4000-8000-000000000015",
+          "start_date": "2098-01-05",
+          "end_date": "2098-06-30",
+          "status": "upcoming",
+          "created_at": "<timestamp>",
+          "updated_at": "<timestamp>",
+          "jobseekerProfile": {
+            "id": "<id>",
+            "user_id": "00000000-0000-4000-8000-000000000015",
+            "first_name": "Ely",
+            "last_name": "Etransfer",
+            "email": "jobseeker.hybrid.et@example.test",
+            "mobile": "+15555550115",
+            "employee_id": "E-0015",
+            "billing_email": null,
+            "payment_method": "SIN and e-Transfer",
+            "cash_deduction": "5",
+            "sin_payroll_hours_cap": 30,
+            "hst_gst": null,
+            "last_activity_at": "<timestamp>",
+            "created_at": "2026-09-01T14:00:00+00:00",
+            "jobseeker_profile_id": "<id>",
+            "is_inactive": false
+          }
+        }
+      ]
+    }
+  },
+  "stored": [
+    {
+      "candidate": "sin",
+      "start_date": "2026-01-05",
+      "end_date": "2026-06-30",
+      "status": "upcoming"
+    },
+    {
+      "candidate": "cash",
+      "start_date": "2026-11-02",
+      "end_date": "2027-06-30",
+      "status": "upcoming"
+    },
+    {
+      "candidate": "hybrid",
+      "start_date": "2098-01-05",
+      "end_date": "2098-06-30",
+      "status": "upcoming"
+    },
+    {
+      "candidate": "hybridEt",
+      "start_date": "2098-01-05",
+      "end_date": "2098-06-30",
+      "status": "upcoming"
+    }
+  ],
+  "without": [
+    {
+      "candidate": "00000000-0000-4000-8000-000000000011",
+      "status": "upcoming",
+      "inactive": false
+    },
+    {
+      "candidate": "00000000-0000-4000-8000-000000000012",
+      "status": "upcoming",
+      "inactive": false
+    },
+    {
+      "candidate": "00000000-0000-4000-8000-000000000013",
+      "status": "upcoming",
+      "inactive": false
+    },
+    {
+      "candidate": "00000000-0000-4000-8000-000000000015",
+      "status": "upcoming",
+      "inactive": false
+    }
+  ]
+}

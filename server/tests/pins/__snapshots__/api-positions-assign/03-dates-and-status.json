@@ -1,0 +1,67 @@
+{
+  "start in the past": {
+    "status": 200,
+    "assignment": {
+      "start_date": "2020-01-06",
+      "end_date": "2098-06-30",
+      "status": "active"
+    }
+  },
+  "start far in the future": {
+    "status": 200,
+    "assignment": {
+      "start_date": "2098-01-05",
+      "end_date": "2098-06-30",
+      "status": "upcoming"
+    }
+  },
+  "start with a time": {
+    "status": 200,
+    "assignment": {
+      "start_date": "2098-02-02",
+      "end_date": "2098-06-30",
+      "status": "upcoming"
+    }
+  },
+  "no end date": {
+    "status": 200,
+    "assignment": {
+      "start_date": "2020-02-03",
+      "end_date": null,
+      "status": "active"
+    }
+  },
+  "an empty end date": {
+    "status": 500,
+    "error": "Failed to create assignment"
+  },
+  "the position afterwards": {
+    "assigned_jobseekers": 4,
+    "stored": [
+      {
+        "candidate": "sin",
+        "start_date": "2020-01-06",
+        "end_date": "2098-06-30",
+        "status": "active"
+      },
+      {
+        "candidate": "cash",
+        "start_date": "2098-01-05",
+        "end_date": "2098-06-30",
+        "status": "upcoming"
+      },
+      {
+        "candidate": "hybrid",
+        "start_date": "2098-02-02",
+        "end_date": "2098-06-30",
+        "status": "upcoming"
+      },
+      {
+        "candidate": "corp",
+        "start_date": "2020-02-03",
+        "end_date": null,
+        "status": "active"
+      }
+    ]
+  }
+}

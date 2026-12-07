@@ -1,0 +1,36 @@
+{
+  "an id nobody has": {
+    "status": 404,
+    "answer": {
+      "error": "Client not found"
+    }
+  },
+  "not an id": {
+    "status": 404,
+    "answer": {
+      "error": "Client not found"
+    }
+  },
+  "a client with no position": {
+    "status": 200,
+    "answer": {
+      "positions": [],
+      "client": {
+        "id": "00000000-0000-4000-8000-000000000024",
+        "companyName": "Prairie Test Foods Client",
+        "clientManager": "Test Recruiter Manager",
+        "accountingPerson": "Test Bookkeeper",
+        "salesPerson": "Test Sales"
+      },
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 1,
+        "totalFiltered": 0,
+        "totalPages": 0,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  }
+}

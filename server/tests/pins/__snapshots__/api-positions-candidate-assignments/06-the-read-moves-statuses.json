@@ -1,0 +1,17 @@
+{
+  "statusCounts": {
+    "active": 3,
+    "completed": 0,
+    "upcoming": 0,
+    "total": 3
+  },
+  "storedAfter": [
+    "upcoming",
+    "upcoming"
+  ],
+  "listedStatuses": [
+    "active",
+    "upcoming",
+    "upcoming"
+  ]
+}

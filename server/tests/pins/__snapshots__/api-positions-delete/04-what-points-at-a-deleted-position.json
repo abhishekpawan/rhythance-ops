@@ -1,0 +1,15 @@
+{
+  "status": 200,
+  "assignmentsBefore": 2,
+  "assignmentsLeftForIt": 0,
+  "assignmentsInTheTable": [
+    9,
+    7
+  ],
+  "timesheet": {
+    "stillThere": true,
+    "positionId": null,
+    "total_client_bill": 1400,
+    "total_jobseeker_pay": 800
+  }
+}

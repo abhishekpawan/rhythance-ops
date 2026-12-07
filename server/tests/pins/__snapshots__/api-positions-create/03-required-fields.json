@@ -1,0 +1,254 @@
+{
+  "client left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: client"
+    }
+  },
+  "client empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: client"
+    }
+  },
+  "title left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: title"
+    }
+  },
+  "title empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: title"
+    }
+  },
+  "startDate left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: startDate"
+    }
+  },
+  "startDate empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: startDate"
+    }
+  },
+  "description left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: description"
+    }
+  },
+  "description empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: description"
+    }
+  },
+  "streetAddress left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: streetAddress"
+    }
+  },
+  "streetAddress empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: streetAddress"
+    }
+  },
+  "city left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: city"
+    }
+  },
+  "city empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: city"
+    }
+  },
+  "province left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: province"
+    }
+  },
+  "province empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: province"
+    }
+  },
+  "postalCode left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: postalCode"
+    }
+  },
+  "postalCode empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: postalCode"
+    }
+  },
+  "employmentTerm left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: employmentTerm"
+    }
+  },
+  "employmentTerm empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: employmentTerm"
+    }
+  },
+  "employmentType left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: employmentType"
+    }
+  },
+  "employmentType empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: employmentType"
+    }
+  },
+  "positionCategory left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: positionCategory"
+    }
+  },
+  "positionCategory empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: positionCategory"
+    }
+  },
+  "experience left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: experience"
+    }
+  },
+  "experience empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: experience"
+    }
+  },
+  "payrateType left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: payrateType"
+    }
+  },
+  "payrateType empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: payrateType"
+    }
+  },
+  "numberOfPositions left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: numberOfPositions"
+    }
+  },
+  "numberOfPositions empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: numberOfPositions"
+    }
+  },
+  "regularPayRate left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: regularPayRate"
+    }
+  },
+  "regularPayRate empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: regularPayRate"
+    }
+  },
+  "billRate left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: billRate"
+    }
+  },
+  "billRate empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: billRate"
+    }
+  },
+  "preferredPaymentMethod left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: preferredPaymentMethod"
+    }
+  },
+  "preferredPaymentMethod empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: preferredPaymentMethod"
+    }
+  },
+  "terms left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: terms"
+    }
+  },
+  "terms empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: terms"
+    }
+  },
+  "notes left out": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: notes"
+    }
+  },
+  "notes empty": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: notes"
+    }
+  },
+  "numberOfPositions 0": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: numberOfPositions"
+    }
+  },
+  "numberOfPositions null": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: numberOfPositions"
+    }
+  },
+  "notes false": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: notes"
+    }
+  },
+  "two missing: the first in the route's order": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: description"
+    }
+  }
+}

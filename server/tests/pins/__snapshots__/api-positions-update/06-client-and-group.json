@@ -1,0 +1,49 @@
+{
+  "clientChanged": {
+    "status": 200,
+    "clientName": "Quebec Test Logistics Client",
+    "client": true
+  },
+  "group": {
+    "status": 200,
+    "answerTitle": "R8 grp <n> - Safety",
+    "before": [
+      {
+        "type": "Training",
+        "title": "R8 grp <n> - Training",
+        "primary": true,
+        "payrate": "18",
+        "bill": "31.50",
+        "number": 1
+      },
+      {
+        "type": "Orientation",
+        "title": "R8 grp <n> - Orientation",
+        "primary": false,
+        "payrate": "16",
+        "bill": "28",
+        "number": 2
+      }
+    ],
+    "after": [
+      {
+        "type": "Orientation",
+        "title": "R8 grp <n> - Orientation",
+        "primary": true,
+        "payrate": "17",
+        "bill": "28.90",
+        "number": 3
+      },
+      {
+        "type": "Safety",
+        "title": "R8 grp <n> - Safety",
+        "primary": false,
+        "payrate": "19",
+        "bill": "32.30",
+        "number": 1
+      }
+    ],
+    "orientationKeptItsRow": true,
+    "trainingRowGone": true
+  }
+}

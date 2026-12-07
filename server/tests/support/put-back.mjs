@@ -118,3 +118,37 @@ export function putBackConsentWrites(dbUrl) {
   if (r.status !== 0)
     throw new Error(`could not put the test database back: ${r.stderr}`);
 }
+
+// the positions, assignments and drafts tests/seed/data.sql makes (the older ones first)
+const SEEDED_POSITIONS = [31, 32, 33, 34, 35, 36].map(
+  (n) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`
+);
+const SEEDED_ASSIGNMENTS = [71, 72, 73, 74, 75, 76, 77].map(
+  (n) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`
+);
+const SEEDED_POSITION_DRAFTS = [3001, 3002, 3003].map(
+  (n) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`
+);
+
+/**
+ * The same for positions (R-8): every position, assignment and draft that is not one the seed made (an assignment goes
+ * with its position, and one made on a seeded position goes by its own id), what the server logged for them (the seed's
+ * own "assigned" line, id ...0091, stays), the seeded positions' `assigned_jobseekers` (a read of a position writes it
+ * back in step with the assignments; the seed holds none), and the last-activity dates the inserts moved. The seeded
+ * positions, assignments and drafts are never written by a test; the files that write compare them with how they were.
+ */
+export function putBackPositionWrites(dbUrl) {
+  const sql = `
+    DELETE FROM public.positions WHERE id NOT IN (${quoted(SEEDED_POSITIONS)});
+    DELETE FROM public.position_candidate_assignments WHERE id NOT IN (${quoted(SEEDED_ASSIGNMENTS)});
+    DELETE FROM public.position_drafts WHERE id NOT IN (${quoted(SEEDED_POSITION_DRAFTS)});
+    UPDATE public.positions SET assigned_jobseekers = '{}' WHERE id IN (${quoted(SEEDED_POSITIONS)})
+      AND assigned_jobseekers <> '{}';
+    DELETE FROM public.recent_activities
+      WHERE id <> '00000000-0000-4000-8000-000000000091'
+        AND action_type IN ('create_position', 'update_position', 'delete_position', 'assign_jobseeker',
+          'remove_jobseeker', 'create_position_draft', 'update_position_draft', 'delete_position_draft');${putBackDates}`;
+  const r = psql(dbUrl, { sql, singleTransaction: false });
+  if (r.status !== 0)
+    throw new Error(`could not put the test database back: ${r.stderr}`);
+}

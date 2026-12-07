@@ -1,0 +1,666 @@
+{
+  "page 1 of 3": {
+    "status": 200,
+    "answer": {
+      "positions": [
+        {
+          "clientName": "Pacific Test Warehousing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000035",
+          "positionCode": "PW001",
+          "positionNumber": null,
+          "title": "Loader",
+          "startDate": "2026-10-01",
+          "endDate": null,
+          "city": "Vancouver",
+          "province": "BC",
+          "employmentTerm": "Temporary",
+          "employmentType": "Part-time",
+          "positionCategory": "Warehouse",
+          "experience": "None",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-09-25T14:00:00+00:00",
+          "client": "00000000-0000-4000-8000-000000000023",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000015"
+          ],
+          "numberOfPositions": 4,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        },
+        {
+          "clientName": "Quebec Test Logistics Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000034",
+          "positionCode": "QL001",
+          "positionNumber": null,
+          "title": "Driver Helper",
+          "startDate": "2026-10-01",
+          "endDate": "2027-02-28",
+          "city": "Montreal",
+          "province": "QC",
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Logistics",
+          "experience": "None",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-09-20T14:00:00+00:00",
+          "client": "00000000-0000-4000-8000-000000000022",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000014"
+          ],
+          "numberOfPositions": 2,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": "2.5",
+          "billRate": "35",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 2,
+        "total": 5,
+        "totalFiltered": 5,
+        "totalPages": 3,
+        "hasNextPage": true,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "page 2 of 3": {
+    "status": 200,
+    "answer": {
+      "positions": [
+        {
+          "clientName": "Northwind Test Staffing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000032",
+          "positionCode": "NW002",
+          "positionNumber": null,
+          "title": "Forklift Operator",
+          "startDate": "2026-09-15",
+          "endDate": null,
+          "city": "Toronto",
+          "province": "ON",
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Warehouse",
+          "experience": "1 year",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-09-01T14:00:00+00:00",
+          "client": "00000000-0000-4000-8000-000000000021",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000011"
+          ],
+          "numberOfPositions": 2,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        },
+        {
+          "clientName": "Northwind Test Staffing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000031",
+          "positionCode": "NW001",
+          "positionNumber": null,
+          "title": "Warehouse Associate",
+          "startDate": "2026-09-01",
+          "endDate": "2027-03-31",
+          "city": "Toronto",
+          "province": "ON",
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Warehouse",
+          "experience": "None",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-08-20T14:00:00+00:00",
+          "client": "00000000-0000-4000-8000-000000000021",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000011",
+            "00000000-0000-4000-8000-000000000012",
+            "00000000-0000-4000-8000-000000000013"
+          ],
+          "numberOfPositions": 3,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        }
+      ],
+      "pagination": {
+        "page": 2,
+        "limit": 2,
+        "total": 5,
+        "totalFiltered": 5,
+        "totalPages": 3,
+        "hasNextPage": true,
+        "hasPrevPage": true
+      }
+    }
+  },
+  "page 3, the last": {
+    "status": 200,
+    "answer": {
+      "positions": [
+        {
+          "clientName": "Prairie Test Foods Client",
+          "clientIsInactive": true,
+          "id": "00000000-0000-4000-8000-000000000036",
+          "positionCode": "PF001",
+          "positionNumber": null,
+          "title": "Line Cook Helper",
+          "startDate": "2026-08-15",
+          "endDate": "2026-10-31",
+          "city": "Calgary",
+          "province": "AB",
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Food",
+          "experience": "None",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-08-05T14:00:00+00:00",
+          "client": "00000000-0000-4000-8000-000000000024",
+          "assignedJobseekers": [],
+          "numberOfPositions": 1,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        }
+      ],
+      "pagination": {
+        "page": 3,
+        "limit": 2,
+        "total": 5,
+        "totalFiltered": 5,
+        "totalPages": 3,
+        "hasNextPage": false,
+        "hasPrevPage": true
+      }
+    }
+  },
+  "page 4, past the end": {
+    "status": 200,
+    "answer": {
+      "positions": [],
+      "pagination": {
+        "page": 4,
+        "limit": 2,
+        "total": 5,
+        "totalFiltered": 5,
+        "totalPages": 3,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "a filter and paging": {
+    "status": 200,
+    "answer": {
+      "positions": [
+        {
+          "clientName": "Northwind Test Staffing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000031",
+          "positionCode": "NW001",
+          "positionNumber": null,
+          "title": "Warehouse Associate",
+          "startDate": "2026-09-01",
+          "endDate": "2027-03-31",
+          "city": "Toronto",
+          "province": "ON",
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Warehouse",
+          "experience": "None",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-08-20T14:00:00+00:00",
+          "client": "00000000-0000-4000-8000-000000000021",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000011",
+            "00000000-0000-4000-8000-000000000012",
+            "00000000-0000-4000-8000-000000000013"
+          ],
+          "numberOfPositions": 3,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        },
+        {
+          "clientName": "Prairie Test Foods Client",
+          "clientIsInactive": true,
+          "id": "00000000-0000-4000-8000-000000000036",
+          "positionCode": "PF001",
+          "positionNumber": null,
+          "title": "Line Cook Helper",
+          "startDate": "2026-08-15",
+          "endDate": "2026-10-31",
+          "city": "Calgary",
+          "province": "AB",
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Food",
+          "experience": "None",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-08-05T14:00:00+00:00",
+          "client": "00000000-0000-4000-8000-000000000024",
+          "assignedJobseekers": [],
+          "numberOfPositions": 1,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        }
+      ],
+      "pagination": {
+        "page": 2,
+        "limit": 2,
+        "total": 5,
+        "totalFiltered": 4,
+        "totalPages": 2,
+        "hasNextPage": false,
+        "hasPrevPage": true
+      }
+    }
+  },
+  "limit 1": {
+    "status": 200,
+    "answer": {
+      "positions": [
+        {
+          "clientName": "Pacific Test Warehousing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000035",
+          "positionCode": "PW001",
+          "positionNumber": null,
+          "title": "Loader",
+          "startDate": "2026-10-01",
+          "endDate": null,
+          "city": "Vancouver",
+          "province": "BC",
+          "employmentTerm": "Temporary",
+          "employmentType": "Part-time",
+          "positionCategory": "Warehouse",
+          "experience": "None",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-09-25T14:00:00+00:00",
+          "client": "00000000-0000-4000-8000-000000000023",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000015"
+          ],
+          "numberOfPositions": 4,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 1,
+        "total": 5,
+        "totalFiltered": 5,
+        "totalPages": 5,
+        "hasNextPage": true,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "a limit larger than the table": {
+    "status": 200,
+    "answer": {
+      "positions": [
+        {
+          "clientName": "Pacific Test Warehousing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000035",
+          "positionCode": "PW001",
+          "positionNumber": null,
+          "title": "Loader",
+          "startDate": "2026-10-01",
+          "endDate": null,
+          "city": "Vancouver",
+          "province": "BC",
+          "employmentTerm": "Temporary",
+          "employmentType": "Part-time",
+          "positionCategory": "Warehouse",
+          "experience": "None",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-09-25T14:00:00+00:00",
+          "client": "00000000-0000-4000-8000-000000000023",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000015"
+          ],
+          "numberOfPositions": 4,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        },
+        {
+          "clientName": "Quebec Test Logistics Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000034",
+          "positionCode": "QL001",
+          "positionNumber": null,
+          "title": "Driver Helper",
+          "startDate": "2026-10-01",
+          "endDate": "2027-02-28",
+          "city": "Montreal",
+          "province": "QC",
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Logistics",
+          "experience": "None",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-09-20T14:00:00+00:00",
+          "client": "00000000-0000-4000-8000-000000000022",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000014"
+          ],
+          "numberOfPositions": 2,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": "2.5",
+          "billRate": "35",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        },
+        {
+          "clientName": "Northwind Test Staffing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000032",
+          "positionCode": "NW002",
+          "positionNumber": null,
+          "title": "Forklift Operator",
+          "startDate": "2026-09-15",
+          "endDate": null,
+          "city": "Toronto",
+          "province": "ON",
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Warehouse",
+          "experience": "1 year",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-09-01T14:00:00+00:00",
+          "client": "00000000-0000-4000-8000-000000000021",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000011"
+          ],
+          "numberOfPositions": 2,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        },
+        {
+          "clientName": "Northwind Test Staffing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000031",
+          "positionCode": "NW001",
+          "positionNumber": null,
+          "title": "Warehouse Associate",
+          "startDate": "2026-09-01",
+          "endDate": "2027-03-31",
+          "city": "Toronto",
+          "province": "ON",
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Warehouse",
+          "experience": "None",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-08-20T14:00:00+00:00",
+          "client": "00000000-0000-4000-8000-000000000021",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000011",
+            "00000000-0000-4000-8000-000000000012",
+            "00000000-0000-4000-8000-000000000013"
+          ],
+          "numberOfPositions": 3,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        },
+        {
+          "clientName": "Prairie Test Foods Client",
+          "clientIsInactive": true,
+          "id": "00000000-0000-4000-8000-000000000036",
+          "positionCode": "PF001",
+          "positionNumber": null,
+          "title": "Line Cook Helper",
+          "startDate": "2026-08-15",
+          "endDate": "2026-10-31",
+          "city": "Calgary",
+          "province": "AB",
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Food",
+          "experience": "None",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-08-05T14:00:00+00:00",
+          "client": "00000000-0000-4000-8000-000000000024",
+          "assignedJobseekers": [],
+          "numberOfPositions": 1,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 500,
+        "total": 5,
+        "totalFiltered": 5,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "page 0": {
+    "status": 200,
+    "answer": {
+      "positions": [],
+      "pagination": {
+        "page": 0,
+        "limit": 2,
+        "total": 5,
+        "totalFiltered": 5,
+        "totalPages": 3,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "a negative page": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to fetch positions"
+    }
+  },
+  "limit 0": {
+    "status": 200,
+    "answer": {
+      "positions": [],
+      "pagination": {
+        "page": 1,
+        "limit": 0,
+        "total": 5,
+        "totalFiltered": 5,
+        "totalPages": null,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "a negative limit": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to fetch positions"
+    }
+  },
+  "limit not a number": {
+    "status": 200,
+    "answer": {
+      "positions": [],
+      "pagination": {
+        "page": 1,
+        "limit": null,
+        "total": 5,
+        "totalFiltered": 5,
+        "totalPages": null,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "page not a number": {
+    "status": 200,
+    "answer": {
+      "positions": [],
+      "pagination": {
+        "page": null,
+        "limit": 10,
+        "total": 5,
+        "totalFiltered": 5,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "a decimal limit": {
+    "status": 200,
+    "answer": {
+      "positions": [
+        {
+          "clientName": "Pacific Test Warehousing Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000035",
+          "positionCode": "PW001",
+          "positionNumber": null,
+          "title": "Loader",
+          "startDate": "2026-10-01",
+          "endDate": null,
+          "city": "Vancouver",
+          "province": "BC",
+          "employmentTerm": "Temporary",
+          "employmentType": "Part-time",
+          "positionCategory": "Warehouse",
+          "experience": "None",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-09-25T14:00:00+00:00",
+          "client": "00000000-0000-4000-8000-000000000023",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000015"
+          ],
+          "numberOfPositions": 4,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": null,
+          "billRate": "35",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        },
+        {
+          "clientName": "Quebec Test Logistics Client",
+          "clientIsInactive": false,
+          "id": "00000000-0000-4000-8000-000000000034",
+          "positionCode": "QL001",
+          "positionNumber": null,
+          "title": "Driver Helper",
+          "startDate": "2026-10-01",
+          "endDate": "2027-02-28",
+          "city": "Montreal",
+          "province": "QC",
+          "employmentTerm": "Temporary",
+          "employmentType": "Full-time",
+          "positionCategory": "Logistics",
+          "experience": "None",
+          "showOnJobPortal": false,
+          "stat": false,
+          "createdAt": "2026-09-20T14:00:00+00:00",
+          "client": "00000000-0000-4000-8000-000000000022",
+          "assignedJobseekers": [
+            "00000000-0000-4000-8000-000000000014"
+          ],
+          "numberOfPositions": 2,
+          "payrateType": "Hourly",
+          "regularPayRate": "20",
+          "premiumPayRate": "2.5",
+          "billRate": "35",
+          "isSubcategory": false,
+          "subcategoryPosition": null
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 2,
+        "total": 5,
+        "totalFiltered": 5,
+        "totalPages": 3,
+        "hasNextPage": true,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "a page and a limit sent empty": {
+    "status": 200,
+    "answer": {
+      "positions": [],
+      "pagination": {
+        "page": null,
+        "limit": null,
+        "total": 5,
+        "totalFiltered": 5,
+        "totalPages": null,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  }
+}

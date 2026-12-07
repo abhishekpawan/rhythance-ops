@@ -1,0 +1,1168 @@
+{
+  "experience": {
+    "status": 200,
+    "answer": {
+      "candidates": [
+        {
+          "id": "00000000-0000-4000-8000-000000000011",
+          "candidateId": "00000000-0000-4000-8000-000000000011",
+          "firstName": "Sam",
+          "lastName": "Sinclair",
+          "name": "Sam Sinclair",
+          "email": "jobseeker.sin@example.test",
+          "phoneNumber": "+15555550111",
+          "mobile": "+15555550111",
+          "bio": "Warehouse experience. Synthetic profile.",
+          "experience": "3 years",
+          "weekendAvailability": false,
+          "availability": "Weekdays",
+          "similarityScore": 1,
+          "isAvailable": false,
+          "status": "unavailable"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 1,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      },
+      "positionId": "<uuid>",
+      "filters": {
+        "search": "",
+        "nameFilter": "",
+        "emailFilter": "",
+        "phoneFilter": "",
+        "experienceFilter": "3 years",
+        "availabilityFilter": "",
+        "weekendAvailabilityFilter": "",
+        "cityFilter": "",
+        "provinceFilter": "",
+        "onlyAvailable": "false",
+        "sortBy": "similarity",
+        "sortOrder": "desc"
+      }
+    }
+  },
+  "experience all": {
+    "status": 200,
+    "answer": {
+      "candidates": [
+        {
+          "id": "00000000-0000-4000-8000-000000000011",
+          "candidateId": "00000000-0000-4000-8000-000000000011",
+          "firstName": "Sam",
+          "lastName": "Sinclair",
+          "name": "Sam Sinclair",
+          "email": "jobseeker.sin@example.test",
+          "phoneNumber": "+15555550111",
+          "mobile": "+15555550111",
+          "bio": "Warehouse experience. Synthetic profile.",
+          "experience": "3 years",
+          "weekendAvailability": false,
+          "availability": "Weekdays",
+          "similarityScore": 1,
+          "isAvailable": false,
+          "status": "unavailable"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000012",
+          "candidateId": "00000000-0000-4000-8000-000000000012",
+          "firstName": "Casey",
+          "lastName": "Cashman",
+          "name": "Casey Cashman",
+          "email": "jobseeker.cash@example.test",
+          "phoneNumber": "+15555550112",
+          "mobile": "+15555550112",
+          "bio": "Pays by cash with a 10 percent deduction. Synthetic profile.",
+          "experience": "1 year",
+          "weekendAvailability": true,
+          "availability": "Weekdays",
+          "similarityScore": 0.00300991305102838,
+          "isAvailable": true,
+          "status": "available"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000013",
+          "candidateId": "00000000-0000-4000-8000-000000000013",
+          "firstName": "Hana",
+          "lastName": "Hybrid",
+          "name": "Hana Hybrid",
+          "email": "jobseeker.hybrid@example.test",
+          "phoneNumber": "+15555550113",
+          "mobile": "+15555550113",
+          "bio": "First 20 regular hours by SIN, the rest in cash. Synthetic profile.",
+          "experience": "2 years",
+          "weekendAvailability": true,
+          "availability": "Any",
+          "similarityScore": 0.0040148291576777,
+          "isAvailable": true,
+          "status": "available"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000014",
+          "candidateId": "00000000-0000-4000-8000-000000000014",
+          "firstName": "Corey",
+          "lastName": "Corporate",
+          "name": "Corey Corporate",
+          "email": "jobseeker.corp@example.test",
+          "phoneNumber": "+15555550114",
+          "mobile": "+15555550114",
+          "bio": "Invoices through a corporation, HST added. Synthetic profile.",
+          "experience": "5 years",
+          "weekendAvailability": false,
+          "availability": "Any",
+          "similarityScore": 0.00502657211088675,
+          "isAvailable": true,
+          "status": "available"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 4,
+        "totalFiltered": 4,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      },
+      "positionId": "<uuid>",
+      "filters": {
+        "search": "",
+        "nameFilter": "",
+        "emailFilter": "",
+        "phoneFilter": "",
+        "experienceFilter": "all",
+        "availabilityFilter": "",
+        "weekendAvailabilityFilter": "",
+        "cityFilter": "",
+        "provinceFilter": "",
+        "onlyAvailable": "false",
+        "sortBy": "similarity",
+        "sortOrder": "desc"
+      }
+    }
+  },
+  "availability": {
+    "status": 200,
+    "answer": {
+      "candidates": [
+        {
+          "id": "00000000-0000-4000-8000-000000000011",
+          "candidateId": "00000000-0000-4000-8000-000000000011",
+          "firstName": "Sam",
+          "lastName": "Sinclair",
+          "name": "Sam Sinclair",
+          "email": "jobseeker.sin@example.test",
+          "phoneNumber": "+15555550111",
+          "mobile": "+15555550111",
+          "bio": "Warehouse experience. Synthetic profile.",
+          "experience": "3 years",
+          "weekendAvailability": false,
+          "availability": "Weekdays",
+          "similarityScore": 1,
+          "isAvailable": false,
+          "status": "unavailable"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000012",
+          "candidateId": "00000000-0000-4000-8000-000000000012",
+          "firstName": "Casey",
+          "lastName": "Cashman",
+          "name": "Casey Cashman",
+          "email": "jobseeker.cash@example.test",
+          "phoneNumber": "+15555550112",
+          "mobile": "+15555550112",
+          "bio": "Pays by cash with a 10 percent deduction. Synthetic profile.",
+          "experience": "1 year",
+          "weekendAvailability": true,
+          "availability": "Weekdays",
+          "similarityScore": 0.00300991305102838,
+          "isAvailable": true,
+          "status": "available"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 2,
+        "totalFiltered": 2,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      },
+      "positionId": "<uuid>",
+      "filters": {
+        "search": "",
+        "nameFilter": "",
+        "emailFilter": "",
+        "phoneFilter": "",
+        "experienceFilter": "",
+        "availabilityFilter": "Weekdays",
+        "weekendAvailabilityFilter": "",
+        "cityFilter": "",
+        "provinceFilter": "",
+        "onlyAvailable": "false",
+        "sortBy": "similarity",
+        "sortOrder": "desc"
+      }
+    }
+  },
+  "weekend availability yes": {
+    "status": 200,
+    "answer": {
+      "candidates": [
+        {
+          "id": "00000000-0000-4000-8000-000000000012",
+          "candidateId": "00000000-0000-4000-8000-000000000012",
+          "firstName": "Casey",
+          "lastName": "Cashman",
+          "name": "Casey Cashman",
+          "email": "jobseeker.cash@example.test",
+          "phoneNumber": "+15555550112",
+          "mobile": "+15555550112",
+          "bio": "Pays by cash with a 10 percent deduction. Synthetic profile.",
+          "experience": "1 year",
+          "weekendAvailability": true,
+          "availability": "Weekdays",
+          "similarityScore": 0.00300991305102838,
+          "isAvailable": true,
+          "status": "available"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000013",
+          "candidateId": "00000000-0000-4000-8000-000000000013",
+          "firstName": "Hana",
+          "lastName": "Hybrid",
+          "name": "Hana Hybrid",
+          "email": "jobseeker.hybrid@example.test",
+          "phoneNumber": "+15555550113",
+          "mobile": "+15555550113",
+          "bio": "First 20 regular hours by SIN, the rest in cash. Synthetic profile.",
+          "experience": "2 years",
+          "weekendAvailability": true,
+          "availability": "Any",
+          "similarityScore": 0.0040148291576777,
+          "isAvailable": true,
+          "status": "available"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 2,
+        "totalFiltered": 2,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      },
+      "positionId": "<uuid>",
+      "filters": {
+        "search": "",
+        "nameFilter": "",
+        "emailFilter": "",
+        "phoneFilter": "",
+        "experienceFilter": "",
+        "availabilityFilter": "",
+        "weekendAvailabilityFilter": "true",
+        "cityFilter": "",
+        "provinceFilter": "",
+        "onlyAvailable": "false",
+        "sortBy": "similarity",
+        "sortOrder": "desc"
+      }
+    }
+  },
+  "weekend availability no": {
+    "status": 200,
+    "answer": {
+      "candidates": [
+        {
+          "id": "00000000-0000-4000-8000-000000000011",
+          "candidateId": "00000000-0000-4000-8000-000000000011",
+          "firstName": "Sam",
+          "lastName": "Sinclair",
+          "name": "Sam Sinclair",
+          "email": "jobseeker.sin@example.test",
+          "phoneNumber": "+15555550111",
+          "mobile": "+15555550111",
+          "bio": "Warehouse experience. Synthetic profile.",
+          "experience": "3 years",
+          "weekendAvailability": false,
+          "availability": "Weekdays",
+          "similarityScore": 1,
+          "isAvailable": false,
+          "status": "unavailable"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000014",
+          "candidateId": "00000000-0000-4000-8000-000000000014",
+          "firstName": "Corey",
+          "lastName": "Corporate",
+          "name": "Corey Corporate",
+          "email": "jobseeker.corp@example.test",
+          "phoneNumber": "+15555550114",
+          "mobile": "+15555550114",
+          "bio": "Invoices through a corporation, HST added. Synthetic profile.",
+          "experience": "5 years",
+          "weekendAvailability": false,
+          "availability": "Any",
+          "similarityScore": 0.00502657211088675,
+          "isAvailable": true,
+          "status": "available"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 2,
+        "totalFiltered": 2,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      },
+      "positionId": "<uuid>",
+      "filters": {
+        "search": "",
+        "nameFilter": "",
+        "emailFilter": "",
+        "phoneFilter": "",
+        "experienceFilter": "",
+        "availabilityFilter": "",
+        "weekendAvailabilityFilter": "false",
+        "cityFilter": "",
+        "provinceFilter": "",
+        "onlyAvailable": "false",
+        "sortBy": "similarity",
+        "sortOrder": "desc"
+      }
+    }
+  },
+  "city": {
+    "status": 200,
+    "answer": {
+      "candidates": [
+        {
+          "id": "00000000-0000-4000-8000-000000000011",
+          "candidateId": "00000000-0000-4000-8000-000000000011",
+          "firstName": "Sam",
+          "lastName": "Sinclair",
+          "name": "Sam Sinclair",
+          "email": "jobseeker.sin@example.test",
+          "phoneNumber": "+15555550111",
+          "mobile": "+15555550111",
+          "bio": "Warehouse experience. Synthetic profile.",
+          "experience": "3 years",
+          "weekendAvailability": false,
+          "availability": "Weekdays",
+          "similarityScore": 1,
+          "isAvailable": false,
+          "status": "unavailable"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000012",
+          "candidateId": "00000000-0000-4000-8000-000000000012",
+          "firstName": "Casey",
+          "lastName": "Cashman",
+          "name": "Casey Cashman",
+          "email": "jobseeker.cash@example.test",
+          "phoneNumber": "+15555550112",
+          "mobile": "+15555550112",
+          "bio": "Pays by cash with a 10 percent deduction. Synthetic profile.",
+          "experience": "1 year",
+          "weekendAvailability": true,
+          "availability": "Weekdays",
+          "similarityScore": 0.00300991305102838,
+          "isAvailable": true,
+          "status": "available"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000013",
+          "candidateId": "00000000-0000-4000-8000-000000000013",
+          "firstName": "Hana",
+          "lastName": "Hybrid",
+          "name": "Hana Hybrid",
+          "email": "jobseeker.hybrid@example.test",
+          "phoneNumber": "+15555550113",
+          "mobile": "+15555550113",
+          "bio": "First 20 regular hours by SIN, the rest in cash. Synthetic profile.",
+          "experience": "2 years",
+          "weekendAvailability": true,
+          "availability": "Any",
+          "similarityScore": 0.0040148291576777,
+          "isAvailable": true,
+          "status": "available"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 3,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      },
+      "positionId": "<uuid>",
+      "filters": {
+        "search": "",
+        "nameFilter": "",
+        "emailFilter": "",
+        "phoneFilter": "",
+        "experienceFilter": "",
+        "availabilityFilter": "",
+        "weekendAvailabilityFilter": "",
+        "cityFilter": "Toronto",
+        "provinceFilter": "",
+        "onlyAvailable": "false",
+        "sortBy": "similarity",
+        "sortOrder": "desc"
+      }
+    }
+  },
+  "city in capitals": {
+    "status": 200,
+    "answer": {
+      "candidates": [
+        {
+          "id": "00000000-0000-4000-8000-000000000011",
+          "candidateId": "00000000-0000-4000-8000-000000000011",
+          "firstName": "Sam",
+          "lastName": "Sinclair",
+          "name": "Sam Sinclair",
+          "email": "jobseeker.sin@example.test",
+          "phoneNumber": "+15555550111",
+          "mobile": "+15555550111",
+          "bio": "Warehouse experience. Synthetic profile.",
+          "experience": "3 years",
+          "weekendAvailability": false,
+          "availability": "Weekdays",
+          "similarityScore": 1,
+          "isAvailable": false,
+          "status": "unavailable"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000012",
+          "candidateId": "00000000-0000-4000-8000-000000000012",
+          "firstName": "Casey",
+          "lastName": "Cashman",
+          "name": "Casey Cashman",
+          "email": "jobseeker.cash@example.test",
+          "phoneNumber": "+15555550112",
+          "mobile": "+15555550112",
+          "bio": "Pays by cash with a 10 percent deduction. Synthetic profile.",
+          "experience": "1 year",
+          "weekendAvailability": true,
+          "availability": "Weekdays",
+          "similarityScore": 0.00300991305102838,
+          "isAvailable": true,
+          "status": "available"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000013",
+          "candidateId": "00000000-0000-4000-8000-000000000013",
+          "firstName": "Hana",
+          "lastName": "Hybrid",
+          "name": "Hana Hybrid",
+          "email": "jobseeker.hybrid@example.test",
+          "phoneNumber": "+15555550113",
+          "mobile": "+15555550113",
+          "bio": "First 20 regular hours by SIN, the rest in cash. Synthetic profile.",
+          "experience": "2 years",
+          "weekendAvailability": true,
+          "availability": "Any",
+          "similarityScore": 0.0040148291576777,
+          "isAvailable": true,
+          "status": "available"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 3,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      },
+      "positionId": "<uuid>",
+      "filters": {
+        "search": "",
+        "nameFilter": "",
+        "emailFilter": "",
+        "phoneFilter": "",
+        "experienceFilter": "",
+        "availabilityFilter": "",
+        "weekendAvailabilityFilter": "",
+        "cityFilter": "TORONTO",
+        "provinceFilter": "",
+        "onlyAvailable": "false",
+        "sortBy": "similarity",
+        "sortOrder": "desc"
+      }
+    }
+  },
+  "city of one letter is ignored": {
+    "status": 200,
+    "answer": {
+      "candidates": [
+        {
+          "id": "00000000-0000-4000-8000-000000000011",
+          "candidateId": "00000000-0000-4000-8000-000000000011",
+          "firstName": "Sam",
+          "lastName": "Sinclair",
+          "name": "Sam Sinclair",
+          "email": "jobseeker.sin@example.test",
+          "phoneNumber": "+15555550111",
+          "mobile": "+15555550111",
+          "bio": "Warehouse experience. Synthetic profile.",
+          "experience": "3 years",
+          "weekendAvailability": false,
+          "availability": "Weekdays",
+          "similarityScore": 1,
+          "isAvailable": false,
+          "status": "unavailable"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000012",
+          "candidateId": "00000000-0000-4000-8000-000000000012",
+          "firstName": "Casey",
+          "lastName": "Cashman",
+          "name": "Casey Cashman",
+          "email": "jobseeker.cash@example.test",
+          "phoneNumber": "+15555550112",
+          "mobile": "+15555550112",
+          "bio": "Pays by cash with a 10 percent deduction. Synthetic profile.",
+          "experience": "1 year",
+          "weekendAvailability": true,
+          "availability": "Weekdays",
+          "similarityScore": 0.00300991305102838,
+          "isAvailable": true,
+          "status": "available"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000013",
+          "candidateId": "00000000-0000-4000-8000-000000000013",
+          "firstName": "Hana",
+          "lastName": "Hybrid",
+          "name": "Hana Hybrid",
+          "email": "jobseeker.hybrid@example.test",
+          "phoneNumber": "+15555550113",
+          "mobile": "+15555550113",
+          "bio": "First 20 regular hours by SIN, the rest in cash. Synthetic profile.",
+          "experience": "2 years",
+          "weekendAvailability": true,
+          "availability": "Any",
+          "similarityScore": 0.0040148291576777,
+          "isAvailable": true,
+          "status": "available"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000014",
+          "candidateId": "00000000-0000-4000-8000-000000000014",
+          "firstName": "Corey",
+          "lastName": "Corporate",
+          "name": "Corey Corporate",
+          "email": "jobseeker.corp@example.test",
+          "phoneNumber": "+15555550114",
+          "mobile": "+15555550114",
+          "bio": "Invoices through a corporation, HST added. Synthetic profile.",
+          "experience": "5 years",
+          "weekendAvailability": false,
+          "availability": "Any",
+          "similarityScore": 0.00502657211088675,
+          "isAvailable": true,
+          "status": "available"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 4,
+        "totalFiltered": 4,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      },
+      "positionId": "<uuid>",
+      "filters": {
+        "search": "",
+        "nameFilter": "",
+        "emailFilter": "",
+        "phoneFilter": "",
+        "experienceFilter": "",
+        "availabilityFilter": "",
+        "weekendAvailabilityFilter": "",
+        "cityFilter": "T",
+        "provinceFilter": "",
+        "onlyAvailable": "false",
+        "sortBy": "similarity",
+        "sortOrder": "desc"
+      }
+    }
+  },
+  "province": {
+    "status": 200,
+    "answer": {
+      "candidates": [
+        {
+          "id": "00000000-0000-4000-8000-000000000014",
+          "candidateId": "00000000-0000-4000-8000-000000000014",
+          "firstName": "Corey",
+          "lastName": "Corporate",
+          "name": "Corey Corporate",
+          "email": "jobseeker.corp@example.test",
+          "phoneNumber": "+15555550114",
+          "mobile": "+15555550114",
+          "bio": "Invoices through a corporation, HST added. Synthetic profile.",
+          "experience": "5 years",
+          "weekendAvailability": false,
+          "availability": "Any",
+          "similarityScore": 0.00502657211088675,
+          "isAvailable": true,
+          "status": "available"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 1,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      },
+      "positionId": "<uuid>",
+      "filters": {
+        "search": "",
+        "nameFilter": "",
+        "emailFilter": "",
+        "phoneFilter": "",
+        "experienceFilter": "",
+        "availabilityFilter": "",
+        "weekendAvailabilityFilter": "",
+        "cityFilter": "",
+        "provinceFilter": "qc",
+        "onlyAvailable": "false",
+        "sortBy": "similarity",
+        "sortOrder": "desc"
+      }
+    }
+  },
+  "search: a name": {
+    "status": 200,
+    "answer": {
+      "candidates": [
+        {
+          "id": "00000000-0000-4000-8000-000000000012",
+          "candidateId": "00000000-0000-4000-8000-000000000012",
+          "firstName": "Casey",
+          "lastName": "Cashman",
+          "name": "Casey Cashman",
+          "email": "jobseeker.cash@example.test",
+          "phoneNumber": "+15555550112",
+          "mobile": "+15555550112",
+          "bio": "Pays by cash with a 10 percent deduction. Synthetic profile.",
+          "experience": "1 year",
+          "weekendAvailability": true,
+          "availability": "Weekdays",
+          "similarityScore": 0.00300991305102838,
+          "isAvailable": true,
+          "status": "available"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 4,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      },
+      "positionId": "<uuid>",
+      "filters": {
+        "search": "cashman",
+        "nameFilter": "",
+        "emailFilter": "",
+        "phoneFilter": "",
+        "experienceFilter": "",
+        "availabilityFilter": "",
+        "weekendAvailabilityFilter": "",
+        "cityFilter": "",
+        "provinceFilter": "",
+        "onlyAvailable": "false",
+        "sortBy": "similarity",
+        "sortOrder": "desc"
+      }
+    }
+  },
+  "search: an e-mail": {
+    "status": 200,
+    "answer": {
+      "candidates": [
+        {
+          "id": "00000000-0000-4000-8000-000000000013",
+          "candidateId": "00000000-0000-4000-8000-000000000013",
+          "firstName": "Hana",
+          "lastName": "Hybrid",
+          "name": "Hana Hybrid",
+          "email": "jobseeker.hybrid@example.test",
+          "phoneNumber": "+15555550113",
+          "mobile": "+15555550113",
+          "bio": "First 20 regular hours by SIN, the rest in cash. Synthetic profile.",
+          "experience": "2 years",
+          "weekendAvailability": true,
+          "availability": "Any",
+          "similarityScore": 0.0040148291576777,
+          "isAvailable": true,
+          "status": "available"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 4,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      },
+      "positionId": "<uuid>",
+      "filters": {
+        "search": "hybrid@example",
+        "nameFilter": "",
+        "emailFilter": "",
+        "phoneFilter": "",
+        "experienceFilter": "",
+        "availabilityFilter": "",
+        "weekendAvailabilityFilter": "",
+        "cityFilter": "",
+        "provinceFilter": "",
+        "onlyAvailable": "false",
+        "sortBy": "similarity",
+        "sortOrder": "desc"
+      }
+    }
+  },
+  "search: a phone number": {
+    "status": 200,
+    "answer": {
+      "candidates": [
+        {
+          "id": "00000000-0000-4000-8000-000000000014",
+          "candidateId": "00000000-0000-4000-8000-000000000014",
+          "firstName": "Corey",
+          "lastName": "Corporate",
+          "name": "Corey Corporate",
+          "email": "jobseeker.corp@example.test",
+          "phoneNumber": "+15555550114",
+          "mobile": "+15555550114",
+          "bio": "Invoices through a corporation, HST added. Synthetic profile.",
+          "experience": "5 years",
+          "weekendAvailability": false,
+          "availability": "Any",
+          "similarityScore": 0.00502657211088675,
+          "isAvailable": true,
+          "status": "available"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 4,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      },
+      "positionId": "<uuid>",
+      "filters": {
+        "search": "5550114",
+        "nameFilter": "",
+        "emailFilter": "",
+        "phoneFilter": "",
+        "experienceFilter": "",
+        "availabilityFilter": "",
+        "weekendAvailabilityFilter": "",
+        "cityFilter": "",
+        "provinceFilter": "",
+        "onlyAvailable": "false",
+        "sortBy": "similarity",
+        "sortOrder": "desc"
+      }
+    }
+  },
+  "search: the bio": {
+    "status": 200,
+    "answer": {
+      "candidates": [
+        {
+          "id": "00000000-0000-4000-8000-000000000011",
+          "candidateId": "00000000-0000-4000-8000-000000000011",
+          "firstName": "Sam",
+          "lastName": "Sinclair",
+          "name": "Sam Sinclair",
+          "email": "jobseeker.sin@example.test",
+          "phoneNumber": "+15555550111",
+          "mobile": "+15555550111",
+          "bio": "Warehouse experience. Synthetic profile.",
+          "experience": "3 years",
+          "weekendAvailability": false,
+          "availability": "Weekdays",
+          "similarityScore": 1,
+          "isAvailable": false,
+          "status": "unavailable"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 4,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      },
+      "positionId": "<uuid>",
+      "filters": {
+        "search": "warehouse experience",
+        "nameFilter": "",
+        "emailFilter": "",
+        "phoneFilter": "",
+        "experienceFilter": "",
+        "availabilityFilter": "",
+        "weekendAvailabilityFilter": "",
+        "cityFilter": "",
+        "provinceFilter": "",
+        "onlyAvailable": "false",
+        "sortBy": "similarity",
+        "sortOrder": "desc"
+      }
+    }
+  },
+  "search of two letters is ignored": {
+    "status": 200,
+    "answer": {
+      "candidates": [
+        {
+          "id": "00000000-0000-4000-8000-000000000011",
+          "candidateId": "00000000-0000-4000-8000-000000000011",
+          "firstName": "Sam",
+          "lastName": "Sinclair",
+          "name": "Sam Sinclair",
+          "email": "jobseeker.sin@example.test",
+          "phoneNumber": "+15555550111",
+          "mobile": "+15555550111",
+          "bio": "Warehouse experience. Synthetic profile.",
+          "experience": "3 years",
+          "weekendAvailability": false,
+          "availability": "Weekdays",
+          "similarityScore": 1,
+          "isAvailable": false,
+          "status": "unavailable"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000012",
+          "candidateId": "00000000-0000-4000-8000-000000000012",
+          "firstName": "Casey",
+          "lastName": "Cashman",
+          "name": "Casey Cashman",
+          "email": "jobseeker.cash@example.test",
+          "phoneNumber": "+15555550112",
+          "mobile": "+15555550112",
+          "bio": "Pays by cash with a 10 percent deduction. Synthetic profile.",
+          "experience": "1 year",
+          "weekendAvailability": true,
+          "availability": "Weekdays",
+          "similarityScore": 0.00300991305102838,
+          "isAvailable": true,
+          "status": "available"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000013",
+          "candidateId": "00000000-0000-4000-8000-000000000013",
+          "firstName": "Hana",
+          "lastName": "Hybrid",
+          "name": "Hana Hybrid",
+          "email": "jobseeker.hybrid@example.test",
+          "phoneNumber": "+15555550113",
+          "mobile": "+15555550113",
+          "bio": "First 20 regular hours by SIN, the rest in cash. Synthetic profile.",
+          "experience": "2 years",
+          "weekendAvailability": true,
+          "availability": "Any",
+          "similarityScore": 0.0040148291576777,
+          "isAvailable": true,
+          "status": "available"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000014",
+          "candidateId": "00000000-0000-4000-8000-000000000014",
+          "firstName": "Corey",
+          "lastName": "Corporate",
+          "name": "Corey Corporate",
+          "email": "jobseeker.corp@example.test",
+          "phoneNumber": "+15555550114",
+          "mobile": "+15555550114",
+          "bio": "Invoices through a corporation, HST added. Synthetic profile.",
+          "experience": "5 years",
+          "weekendAvailability": false,
+          "availability": "Any",
+          "similarityScore": 0.00502657211088675,
+          "isAvailable": true,
+          "status": "available"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 4,
+        "totalFiltered": 4,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      },
+      "positionId": "<uuid>",
+      "filters": {
+        "search": "sa",
+        "nameFilter": "",
+        "emailFilter": "",
+        "phoneFilter": "",
+        "experienceFilter": "",
+        "availabilityFilter": "",
+        "weekendAvailabilityFilter": "",
+        "cityFilter": "",
+        "provinceFilter": "",
+        "onlyAvailable": "false",
+        "sortBy": "similarity",
+        "sortOrder": "desc"
+      }
+    }
+  },
+  "name filter": {
+    "status": 200,
+    "answer": {
+      "candidates": [
+        {
+          "id": "00000000-0000-4000-8000-000000000014",
+          "candidateId": "00000000-0000-4000-8000-000000000014",
+          "firstName": "Corey",
+          "lastName": "Corporate",
+          "name": "Corey Corporate",
+          "email": "jobseeker.corp@example.test",
+          "phoneNumber": "+15555550114",
+          "mobile": "+15555550114",
+          "bio": "Invoices through a corporation, HST added. Synthetic profile.",
+          "experience": "5 years",
+          "weekendAvailability": false,
+          "availability": "Any",
+          "similarityScore": 0.00502657211088675,
+          "isAvailable": true,
+          "status": "available"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 4,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      },
+      "positionId": "<uuid>",
+      "filters": {
+        "search": "",
+        "nameFilter": "corporate",
+        "emailFilter": "",
+        "phoneFilter": "",
+        "experienceFilter": "",
+        "availabilityFilter": "",
+        "weekendAvailabilityFilter": "",
+        "cityFilter": "",
+        "provinceFilter": "",
+        "onlyAvailable": "false",
+        "sortBy": "similarity",
+        "sortOrder": "desc"
+      }
+    }
+  },
+  "email filter": {
+    "status": 200,
+    "answer": {
+      "candidates": [
+        {
+          "id": "00000000-0000-4000-8000-000000000012",
+          "candidateId": "00000000-0000-4000-8000-000000000012",
+          "firstName": "Casey",
+          "lastName": "Cashman",
+          "name": "Casey Cashman",
+          "email": "jobseeker.cash@example.test",
+          "phoneNumber": "+15555550112",
+          "mobile": "+15555550112",
+          "bio": "Pays by cash with a 10 percent deduction. Synthetic profile.",
+          "experience": "1 year",
+          "weekendAvailability": true,
+          "availability": "Weekdays",
+          "similarityScore": 0.00300991305102838,
+          "isAvailable": true,
+          "status": "available"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 4,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      },
+      "positionId": "<uuid>",
+      "filters": {
+        "search": "",
+        "nameFilter": "",
+        "emailFilter": "cash",
+        "phoneFilter": "",
+        "experienceFilter": "",
+        "availabilityFilter": "",
+        "weekendAvailabilityFilter": "",
+        "cityFilter": "",
+        "provinceFilter": "",
+        "onlyAvailable": "false",
+        "sortBy": "similarity",
+        "sortOrder": "desc"
+      }
+    }
+  },
+  "phone filter": {
+    "status": 200,
+    "answer": {
+      "candidates": [
+        {
+          "id": "00000000-0000-4000-8000-000000000012",
+          "candidateId": "00000000-0000-4000-8000-000000000012",
+          "firstName": "Casey",
+          "lastName": "Cashman",
+          "name": "Casey Cashman",
+          "email": "jobseeker.cash@example.test",
+          "phoneNumber": "+15555550112",
+          "mobile": "+15555550112",
+          "bio": "Pays by cash with a 10 percent deduction. Synthetic profile.",
+          "experience": "1 year",
+          "weekendAvailability": true,
+          "availability": "Weekdays",
+          "similarityScore": 0.00300991305102838,
+          "isAvailable": true,
+          "status": "available"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 4,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      },
+      "positionId": "<uuid>",
+      "filters": {
+        "search": "",
+        "nameFilter": "",
+        "emailFilter": "",
+        "phoneFilter": "0112",
+        "experienceFilter": "",
+        "availabilityFilter": "",
+        "weekendAvailabilityFilter": "",
+        "cityFilter": "",
+        "provinceFilter": "",
+        "onlyAvailable": "false",
+        "sortBy": "similarity",
+        "sortOrder": "desc"
+      }
+    }
+  },
+  "nothing matches": {
+    "status": 200,
+    "answer": {
+      "candidates": [],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 4,
+        "totalFiltered": 0,
+        "totalPages": 0,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      },
+      "positionId": "<uuid>",
+      "filters": {
+        "search": "zzzz",
+        "nameFilter": "",
+        "emailFilter": "",
+        "phoneFilter": "",
+        "experienceFilter": "",
+        "availabilityFilter": "",
+        "weekendAvailabilityFilter": "",
+        "cityFilter": "",
+        "provinceFilter": "",
+        "onlyAvailable": "false",
+        "sortBy": "similarity",
+        "sortOrder": "desc"
+      }
+    }
+  },
+  "a filter and the search": {
+    "status": 200,
+    "answer": {
+      "candidates": [
+        {
+          "id": "00000000-0000-4000-8000-000000000013",
+          "candidateId": "00000000-0000-4000-8000-000000000013",
+          "firstName": "Hana",
+          "lastName": "Hybrid",
+          "name": "Hana Hybrid",
+          "email": "jobseeker.hybrid@example.test",
+          "phoneNumber": "+15555550113",
+          "mobile": "+15555550113",
+          "bio": "First 20 regular hours by SIN, the rest in cash. Synthetic profile.",
+          "experience": "2 years",
+          "weekendAvailability": true,
+          "availability": "Any",
+          "similarityScore": 0.0040148291576777,
+          "isAvailable": true,
+          "status": "available"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      },
+      "positionId": "<uuid>",
+      "filters": {
+        "search": "hana",
+        "nameFilter": "",
+        "emailFilter": "",
+        "phoneFilter": "",
+        "experienceFilter": "",
+        "availabilityFilter": "",
+        "weekendAvailabilityFilter": "",
+        "cityFilter": "Toronto",
+        "provinceFilter": "",
+        "onlyAvailable": "false",
+        "sortBy": "similarity",
+        "sortOrder": "desc"
+      }
+    }
+  }
+}

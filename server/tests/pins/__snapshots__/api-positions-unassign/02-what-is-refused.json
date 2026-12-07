@@ -1,0 +1,38 @@
+{
+  "a position nobody has": {
+    "status": 404,
+    "answer": {
+      "error": "Position not found"
+    }
+  },
+  "a position id that is not an id": {
+    "status": 404,
+    "answer": {
+      "error": "Position not found"
+    }
+  },
+  "a user nobody has": {
+    "status": 404,
+    "answer": {
+      "error": "Candidate not found"
+    }
+  },
+  "a candidate id that is not an id": {
+    "status": 404,
+    "answer": {
+      "error": "Candidate not found"
+    }
+  },
+  "a jobseeker who is not on this position": {
+    "status": 400,
+    "answer": {
+      "error": "Candidate not assigned to this position"
+    }
+  },
+  "an assignment that is completed": {
+    "status": 400,
+    "answer": {
+      "error": "Candidate not assigned to this position"
+    }
+  }
+}

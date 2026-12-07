@@ -1,0 +1,80 @@
+{
+  "no candidate in the body": {
+    "status": 400,
+    "answer": {
+      "error": "Candidate ID is required"
+    }
+  },
+  "no body at all": {
+    "status": 400,
+    "answer": {
+      "error": "Candidate ID is required"
+    }
+  },
+  "a position nobody has": {
+    "status": 404,
+    "answer": {
+      "error": "Position not found"
+    }
+  },
+  "a position id that is not an id": {
+    "status": 404,
+    "answer": {
+      "error": "Position not found"
+    }
+  },
+  "a subcategory position": {
+    "status": 400,
+    "answer": {
+      "error": "Cannot assign jobseekers to subcategory positions. Subcategory positions are for invoicing purposes only."
+    }
+  },
+  "the seeded subcategory position": {
+    "status": 400,
+    "answer": {
+      "error": "Cannot assign jobseekers to subcategory positions. Subcategory positions are for invoicing purposes only."
+    }
+  },
+  "a user nobody has": {
+    "status": 404,
+    "answer": {
+      "error": "Candidate not found"
+    }
+  },
+  "a candidate id that is not an id": {
+    "status": 404,
+    "answer": {
+      "error": "Candidate not found"
+    }
+  },
+  "an account with no jobseeker profile (the admin's own id)": {
+    "status": 404,
+    "answer": {
+      "error": "Candidate not found"
+    }
+  },
+  "already assigned": {
+    "status": 400,
+    "answer": {
+      "error": "Candidate already assigned to this position"
+    }
+  },
+  "no slot left": {
+    "status": 400,
+    "answer": {
+      "error": "No available positions to assign"
+    }
+  },
+  "no start date": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to create assignment"
+    }
+  },
+  "a start date that is not a date": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to create assignment"
+    }
+  }
+}

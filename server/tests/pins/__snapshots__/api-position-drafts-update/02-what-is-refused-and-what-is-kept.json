@@ -1,0 +1,57 @@
+{
+  "no such draft": {
+    "status": 404,
+    "answer": {
+      "error": "Draft not found"
+    }
+  },
+  "not an id": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to check draft status"
+    }
+  },
+  "a client nobody has": {
+    "status": 400,
+    "answer": {
+      "error": "Invalid client ID"
+    }
+  },
+  "a column that does not exist": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to update draft"
+    }
+  },
+  "only a title: what else is kept": {
+    "status": 200,
+    "kept": [
+      [
+        "client",
+        true
+      ],
+      [
+        "city",
+        true
+      ],
+      [
+        "province",
+        true
+      ],
+      [
+        "client_name",
+        true
+      ]
+    ]
+  },
+  "the client changed: the name follows": {
+    "status": 200,
+    "clientName": "Quebec Test Logistics Client"
+  },
+  "no id at all: the position route answers": {
+    "status": 404,
+    "answer": {
+      "error": "Position not found"
+    }
+  }
+}

@@ -1,0 +1,794 @@
+{
+  "search: title": {
+    "status": 200,
+    "answer": {
+      "drafts": [
+        {
+          "id": "00000000-0000-4000-8000-000000003001",
+          "userId": "00000000-0000-4000-8000-000000000003",
+          "title": "Cashier Draft",
+          "clientName": "Pacific Test Warehousing Client",
+          "positionCode": "PWD01",
+          "positionNumber": "PN-D1",
+          "startDate": "2027-01-10",
+          "showOnJobPortal": false,
+          "lastUpdated": "2026-11-12T16:00:00+00:00",
+          "createdAt": "2026-11-10T14:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000003",
+          "updatedAt": "2026-11-12T16:00:00+00:00",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000003",
+          "creatorDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          },
+          "updaterDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "search: code": {
+    "status": 200,
+    "answer": {
+      "drafts": [
+        {
+          "id": "00000000-0000-4000-8000-000000003001",
+          "userId": "00000000-0000-4000-8000-000000000003",
+          "title": "Cashier Draft",
+          "clientName": "Pacific Test Warehousing Client",
+          "positionCode": "PWD01",
+          "positionNumber": "PN-D1",
+          "startDate": "2027-01-10",
+          "showOnJobPortal": false,
+          "lastUpdated": "2026-11-12T16:00:00+00:00",
+          "createdAt": "2026-11-10T14:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000003",
+          "updatedAt": "2026-11-12T16:00:00+00:00",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000003",
+          "creatorDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          },
+          "updaterDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "search: client": {
+    "status": 200,
+    "answer": {
+      "drafts": [
+        {
+          "id": "00000000-0000-4000-8000-000000003003",
+          "userId": "00000000-0000-4000-8000-000000000001",
+          "title": "Forklift Night Draft",
+          "clientName": "Northwind Test Staffing Client",
+          "positionCode": "NWD01",
+          "positionNumber": null,
+          "startDate": null,
+          "showOnJobPortal": false,
+          "lastUpdated": "2026-11-15T09:30:00+00:00",
+          "createdAt": "2026-11-13T09:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000001",
+          "updatedAt": "2026-11-15T09:30:00+00:00",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000002",
+          "creatorDetails": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "email": "admin@example.test",
+            "name": "Test Admin",
+            "userType": "admin",
+            "createdAt": "<timestamp>"
+          },
+          "updaterDetails": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "email": "superadmin@example.test",
+            "name": "Test Super Admin",
+            "userType": "admin",
+            "createdAt": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "search: nothing": {
+    "status": 200,
+    "answer": {
+      "drafts": [],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 0,
+        "totalPages": 0,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "search: spaces": {
+    "status": 200,
+    "answer": {
+      "drafts": [
+        {
+          "id": "00000000-0000-4000-8000-000000003003",
+          "userId": "00000000-0000-4000-8000-000000000001",
+          "title": "Forklift Night Draft",
+          "clientName": "Northwind Test Staffing Client",
+          "positionCode": "NWD01",
+          "positionNumber": null,
+          "startDate": null,
+          "showOnJobPortal": false,
+          "lastUpdated": "2026-11-15T09:30:00+00:00",
+          "createdAt": "2026-11-13T09:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000001",
+          "updatedAt": "2026-11-15T09:30:00+00:00",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000002",
+          "creatorDetails": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "email": "admin@example.test",
+            "name": "Test Admin",
+            "userType": "admin",
+            "createdAt": "<timestamp>"
+          },
+          "updaterDetails": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "email": "superadmin@example.test",
+            "name": "Test Super Admin",
+            "userType": "admin",
+            "createdAt": "<timestamp>"
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000003001",
+          "userId": "00000000-0000-4000-8000-000000000003",
+          "title": "Cashier Draft",
+          "clientName": "Pacific Test Warehousing Client",
+          "positionCode": "PWD01",
+          "positionNumber": "PN-D1",
+          "startDate": "2027-01-10",
+          "showOnJobPortal": false,
+          "lastUpdated": "2026-11-12T16:00:00+00:00",
+          "createdAt": "2026-11-10T14:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000003",
+          "updatedAt": "2026-11-12T16:00:00+00:00",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000003",
+          "creatorDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          },
+          "updaterDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000003002",
+          "userId": "00000000-0000-4000-8000-000000000005",
+          "title": "Untitled Role Draft",
+          "clientName": null,
+          "positionCode": null,
+          "positionNumber": null,
+          "startDate": null,
+          "showOnJobPortal": false,
+          "lastUpdated": "2026-11-11T10:00:00+00:00",
+          "createdAt": "2026-11-11T10:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000005",
+          "updatedAt": "2026-11-11T10:00:00+00:00",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000005",
+          "creatorDetails": {
+            "id": "00000000-0000-4000-8000-000000000005",
+            "email": "recruiter.manager@example.test",
+            "name": "Test Recruiter Manager",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          },
+          "updaterDetails": {
+            "id": "00000000-0000-4000-8000-000000000005",
+            "email": "recruiter.manager@example.test",
+            "name": "Test Recruiter Manager",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 3,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "title": {
+    "status": 200,
+    "answer": {
+      "drafts": [
+        {
+          "id": "00000000-0000-4000-8000-000000003003",
+          "userId": "00000000-0000-4000-8000-000000000001",
+          "title": "Forklift Night Draft",
+          "clientName": "Northwind Test Staffing Client",
+          "positionCode": "NWD01",
+          "positionNumber": null,
+          "startDate": null,
+          "showOnJobPortal": false,
+          "lastUpdated": "2026-11-15T09:30:00+00:00",
+          "createdAt": "2026-11-13T09:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000001",
+          "updatedAt": "2026-11-15T09:30:00+00:00",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000002",
+          "creatorDetails": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "email": "admin@example.test",
+            "name": "Test Admin",
+            "userType": "admin",
+            "createdAt": "<timestamp>"
+          },
+          "updaterDetails": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "email": "superadmin@example.test",
+            "name": "Test Super Admin",
+            "userType": "admin",
+            "createdAt": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "client": {
+    "status": 200,
+    "answer": {
+      "drafts": [
+        {
+          "id": "00000000-0000-4000-8000-000000003001",
+          "userId": "00000000-0000-4000-8000-000000000003",
+          "title": "Cashier Draft",
+          "clientName": "Pacific Test Warehousing Client",
+          "positionCode": "PWD01",
+          "positionNumber": "PN-D1",
+          "startDate": "2027-01-10",
+          "showOnJobPortal": false,
+          "lastUpdated": "2026-11-12T16:00:00+00:00",
+          "createdAt": "2026-11-10T14:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000003",
+          "updatedAt": "2026-11-12T16:00:00+00:00",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000003",
+          "creatorDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          },
+          "updaterDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "position id (the code)": {
+    "status": 200,
+    "answer": {
+      "drafts": [
+        {
+          "id": "00000000-0000-4000-8000-000000003001",
+          "userId": "00000000-0000-4000-8000-000000000003",
+          "title": "Cashier Draft",
+          "clientName": "Pacific Test Warehousing Client",
+          "positionCode": "PWD01",
+          "positionNumber": "PN-D1",
+          "startDate": "2027-01-10",
+          "showOnJobPortal": false,
+          "lastUpdated": "2026-11-12T16:00:00+00:00",
+          "createdAt": "2026-11-10T14:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000003",
+          "updatedAt": "2026-11-12T16:00:00+00:00",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000003",
+          "creatorDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          },
+          "updaterDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "position code (the number)": {
+    "status": 200,
+    "answer": {
+      "drafts": [
+        {
+          "id": "00000000-0000-4000-8000-000000003001",
+          "userId": "00000000-0000-4000-8000-000000000003",
+          "title": "Cashier Draft",
+          "clientName": "Pacific Test Warehousing Client",
+          "positionCode": "PWD01",
+          "positionNumber": "PN-D1",
+          "startDate": "2027-01-10",
+          "showOnJobPortal": false,
+          "lastUpdated": "2026-11-12T16:00:00+00:00",
+          "createdAt": "2026-11-10T14:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000003",
+          "updatedAt": "2026-11-12T16:00:00+00:00",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000003",
+          "creatorDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          },
+          "updaterDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "last changed on a day": {
+    "status": 200,
+    "answer": {
+      "drafts": [
+        {
+          "id": "00000000-0000-4000-8000-000000003001",
+          "userId": "00000000-0000-4000-8000-000000000003",
+          "title": "Cashier Draft",
+          "clientName": "Pacific Test Warehousing Client",
+          "positionCode": "PWD01",
+          "positionNumber": "PN-D1",
+          "startDate": "2027-01-10",
+          "showOnJobPortal": false,
+          "lastUpdated": "2026-11-12T16:00:00+00:00",
+          "createdAt": "2026-11-10T14:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000003",
+          "updatedAt": "2026-11-12T16:00:00+00:00",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000003",
+          "creatorDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          },
+          "updaterDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "created on a day": {
+    "status": 200,
+    "answer": {
+      "drafts": [
+        {
+          "id": "00000000-0000-4000-8000-000000003001",
+          "userId": "00000000-0000-4000-8000-000000000003",
+          "title": "Cashier Draft",
+          "clientName": "Pacific Test Warehousing Client",
+          "positionCode": "PWD01",
+          "positionNumber": "PN-D1",
+          "startDate": "2027-01-10",
+          "showOnJobPortal": false,
+          "lastUpdated": "2026-11-12T16:00:00+00:00",
+          "createdAt": "2026-11-10T14:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000003",
+          "updatedAt": "2026-11-12T16:00:00+00:00",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000003",
+          "creatorDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          },
+          "updaterDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "start date on a day": {
+    "status": 200,
+    "answer": {
+      "drafts": [
+        {
+          "id": "00000000-0000-4000-8000-000000003001",
+          "userId": "00000000-0000-4000-8000-000000000003",
+          "title": "Cashier Draft",
+          "clientName": "Pacific Test Warehousing Client",
+          "positionCode": "PWD01",
+          "positionNumber": "PN-D1",
+          "startDate": "2027-01-10",
+          "showOnJobPortal": false,
+          "lastUpdated": "2026-11-12T16:00:00+00:00",
+          "createdAt": "2026-11-10T14:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000003",
+          "updatedAt": "2026-11-12T16:00:00+00:00",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000003",
+          "creatorDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          },
+          "updaterDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "maker (kept after the page is cut)": {
+    "status": 200,
+    "answer": {
+      "drafts": [
+        {
+          "id": "00000000-0000-4000-8000-000000003001",
+          "userId": "00000000-0000-4000-8000-000000000003",
+          "title": "Cashier Draft",
+          "clientName": "Pacific Test Warehousing Client",
+          "positionCode": "PWD01",
+          "positionNumber": "PN-D1",
+          "startDate": "2027-01-10",
+          "showOnJobPortal": false,
+          "lastUpdated": "2026-11-12T16:00:00+00:00",
+          "createdAt": "2026-11-10T14:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000003",
+          "updatedAt": "2026-11-12T16:00:00+00:00",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000003",
+          "creatorDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          },
+          "updaterDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000003002",
+          "userId": "00000000-0000-4000-8000-000000000005",
+          "title": "Untitled Role Draft",
+          "clientName": null,
+          "positionCode": null,
+          "positionNumber": null,
+          "startDate": null,
+          "showOnJobPortal": false,
+          "lastUpdated": "2026-11-11T10:00:00+00:00",
+          "createdAt": "2026-11-11T10:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000005",
+          "updatedAt": "2026-11-11T10:00:00+00:00",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000005",
+          "creatorDetails": {
+            "id": "00000000-0000-4000-8000-000000000005",
+            "email": "recruiter.manager@example.test",
+            "name": "Test Recruiter Manager",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          },
+          "updaterDetails": {
+            "id": "00000000-0000-4000-8000-000000000005",
+            "email": "recruiter.manager@example.test",
+            "name": "Test Recruiter Manager",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 3,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "maker by e-mail": {
+    "status": 200,
+    "answer": {
+      "drafts": [
+        {
+          "id": "00000000-0000-4000-8000-000000003003",
+          "userId": "00000000-0000-4000-8000-000000000001",
+          "title": "Forklift Night Draft",
+          "clientName": "Northwind Test Staffing Client",
+          "positionCode": "NWD01",
+          "positionNumber": null,
+          "startDate": null,
+          "showOnJobPortal": false,
+          "lastUpdated": "2026-11-15T09:30:00+00:00",
+          "createdAt": "2026-11-13T09:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000001",
+          "updatedAt": "2026-11-15T09:30:00+00:00",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000002",
+          "creatorDetails": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "email": "admin@example.test",
+            "name": "Test Admin",
+            "userType": "admin",
+            "createdAt": "<timestamp>"
+          },
+          "updaterDetails": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "email": "superadmin@example.test",
+            "name": "Test Super Admin",
+            "userType": "admin",
+            "createdAt": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 3,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "last editor": {
+    "status": 200,
+    "answer": {
+      "drafts": [
+        {
+          "id": "00000000-0000-4000-8000-000000003002",
+          "userId": "00000000-0000-4000-8000-000000000005",
+          "title": "Untitled Role Draft",
+          "clientName": null,
+          "positionCode": null,
+          "positionNumber": null,
+          "startDate": null,
+          "showOnJobPortal": false,
+          "lastUpdated": "2026-11-11T10:00:00+00:00",
+          "createdAt": "2026-11-11T10:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000005",
+          "updatedAt": "2026-11-11T10:00:00+00:00",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000005",
+          "creatorDetails": {
+            "id": "00000000-0000-4000-8000-000000000005",
+            "email": "recruiter.manager@example.test",
+            "name": "Test Recruiter Manager",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          },
+          "updaterDetails": {
+            "id": "00000000-0000-4000-8000-000000000005",
+            "email": "recruiter.manager@example.test",
+            "name": "Test Recruiter Manager",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 3,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "a filter and the search box": {
+    "status": 200,
+    "answer": {
+      "drafts": [
+        {
+          "id": "00000000-0000-4000-8000-000000003001",
+          "userId": "00000000-0000-4000-8000-000000000003",
+          "title": "Cashier Draft",
+          "clientName": "Pacific Test Warehousing Client",
+          "positionCode": "PWD01",
+          "positionNumber": "PN-D1",
+          "startDate": "2027-01-10",
+          "showOnJobPortal": false,
+          "lastUpdated": "2026-11-12T16:00:00+00:00",
+          "createdAt": "2026-11-10T14:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000003",
+          "updatedAt": "2026-11-12T16:00:00+00:00",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000003",
+          "creatorDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          },
+          "updaterDetails": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "email": "recruiter@example.test",
+            "name": "Test Recruiter",
+            "userType": "recruiter",
+            "createdAt": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "a filter that matches nothing": {
+    "status": 200,
+    "answer": {
+      "drafts": [],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalFiltered": 0,
+        "totalPages": 0,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "sendEmail left out": {
+    "status": 200,
+    "sent": [
+      {
+        "to": [
+          "jobseeker.hybrid@example.test"
+        ],
+        "cc": [],
+        "bcc": [],
+        "from": "Test Portal Ops Portal <assignments@example.test>",
+        "subject": "Assignment Confirmation: R8 mail <n> at Northwind Test Staffing Client (Toronto)",
+        "attachments": [],
+        "hasHtml": true,
+        "hasText": true
+      }
+    ]
+  },
+  "sendEmail true": {
+    "status": 200,
+    "sent": [
+      {
+        "to": [
+          "jobseeker.hybrid@example.test"
+        ],
+        "cc": [],
+        "bcc": [],
+        "from": "Test Portal Ops Portal <assignments@example.test>",
+        "subject": "Assignment Confirmation: R8 mail <n> at Northwind Test Staffing Client (Toronto)",
+        "attachments": [],
+        "hasHtml": true,
+        "hasText": true
+      }
+    ]
+  },
+  "sendEmail false": {
+    "status": 200,
+    "sent": []
+  },
+  "sendEmail the text false": {
+    "status": 200,
+    "sent": []
+  },
+  "sendEmail the text true": {
+    "status": 200,
+    "sent": [
+      {
+        "to": [
+          "jobseeker.hybrid@example.test"
+        ],
+        "cc": [],
+        "bcc": [],
+        "from": "Test Portal Ops Portal <assignments@example.test>",
+        "subject": "Assignment Confirmation: R8 mail <n> at Northwind Test Staffing Client (Toronto)",
+        "attachments": [],
+        "hasHtml": true,
+        "hasText": true
+      }
+    ]
+  },
+  "sendEmail 0": {
+    "status": 200,
+    "sent": [
+      {
+        "to": [
+          "jobseeker.hybrid@example.test"
+        ],
+        "cc": [],
+        "bcc": [],
+        "from": "Test Portal Ops Portal <assignments@example.test>",
+        "subject": "Assignment Confirmation: R8 mail <n> at Northwind Test Staffing Client (Toronto)",
+        "attachments": [],
+        "hasHtml": true,
+        "hasText": true
+      }
+    ]
+  },
+  "sendEmail null": {
+    "status": 200,
+    "sent": [
+      {
+        "to": [
+          "jobseeker.hybrid@example.test"
+        ],
+        "cc": [],
+        "bcc": [],
+        "from": "Test Portal Ops Portal <assignments@example.test>",
+        "subject": "Assignment Confirmation: R8 mail <n> at Northwind Test Staffing Client (Toronto)",
+        "attachments": [],
+        "hasHtml": true,
+        "hasText": true
+      }
+    ]
+  },
+  "sendEmail the text 0": {
+    "status": 200,
+    "sent": [
+      {
+        "to": [
+          "jobseeker.hybrid@example.test"
+        ],
+        "cc": [],
+        "bcc": [],
+        "from": "Test Portal Ops Portal <assignments@example.test>",
+        "subject": "Assignment Confirmation: R8 mail <n> at Northwind Test Staffing Client (Toronto)",
+        "attachments": [],
+        "hasHtml": true,
+        "hasText": true
+      }
+    ]
+  },
+  "sendEmail=false in the query only (ignored)": {
+    "sent": [
+      {
+        "to": [
+          "jobseeker.cash@example.test"
+        ],
+        "cc": [],
+        "bcc": [],
+        "from": "Test Portal Ops Portal <assignments@example.test>",
+        "subject": "Assignment Confirmation: R8 mail <n> at Northwind Test Staffing Client (Toronto)",
+        "attachments": [],
+        "hasHtml": true,
+        "hasText": true
+      }
+    ]
+  }
+}

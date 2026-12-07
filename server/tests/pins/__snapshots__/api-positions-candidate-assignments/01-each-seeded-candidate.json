@@ -1,0 +1,401 @@
+{
+  "sin": {
+    "allowed": [
+      "admin",
+      "superadmin",
+      "recruiter",
+      "bookkeeper",
+      "recruiter_manager",
+      "accountant_manager",
+      "sales",
+      "recruiter_director"
+    ],
+    "answer": {
+      "status": 200,
+      "answer": {
+        "candidate": {
+          "id": "00000000-0000-4000-8000-000000000041",
+          "firstName": "Sam",
+          "lastName": "Sinclair",
+          "email": "jobseeker.sin@example.test"
+        },
+        "assignments": [
+          {
+            "id": "00000000-0000-4000-8000-000000000072",
+            "positionId": "00000000-0000-4000-8000-000000000032",
+            "candidateId": "00000000-0000-4000-8000-000000000011",
+            "startDate": "2026-09-15",
+            "endDate": null,
+            "status": "active",
+            "createdAt": "2026-09-10T14:00:00+00:00",
+            "updatedAt": "2026-09-10T14:00:00+00:00",
+            "position": {
+              "id": "00000000-0000-4000-8000-000000000032",
+              "positionCode": "NW002",
+              "title": "Forklift Operator",
+              "clientName": "Northwind Test Staffing Client",
+              "city": "Toronto",
+              "province": "ON",
+              "employmentTerm": "Temporary",
+              "employmentType": "Full-time",
+              "positionCategory": "Warehouse",
+              "experience": "1 year",
+              "showOnJobPortal": false,
+              "startDate": "2026-09-15",
+              "endDate": null,
+              "regularPayRate": "20",
+              "premiumPayRate": null,
+              "billRate": "35",
+              "numberOfPositions": 2,
+              "markup": "75",
+              "overtimeEnabled": true,
+              "overtimeHours": "40",
+              "overtimeBillRate": "52.5",
+              "overtimePayRate": "30"
+            }
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000071",
+            "positionId": "00000000-0000-4000-8000-000000000031",
+            "candidateId": "00000000-0000-4000-8000-000000000011",
+            "startDate": "2026-09-01",
+            "endDate": "2027-03-31",
+            "status": "active",
+            "createdAt": "2026-08-25T14:00:00+00:00",
+            "updatedAt": "2026-08-25T14:00:00+00:00",
+            "position": {
+              "id": "00000000-0000-4000-8000-000000000031",
+              "positionCode": "NW001",
+              "title": "Warehouse Associate",
+              "clientName": "Northwind Test Staffing Client",
+              "city": "Toronto",
+              "province": "ON",
+              "employmentTerm": "Temporary",
+              "employmentType": "Full-time",
+              "positionCategory": "Warehouse",
+              "experience": "None",
+              "showOnJobPortal": false,
+              "startDate": "2026-09-01",
+              "endDate": "2027-03-31",
+              "regularPayRate": "20",
+              "premiumPayRate": null,
+              "billRate": "35",
+              "numberOfPositions": 3,
+              "markup": "75",
+              "overtimeEnabled": false,
+              "overtimeHours": null,
+              "overtimeBillRate": null,
+              "overtimePayRate": null
+            }
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000077",
+            "positionId": "00000000-0000-4000-8000-000000000036",
+            "candidateId": "00000000-0000-4000-8000-000000000011",
+            "startDate": "2026-08-15",
+            "endDate": "2026-10-31",
+            "status": "completed",
+            "createdAt": "2026-08-10T14:00:00+00:00",
+            "updatedAt": "2026-11-01T14:00:00+00:00",
+            "position": {
+              "id": "00000000-0000-4000-8000-000000000036",
+              "positionCode": "PF001",
+              "title": "Line Cook Helper",
+              "clientName": "Prairie Test Foods Client",
+              "city": "Calgary",
+              "province": "AB",
+              "employmentTerm": "Temporary",
+              "employmentType": "Full-time",
+              "positionCategory": "Food",
+              "experience": "None",
+              "showOnJobPortal": false,
+              "startDate": "2026-08-15",
+              "endDate": "2026-10-31",
+              "regularPayRate": "20",
+              "premiumPayRate": null,
+              "billRate": "35",
+              "numberOfPositions": 1,
+              "markup": "75",
+              "overtimeEnabled": false,
+              "overtimeHours": null,
+              "overtimeBillRate": null,
+              "overtimePayRate": null
+            }
+          }
+        ],
+        "statusCounts": {
+          "active": 2,
+          "completed": 1,
+          "upcoming": 0,
+          "total": 3
+        },
+        "pagination": {
+          "page": 1,
+          "limit": 10,
+          "total": 3,
+          "totalPages": 1,
+          "hasNextPage": false,
+          "hasPrevPage": false
+        }
+      }
+    }
+  },
+  "others": {
+    "cash": {
+      "status": 200,
+      "answer": {
+        "candidate": {
+          "id": "00000000-0000-4000-8000-000000000042",
+          "firstName": "Casey",
+          "lastName": "Cashman",
+          "email": "jobseeker.cash@example.test"
+        },
+        "assignments": [
+          {
+            "id": "00000000-0000-4000-8000-000000000073",
+            "positionId": "00000000-0000-4000-8000-000000000031",
+            "candidateId": "00000000-0000-4000-8000-000000000012",
+            "startDate": "2026-09-01",
+            "endDate": "2027-03-31",
+            "status": "active",
+            "createdAt": "2026-08-25T14:00:00+00:00",
+            "updatedAt": "2026-08-25T14:00:00+00:00",
+            "position": {
+              "id": "00000000-0000-4000-8000-000000000031",
+              "positionCode": "NW001",
+              "title": "Warehouse Associate",
+              "clientName": "Northwind Test Staffing Client",
+              "city": "Toronto",
+              "province": "ON",
+              "employmentTerm": "Temporary",
+              "employmentType": "Full-time",
+              "positionCategory": "Warehouse",
+              "experience": "None",
+              "showOnJobPortal": false,
+              "startDate": "2026-09-01",
+              "endDate": "2027-03-31",
+              "regularPayRate": "20",
+              "premiumPayRate": null,
+              "billRate": "35",
+              "numberOfPositions": 3,
+              "markup": "75",
+              "overtimeEnabled": false,
+              "overtimeHours": null,
+              "overtimeBillRate": null,
+              "overtimePayRate": null
+            }
+          }
+        ],
+        "statusCounts": {
+          "active": 1,
+          "completed": 0,
+          "upcoming": 0,
+          "total": 1
+        },
+        "pagination": {
+          "page": 1,
+          "limit": 10,
+          "total": 1,
+          "totalPages": 1,
+          "hasNextPage": false,
+          "hasPrevPage": false
+        }
+      }
+    },
+    "hybrid": {
+      "status": 200,
+      "answer": {
+        "candidate": {
+          "id": "00000000-0000-4000-8000-000000000043",
+          "firstName": "Hana",
+          "lastName": "Hybrid",
+          "email": "jobseeker.hybrid@example.test"
+        },
+        "assignments": [
+          {
+            "id": "00000000-0000-4000-8000-000000000074",
+            "positionId": "00000000-0000-4000-8000-000000000031",
+            "candidateId": "00000000-0000-4000-8000-000000000013",
+            "startDate": "2026-09-01",
+            "endDate": "2027-03-31",
+            "status": "active",
+            "createdAt": "2026-08-25T14:00:00+00:00",
+            "updatedAt": "2026-08-25T14:00:00+00:00",
+            "position": {
+              "id": "00000000-0000-4000-8000-000000000031",
+              "positionCode": "NW001",
+              "title": "Warehouse Associate",
+              "clientName": "Northwind Test Staffing Client",
+              "city": "Toronto",
+              "province": "ON",
+              "employmentTerm": "Temporary",
+              "employmentType": "Full-time",
+              "positionCategory": "Warehouse",
+              "experience": "None",
+              "showOnJobPortal": false,
+              "startDate": "2026-09-01",
+              "endDate": "2027-03-31",
+              "regularPayRate": "20",
+              "premiumPayRate": null,
+              "billRate": "35",
+              "numberOfPositions": 3,
+              "markup": "75",
+              "overtimeEnabled": false,
+              "overtimeHours": null,
+              "overtimeBillRate": null,
+              "overtimePayRate": null
+            }
+          }
+        ],
+        "statusCounts": {
+          "active": 1,
+          "completed": 0,
+          "upcoming": 0,
+          "total": 1
+        },
+        "pagination": {
+          "page": 1,
+          "limit": 10,
+          "total": 1,
+          "totalPages": 1,
+          "hasNextPage": false,
+          "hasPrevPage": false
+        }
+      }
+    },
+    "corp": {
+      "status": 200,
+      "answer": {
+        "candidate": {
+          "id": "00000000-0000-4000-8000-000000000044",
+          "firstName": "Corey",
+          "lastName": "Corporate",
+          "email": "jobseeker.corp@example.test"
+        },
+        "assignments": [
+          {
+            "id": "00000000-0000-4000-8000-000000000075",
+            "positionId": "00000000-0000-4000-8000-000000000034",
+            "candidateId": "00000000-0000-4000-8000-000000000014",
+            "startDate": "2026-10-01",
+            "endDate": "2027-02-28",
+            "status": "active",
+            "createdAt": "2026-09-25T14:00:00+00:00",
+            "updatedAt": "2026-09-25T14:00:00+00:00",
+            "position": {
+              "id": "00000000-0000-4000-8000-000000000034",
+              "positionCode": "QL001",
+              "title": "Driver Helper",
+              "clientName": "Quebec Test Logistics Client",
+              "city": "Montreal",
+              "province": "QC",
+              "employmentTerm": "Temporary",
+              "employmentType": "Full-time",
+              "positionCategory": "Logistics",
+              "experience": "None",
+              "showOnJobPortal": false,
+              "startDate": "2026-10-01",
+              "endDate": "2027-02-28",
+              "regularPayRate": "20",
+              "premiumPayRate": "2.5",
+              "billRate": "35",
+              "numberOfPositions": 2,
+              "markup": "70",
+              "overtimeEnabled": false,
+              "overtimeHours": null,
+              "overtimeBillRate": null,
+              "overtimePayRate": null
+            }
+          }
+        ],
+        "statusCounts": {
+          "active": 1,
+          "completed": 0,
+          "upcoming": 0,
+          "total": 1
+        },
+        "pagination": {
+          "page": 1,
+          "limit": 10,
+          "total": 1,
+          "totalPages": 1,
+          "hasNextPage": false,
+          "hasPrevPage": false
+        }
+      }
+    },
+    "hybridEt": {
+      "status": 200,
+      "answer": {
+        "candidate": {
+          "id": "00000000-0000-4000-8000-000000000045",
+          "firstName": "Ely",
+          "lastName": "Etransfer",
+          "email": "jobseeker.hybrid.et@example.test"
+        },
+        "assignments": [
+          {
+            "id": "00000000-0000-4000-8000-000000000076",
+            "positionId": "00000000-0000-4000-8000-000000000035",
+            "candidateId": "00000000-0000-4000-8000-000000000015",
+            "startDate": "2026-10-01",
+            "endDate": null,
+            "status": "active",
+            "createdAt": "2026-09-28T14:00:00+00:00",
+            "updatedAt": "2026-09-28T14:00:00+00:00",
+            "position": {
+              "id": "00000000-0000-4000-8000-000000000035",
+              "positionCode": "PW001",
+              "title": "Loader",
+              "clientName": "Pacific Test Warehousing Client",
+              "city": "Vancouver",
+              "province": "BC",
+              "employmentTerm": "Temporary",
+              "employmentType": "Part-time",
+              "positionCategory": "Warehouse",
+              "experience": "None",
+              "showOnJobPortal": false,
+              "startDate": "2026-10-01",
+              "endDate": null,
+              "regularPayRate": "20",
+              "premiumPayRate": null,
+              "billRate": "35",
+              "numberOfPositions": 4,
+              "markup": "75",
+              "overtimeEnabled": false,
+              "overtimeHours": null,
+              "overtimeBillRate": null,
+              "overtimePayRate": null
+            }
+          }
+        ],
+        "statusCounts": {
+          "active": 1,
+          "completed": 0,
+          "upcoming": 0,
+          "total": 1
+        },
+        "pagination": {
+          "page": 1,
+          "limit": 10,
+          "total": 1,
+          "totalPages": 1,
+          "hasNextPage": false,
+          "hasPrevPage": false
+        }
+      }
+    }
+  },
+  "noToken": {
+    "status": 401,
+    "answer": {
+      "error": "Missing authentication token"
+    }
+  },
+  "badToken": {
+    "status": 403,
+    "answer": {
+      "error": "Invalid or expired token"
+    }
+  }
+}

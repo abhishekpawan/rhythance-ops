@@ -1,0 +1,21 @@
+{
+  "no such draft": {
+    "status": 404,
+    "answer": {
+      "error": "Draft not found"
+    }
+  },
+  "not an id": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to check draft status"
+    }
+  },
+  "a seeded draft by someone else": {
+    "status": 403,
+    "answer": {
+      "error": "You do not have permission to delete this draft"
+    }
+  },
+  "lines": []
+}

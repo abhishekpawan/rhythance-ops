@@ -1,0 +1,164 @@
+{
+  "the same code twice": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to create position"
+    }
+  },
+  "no code": {
+    "status": 201,
+    "message": "Position created successfully",
+    "answer": {
+      "id": "<id>",
+      "client": "00000000-0000-4000-8000-000000000021",
+      "title": "<title>",
+      "position_code": null,
+      "start_date": "2027-01-04",
+      "end_date": "2027-06-30",
+      "show_on_job_portal": false,
+      "stat": false,
+      "client_manager": null,
+      "sales_manager": null,
+      "position_number": null,
+      "description": "R8 pin position. Synthetic.",
+      "street_address": "8 Pin Street",
+      "city": "Toronto",
+      "province": "ON",
+      "postal_code": "M5V 0A8",
+      "employment_term": "Temporary",
+      "employment_type": "Full-time",
+      "position_category": "Warehouse",
+      "experience": "None",
+      "documents_required": {
+        "sin": true,
+        "cvor": false,
+        "resume": false,
+        "license": false,
+        "passport": false,
+        "directDeposit": false,
+        "driverAbstract": false,
+        "tdgCertificate": false,
+        "immigrationStatus": false,
+        "articlesOfIncorporation": false
+      },
+      "payrate_type": "Hourly",
+      "number_of_positions": 2,
+      "regular_pay_rate": "20",
+      "markup": "75",
+      "bill_rate": "35",
+      "overtime_enabled": false,
+      "overtime_hours": "",
+      "overtime_bill_rate": "",
+      "overtime_pay_rate": "",
+      "preferred_payment_method": "Direct Deposit",
+      "terms": "Net 30",
+      "notes": "R8-PIN",
+      "assigned_to": null,
+      "proj_comp_date": null,
+      "task_time": null,
+      "assigned_jobseekers": [],
+      "client_name": "Northwind Test Staffing Client",
+      "is_draft": false,
+      "created_at": "<timestamp>",
+      "created_by_user_id": "<who>",
+      "updated_at": "<timestamp>",
+      "updated_by_user_id": "<who>",
+      "job_embedding": null,
+      "premium_pay_rate": "",
+      "is_subcategory": false,
+      "subcategory_position": null,
+      "subcategory_group_id": null,
+      "is_primary_subcategory": false
+    },
+    "row": {
+      "id": "<id>",
+      "client": "00000000-0000-4000-8000-000000000021",
+      "title": "<title>",
+      "position_code": null,
+      "start_date": "2027-01-04",
+      "end_date": "2027-06-30",
+      "show_on_job_portal": false,
+      "stat": false,
+      "client_manager": null,
+      "sales_manager": null,
+      "position_number": null,
+      "description": "R8 pin position. Synthetic.",
+      "street_address": "8 Pin Street",
+      "city": "Toronto",
+      "province": "ON",
+      "postal_code": "M5V 0A8",
+      "employment_term": "Temporary",
+      "employment_type": "Full-time",
+      "position_category": "Warehouse",
+      "experience": "None",
+      "documents_required": {
+        "sin": true,
+        "cvor": false,
+        "resume": false,
+        "license": false,
+        "passport": false,
+        "directDeposit": false,
+        "driverAbstract": false,
+        "tdgCertificate": false,
+        "immigrationStatus": false,
+        "articlesOfIncorporation": false
+      },
+      "payrate_type": "Hourly",
+      "number_of_positions": 2,
+      "regular_pay_rate": "20",
+      "markup": "75",
+      "bill_rate": "35",
+      "overtime_enabled": false,
+      "overtime_hours": "",
+      "overtime_bill_rate": "",
+      "overtime_pay_rate": "",
+      "preferred_payment_method": "Direct Deposit",
+      "terms": "Net 30",
+      "notes": "R8-PIN",
+      "assigned_to": null,
+      "proj_comp_date": null,
+      "task_time": null,
+      "assigned_jobseekers": [],
+      "client_name": "Northwind Test Staffing Client",
+      "is_draft": false,
+      "created_at": "<timestamp>",
+      "created_by_user_id": "<who>",
+      "updated_at": "<timestamp>",
+      "updated_by_user_id": "<who>",
+      "job_embedding": null,
+      "premium_pay_rate": "",
+      "is_subcategory": false,
+      "subcategory_position": null,
+      "subcategory_group_id": null,
+      "is_primary_subcategory": false
+    }
+  },
+  "a code too long for the column": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to create position"
+    }
+  },
+  "a field that is not a column": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to create position"
+    }
+  },
+  "a province of three letters": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to create position"
+    }
+  },
+  "the body names the id, the maker, the stamp and who is assigned": {
+    "status": 201,
+    "idKept": true,
+    "makerIsTheCaller": true,
+    "createdAtKept": "2020-01-01T00:00:00+00:00",
+    "assigned": [
+      "00000000-0000-4000-8000-000000000011"
+    ],
+    "clientName": "Northwind Test Staffing Client"
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "answer": {
+    "status": 201,
+    "message": "Position created successfully",
+    "answer": {
+      "id": "<id>",
+      "client": "00000000-0000-4000-8000-000000000021",
+      "title": "<title>",
+      "position_code": "<code>",
+      "start_date": "2027-01-04",
+      "end_date": "2027-06-30",
+      "show_on_job_portal": false,
+      "stat": false,
+      "client_manager": null,
+      "sales_manager": null,
+      "position_number": null,
+      "description": "R8 pin position. Synthetic.",
+      "street_address": "8 Pin Street",
+      "city": "Toronto",
+      "province": "ON",
+      "postal_code": "M5V 0A8",
+      "employment_term": "Temporary",
+      "employment_type": "Full-time",
+      "position_category": "Warehouse",
+      "experience": "None",
+      "documents_required": {
+        "sin": true,
+        "cvor": false,
+        "resume": false,
+        "license": false,
+        "passport": false,
+        "directDeposit": false,
+        "driverAbstract": false,
+        "tdgCertificate": false,
+        "immigrationStatus": false,
+        "articlesOfIncorporation": false
+      },
+      "payrate_type": "Hourly",
+      "number_of_positions": 1,
+      "regular_pay_rate": "18",
+      "markup": "75",
+      "bill_rate": "31.50",
+      "overtime_enabled": false,
+      "overtime_hours": "",
+      "overtime_bill_rate": "",
+      "overtime_pay_rate": "",
+      "preferred_payment_method": "Direct Deposit",
+      "terms": "Net 30",
+      "notes": "R8-PIN",
+      "assigned_to": null,
+      "proj_comp_date": null,
+      "task_time": null,
+      "assigned_jobseekers": [],
+      "client_name": "Northwind Test Staffing Client",
+      "is_draft": false,
+      "created_at": "<timestamp>",
+      "created_by_user_id": "<who>",
+      "updated_at": "<timestamp>",
+      "updated_by_user_id": "<who>",
+      "job_embedding": null,
+      "premium_pay_rate": "",
+      "is_subcategory": true,
+      "subcategory_position": "Training",
+      "subcategory_group_id": "<group>",
+      "is_primary_subcategory": true
+    },
+    "row": {
+      "id": "<id>",
+      "client": "00000000-0000-4000-8000-000000000021",
+      "title": "<title>",
+      "position_code": "<code>",
+      "start_date": "2027-01-04",
+      "end_date": "2027-06-30",
+      "show_on_job_portal": false,
+      "stat": false,
+      "client_manager": null,
+      "sales_manager": null,
+      "position_number": null,
+      "description": "R8 pin position. Synthetic.",
+      "street_address": "8 Pin Street",
+      "city": "Toronto",
+      "province": "ON",
+      "postal_code": "M5V 0A8",
+      "employment_term": "Temporary",
+      "employment_type": "Full-time",
+      "position_category": "Warehouse",
+      "experience": "None",
+      "documents_required": {
+        "sin": true,
+        "cvor": false,
+        "resume": false,
+        "license": false,
+        "passport": false,
+        "directDeposit": false,
+        "driverAbstract": false,
+        "tdgCertificate": false,
+        "immigrationStatus": false,
+        "articlesOfIncorporation": false
+      },
+      "payrate_type": "Hourly",
+      "number_of_positions": 1,
+      "regular_pay_rate": "18",
+      "markup": "75",
+      "bill_rate": "31.50",
+      "overtime_enabled": false,
+      "overtime_hours": "",
+      "overtime_bill_rate": "",
+      "overtime_pay_rate": "",
+      "preferred_payment_method": "Direct Deposit",
+      "terms": "Net 30",
+      "notes": "R8-PIN",
+      "assigned_to": null,
+      "proj_comp_date": null,
+      "task_time": null,
+      "assigned_jobseekers": [],
+      "client_name": "Northwind Test Staffing Client",
+      "is_draft": false,
+      "created_at": "<timestamp>",
+      "created_by_user_id": "<who>",
+      "updated_at": "<timestamp>",
+      "updated_by_user_id": "<who>",
+      "job_embedding": null,
+      "premium_pay_rate": "",
+      "is_subcategory": true,
+      "subcategory_position": "Training",
+      "subcategory_group_id": "<group>",
+      "is_primary_subcategory": true
+    }
+  },
+  "group": [
+    {
+      "id": "<id>",
+      "client": "00000000-0000-4000-8000-000000000021",
+      "title": "R8 sub <n> - Training",
+      "position_code": "<code>",
+      "start_date": "2027-01-04",
+      "end_date": "2027-06-30",
+      "show_on_job_portal": false,
+      "stat": false,
+      "client_manager": null,
+      "sales_manager": null,
+      "position_number": null,
+      "description": "R8 pin position. Synthetic.",
+      "street_address": "8 Pin Street",
+      "city": "Toronto",
+      "province": "ON",
+      "postal_code": "M5V 0A8",
+      "employment_term": "Temporary",
+      "employment_type": "Full-time",
+      "position_category": "Warehouse",
+      "experience": "None",
+      "documents_required": {
+        "sin": true,
+        "cvor": false,
+        "resume": false,
+        "license": false,
+        "passport": false,
+        "directDeposit": false,
+        "driverAbstract": false,
+        "tdgCertificate": false,
+        "immigrationStatus": false,
+        "articlesOfIncorporation": false
+      },
+      "payrate_type": "Hourly",
+      "number_of_positions": 1,
+      "regular_pay_rate": "18",
+      "markup": "75",
+      "bill_rate": "31.50",
+      "overtime_enabled": false,
+      "overtime_hours": "",
+      "overtime_bill_rate": "",
+      "overtime_pay_rate": "",
+      "preferred_payment_method": "Direct Deposit",
+      "terms": "Net 30",
+      "notes": "R8-PIN",
+      "assigned_to": null,
+      "proj_comp_date": null,
+      "task_time": null,
+      "assigned_jobseekers": [],
+      "client_name": "Northwind Test Staffing Client",
+      "is_draft": false,
+      "created_at": "<timestamp>",
+      "created_by_user_id": "<who>",
+      "updated_at": "<timestamp>",
+      "updated_by_user_id": "<who>",
+      "job_embedding": null,
+      "premium_pay_rate": "",
+      "is_subcategory": true,
+      "subcategory_position": "Training",
+      "subcategory_group_id": "<group>",
+      "is_primary_subcategory": true
+    },
+    {
+      "id": "<id>",
+      "client": "00000000-0000-4000-8000-000000000021",
+      "title": "R8 sub <n> - Orientation",
+      "position_code": "<code>",
+      "start_date": "2027-01-04",
+      "end_date": "2027-06-30",
+      "show_on_job_portal": false,
+      "stat": false,
+      "client_manager": null,
+      "sales_manager": null,
+      "position_number": null,
+      "description": "R8 pin position. Synthetic.",
+      "street_address": "8 Pin Street",
+      "city": "Toronto",
+      "province": "ON",
+      "postal_code": "M5V 0A8",
+      "employment_term": "Temporary",
+      "employment_type": "Full-time",
+      "position_category": "Warehouse",
+      "experience": "None",
+      "documents_required": {
+        "sin": true,
+        "cvor": false,
+        "resume": false,
+        "license": false,
+        "passport": false,
+        "directDeposit": false,
+        "driverAbstract": false,
+        "tdgCertificate": false,
+        "immigrationStatus": false,
+        "articlesOfIncorporation": false
+      },
+      "payrate_type": "Hourly",
+      "number_of_positions": 2,
+      "regular_pay_rate": "16",
+      "markup": "75",
+      "bill_rate": "28",
+      "overtime_enabled": false,
+      "overtime_hours": "",
+      "overtime_bill_rate": "",
+      "overtime_pay_rate": "",
+      "preferred_payment_method": "Direct Deposit",
+      "terms": "Net 30",
+      "notes": "R8-PIN",
+      "assigned_to": null,
+      "proj_comp_date": null,
+      "task_time": null,
+      "assigned_jobseekers": [],
+      "client_name": "Northwind Test Staffing Client",
+      "is_draft": false,
+      "created_at": "<timestamp>",
+      "created_by_user_id": "<who>",
+      "updated_at": "<timestamp>",
+      "updated_by_user_id": "<who>",
+      "job_embedding": null,
+      "premium_pay_rate": "1.5",
+      "is_subcategory": true,
+      "subcategory_position": "Orientation",
+      "subcategory_group_id": "<group>",
+      "is_primary_subcategory": false
+    }
+  ],
+  "errors": {
+    "no labels": {
+      "status": 400,
+      "answer": {
+        "error": "subcategoryPosition must have at least one label"
+      }
+    },
+    "labels not sent": {
+      "status": 400,
+      "answer": {
+        "error": "subcategoryPosition must have at least one label"
+      }
+    },
+    "one detail row too few": {
+      "status": 400,
+      "answer": {
+        "error": "subcategoryPositionDetails must have exactly one row per selected subcategory position type"
+      }
+    },
+    "no detail rows": {
+      "status": 400,
+      "answer": {
+        "error": "subcategoryPositionDetails must have exactly one row per selected subcategory position type"
+      }
+    },
+    "a row with no label": {
+      "status": 400,
+      "answer": {
+        "error": "Each detail row must include subcategoryPosition"
+      }
+    },
+    "the same label twice": {
+      "status": 400,
+      "answer": {
+        "error": "Duplicate detail row for \"Training\""
+      }
+    },
+    "a label with no row": {
+      "status": 400,
+      "answer": {
+        "error": "Missing position details row for subcategory position \"Training\""
+      }
+    },
+    "no pay rate type": {
+      "status": 400,
+      "answer": {
+        "error": "payrateType is required for each subcategory position row"
+      }
+    },
+    "no number of positions": {
+      "status": 400,
+      "answer": {
+        "error": "numberOfPositions must be at least 1 for each subcategory position row"
+      }
+    },
+    "no regular pay rate": {
+      "status": 400,
+      "answer": {
+        "error": "regularPayRate is required for each subcategory position row"
+      }
+    },
+    "no bill rate": {
+      "status": 400,
+      "answer": {
+        "error": "billRate is required for each subcategory position row"
+      }
+    }
+  },
+  "labels with spaces around": [
+    {
+      "subcategory_position": " Training ",
+      "title": "R8 sub <n> -  Training ",
+      "is_primary_subcategory": true
+    },
+    {
+      "subcategory_position": "Orientation",
+      "title": "R8 sub <n> - Orientation",
+      "is_primary_subcategory": false
+    }
+  ]
+}

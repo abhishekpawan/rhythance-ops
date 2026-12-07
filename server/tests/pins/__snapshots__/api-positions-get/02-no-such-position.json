@@ -1,0 +1,129 @@
+{
+  "an id nobody has": {
+    "status": 404,
+    "answer": {
+      "error": "Position not found"
+    }
+  },
+  "not an id": {
+    "status": 404,
+    "answer": {
+      "error": "Position not found"
+    }
+  },
+  "an id in capitals": {
+    "status": 200,
+    "answer": {
+      "id": "00000000-0000-4000-8000-000000000031",
+      "client": "00000000-0000-4000-8000-000000000021",
+      "title": "Warehouse Associate",
+      "position_code": "NW001",
+      "start_date": "2026-09-01",
+      "end_date": "2027-03-31",
+      "show_on_job_portal": false,
+      "stat": false,
+      "client_manager": null,
+      "sales_manager": null,
+      "position_number": null,
+      "description": "Pick and pack. Synthetic position.",
+      "street_address": "1 Test Street",
+      "city": "Toronto",
+      "province": "ON",
+      "postal_code": "M5V 0A1",
+      "employment_term": "Temporary",
+      "employment_type": "Full-time",
+      "position_category": "Warehouse",
+      "experience": "None",
+      "documents_required": {
+        "sin": false,
+        "cvor": false,
+        "resume": false,
+        "license": false,
+        "passport": false,
+        "directDeposit": false,
+        "driverAbstract": false,
+        "tdgCertificate": false,
+        "immigrationStatus": false,
+        "articlesOfIncorporation": false
+      },
+      "payrate_type": "Hourly",
+      "number_of_positions": 3,
+      "regular_pay_rate": "20",
+      "markup": "75",
+      "bill_rate": "35",
+      "overtime_enabled": false,
+      "overtime_hours": null,
+      "overtime_bill_rate": null,
+      "overtime_pay_rate": null,
+      "preferred_payment_method": "Direct Deposit",
+      "terms": "Net 30",
+      "notes": "",
+      "assigned_to": null,
+      "proj_comp_date": null,
+      "task_time": null,
+      "assigned_jobseekers": [
+        "00000000-0000-4000-8000-000000000011",
+        "00000000-0000-4000-8000-000000000012",
+        "00000000-0000-4000-8000-000000000013"
+      ],
+      "client_name": "Northwind Test Staffing Client",
+      "is_draft": false,
+      "created_at": "2026-08-20T14:00:00+00:00",
+      "created_by_user_id": "00000000-0000-4000-8000-000000000003",
+      "updated_at": "2026-08-20T14:00:00+00:00",
+      "updated_by_user_id": "00000000-0000-4000-8000-000000000003",
+      "job_embedding": null,
+      "premium_pay_rate": null,
+      "is_subcategory": false,
+      "subcategory_position": null,
+      "subcategory_group_id": null,
+      "is_primary_subcategory": false,
+      "clientName": "Northwind Test Staffing Client"
+    }
+  },
+  "the word draft is the drafts list, not a position": {
+    "status": 200,
+    "answer": {
+      "drafts": [
+        {
+          "id": "00000000-0000-4000-8000-000000003003",
+          "userId": "00000000-0000-4000-8000-000000000001",
+          "title": "Forklift Night Draft",
+          "clientName": "Northwind Test Staffing Client",
+          "positionCode": "NWD01",
+          "positionNumber": null,
+          "startDate": null,
+          "showOnJobPortal": false,
+          "lastUpdated": "2026-11-15T09:30:00+00:00",
+          "createdAt": "2026-11-13T09:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000001",
+          "updatedAt": "2026-11-15T09:30:00+00:00",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000002",
+          "creatorDetails": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "email": "admin@example.test",
+            "name": "Test Admin",
+            "userType": "admin",
+            "createdAt": "<timestamp>"
+          },
+          "updaterDetails": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "email": "superadmin@example.test",
+            "name": "Test Super Admin",
+            "userType": "admin",
+            "createdAt": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 1,
+        "total": 3,
+        "totalFiltered": 3,
+        "totalPages": 3,
+        "hasNextPage": true,
+        "hasPrevPage": false
+      }
+    }
+  }
+}

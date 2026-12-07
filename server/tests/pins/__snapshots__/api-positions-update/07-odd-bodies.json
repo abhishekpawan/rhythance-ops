@@ -1,0 +1,22 @@
+{
+  "turnedIntoSubcategory": {
+    "status": 200,
+    "stored": {
+      "is_subcategory": true,
+      "subcategory_position": "[\"Training\",\"Orientation\"]",
+      "subcategory_group_id": null,
+      "is_primary_subcategory": false,
+      "title": "R8 turn <n>",
+      "regular_pay_rate": "18"
+    }
+  },
+  "namedColumns": {
+    "withAColumnThatDoesNotExist": {
+      "status": 500,
+      "answer": {
+        "error": "Failed to update position"
+      }
+    },
+    "makerAfter": true
+  }
+}
