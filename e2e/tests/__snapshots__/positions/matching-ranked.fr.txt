@@ -1,0 +1,84 @@
+Correspondance de postes
+Meilleurs candidats correspondants
+R8 Match Position
+|
+Non spécifié
+|
+Warehouse
+|
+Toronto, ON
+Toute expérience
+Toute disponibilité
+Disponible le week-end
+Disponibles uniquement
+Envoyer un e-mail à l'employé
+Corey Corporate
+jobseeker.corp@example.test
++15555550114
+0.5%
+Attribuer
+Invoices through a corporation, HST added. Synthetic profile.
+5 years
+Any
+DISPONIBLE
+PAS DE WEEK-ENDS
+Hana Hybrid
+jobseeker.hybrid@example.test
++15555550113
+0.4%
+Attribuer
+First 20 regular hours by SIN, the rest in cash. Synthetic profile.
+2 years
+Any
+DISPONIBLE
+DISPONIBLE LE WEEK-END
+Casey Cashman
+jobseeker.cash@example.test
++15555550112
+0.3%
+Attribuer
+Pays by cash with a 10 percent deduction. Synthetic profile.
+1 year
+Weekdays
+DISPONIBLE
+DISPONIBLE LE WEEK-END
+Affichage de 1 à 3 sur 3 demandeurs d'emploi
+Afficher:
+5
+10
+25
+50
+par page
+Précédent
+Page 1 sur 1
+Suivant
+Attribution de poste
+Sélectionner un client:
+Northwind Test Staffing Client
+Sélectionner un poste:
+R8 Match Position - Non spécifié
+R8 Match Position
+Client: Northwind Test Staffing Client
+Code: R8MATCH1
+Emplacement: Toronto, ON
+Postes: 2 disponible(s)
+Date de début: Jan 3, 2028
+Créé: <date>
+Emploi: Temporary / Full-time
+Catégorie: Warehouse
+Expérience requise: None
+Portail d'emploi: Masqué
+Date de fin: Jun 30, 2028
+Statut d'attribution
+0
+Attribué
+2
+Vacant
+2
+Total
+Créneaux de poste
+Envoyer un e-mail de retrait à l'employé
+#1
+Poste vacant
+#2
+Poste vacant

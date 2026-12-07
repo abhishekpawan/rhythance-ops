@@ -1,0 +1,97 @@
+Retour aux postes
+Modifier
+Line Cook Helper
+Line Cook Helper
+Client:
+Prairie Test Foods Client
+ID du poste:
+PF001
+Durée:
+Aug 15, 2026 to Oct 31, 2026 (77 jours)
+Créé:
+<date>
+Mis à jour:
+<date>
+Assignation du poste
+Total des postes:
+1
+Assignés:
+0
+Disponibles:
+1
+Demandeurs d'emploi assignés
+Aucun demandeur d'emploi assigné
+Gérer l'assignation du poste
+Détails de base
+Titre:
+Line Cook Helper
+Client:
+Prairie Test Foods Client
+ID du poste:
+PF001
+Date de début:
+Aug 15, 2026
+Date de fin:
+Oct 31, 2026
+Afficher sur le portail d'emploi:
+Non
+STAT:
+Non
+Gestionnaire client:
+N/A
+Gestionnaire des ventes:
+N/A
+Code du poste:
+N/A
+Description:
+Ended position. Synthetic.
+Détails d'adresse
+Adresse de rue:
+4 Test Lane
+Ville:
+Calgary
+Province:
+AB
+Code postal:
+T2P 1A1
+Catégorisation d'emploi
+Terme d'emploi:
+Temporary
+Type d'emploi:
+Full-time
+Catégorie de poste:
+Food
+Expérience:
+None
+Documents requis
+Documents requis:
+{"sin":false,"cvor":false,"resume":false,"license":false,"passport":false,"directDeposit":false,"driverAbstract":false,"tdgCertificate":false,"immigrationStatus":false,"articlesOfIncorporation":false}
+Détails du poste
+Type de taux de rémunération:
+Hourly
+Nombre de postes:
+1
+Taux de rémunération régulier:
+20
+Majoration:
+75
+Taux de facturation:
+35
+Heures supplémentaires
+Heures supplémentaires activées:
+Non
+Paiement et facturation
+Méthode de paiement préférée:
+Direct Deposit
+Conditions:
+Net 45
+Notes
+Notes:
+N/A
+Tâches
+Assigné à:
+N/A
+Date d'achèvement du projet:
+N/A
+Temps de tâche:
+N/A

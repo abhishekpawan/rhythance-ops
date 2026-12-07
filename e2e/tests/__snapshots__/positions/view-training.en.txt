@@ -1,0 +1,99 @@
+Back to Positions
+Edit
+Warehouse Associate (training portion)
+Warehouse Associate (training portion)
+Client:
+Northwind Test Staffing Client
+Position Id:
+NW003
+Duration:
+Sep 1, 2026 to Mar 31, 2027 (211 days)
+Created:
+<date>
+Updated:
+<date>
+Position Assignment
+Total Positions:
+1
+Assigned:
+0
+Available:
+1
+Assigned Jobseekers
+No jobseekers assigned yet
+Manage Position Assignment
+Basic Details
+Title:
+Warehouse Associate (training portion)
+Client:
+Northwind Test Staffing Client
+Position Id:
+NW003
+Start Date:
+Sep 1, 2026
+End Date:
+Mar 31, 2027
+Show on Job Portal:
+No
+STAT:
+No
+Subcategory position type:
+Training
+Client Manager:
+N/A
+Sales Manager:
+N/A
+Position Code:
+N/A
+Description:
+Invoicing-only subcategory position. Synthetic.
+Address Details
+Street Address:
+1 Test Street
+City:
+Toronto
+Province:
+ON
+Postal Code:
+M5V 0A1
+Employment Categorization
+Employment Term:
+Temporary
+Employment Type:
+Full-time
+Position Category:
+Warehouse
+Experience:
+None
+Documents Required
+Documents Required:
+None
+Position Details
+Payrate Type:
+Hourly
+Number of Positions:
+1
+Regular Pay Rate:
+18
+Markup:
+75
+Bill Rate:
+31.5
+Overtime
+Overtime Enabled:
+No
+Payment & Billings
+Preferred Payment Method:
+Direct Deposit
+Terms:
+Net 30
+Notes
+Notes:
+N/A
+Tasks
+Assigned To:
+N/A
+Project Completion Date:
+N/A
+Task Time:
+N/A

@@ -1,0 +1,4 @@
+Edit Position
+Are you sure you want to edit the position ""? You will be redirected to the position editor.
+Cancel
+Edit Position

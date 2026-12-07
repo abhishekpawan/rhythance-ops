@@ -1,0 +1,6 @@
+Confirmer l'attribution
+Êtes-vous sûr de vouloir attribuer "Hana Hybrid" au poste "R8 Match Position" pour le client "Northwind Test Staffing Client" ? Aucun email ne sera envoyé.
+Envoyer les détails du poste par e-mail à l'employé
+Aucun email ne sera envoyé à l'employé.
+Cancel
+Attribuer

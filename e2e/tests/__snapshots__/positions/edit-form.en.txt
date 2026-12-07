@@ -1,0 +1,40 @@
+positionNumber: R8-N-9
+positionCode: R8EDIT1
+startDate: 2027-01-04
+endDate: 2027-06-30
+clientManager: Test Recruiter Manager
+salesManager: Test Sales
+showOnJobPortal: [ ]
+stat: [ ]
+description: R8 journey position. Synthetic.
+streetAddress: 8 Journey Street
+city: Toronto
+province: ON
+postalCode: M5V 0A8
+license: [ ]
+driverAbstract: [ ]
+tdgCertificate: [ ]
+sin: [x]
+immigrationStatus: [ ]
+passport: [ ]
+cvor: [ ]
+resume: [ ]
+articlesOfIncorporation: [ ]
+directDeposit: [ ]
+numberOfPositions: 2
+regularPayRate: 20
+premiumPayRate: 
+billRate: 35.00
+markup: 75
+overtimeEnabled: [ ]
+notes: R8 journey
+assignedTo: 
+projCompDate: 
+taskTime: 
+client: Northwind Test Staffing Client
+title: R8 Journey Title
+employmentTerm: Temporary
+employmentType: Full-time
+positionCategory: Warehouse
+experience: 0-6 Months
+payrateType: Hourly

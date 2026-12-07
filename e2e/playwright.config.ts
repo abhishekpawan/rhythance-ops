@@ -13,6 +13,7 @@ const ALL_PROJECTS: Project[] = [
       /invoices-.*\.spec\.ts/,
       /clients-.*\.spec\.ts/,
       /consent-.*\.spec\.ts/,
+      /positions-.*\.spec\.ts/,
       /jobseeker-pay-table\.spec\.ts/,
     ],
     dependencies: ["setup"],
@@ -81,12 +82,30 @@ const ALL_PROJECTS: Project[] = [
     testMatch: /consent-create\.spec\.ts/,
     dependencies: ["consent-staff"],
   },
+  // The Positions journeys write positions, drafts and assignments (removed after each test, with the dates and the
+  // synthetic embeddings they set) and the list reads all of them: each file is a project that waits for the one
+  // before, the first for the Consent journeys.
+  {
+    name: "positions-create",
+    testMatch: /positions-create\.spec\.ts/,
+    dependencies: ["consent-create"],
+  },
+  {
+    name: "positions-list-view",
+    testMatch: /positions-list-view\.spec\.ts/,
+    dependencies: ["positions-create"],
+  },
+  {
+    name: "positions-assign",
+    testMatch: /positions-assign\.spec\.ts/,
+    dependencies: ["positions-list-view"],
+  },
   // The jobseeker pay table journey switches the flag jobseeker_payroll_summary through the Feature Flags screen (the
   // admin pages journey does too) and reads Sam Sinclair's timesheets: it runs last, alone.
   {
     name: "jobseeker-pay-table",
     testMatch: /jobseeker-pay-table\.spec\.ts/,
-    dependencies: ["consent-create"],
+    dependencies: ["positions-assign"],
   },
 ];
 
@@ -111,6 +130,9 @@ const PARTS: Record<string, string[]> = {
     "consent-public",
     "consent-staff",
     "consent-create",
+    "positions-create",
+    "positions-list-view",
+    "positions-assign",
     "jobseeker-pay-table",
   ],
 };

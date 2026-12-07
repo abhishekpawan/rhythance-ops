@@ -1,0 +1,6 @@
+Confirm Assignment
+Are you sure you want to assign "Corey Corporate" to the position "R8 Match Position" for client "Northwind Test Staffing Client"? Upon confirmation, an email will be sent to jobseeker.corp@example.test.
+Send position details email to employee
+An email with position details and handbook will be sent to jobseeker.corp@example.test.
+Cancel
+Assign

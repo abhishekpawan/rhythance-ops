@@ -1,0 +1,6 @@
+Confirm Removal
+Are you sure you want to remove "Hana Hybrid" from the position "R8 Match Position" for client "Northwind Test Staffing Client"? Upon confirmation, an email will be sent to jobseeker.hybrid@example.test.
+Send removal notification email to employee
+An email notification regarding the removal from this position will be sent to jobseeker.hybrid@example.test.
+Cancel
+Remove

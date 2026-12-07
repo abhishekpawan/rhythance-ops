@@ -1,0 +1,8 @@
+list: /position-management -> /position-management (delete buttons: 0)
+view: /position-management/view/<id> -> /position-management/view/<id>
+create: /position-management/create -> /dashboard
+create subcategory: /position-management/create-subcategory -> /dashboard
+edit: /position-management/edit/<id> -> /dashboard
+drafts: /position-management/drafts -> /dashboard
+draft edit: /position-management/drafts/edit/<id> -> /dashboard
+matching: /position-matching -> /position-matching

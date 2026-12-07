@@ -1,0 +1,24 @@
+ALL
+Forklift Night Draft | Northwind Test Staffing Client | NWD01 | N/A
+Cashier Draft | Pacific Test Warehousing Client | PWD01 | PN-D1
+Untitled Role Draft | N/A | N/A | N/A
+
+SEARCH cashier
+Cashier Draft | Pacific Test Warehousing Client | PWD01 | PN-D1
+
+TITLE forklift
+Forklift Night Draft | Northwind Test Staffing Client | NWD01 | N/A
+
+CLIENT pacific
+Cashier Draft | Pacific Test Warehousing Client | PWD01 | PN-D1
+
+MAKER manager
+Untitled Role Draft | N/A | N/A | N/A
+
+TITLE zzz
+No drafts found. Create a new position to save a draft. Create New Position
+
+RESET
+Forklift Night Draft | Northwind Test Staffing Client | NWD01 | N/A
+Cashier Draft | Pacific Test Warehousing Client | PWD01 | PN-D1
+Untitled Role Draft | N/A | N/A | N/A

@@ -1,0 +1,99 @@
+Retour aux postes
+Modifier
+Loader
+Loader
+Client:
+Pacific Test Warehousing Client
+ID du poste:
+PW001
+Durée:
+Oct 1, 2026 (en cours)
+Créé:
+<date>
+Mis à jour:
+<date>
+Assignation du poste
+Total des postes:
+4
+Assignés:
+1
+Disponibles:
+3
+Demandeurs d'emploi assignés
+Ely EtransferInactive
+jobseeker.hybrid.et@example.test
++15555550115
+Gérer l'assignation du poste
+Détails de base
+Titre:
+Loader
+Client:
+Pacific Test Warehousing Client
+ID du poste:
+PW001
+Date de début:
+Oct 1, 2026
+Date de fin:
+Aucune date de fin (en cours)
+Afficher sur le portail d'emploi:
+Non
+STAT:
+Non
+Gestionnaire client:
+N/A
+Gestionnaire des ventes:
+N/A
+Code du poste:
+N/A
+Description:
+Synthetic position.
+Détails d'adresse
+Adresse de rue:
+3 Test Road
+Ville:
+Vancouver
+Province:
+BC
+Code postal:
+V6B 1A1
+Catégorisation d'emploi
+Terme d'emploi:
+Temporary
+Type d'emploi:
+Part-time
+Catégorie de poste:
+Warehouse
+Expérience:
+None
+Documents requis
+Documents requis:
+{"sin":false,"cvor":false,"resume":false,"license":false,"passport":false,"directDeposit":false,"driverAbstract":false,"tdgCertificate":false,"immigrationStatus":false,"articlesOfIncorporation":false}
+Détails du poste
+Type de taux de rémunération:
+Hourly
+Nombre de postes:
+4
+Taux de rémunération régulier:
+20
+Majoration:
+75
+Taux de facturation:
+35
+Heures supplémentaires
+Heures supplémentaires activées:
+Non
+Paiement et facturation
+Méthode de paiement préférée:
+e-Transfer
+Conditions:
+Net 30
+Notes
+Notes:
+N/A
+Tâches
+Assigné à:
+N/A
+Date d'achèvement du projet:
+N/A
+Temps de tâche:
+N/A

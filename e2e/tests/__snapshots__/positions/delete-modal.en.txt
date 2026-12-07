@@ -1,0 +1,4 @@
+Delete Position
+Are you sure you want to delete the position ""? This action cannot be undone.{{error}}
+Cancel
+Delete Position

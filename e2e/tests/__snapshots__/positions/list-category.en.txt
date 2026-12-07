@@ -1,0 +1,5 @@
+TABLE 1
+HEADER: Position Type | Position ID | Position Number | Title | Client | Start Date | Location | Employment Term All Employment Terms Permanent Contract Temporary | Employment Type All Employment Types Full-time Part-time Casual | Category All Categories Driver Warehouse Forklifter Office Management Sales Technician Other | Experience All Experience 0-6 Months 6-12 Months 1-2 Years 2-3 Years 3-4 Years 4-5 Years 5+ Years | Actions View • Edit
+ROW: Regular | PW001 | N/A | Loader | Pacific Test Warehousing Client | Oct 1, 2026 | Vancouver, BC | Temporary | Part-time | Warehouse | None | 
+ROW: Regular | NW002 | N/A | Forklift Operator | Northwind Test Staffing Client | Sep 15, 2026 | Toronto, ON | Temporary | Full-time | Warehouse | 1 year | 
+ROW: Regular | NW001 | N/A | Warehouse Associate | Northwind Test Staffing Client | Sep 1, 2026 | Toronto, ON | Temporary | Full-time | Warehouse | None | 

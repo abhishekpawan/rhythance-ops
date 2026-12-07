@@ -1,0 +1,99 @@
+Retour aux postes
+Modifier
+Warehouse Associate (training portion)
+Warehouse Associate (training portion)
+Client:
+Northwind Test Staffing Client
+ID du poste:
+NW003
+Durée:
+Sep 1, 2026 to Mar 31, 2027 (211 jours)
+Créé:
+<date>
+Mis à jour:
+<date>
+Assignation du poste
+Total des postes:
+1
+Assignés:
+0
+Disponibles:
+1
+Demandeurs d'emploi assignés
+Aucun demandeur d'emploi assigné
+Gérer l'assignation du poste
+Détails de base
+Titre:
+Warehouse Associate (training portion)
+Client:
+Northwind Test Staffing Client
+ID du poste:
+NW003
+Date de début:
+Sep 1, 2026
+Date de fin:
+Mar 31, 2027
+Afficher sur le portail d'emploi:
+Non
+STAT:
+Non
+Type de poste de sous-catégorie:
+Training
+Gestionnaire client:
+N/A
+Gestionnaire des ventes:
+N/A
+Code du poste:
+N/A
+Description:
+Invoicing-only subcategory position. Synthetic.
+Détails d'adresse
+Adresse de rue:
+1 Test Street
+Ville:
+Toronto
+Province:
+ON
+Code postal:
+M5V 0A1
+Catégorisation d'emploi
+Terme d'emploi:
+Temporary
+Type d'emploi:
+Full-time
+Catégorie de poste:
+Warehouse
+Expérience:
+None
+Documents requis
+Documents requis:
+{"sin":false,"cvor":false,"resume":false,"license":false,"passport":false,"directDeposit":false,"driverAbstract":false,"tdgCertificate":false,"immigrationStatus":false,"articlesOfIncorporation":false}
+Détails du poste
+Type de taux de rémunération:
+Hourly
+Nombre de postes:
+1
+Taux de rémunération régulier:
+18
+Majoration:
+75
+Taux de facturation:
+31.5
+Heures supplémentaires
+Heures supplémentaires activées:
+Non
+Paiement et facturation
+Méthode de paiement préférée:
+Direct Deposit
+Conditions:
+Net 30
+Notes
+Notes:
+N/A
+Tâches
+Assigné à:
+N/A
+Date d'achèvement du projet:
+N/A
+Temps de tâche:
+N/A

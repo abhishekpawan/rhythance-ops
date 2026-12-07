@@ -1,0 +1,4 @@
+Supprimer le poste
+Êtes-vous sûr de vouloir supprimer le poste "" ? Cette action ne peut pas être annulée.{{error}}
+Annuler
+Supprimer le poste

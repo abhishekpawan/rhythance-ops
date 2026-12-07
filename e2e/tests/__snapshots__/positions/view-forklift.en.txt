@@ -1,0 +1,105 @@
+Back to Positions
+Edit
+Forklift Operator
+Forklift Operator
+Client:
+Northwind Test Staffing Client
+Position Id:
+NW002
+Duration:
+Sep 15, 2026 (ongoing)
+Created:
+<date>
+Updated:
+<date>
+Position Assignment
+Total Positions:
+2
+Assigned:
+1
+Available:
+1
+Assigned Jobseekers
+Sam Sinclair
+jobseeker.sin@example.test
++15555550111
+Manage Position Assignment
+Basic Details
+Title:
+Forklift Operator
+Client:
+Northwind Test Staffing Client
+Position Id:
+NW002
+Start Date:
+Sep 15, 2026
+End Date:
+No end date (ongoing)
+Show on Job Portal:
+No
+STAT:
+No
+Client Manager:
+N/A
+Sales Manager:
+N/A
+Position Code:
+N/A
+Description:
+Overtime after 40 hours. Synthetic position.
+Address Details
+Street Address:
+1 Test Street
+City:
+Toronto
+Province:
+ON
+Postal Code:
+M5V 0A1
+Employment Categorization
+Employment Term:
+Temporary
+Employment Type:
+Full-time
+Position Category:
+Warehouse
+Experience:
+1 year
+Documents Required
+Documents Required:
+None
+Position Details
+Payrate Type:
+Hourly
+Number of Positions:
+2
+Regular Pay Rate:
+20
+Markup:
+75
+Bill Rate:
+35
+Overtime
+Overtime Enabled:
+Yes
+Overtime Hours:
+40
+Overtime Bill Rate:
+52.5
+Overtime Pay Rate:
+30
+Payment & Billings
+Preferred Payment Method:
+Direct Deposit
+Terms:
+Net 30
+Notes
+Notes:
+N/A
+Tasks
+Assigned To:
+N/A
+Project Completion Date:
+N/A
+Task Time:
+N/A

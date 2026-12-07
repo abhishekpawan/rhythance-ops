@@ -1,0 +1,8 @@
+list: /position-management -> /onboarding-consent
+view: /position-management/view/<id> -> /onboarding-consent
+create: /position-management/create -> /onboarding-consent
+create subcategory: /position-management/create-subcategory -> /onboarding-consent
+edit: /position-management/edit/<id> -> /onboarding-consent
+drafts: /position-management/drafts -> /onboarding-consent
+draft edit: /position-management/drafts/edit/<id> -> /onboarding-consent
+matching: /position-matching -> /onboarding-consent

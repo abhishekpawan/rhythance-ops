@@ -1,0 +1,12 @@
+TABLE 1
+HEADER: Position Type | Position ID | Position Number | Title | Client | Start Date | Location | Employment Term All Employment Terms Permanent Contract Temporary | Employment Type All Employment Types Full-time Part-time Casual | Category All Categories Driver Warehouse Forklifter Office Management Sales Technician Other | Experience All Experience 0-6 Months 6-12 Months 1-2 Years 2-3 Years 3-4 Years 4-5 Years 5+ Years | Actions View • Edit
+ROW: Regular | R8P008 | N/A | R8 Page 08 | Northwind Test Staffing Client | Jan 4, 2027 | Toronto, ON | Temporary | Full-time | Warehouse | None | 
+ROW: Regular | R8P007 | N/A | R8 Page 07 | Northwind Test Staffing Client | Jan 4, 2027 | Toronto, ON | Temporary | Full-time | Warehouse | None | 
+ROW: Regular | R8P006 | N/A | R8 Page 06 | Northwind Test Staffing Client | Jan 4, 2027 | Toronto, ON | Temporary | Full-time | Warehouse | None | 
+ROW: Regular | R8P005 | N/A | R8 Page 05 | Northwind Test Staffing Client | Jan 4, 2027 | Toronto, ON | Temporary | Full-time | Warehouse | None | 
+ROW: Regular | R8P004 | N/A | R8 Page 04 | Northwind Test Staffing Client | Jan 4, 2027 | Toronto, ON | Temporary | Full-time | Warehouse | None | 
+ROW: Regular | R8P003 | N/A | R8 Page 03 | Northwind Test Staffing Client | Jan 4, 2027 | Toronto, ON | Temporary | Full-time | Warehouse | None | 
+ROW: Regular | R8P002 | N/A | R8 Page 02 | Northwind Test Staffing Client | Jan 4, 2027 | Toronto, ON | Temporary | Full-time | Warehouse | None | 
+ROW: Regular | R8P001 | N/A | R8 Page 01 | Northwind Test Staffing Client | Jan 4, 2027 | Toronto, ON | Temporary | Full-time | Warehouse | None | 
+ROW: Regular | PW001 | N/A | Loader | Pacific Test Warehousing Client | Oct 1, 2026 | Vancouver, BC | Temporary | Part-time | Warehouse | None | 
+ROW: Regular | QL001 | N/A | Driver Helper | Quebec Test Logistics Client | Oct 1, 2026 | Montreal, QC | Temporary | Full-time | Logistics | None | 

@@ -1,0 +1,6 @@
+Confirm Assignment
+Are you sure you want to assign "Hana Hybrid" to the position "R8 Match Position" for client "Northwind Test Staffing Client"? No email notification will be sent.
+Send position details email to employee
+No email notification will be sent to the employee.
+Cancel
+Assign

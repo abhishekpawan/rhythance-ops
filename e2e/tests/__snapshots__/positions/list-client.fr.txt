@@ -1,0 +1,3 @@
+TABLE 1
+HEADER: Type de poste | ID du poste | Numéro du poste | Titre | Client | Date de début | Emplacement | Terme d'emploi Tous les termes d'emploi Permanent Contract Temporary | Type d'emploi Tous les types d'emploi Full-time Part-time Casual | Catégorie Toutes les catégories Driver Warehouse Forklifter Office Management Sales Technician Other | Expérience Toute expérience 0-6 Months 6-12 Months 1-2 Years 2-3 Years 3-4 Years 4-5 Years 5+ Years | Actions Voir • Modifier
+ROW: Régulier | QL001 | N/A | Driver Helper | Quebec Test Logistics Client | Oct 1, 2026 | Montreal, QC | Temporary | Full-time | Logistics | None | 

@@ -1,0 +1,6 @@
+Confirmer l'attribution
+Êtes-vous sûr de vouloir attribuer "Corey Corporate" au poste "R8 Match Position" pour le client "Northwind Test Staffing Client" ? Un email sera envoyé à jobseeker.corp@example.test lors de la confirmation.
+Envoyer les détails du poste par e-mail à l'employé
+Un email avec les détails du poste et le manuel sera envoyé à jobseeker.corp@example.test.
+Cancel
+Attribuer

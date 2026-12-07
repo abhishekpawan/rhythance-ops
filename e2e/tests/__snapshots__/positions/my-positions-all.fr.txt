@@ -1,0 +1,71 @@
+Retour au tableau de bord
+Mes postes
+Rechercher
+Type d'emploi
+Tous les types
+Full-time
+Part-time
+Casual
+Catégorie
+Toutes les catégories
+Driver
+Warehouse
+Forklifter
+Office
+Management
+Sales
+Technician
+Other
+Tout effacer
+Tous les postes
+4
+Actuel
+2
+À venir
+1
+Terminé
+1
+Forklift Operator
+NW002
+ACTIF
+Northwind Test Staffing Client
+Toronto, ON
+Période du poste: Sep 15, 2026
+Durée: 2 mois
+Full-time
+Temporary
+Warehouse
+1 year
+Warehouse Associate
+NW001
+ACTIF
+Northwind Test Staffing Client
+Toronto, ON
+Période du poste: Sep 1, 2026 - Mar 31, 2027
+Durée: 7 mois
+Full-time
+Temporary
+Warehouse
+None
+R8 Future Position
+R8FUT01
+À VENIR
+Northwind Test Staffing Client
+Toronto, ON
+Période du poste: Jan 5, 2098 - Jun 30, 2098
+Durée: 5 mois
+Full-time
+Temporary
+Warehouse
+None
+Line Cook Helper
+PF001
+TERMINÉ
+Prairie Test Foods Client
+Calgary, AB
+Période du poste: Aug 15, 2026 - Oct 31, 2026
+Durée: 2 mois
+Full-time
+Temporary
+Food
+None

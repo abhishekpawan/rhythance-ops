@@ -1,0 +1,105 @@
+Back to Positions
+Edit
+Warehouse Associate
+Warehouse Associate
+Client:
+Northwind Test Staffing Client
+Position Id:
+NW001
+Duration:
+Sep 1, 2026 to Mar 31, 2027 (211 days)
+Created:
+<date>
+Updated:
+<date>
+Position Assignment
+Total Positions:
+3
+Assigned:
+3
+Available:
+0
+Assigned Jobseekers
+Sam Sinclair
+jobseeker.sin@example.test
++15555550111
+Casey Cashman
+jobseeker.cash@example.test
++15555550112
+Hana Hybrid
+jobseeker.hybrid@example.test
++15555550113
+Manage Position Assignment
+Basic Details
+Title:
+Warehouse Associate
+Client:
+Northwind Test Staffing Client
+Position Id:
+NW001
+Start Date:
+Sep 1, 2026
+End Date:
+Mar 31, 2027
+Show on Job Portal:
+No
+STAT:
+No
+Client Manager:
+N/A
+Sales Manager:
+N/A
+Position Code:
+N/A
+Description:
+Pick and pack. Synthetic position.
+Address Details
+Street Address:
+1 Test Street
+City:
+Toronto
+Province:
+ON
+Postal Code:
+M5V 0A1
+Employment Categorization
+Employment Term:
+Temporary
+Employment Type:
+Full-time
+Position Category:
+Warehouse
+Experience:
+None
+Documents Required
+Documents Required:
+None
+Position Details
+Payrate Type:
+Hourly
+Number of Positions:
+3
+Regular Pay Rate:
+20
+Markup:
+75
+Bill Rate:
+35
+Overtime
+Overtime Enabled:
+No
+Payment & Billings
+Preferred Payment Method:
+Direct Deposit
+Terms:
+Net 30
+Notes
+Notes:
+N/A
+Tasks
+Assigned To:
+N/A
+Project Completion Date:
+N/A
+Task Time:
+N/A

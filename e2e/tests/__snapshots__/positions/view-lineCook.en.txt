@@ -1,0 +1,97 @@
+Back to Positions
+Edit
+Line Cook Helper
+Line Cook Helper
+Client:
+Prairie Test Foods Client
+Position Id:
+PF001
+Duration:
+Aug 15, 2026 to Oct 31, 2026 (77 days)
+Created:
+<date>
+Updated:
+<date>
+Position Assignment
+Total Positions:
+1
+Assigned:
+0
+Available:
+1
+Assigned Jobseekers
+No jobseekers assigned yet
+Manage Position Assignment
+Basic Details
+Title:
+Line Cook Helper
+Client:
+Prairie Test Foods Client
+Position Id:
+PF001
+Start Date:
+Aug 15, 2026
+End Date:
+Oct 31, 2026
+Show on Job Portal:
+No
+STAT:
+No
+Client Manager:
+N/A
+Sales Manager:
+N/A
+Position Code:
+N/A
+Description:
+Ended position. Synthetic.
+Address Details
+Street Address:
+4 Test Lane
+City:
+Calgary
+Province:
+AB
+Postal Code:
+T2P 1A1
+Employment Categorization
+Employment Term:
+Temporary
+Employment Type:
+Full-time
+Position Category:
+Food
+Experience:
+None
+Documents Required
+Documents Required:
+None
+Position Details
+Payrate Type:
+Hourly
+Number of Positions:
+1
+Regular Pay Rate:
+20
+Markup:
+75
+Bill Rate:
+35
+Overtime
+Overtime Enabled:
+No
+Payment & Billings
+Preferred Payment Method:
+Direct Deposit
+Terms:
+Net 45
+Notes
+Notes:
+N/A
+Tasks
+Assigned To:
+N/A
+Project Completion Date:
+N/A
+Task Time:
+N/A

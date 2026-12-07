@@ -1,0 +1,101 @@
+Retour aux postes
+Modifier
+Driver Helper
+Driver Helper
+Client:
+Quebec Test Logistics Client
+ID du poste:
+QL001
+Durée:
+Oct 1, 2026 to Feb 28, 2027 (150 jours)
+Créé:
+<date>
+Mis à jour:
+<date>
+Assignation du poste
+Total des postes:
+2
+Assignés:
+1
+Disponibles:
+1
+Demandeurs d'emploi assignés
+Corey Corporate
+jobseeker.corp@example.test
++15555550114
+Gérer l'assignation du poste
+Détails de base
+Titre:
+Driver Helper
+Client:
+Quebec Test Logistics Client
+ID du poste:
+QL001
+Date de début:
+Oct 1, 2026
+Date de fin:
+Feb 28, 2027
+Afficher sur le portail d'emploi:
+Non
+STAT:
+Non
+Gestionnaire client:
+N/A
+Gestionnaire des ventes:
+N/A
+Code du poste:
+N/A
+Description:
+Premium pay rate on top of the regular rate. Synthetic.
+Détails d'adresse
+Adresse de rue:
+2 Test Avenue
+Ville:
+Montreal
+Province:
+QC
+Code postal:
+H2Y 1A1
+Catégorisation d'emploi
+Terme d'emploi:
+Temporary
+Type d'emploi:
+Full-time
+Catégorie de poste:
+Logistics
+Expérience:
+None
+Documents requis
+Documents requis:
+{"sin":false,"cvor":false,"resume":false,"license":false,"passport":false,"directDeposit":false,"driverAbstract":false,"tdgCertificate":false,"immigrationStatus":false,"articlesOfIncorporation":false}
+Détails du poste
+Type de taux de rémunération:
+Hourly
+Nombre de postes:
+2
+Taux de rémunération régulier:
+20
+Taux de rémunération premium:
+2.5
+Majoration:
+70
+Taux de facturation:
+35
+Heures supplémentaires
+Heures supplémentaires activées:
+Non
+Paiement et facturation
+Méthode de paiement préférée:
+Direct Deposit
+Conditions:
+Net 15
+Notes
+Notes:
+N/A
+Tâches
+Assigné à:
+N/A
+Date d'achèvement du projet:
+N/A
+Temps de tâche:
+N/A

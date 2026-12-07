@@ -1,0 +1,101 @@
+Back to Positions
+Edit
+Driver Helper
+Driver Helper
+Client:
+Quebec Test Logistics Client
+Position Id:
+QL001
+Duration:
+Oct 1, 2026 to Feb 28, 2027 (150 days)
+Created:
+<date>
+Updated:
+<date>
+Position Assignment
+Total Positions:
+2
+Assigned:
+1
+Available:
+1
+Assigned Jobseekers
+Corey Corporate
+jobseeker.corp@example.test
++15555550114
+Manage Position Assignment
+Basic Details
+Title:
+Driver Helper
+Client:
+Quebec Test Logistics Client
+Position Id:
+QL001
+Start Date:
+Oct 1, 2026
+End Date:
+Feb 28, 2027
+Show on Job Portal:
+No
+STAT:
+No
+Client Manager:
+N/A
+Sales Manager:
+N/A
+Position Code:
+N/A
+Description:
+Premium pay rate on top of the regular rate. Synthetic.
+Address Details
+Street Address:
+2 Test Avenue
+City:
+Montreal
+Province:
+QC
+Postal Code:
+H2Y 1A1
+Employment Categorization
+Employment Term:
+Temporary
+Employment Type:
+Full-time
+Position Category:
+Logistics
+Experience:
+None
+Documents Required
+Documents Required:
+None
+Position Details
+Payrate Type:
+Hourly
+Number of Positions:
+2
+Regular Pay Rate:
+20
+Premium Pay Rate:
+2.5
+Markup:
+70
+Bill Rate:
+35
+Overtime
+Overtime Enabled:
+No
+Payment & Billings
+Preferred Payment Method:
+Direct Deposit
+Terms:
+Net 15
+Notes
+Notes:
+N/A
+Tasks
+Assigned To:
+N/A
+Project Completion Date:
+N/A
+Task Time:
+N/A

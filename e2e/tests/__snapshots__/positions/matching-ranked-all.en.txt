@@ -1,0 +1,94 @@
+Position Matching
+Best Match Jobseekers
+R8 Match Position
+|
+Not specified
+|
+Warehouse
+|
+Toronto, ON
+All Experience
+All Availability
+Weekend Available
+Available Only
+Send email to employee
+Sam Sinclair
+jobseeker.sin@example.test
++15555550111
+100.0%
+Assign
+Warehouse experience. Synthetic profile.
+3 years
+Weekdays
+UNAVAILABLE
+NO WEEKENDS
+Corey Corporate
+jobseeker.corp@example.test
++15555550114
+0.5%
+Assign
+Invoices through a corporation, HST added. Synthetic profile.
+5 years
+Any
+AVAILABLE
+NO WEEKENDS
+Hana Hybrid
+jobseeker.hybrid@example.test
++15555550113
+0.4%
+Assign
+First 20 regular hours by SIN, the rest in cash. Synthetic profile.
+2 years
+Any
+AVAILABLE
+WEEKEND AVAILABLE
+Casey Cashman
+jobseeker.cash@example.test
++15555550112
+0.3%
+Assign
+Pays by cash with a 10 percent deduction. Synthetic profile.
+1 year
+Weekdays
+AVAILABLE
+WEEKEND AVAILABLE
+Showing 1 to 4 of 4 jobseekers
+Show:
+5
+10
+25
+50
+per page
+Previous
+Page 1 of 1
+Next
+Position Assignment
+Select Client:
+Northwind Test Staffing Client
+Select Position:
+R8 Match Position - Not specified
+R8 Match Position
+Client: Northwind Test Staffing Client
+Code: R8MATCH1
+Location: Toronto, ON
+Positions: 2 available
+Start Date: Jan 3, 2028
+Created: <date>
+Employment: Temporary / Full-time
+Category: Warehouse
+Experience Required: None
+Job Portal: Hidden
+End Date: Jun 30, 2028
+Assignment Status
+0
+Assigned
+2
+Vacant
+2
+Total
+Position Slots
+Send removal email to employee
+#1
+Position Vacant
+#2
+Position Vacant

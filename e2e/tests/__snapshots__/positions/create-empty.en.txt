@@ -1,0 +1,40 @@
+positionNumber: 
+positionCode: 
+startDate: 
+endDate: 
+clientManager: 
+salesManager: 
+showOnJobPortal: [ ]
+stat: [ ]
+description: 
+streetAddress: 
+city: 
+province: 
+postalCode: 
+license: [ ]
+driverAbstract: [ ]
+tdgCertificate: [ ]
+sin: [ ]
+immigrationStatus: [ ]
+passport: [ ]
+cvor: [ ]
+resume: [ ]
+articlesOfIncorporation: [ ]
+directDeposit: [ ]
+numberOfPositions: 
+regularPayRate: 
+premiumPayRate: 
+billRate: 
+markup: 
+overtimeEnabled: [ ]
+notes: 
+assignedTo: 
+projCompDate: 
+taskTime: 
+client: Search clients...
+title: Search job titles...
+employmentTerm: Select employment term
+employmentType: Select employment type
+positionCategory: Select position category
+experience: Select experience level
+payrateType: Hourly

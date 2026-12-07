@@ -1,0 +1,99 @@
+Back to Positions
+Edit
+Loader
+Loader
+Client:
+Pacific Test Warehousing Client
+Position Id:
+PW001
+Duration:
+Oct 1, 2026 (ongoing)
+Created:
+<date>
+Updated:
+<date>
+Position Assignment
+Total Positions:
+4
+Assigned:
+1
+Available:
+3
+Assigned Jobseekers
+Ely EtransferInactive
+jobseeker.hybrid.et@example.test
++15555550115
+Manage Position Assignment
+Basic Details
+Title:
+Loader
+Client:
+Pacific Test Warehousing Client
+Position Id:
+PW001
+Start Date:
+Oct 1, 2026
+End Date:
+No end date (ongoing)
+Show on Job Portal:
+No
+STAT:
+No
+Client Manager:
+N/A
+Sales Manager:
+N/A
+Position Code:
+N/A
+Description:
+Synthetic position.
+Address Details
+Street Address:
+3 Test Road
+City:
+Vancouver
+Province:
+BC
+Postal Code:
+V6B 1A1
+Employment Categorization
+Employment Term:
+Temporary
+Employment Type:
+Part-time
+Position Category:
+Warehouse
+Experience:
+None
+Documents Required
+Documents Required:
+None
+Position Details
+Payrate Type:
+Hourly
+Number of Positions:
+4
+Regular Pay Rate:
+20
+Markup:
+75
+Bill Rate:
+35
+Overtime
+Overtime Enabled:
+No
+Payment & Billings
+Preferred Payment Method:
+e-Transfer
+Terms:
+Net 30
+Notes
+Notes:
+N/A
+Tasks
+Assigned To:
+N/A
+Project Completion Date:
+N/A
+Task Time:
+N/A

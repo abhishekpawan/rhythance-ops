@@ -1,0 +1,6 @@
+Confirmer la suppression
+Êtes-vous sûr de vouloir retirer "Hana Hybrid" du poste "R8 Match Position" pour le client "Northwind Test Staffing Client" ? Un email sera envoyé à jobseeker.hybrid@example.test lors de la confirmation.
+Envoyer un e-mail de notification de retrait à l'employé
+Un email de notification concernant le retrait de ce poste sera envoyé à jobseeker.hybrid@example.test.
+Cancel
+Supprimer
