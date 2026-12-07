@@ -189,6 +189,17 @@ export const PROFILES = {
 };
 
 /**
+ * The position drafts of the seed (tests/seed/data.sql, R-8): the recruiter's (a client, a start date, rates), the
+ * recruiter manager's (almost empty, no client) and the admin's (a client, no start date, last changed by the super
+ * admin). A draft is read and deleted by its maker only; every staff account sees all three in the list.
+ */
+export const POSITION_DRAFTS = {
+  recruiter: uid(3001),
+  manager: uid(3002),
+  admin: uid(3003),
+};
+
+/**
  * The consent rows of the seed (tests/seed/data.sql, R-7): templates, documents and records with fixed ids, and the
  * known tokens of the records (the public signing page opens by token). Document 81 is the older "test-consent.pdf".
  */

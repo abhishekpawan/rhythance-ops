@@ -114,6 +114,30 @@ VALUES
  ('00000000-0000-4000-8000-000000000076', '00000000-0000-4000-8000-000000000035', '00000000-0000-4000-8000-000000000015', '2026-10-01', NULL, 'active', '2026-09-28T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-09-28T14:00:00Z', '00000000-0000-4000-8000-000000000003'),
  ('00000000-0000-4000-8000-000000000077', '00000000-0000-4000-8000-000000000036', '00000000-0000-4000-8000-000000000011', '2026-08-15', '2026-10-31', 'completed', '2026-08-10T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-11-01T14:00:00Z', '00000000-0000-4000-8000-000000000003');
 
+-- Position drafts -------------------------------------------------------------------------------------
+-- Three drafts, one per situation the Drafts screen and the API pins read (ids in tests/seed/ids.mjs, POSITION_DRAFTS):
+-- the recruiter's (a client, a start date, rates), the recruiter manager's (almost empty, no client) and the admin's
+-- (a client, no start date). Each draft is read and deleted by its maker only; every staff account sees them in the list.
+-- Every date is fixed (all before the fixed clock of 17 November 2026). The codes do not look like "NW001", so the code
+-- generator (which counts the codes of positions and drafts) ignores them.
+INSERT INTO public.position_drafts (id, client, title, position_code, position_number, start_date, show_on_job_portal,
+  description, street_address, city, province, postal_code, employment_term, employment_type, position_category,
+  experience, payrate_type, number_of_positions, regular_pay_rate, bill_rate, client_name, is_draft,
+  last_updated, created_at, created_by_user_id, updated_at, updated_by_user_id)
+VALUES
+ ('00000000-0000-4000-8000-000000003001', '00000000-0000-4000-8000-000000000023', 'Cashier Draft', 'PWD01', 'PN-D1', '2027-01-10', false,
+  'Draft kept by the recruiter. Synthetic.', '3 Test Road', 'Vancouver', 'BC', 'V6B 1A1', 'Temporary', 'Part-time', 'Office',
+  'None', 'Hourly', 1, '19.50', '31', 'Pacific Test Warehousing Client', true,
+  '2026-11-12T16:00:00Z', '2026-11-10T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-11-12T16:00:00Z', '00000000-0000-4000-8000-000000000003'),
+ ('00000000-0000-4000-8000-000000003002', NULL, 'Untitled Role Draft', NULL, NULL, NULL, false,
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL, true,
+  '2026-11-11T10:00:00Z', '2026-11-11T10:00:00Z', '00000000-0000-4000-8000-000000000005', '2026-11-11T10:00:00Z', '00000000-0000-4000-8000-000000000005'),
+ ('00000000-0000-4000-8000-000000003003', '00000000-0000-4000-8000-000000000021', 'Forklift Night Draft', 'NWD01', NULL, NULL, false,
+  'Draft kept by the admin. Synthetic.', '1 Test Street', 'Toronto', 'ON', 'M5V 0A1', 'Temporary', 'Full-time', 'Warehouse',
+  '1 year', 'Hourly', 2, '21', '36', 'Northwind Test Staffing Client', true,
+  '2026-11-15T09:30:00Z', '2026-11-13T09:00:00Z', '00000000-0000-4000-8000-000000000001', '2026-11-15T09:30:00Z', '00000000-0000-4000-8000-000000000002');
+
 -- Timesheets -----------------------------------------------------------------------------------------
 -- Weeks run Sunday to Saturday. Pay and bill are the numbers the browser computes and sends (see
 -- tests/unit/hybridPayrollSplit.test.ts for the same cases worked out).
