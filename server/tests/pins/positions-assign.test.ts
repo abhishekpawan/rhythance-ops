@@ -331,9 +331,14 @@ describe("POST /api/positions/:id/assign", () => {
     await assign("recruiter", made.id, jobseekerId("cash"), {
       sendEmail: false,
     });
-    const lines = (await positionActivity()).filter(
-      (l) => l.action_type === "assign_jobseeker"
-    );
+    // the logger writes without waiting, so two assignments a moment apart can land in either order: pin them in the order made
+    const lines = (await positionActivity())
+      .filter((l) => l.action_type === "assign_jobseeker")
+      .sort(
+        (a, b) =>
+          a.metadata.totalAssignedCandidates -
+          b.metadata.totalAssignedCandidates
+      );
     expect(lines.length).toBe(2);
     await pin(ASSIGN, 6, "the activity lines", { lines });
     expect(await seededState()).toEqual(before);

@@ -507,11 +507,14 @@ describe("PUT /api/positions/:id", () => {
       })
     );
     const lines = await positionActivity();
-    expect(lines.map((l) => l.action_type)).toEqual([
+    // the logger writes without waiting: compare as a set, not by arrival order
+    expect(lines.map((l) => l.action_type).sort()).toEqual([
       "create_position",
       "update_position",
     ]);
-    await pin(DIR, 8, "the activity line", { line: lines[1] });
+    await pin(DIR, 8, "the activity line", {
+      line: lines.find((l) => l.action_type === "update_position"),
+    });
     expect(await seededState()).toEqual(before);
   });
 });
