@@ -304,6 +304,11 @@ for (const language of ["en", "fr"] as const) {
           await expect(page.locator(".jsp-positions-container")).toBeVisible();
           await page.waitForLoadState("networkidle");
           await expect(page.locator(".loading-spinner")).toHaveCount(0);
+          // while it loads, the page shows skeletons, not the spinner: wait for the cards or the empty state
+          await expect(page.locator('[class*="jsp-skeleton"]')).toHaveCount(0);
+          await expect(
+            page.locator(".jsp-position-card, .jsp-empty-state").first()
+          ).toBeVisible();
           expect(
             await screenText(page, ".jsp-positions-container")
           ).toMatchSnapshot([

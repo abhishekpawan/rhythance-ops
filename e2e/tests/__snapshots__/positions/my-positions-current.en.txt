@@ -1,2 +1,49 @@
 Back to Dashboard
 My Positions
+Search
+Employment Type
+All Types
+Full-time
+Part-time
+Casual
+Category
+All Categories
+Driver
+Warehouse
+Forklifter
+Office
+Management
+Sales
+Technician
+Other
+Clear All
+All Positions
+4
+Current
+2
+Upcoming
+1
+Completed
+1
+Forklift Operator
+NW002
+ACTIVE
+Northwind Test Staffing Client
+Toronto, ON
+Position Period: Sep 15, 2026
+Duration: 2 months
+Full-time
+Temporary
+Warehouse
+1 year
+Warehouse Associate
+NW001
+ACTIVE
+Northwind Test Staffing Client
+Toronto, ON
+Position Period: Sep 1, 2026 - Mar 31, 2027
+Duration: 7 months
+Full-time
+Temporary
+Warehouse
+None

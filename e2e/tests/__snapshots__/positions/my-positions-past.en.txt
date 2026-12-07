@@ -1,2 +1,38 @@
 Back to Dashboard
 My Positions
+Search
+Employment Type
+All Types
+Full-time
+Part-time
+Casual
+Category
+All Categories
+Driver
+Warehouse
+Forklifter
+Office
+Management
+Sales
+Technician
+Other
+Clear All
+All Positions
+4
+Current
+2
+Upcoming
+1
+Completed
+1
+Line Cook Helper
+PF001
+COMPLETED
+Prairie Test Foods Client
+Calgary, AB
+Position Period: Aug 15, 2026 - Oct 31, 2026
+Duration: 2 months
+Full-time
+Temporary
+Food
+None

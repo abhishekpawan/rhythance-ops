@@ -1,2 +1,38 @@
 Back to Dashboard
 My Positions
+Search
+Employment Type
+All Types
+Full-time
+Part-time
+Casual
+Category
+All Categories
+Driver
+Warehouse
+Forklifter
+Office
+Management
+Sales
+Technician
+Other
+Clear All
+All Positions
+4
+Current
+2
+Upcoming
+1
+Completed
+1
+R8 Future Position
+R8FUT01
+UPCOMING
+Northwind Test Staffing Client
+Toronto, ON
+Position Period: Jan 5, 2098 - Jun 30, 2098
+Duration: 5 months
+Full-time
+Temporary
+Warehouse
+None
