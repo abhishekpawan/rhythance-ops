@@ -176,16 +176,26 @@ export function maskInvoice<T extends Record<string, any>>(body: T): T {
 export async function pick(page: Page, nth: number, label: string | RegExp) {
   const dropdown = page.locator(".custom-dropdown").nth(nth);
   const menu = dropdown.locator(".custom-dropdown-menu");
-  const options = menu.locator(".custom-dropdown-option");
+  const option = menu
+    .locator(".custom-dropdown-option")
+    .filter({ hasText: label })
+    .first();
+  // wait for the wanted option itself (inbox 78): the menu can open on an earlier list, before the client's
+  // positions arrive; then close it so the next try opens it on the fresh list
   await expect(async () => {
     await expect(page.locator(".invoice-dropdown-skeleton")).toHaveCount(0, {
       timeout: 1_000,
     });
     if (!(await menu.isVisible()))
       await dropdown.locator(".custom-dropdown-trigger").click();
-    await expect(options.first()).toBeVisible({ timeout: 1_000 });
-  }).toPass({ timeout: 20_000 });
-  await options.filter({ hasText: label }).first().click();
+    try {
+      await expect(option).toBeVisible({ timeout: 2_000 });
+    } catch (e) {
+      await page.mouse.click(2, 2);
+      throw e;
+    }
+  }).toPass({ timeout: 30_000 });
+  await option.click();
   await page.mouse.click(2, 2);
   await expect(menu).toBeHidden();
 }
