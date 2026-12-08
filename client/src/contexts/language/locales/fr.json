@@ -2293,14 +2293,16 @@
       "sendRemovalEmailCheckbox": "Envoyer un e-mail de notification de retrait à l'employé",
       "removalEmailWillBeSent": "Un email de notification concernant le retrait de ce poste sera envoyé à {{email}}.",
       "removalEmailWillNotBeSent": "Aucun email ne sera envoyé à l'employé.",
-      "candidateUnavailableWarning": "Avertissement : Ce candidat est actuellement marqué comme indisponible ou a une affectation qui se chevauche pour cette période."
+      "candidateUnavailableWarning": "Avertissement : Ce candidat est actuellement marqué comme indisponible ou a une affectation qui se chevauche pour cette période.",
+      "positionEndedWarning": "Avertissement : Ce poste a pris fin le {{date}}. Une affectation faite maintenant est fermée aussitôt. Modifiez d'abord la date de fin du poste."
     },
     "errors": {
       "allPositionsFilled": "Tous les postes sont pourvus pour ce rôle",
       "assignCandidateFailed": "Échec de l'attribution du candidat",
       "assignCandidateGeneric": "Échec de l'attribution du candidat. Veuillez réessayer.",
       "removeCandidateFailed": "Échec du retrait du candidat",
-      "removeCandidateGeneric": "Échec du retrait du candidat. Veuillez réessayer."
+      "removeCandidateGeneric": "Échec du retrait du candidat. Veuillez réessayer.",
+      "positionEnded": "Ce poste a pris fin le {{date}}. Modifiez la date de fin du poste, puis réessayez l'affectation."
     },
     "messages": {
       "candidateAssignedSuccess": "{{candidateName}} a été attribué avec succès au poste",

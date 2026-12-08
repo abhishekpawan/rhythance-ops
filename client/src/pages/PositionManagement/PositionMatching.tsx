@@ -25,7 +25,6 @@ import {
   CheckCircle,
   Eye,
   Mail,
-  AlertCircle,
 } from "lucide-react";
 import {
   getClientPositions,
@@ -45,6 +44,8 @@ import "../../styles/components/CommonTable.css";
 import "../../styles/components/form.css";
 import aiLoadingAnimation from "../../assets/animations/aipoisitionmatching.json";
 import { ConfirmationModal } from "../../components/ConfirmationModal";
+import { ModalWarning } from "./PositionMatchingNotices";
+import { positionHasEnded } from "../../utils/positionEnded";
 import {
   POSITION_MATCHING_ROLES,
   REMOVE_ASSIGNED_JOBSEEKER_ROLES,
@@ -435,6 +436,9 @@ export function PositionMatching() {
           t("positionMatching.messages.candidateAssignedSuccess", { candidateName: candidate.name }),
           "success"
         );
+      } else if (positionHasEnded(selectedPosition.endDate)) {
+        // inbox 139: the server's own message ("Failed to create assignment") does not say why
+        setStatusWithTimeout(t("positionMatching.errors.positionEnded", { date: formatCalendarDate(selectedPosition.endDate) }), "error");
       } else {
         setStatusWithTimeout(response.message || t("positionMatching.errors.assignCandidateFailed"), "error");
       }
@@ -1331,28 +1335,13 @@ export function PositionMatching() {
       >
         {confirmationModal.action === "assign" && (
           <div className="modal-checkbox-container">
+            {positionHasEnded(selectedPosition?.endDate) && (
+              <ModalWarning text={t("positionMatching.modal.positionEndedWarning", { date: formatCalendarDate(selectedPosition?.endDate) })} />
+            )}
             {confirmationModal.candidate &&
               (confirmationModal.candidate as PositionCandidate).isAvailable ===
                 false && (
-                <div
-                  style={{
-                    backgroundColor: "rgba(245, 158, 11, 0.1)",
-                    border: "1px solid #f59e0b",
-                    borderRadius: "6px",
-                    padding: "10px 12px",
-                    marginBottom: "12px",
-                    color: "#f59e0b",
-                    fontSize: "0.85rem",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "8px",
-                  }}
-                >
-                  <AlertCircle size={16} style={{ flexShrink: 0 }} />
-                  <span>
-                    {t("positionMatching.modal.candidateUnavailableWarning")}
-                  </span>
-                </div>
+                <ModalWarning text={t("positionMatching.modal.candidateUnavailableWarning")} />
               )}
             <label className="modal-checkbox-label">
               <input

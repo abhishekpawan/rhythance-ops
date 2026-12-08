@@ -13,6 +13,7 @@ import { expect, signIn, test as base } from "../support/fixtures";
 import { jobseekers } from "../support/accounts";
 import { screenText } from "../support/screen";
 import { choose } from "../support/ui";
+import { FIXED_NOW } from "../../server/tests/seed/ids.mjs";
 import {
   answered,
   assignmentsOf,
@@ -324,6 +325,64 @@ for (const language of ["en", "fr"] as const) {
             ),
             url
           ).toBe(true);
+      }
+    );
+  });
+}
+
+// inbox 139: a position whose end date has passed. An assignment made on it is closed a moment later (the expiry
+// sweep), so the confirmation box warns first. The journey only opens the box and cancels: nothing is assigned.
+for (const language of ["en", "fr"] as const) {
+  base.describe(`an ended position in ${language}`, () => {
+    base.use({ language, storageState: ".auth/admin.json" });
+    // the day before the journeys' fixed "now" (the browser's and the test server's clock: support/fixtures.ts)
+    const yesterday = new Date(Date.parse(FIXED_NOW) - 86_400_000)
+      .toISOString()
+      .slice(0, 10);
+    base.beforeEach(async () => {
+      await sweepPositions();
+      const position = await createPositionThroughServer(TITLE, {
+        positionCode: "R8ENDED1",
+        startDate: "2025-01-06",
+        endDate: yesterday,
+        numberOfPositions: 2,
+      });
+      await setEmbeddings(position.id);
+    });
+    base.afterEach(async () => {
+      await setEmbeddings(null);
+      await sweepPositions();
+    });
+
+    base(
+      "the confirmation box warns that the position has ended; cancel sends nothing",
+      async ({ page }) => {
+        const calls = watchPositionCalls(page);
+        await page.goto("/position-matching");
+        await expect(page.locator("html")).toHaveAttribute("lang", language);
+        await choose(page, 0, "Northwind");
+        await expect(page.locator(".custom-dropdown")).toHaveCount(2);
+        await choose(page, 1, TITLE);
+        // in 2025 some of the four are busy: list them all, so a card is there to click
+        await page.locator("label[for=onlyAvailableToggle]").click();
+        await expect(page.locator(".assign-btn").first()).toBeVisible({
+          timeout: 30_000,
+        });
+        await page.locator(".assign-btn").first().click();
+        const warning =
+          language === "en"
+            ? /Warning: This position ended on .+\. An assignment made now is closed right away\. Change the position's end date first\./
+            : /Avertissement : Ce poste a pris fin le .+\. Une affectation faite maintenant est fermée aussitôt\. Modifiez d'abord la date de fin du poste\./;
+        await expect(page.locator(".confirmation-modal")).toContainText(
+          warning
+        );
+        await page
+          .locator(".confirmation-modal")
+          // the box's Cancel is not translated (ConfirmationModal's default label): "Cancel" in French too
+          .getByRole("button", { name: "Cancel", exact: true })
+          .click();
+        await expect(page.locator(".confirmation-modal")).toHaveCount(0);
+        expect(calls.assigns).toHaveLength(0);
       }
     );
   });

@@ -2293,14 +2293,16 @@
       "sendRemovalEmailCheckbox": "Send removal notification email to employee",
       "removalEmailWillBeSent": "An email notification regarding the removal from this position will be sent to {{email}}.",
       "removalEmailWillNotBeSent": "No email notification will be sent to the employee.",
-      "candidateUnavailableWarning": "Warning: This candidate is currently marked as unavailable or has an overlapping assignment for this time frame."
+      "candidateUnavailableWarning": "Warning: This candidate is currently marked as unavailable or has an overlapping assignment for this time frame.",
+      "positionEndedWarning": "Warning: This position ended on {{date}}. An assignment made now is closed right away. Change the position's end date first."
     },
     "errors": {
       "allPositionsFilled": "All positions are filled for this role",
       "assignCandidateFailed": "Failed to assign candidate",
       "assignCandidateGeneric": "Failed to assign candidate. Please try again.",
       "removeCandidateFailed": "Failed to remove candidate",
-      "removeCandidateGeneric": "Failed to remove candidate. Please try again."
+      "removeCandidateGeneric": "Failed to remove candidate. Please try again.",
+      "positionEnded": "This position ended on {{date}}. Change the position's end date, then assign again."
     },
     "messages": {
       "candidateAssignedSuccess": "{{candidateName}} has been successfully assigned to the position",
