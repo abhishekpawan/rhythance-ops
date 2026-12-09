@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import dotenv from "dotenv";
 import { createSignInClient } from "../utils/signInClient.js";
 import { isRecruiterEmail } from "../utils/recruiterEmail.js";
+import { listAllUsers } from "../services/authUsers.js";
 import {
   checkPhoneCode,
   isStaffUser,
@@ -59,13 +60,16 @@ async function emailNotConfirmedReply(error: any, email: string) {
     error.code !== "invalid_credentials" &&
     error.message !== "Invalid login credentials";
   if (!isEmailNotConfirmed) return null;
-  // Get user by email to verify if email is actually not confirmed
+  // Get user by email to verify if email is actually not confirmed. Every account, not the first 50 (inbox 40), and
+  // the email compared without regard to case: the person may type "Aman@..." for the stored "aman@..." and the
+  // auth service accepts that sign-in, so the reply must find the account too (else "We could not sign you in").
   const {
     data: { users },
     error: listError,
-  } = await supabase.auth.admin.listUsers();
+  } = await listAllUsers(supabase);
   if (listError || !users) return null;
-  const user = users.find((u) => u.email === email);
+  const wanted = email.trim().toLowerCase();
+  const user = users.find((u) => u.email?.toLowerCase() === wanted);
   if (!user || user.email_confirmed_at) return null;
   return {
     message: "Email not confirmed",
