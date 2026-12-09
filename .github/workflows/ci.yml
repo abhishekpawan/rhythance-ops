@@ -10,8 +10,8 @@
 #   the four production branches (push): type checks and server lint only (job "static"); the drift check already proves
 #     their code equals multiple-login-demo, this catches a cherry-pick that applies but does not compile.
 #   by hand (workflow_dispatch): the browser journeys (job "journeys", Playwright, Chromium) against a local Supabase, the real server and the
-#     client, all on the runner (refactor plan D4.3, D7). Three parts run one after another, each on a fresh database
-#     (E2E_PART in e2e/playwright.config.ts); together they are every journey.
+#     client, all on the runner (refactor plan D4.3, D7). Four parts, each on a fresh database (E2E_PART in
+#     e2e/playwright.config.ts); together they are every journey. They run side by side, one per self-hosted runner.
 # It does not run on the public mirror: that repository's branch is `main`, which is not listed here.
 # No secrets: the tests run against a local database with fake vendor keys and every outbound message recorded.
 name: CI
@@ -119,6 +119,20 @@ jobs:
         with:
           version: ${{ env.SUPABASE_CLI_VERSION }}
 
+      # Several jobs run side by side on the home PC, one per runner. Each runner sets CI_SLOT (1, 2, 3...) in its own
+      # .env, and the job's test database takes that slot's project id and ports, so jobs never share a database.
+      # Without CI_SLOT (one runner, or a machine of GitHub's) the file stays as it is.
+      - name: Test database for this runner
+        working-directory: server
+        run: |
+          if [ -n "${CI_SLOT:-}" ]; then
+            n=$CI_SLOT
+            sed -i -e "s/^project_id = .*/project_id = \"portal-test-ci$n\"/" \
+              -e "s/^port = 54421\$/port = $((54421 + 100 * n))/" \
+              -e "s/^port = 54422\$/port = $((54422 + 100 * n))/" supabase/config.toml
+          fi
+          grep -E '^(project_id|port) =' supabase/config.toml
+
       - name: Install server
         working-directory: server
         run: pnpm install --frozen-lockfile
@@ -198,10 +212,9 @@ jobs:
     # invoices-clients about 24, consent about 10 minutes, each with its own setup
     timeout-minutes: 50
     strategy:
-      fail-fast: false  # one part failing still lets the other two finish and report
-      max-parallel: 1  # one runner, and the test database has fixed ports: the parts run one after another
+      fail-fast: false  # one part failing still lets the others finish and report
       matrix:
-        part: [core, invoices-clients, consent]
+        part: [core, invoices-clients, consent, positions]
     steps:
       - uses: actions/checkout@v4
 
@@ -229,6 +242,20 @@ jobs:
       - name: Install server
         working-directory: server
         run: pnpm install --frozen-lockfile
+
+      # Several jobs run side by side on the home PC, one per runner. Each runner sets CI_SLOT (1, 2, 3...) in its own
+      # .env, and the job's test database takes that slot's project id and ports, so jobs never share a database.
+      # Without CI_SLOT (one runner, or a machine of GitHub's) the file stays as it is.
+      - name: Test database for this runner
+        working-directory: server
+        run: |
+          if [ -n "${CI_SLOT:-}" ]; then
+            n=$CI_SLOT
+            sed -i -e "s/^project_id = .*/project_id = \"portal-test-ci$n\"/" \
+              -e "s/^port = 54421\$/port = $((54421 + 100 * n))/" \
+              -e "s/^port = 54422\$/port = $((54422 + 100 * n))/" supabase/config.toml
+          fi
+          grep -E '^(project_id|port) =' supabase/config.toml
 
       - name: Install the journeys
         working-directory: e2e

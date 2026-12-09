@@ -126,10 +126,8 @@ const PARTS: Record<string, string[]> = {
     "clients-create",
     "clients-list-view",
   ],
-  consent: [
-    "consent-public",
-    "consent-staff",
-    "consent-create",
+  consent: ["consent-public", "consent-staff", "consent-create"],
+  positions: [
     "positions-create",
     "positions-list-view",
     "positions-assign",
