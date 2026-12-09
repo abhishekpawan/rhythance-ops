@@ -49,14 +49,15 @@ Mounted in [`server/src/index.ts`](../../../server/src/index.ts): `/api/position
 | GET | `/api/positions/client/:clientId` | `positions.ts` | same |
 | GET | `/api/positions/:id` | `positions.ts` | same |
 | GET | `/api/positions/generate-code/:clientId` | `positions.ts` | same |
-| POST | `/api/positions` | `positions.ts` | same |
+| POST | `/api/positions` | `positions.ts` | `authorizeExactRoles(["admin", "recruiter_manager", "recruiter_director"])` |
 | PUT | `/api/positions/:id` | `positions.ts` | same |
 | DELETE | `/api/positions/:id` | `positions.ts` | `authorizeExactRoles(["admin", "recruiter_manager", "recruiter_director"])` |
 | POST | `/api/positions/:id/assign` | `positions.ts` | `authorizeExactRoles(["admin", "recruiter", "recruiter_manager", "recruiter_director"])` |
 | DELETE | `/api/positions/:id/assign/:candidateId` | `positions.ts` | `authorizeExactRoles(["admin", "recruiter_manager", "recruiter_director"])` |
 | GET | `/api/positions/:id/assignments` | `positions.ts` | `authorizeRoles(["admin", "recruiter"])` |
-| GET | `/api/positions/candidate/:candidateId/assignments` | `positions.ts` | `authorizeRoles(["admin", "recruiter", "jobseeker"])` |
-| GET/POST/PUT/GET/DELETE | `/api/positions/draft` (+ `/:id`) | `positionDrafts.ts` | `authorizeRoles(["admin", "recruiter"])` |
+| GET | `/api/positions/candidate/:candidateId/assignments` | `positions.ts` | `authorizeRoles(["admin", "recruiter", "jobseeker"])`; a jobseeker only for their own id, without the agency's rates |
+| GET/GET/DELETE | `/api/positions/draft` (+ `/:id`) | `positionDrafts.ts` | `authorizeRoles(["admin", "recruiter"])` |
+| POST/PUT | `/api/positions/draft` (+ `/:id`) | `positionDrafts.ts` | `authorizeExactRoles(["admin", "recruiter_manager", "recruiter_director"])` |
 
 ### 1.3 Routes, pages, and step-by-step flows
 
@@ -114,7 +115,7 @@ Mounted in [`server/src/index.ts`](../../../server/src/index.ts): `/api/position
 | Aspect | Behavior |
 |--------|----------|
 | **Who (UI)** | `POSITION_DRAFT_ROLES` = admin, recruiter_manager, recruiter_director |
-| **Who (API)** | `authorizeRoles(["admin", "recruiter"])` — expands to all `RECRUITER_ACCESS_ROLES` (includes plain `recruiter`, bookkeeper, sales, etc.) |
+| **Who (API)** | Saving (`POST`, `PUT`): the same three roles as the UI (`authorizeExactRoles`; the super admin is an admin). Reading the list or one draft and deleting: `authorizeRoles(["admin", "recruiter"])` — expands to all `RECRUITER_ACCESS_ROLES` (includes plain `recruiter`, bookkeeper, sales, etc.) |
 | **Manual save** | “Save draft” — requires **client** + valid start/end date order only (not full Zod) |
 | **Auto-save** | `setInterval` **60 seconds** when `hasUnsavedChanges && !isEditMode` in [`PositionCreate.tsx`](../../../client/src/pages/PositionManagement/PositionCreate.tsx) (L433–443) — runs during create and draft-edit, not published-position edit |
 | **Publish** | `createPosition` then `deletePositionDraft` when publishing from draft |
@@ -129,7 +130,6 @@ Mounted in [`server/src/index.ts`](../../../server/src/index.ts): `/api/position
 
 - List endpoint returns **org-wide** drafts, not scoped to `created_by_user_id`.
 - `PUT` draft does **not** verify `created_by_user_id` (GET/DELETE by id do).
-- Plain **recruiter** cannot open draft UI but **can call draft APIs** if they know URLs.
 
 ### 1.7 Subcategory / “invoice-only” positions
 
@@ -165,19 +165,19 @@ Per [`add_is_subcategory_to_positions.sql`](../../../server/src/db/migrations/ad
 
 ### 1.9 Roles — position management
 
-Frontend uses **exact** role match (`hasAnyExactAccessRole` in [`client/src/lib/auth.ts`](../../../client/src/lib/auth.ts)). Backend `authorizeRoles(["admin","recruiter"])` **expands** `recruiter` to: recruiter, bookkeeper, recruiter_manager, accountant_manager, sales, recruiter_director ([`auth.ts`](../../../server/src/middleware/auth.ts) `RECRUITER_ACCESS_ROLES`).
+Frontend uses **exact** role match (`hasAnyExactAccessRole` in [`client/src/lib/auth.ts`](../../../client/src/lib/auth.ts)). Backend `authorizeRoles(["admin","recruiter"])` (the reads) **expands** `recruiter` to: recruiter, bookkeeper, recruiter_manager, accountant_manager, sales, recruiter_director ([`auth.ts`](../../../server/src/middleware/auth.ts) `RECRUITER_ACCESS_ROLES`).
 
 | Action | Frontend (`accessControl.ts`) | Backend |
 |--------|------------------------------|---------|
 | List / view | `POSITION_LIST_ROLES`: admin, recruiter, bookkeeper, recruiter_manager, accountant_manager, recruiter_director | `authorizeRoles` admin + expanded recruiter |
-| Create / edit / drafts UI | `POSITION_CREATE_ROLES` / `POSITION_DRAFT_ROLES`: admin, recruiter_manager, recruiter_director | `authorizeRoles` admin + expanded recruiter |
+| Create / edit / drafts UI | `POSITION_CREATE_ROLES` / `POSITION_DRAFT_ROLES`: admin, recruiter_manager, recruiter_director | `authorizeExactRoles` — **aligned** |
 | Delete position | `DELETE_POSITION_ROLES` (UI): admin, recruiter_manager, recruiter_director | `authorizeExactRoles` — **aligned** |
-| Draft API | Draft roles on UI only | `authorizeRoles` — **broader than UI** |
+| Draft API | Draft roles | saving: `authorizeExactRoles` — **aligned**; reading and deleting a draft: `authorizeRoles` (any staff role, the maker's own drafts) |
 
 **Mismatches for marketing accuracy:**
 
-- Plain **`recruiter`**: list/view + matching yes; create/edit/draft UI **no**; create/draft API **yes** if called directly.
-- **`bookkeeper`**: position list UI **yes**; create UI **no**; matching UI **no**; many position APIs **yes** via expanded recruiter.
+- Plain **`recruiter`**: list/view + matching yes; create/edit/draft UI **no**, and the create, edit and draft-save APIs refuse it too.
+- **`bookkeeper`**: position list UI **yes**; create UI **no**; matching UI **no**; the position reads and assigning are open to it through the expanded recruiter role, creating and editing are not.
 - **`sales`**: no position menu items; calendar only among these three areas; APIs may still respond if called with token.
 - **`accountant_manager`**: in position **list** UI; not in create/matching UI.
 
@@ -306,9 +306,9 @@ sequenceDiagram
 | **Filters** | Search, employment type, position category (server-side) |
 | **Cards** | Title, position code, client, city/province, position dates, assignment duration, employment type/term, category, experience, status badge |
 | **Pagination** | 10 per page |
-| **Pay** | Not displayed on cards; API strips compensation for jobseeker role |
+| **Pay** | Not displayed on cards; the API leaves the pay rates, bill rate and markup of each position out of a jobseeker's answer |
 
-**Security gap:** `GET /api/positions/candidate/:candidateId/assignments` allows `jobseeker` role but does **not** enforce `candidateId === req.user.id`. Do not claim strict self-only API enforcement in marketing without a fix.
+**Who may read it:** `GET /api/positions/candidate/:candidateId/assignments` gives a jobseeker only their own positions (another jobseeker's id is a 403) and leaves the agency's pay rates, bill rate and markup out of each position; staff roles read any jobseeker's positions, every field.
 
 ### 2.7 Roles — matching & assignment
 
@@ -467,7 +467,7 @@ Calendar routes are **read-only** — no writes, emails, or activity log entries
 | sales | No | No | No | No | API† | No | Yes | — |
 | jobseeker | No | No | No | No | No | No | No | Yes (verified) |
 
-\*UI only; server `authorizeRoles(["admin","recruiter"])` may allow API access for expanded “recruiter” family.  
+\*UI and API agree for creating, editing and saving drafts (the server accepts only admin, recruiter_manager and recruiter_director).  
 †Direct API only if role resolves under `hasAccessRole(..., 'recruiter')`.
 
 ---
@@ -512,7 +512,6 @@ These are **documented for accuracy**, not fixed in this deliverable:
 |-----|------|
 | `TRUE AS is_available` in matching RPC | Matching |
 | `sortBy` / `sortOrder` ignored after RPC | Matching |
-| Jobseeker assignment API IDOR (`candidateId` vs `req.user.id`) | My Positions |
 | Draft list org-wide; PUT without ownership check | Drafts |
 | Creator/updater draft filters post-pagination | Drafts |
 | `CalendarFilters` commented out; event click stub | Calendar |
