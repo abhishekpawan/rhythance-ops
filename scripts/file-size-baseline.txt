@@ -49,7 +49,7 @@
 850 server/src/routes/auth.ts
 2766 server/src/routes/jobseekers.ts
 997 server/src/routes/positionDrafts.ts
-3068 server/src/routes/positions.ts
+3062 server/src/routes/positions.ts
 986 server/src/routes/profile.ts
 765 server/src/routes/user.ts
 520 server/src/types.ts

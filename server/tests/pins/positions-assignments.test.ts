@@ -3,10 +3,11 @@
 //   GET /api/positions/candidate/:candidateId/assignments   one jobseeker's positions, filtered and paged
 //
 // The first is `authorizeRoles(["admin", "recruiter"])`: all eight staff accounts, a jobseeker gets 403. The second adds
-// `jobseeker`: every account is let in, and nothing compares the id in the address with the caller (inbox 127, security):
-// a jobseeker reads another jobseeker's positions (client name, place, dates, pay and bill rate, markup) and name and
-// e-mail. The reads that depend on "now" run on the server whose clock stands still; both reads move expired and
-// started assignments on (a read that writes, in the background).
+// `jobseeker`: the eight staff accounts read any jobseeker's positions, every field; a jobseeker reads only their own id
+// (the id in the address is the account's user id), without the pay rates, the bill rate and the markup of each position,
+// and gets 403 for any other id before anything is read (since DEV-11, inbox 127; before, a jobseeker read anyone's
+// positions with the agency's money). The reads that depend on "now" run on the server whose clock stands still; both
+// reads move expired and started assignments on (a read that writes, in the background).
 //
 // Writes only on positions this file makes (title "R8 ...").
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
@@ -162,23 +163,46 @@ describe("GET /api/positions/candidate/:candidateId/assignments", () => {
     });
   });
 
-  it("a jobseeker asks for their own id and for another person's: both are answered, in full, like a staff account's", async () => {
+  it("a jobseeker asks for their own id and gets their positions without the agency's money; another person's id, and an id nobody has, is a 403 before anything is read", async () => {
     const own = await call("js:sin", sin(), { fixedClock: true });
-    const other = await call(
-      "js:sin",
-      `/api/positions/candidate/${jobseekerId("cash")}/assignments`,
-      { fixedClock: true }
-    );
     const staffOnOwn = await call("admin", sin(), { fixedClock: true });
-    const staffOnOther = await call(
-      "admin",
-      `/api/positions/candidate/${jobseekerId("cash")}/assignments`,
+    const cashId = jobseekerId("cash");
+    const otherPath = `/api/positions/candidate/${cashId}/assignments`;
+    const other = await call("js:sin", otherPath, { fixedClock: true });
+    const nobody = await call(
+      "js:sin",
+      `/api/positions/candidate/${NO_SUCH_ID}/assignments`,
       { fixedClock: true }
     );
+    const signupOnOthers = await call("js:signup", sin(), { fixedClock: true });
     expect(own.status).toBe(200);
-    expect(other.status).toBe(200);
-    expect(own.json).toEqual(staffOnOwn.json);
-    expect(other.json).toEqual(staffOnOther.json);
+    expect(other.status).toBe(403);
+    expect(nobody.status).toBe(403);
+    expect(signupOnOthers.status).toBe(403);
+    // the same answer as the staff account's, but for the money fields of each position
+    const money = [
+      "regularPayRate",
+      "premiumPayRate",
+      "billRate",
+      "markup",
+      "overtimeBillRate",
+      "overtimePayRate",
+    ];
+    const staffWithoutMoney = JSON.parse(
+      JSON.stringify(staffOnOwn.json, (k, v) =>
+        money.includes(k) ? undefined : v
+      )
+    );
+    expect(staffOnOwn.json.assignments.length).toBeGreaterThan(0);
+    expect(own.json).toEqual(staffWithoutMoney);
+    for (const a of own.json.assignments)
+      for (const field of money)
+        expect(a.position, field).not.toHaveProperty(field);
+    // staff still get every field
+    for (const field of money)
+      expect(staffOnOwn.json.assignments[0].position, field).toHaveProperty(
+        field
+      );
     const signup = await call(
       "js:signup",
       `/api/positions/candidate/${NO_SUCH_ID}/assignments`,
@@ -186,11 +210,12 @@ describe("GET /api/positions/candidate/:candidateId/assignments", () => {
     );
     await pin(BYCANDIDATE, 2, "a jobseeker asking", {
       ownId: await ask(sin(), "js:sin"),
-      anotherPersonsId: await ask(
-        `/api/positions/candidate/${jobseekerId("cash")}/assignments`,
+      anotherPersonsId: await ask(otherPath, "js:sin"),
+      "an id nobody has": await ask(
+        `/api/positions/candidate/${NO_SUCH_ID}/assignments`,
         "js:sin"
       ),
-      sameAsStaff: { own: true, other: true },
+      sameAsStaffButTheMoney: { own: true },
       "a jobseeker with no profile asking for an id nobody has": {
         status: signup.status,
         answer: signup.json,

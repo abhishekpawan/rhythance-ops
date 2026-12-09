@@ -730,8 +730,8 @@ export interface CandidateAssignment {
     showOnJobPortal: boolean;
     startDate: string;
     endDate?: string;
-    regularPayRate: string;
-    billRate: string;
+    regularPayRate?: string;
+    billRate?: string;
     numberOfPositions: number;
   } | null;
 }

@@ -8,6 +8,10 @@ import {
 } from "../middleware/auth.js";
 import { sanitizeInputs } from "../middleware/security.js";
 import { authorizePositionWriters } from "./positionWriteRoles.js";
+import {
+  candidateAssignmentsAccess,
+  withoutAgencyMoney,
+} from "./candidateAssignmentsAccess.js";
 import { activityLogger } from "../middleware/activityLogger.js";
 import {
   getFeatureFlagSetting,
@@ -2648,7 +2652,7 @@ router.get(
 /**
  * Get all position assignments for a specific candidate with advanced filtering
  * GET /api/positions/candidate/:candidateId/assignments
- * @access Private (Admin, Recruiter, JobSeeker - limited access for jobseekers)
+ * @access Private (Admin, Recruiter; a JobSeeker only their own id, without the agency's money fields)
  */
 router.get(
   "/candidate/:candidateId/assignments",
@@ -2681,9 +2685,13 @@ router.get(
       const limitNum = parseInt(limit);
       const offset = (pageNum - 1) * limitNum;
 
-      // Check if user is NOT a jobseeker (admin or recruiter) to include compensation details
-      const isJobseeker = req.user?.user_metadata?.user_type === "jobseeker";
-      const includeCompensation = !isJobseeker;
+      // A jobseeker reads only their own positions, and without the agency's money fields (DEV-11, inbox 127)
+      const access = candidateAssignmentsAccess(req.user, candidateId);
+      if (access === "denied")
+        return res.status(403).json({
+          error: "Access denied",
+          message: "A jobseeker can only see their own positions",
+        });
 
       // Verify candidate exists and get basic info
       const { data: candidate, error: candidateError } = await supabase
@@ -2694,22 +2702,6 @@ router.get(
 
       if (candidateError || !candidate) {
         return res.status(404).json({ error: "Candidate not found" });
-      }
-
-      // Get compensation data if user is authorized
-      let compensationData = null;
-      if (includeCompensation) {
-        const { data: compData, error: compError } = await supabase
-          .from("jobseeker_profiles")
-          .select(
-            "payrate_type, bill_rate, pay_rate, payment_method, hst_gst, cash_deduction, overtime_enabled, overtime_hours, overtime_bill_rate, overtime_pay_rate"
-          )
-          .eq("user_id", candidateId)
-          .single();
-
-        if (!compError && compData) {
-          compensationData = compData;
-        }
       }
 
       // Get status counts for this candidate and lazily auto-update expired or upcoming statuses
@@ -2931,6 +2923,8 @@ router.get(
 
         return formattedAssignment;
       });
+      if (access === "own")
+        formattedAssignments = withoutAgencyMoney(formattedAssignments);
 
       // Apply position-level filters (client-side on server for now since we need to join data)
       if (search && search.trim()) {

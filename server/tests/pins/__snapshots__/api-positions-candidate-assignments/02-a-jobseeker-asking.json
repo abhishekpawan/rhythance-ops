@@ -32,15 +32,9 @@
             "showOnJobPortal": false,
             "startDate": "2026-09-15",
             "endDate": null,
-            "regularPayRate": "20",
-            "premiumPayRate": null,
-            "billRate": "35",
             "numberOfPositions": 2,
-            "markup": "75",
             "overtimeEnabled": true,
-            "overtimeHours": "40",
-            "overtimeBillRate": "52.5",
-            "overtimePayRate": "30"
+            "overtimeHours": "40"
           }
         },
         {
@@ -66,15 +60,9 @@
             "showOnJobPortal": false,
             "startDate": "2026-09-01",
             "endDate": "2027-03-31",
-            "regularPayRate": "20",
-            "premiumPayRate": null,
-            "billRate": "35",
             "numberOfPositions": 3,
-            "markup": "75",
             "overtimeEnabled": false,
-            "overtimeHours": null,
-            "overtimeBillRate": null,
-            "overtimePayRate": null
+            "overtimeHours": null
           }
         },
         {
@@ -100,15 +88,9 @@
             "showOnJobPortal": false,
             "startDate": "2026-08-15",
             "endDate": "2026-10-31",
-            "regularPayRate": "20",
-            "premiumPayRate": null,
-            "billRate": "35",
             "numberOfPositions": 1,
-            "markup": "75",
             "overtimeEnabled": false,
-            "overtimeHours": null,
-            "overtimeBillRate": null,
-            "overtimePayRate": null
+            "overtimeHours": null
           }
         }
       ],
@@ -129,74 +111,27 @@
     }
   },
   "anotherPersonsId": {
-    "status": 200,
+    "status": 403,
     "answer": {
-      "candidate": {
-        "id": "00000000-0000-4000-8000-000000000042",
-        "firstName": "Casey",
-        "lastName": "Cashman",
-        "email": "jobseeker.cash@example.test"
-      },
-      "assignments": [
-        {
-          "id": "00000000-0000-4000-8000-000000000073",
-          "positionId": "00000000-0000-4000-8000-000000000031",
-          "candidateId": "00000000-0000-4000-8000-000000000012",
-          "startDate": "2026-09-01",
-          "endDate": "2027-03-31",
-          "status": "active",
-          "createdAt": "2026-08-25T14:00:00+00:00",
-          "updatedAt": "2026-08-25T14:00:00+00:00",
-          "position": {
-            "id": "00000000-0000-4000-8000-000000000031",
-            "positionCode": "NW001",
-            "title": "Warehouse Associate",
-            "clientName": "Northwind Test Staffing Client",
-            "city": "Toronto",
-            "province": "ON",
-            "employmentTerm": "Temporary",
-            "employmentType": "Full-time",
-            "positionCategory": "Warehouse",
-            "experience": "None",
-            "showOnJobPortal": false,
-            "startDate": "2026-09-01",
-            "endDate": "2027-03-31",
-            "regularPayRate": "20",
-            "premiumPayRate": null,
-            "billRate": "35",
-            "numberOfPositions": 3,
-            "markup": "75",
-            "overtimeEnabled": false,
-            "overtimeHours": null,
-            "overtimeBillRate": null,
-            "overtimePayRate": null
-          }
-        }
-      ],
-      "statusCounts": {
-        "active": 1,
-        "completed": 0,
-        "upcoming": 0,
-        "total": 1
-      },
-      "pagination": {
-        "page": 1,
-        "limit": 10,
-        "total": 1,
-        "totalPages": 1,
-        "hasNextPage": false,
-        "hasPrevPage": false
-      }
+      "error": "Access denied",
+      "message": "A jobseeker can only see their own positions"
     }
   },
-  "sameAsStaff": {
-    "own": true,
-    "other": true
+  "an id nobody has": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "A jobseeker can only see their own positions"
+    }
+  },
+  "sameAsStaffButTheMoney": {
+    "own": true
   },
   "a jobseeker with no profile asking for an id nobody has": {
-    "status": 404,
+    "status": 403,
     "answer": {
-      "error": "Candidate not found"
+      "error": "Access denied",
+      "message": "A jobseeker can only see their own positions"
     }
   },
   "what a jobseeker's answer shows of each position": [
@@ -213,14 +148,8 @@
     "showOnJobPortal",
     "startDate",
     "endDate",
-    "regularPayRate",
-    "premiumPayRate",
-    "billRate",
     "numberOfPositions",
-    "markup",
     "overtimeEnabled",
-    "overtimeHours",
-    "overtimeBillRate",
-    "overtimePayRate"
+    "overtimeHours"
   ]
 }
