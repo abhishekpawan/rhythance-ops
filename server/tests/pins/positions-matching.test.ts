@@ -24,6 +24,20 @@ import {
 } from "./position-helpers";
 
 const DIR = "api-positions-candidates";
+
+// The database computes `similarityScore` in floating point, and its last digits depend on the processor (the Mac's
+// ARM and the CI runner's x86 differ from the 7th significant digit). Pinned to 4 significant digits, which still
+// tells every candidate apart; the order of the candidates is pinned exactly.
+const roundScores = (value: unknown) =>
+  JSON.parse(
+    JSON.stringify(value, (key, v) =>
+      key === "similarityScore" && typeof v === "number"
+        ? Number(v.toPrecision(4))
+        : v
+    )
+  );
+const pinRanked = (n: number, name: string, value: unknown) =>
+  pin(DIR, n, name, roundScores(value));
 const PROFILES = [41, 42, 43, 44, 45].map(
   (n) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`
 );
@@ -63,14 +77,14 @@ describe("GET /api/jobseekers/position-candidates/:positionId", () => {
     expect(out.refused.jobseeker.status).toBe(403);
     const answer = out.answer as { answer: { candidates: unknown[] } };
     expect(answer.answer.candidates.length).toBe(4);
-    await pin(DIR, 1, "the ranking for every role", {
+    await pinRanked(1, "the ranking for every role", {
       ...out,
       ...(await noTokenAnswers(path(free.id))),
     });
   });
 
   it("a position with no vector, a position nobody has and something that is not an id", async () => {
-    await pin(DIR, 2, "what has nothing to rank", {
+    await pinRanked(2, "what has nothing to rank", {
       "a position without a vector": await ask(path(noVector.id)),
       "a position nobody has": await ask(path(NO_SUCH_ID)),
       "not an id": await ask(path("not-an-id")),
@@ -96,7 +110,7 @@ describe("GET /api/jobseekers/position-candidates/:positionId", () => {
     out["onlyAvailable that is not true"] = await ask(
       path(free.id, { onlyAvailable: "yes" })
     );
-    await pin(DIR, 3, "busy and free", out);
+    await pinRanked(3, "busy and free", out);
   });
 
   it("the filters: experience, availability, weekend, city, province, and the in-memory search over name, e-mail, phone, experience and bio (three letters or more)", async () => {
@@ -123,7 +137,7 @@ describe("GET /api/jobseekers/position-candidates/:positionId", () => {
     ];
     const out: Record<string, unknown> = {};
     for (const [name, q] of cases) out[name] = await ask(path(free.id, q));
-    await pin(DIR, 4, "filters", out);
+    await pinRanked(4, "filters", out);
   });
 
   it("paging: pages of two, past the end, and the values the server does not guard; the sort parameters are echoed and not used", async () => {
@@ -142,6 +156,6 @@ describe("GET /api/jobseekers/position-candidates/:positionId", () => {
     ];
     const out: Record<string, unknown> = {};
     for (const [name, q] of cases) out[name] = await ask(path(free.id, q));
-    await pin(DIR, 5, "paging and sort", out);
+    await pinRanked(5, "paging and sort", out);
   });
 });

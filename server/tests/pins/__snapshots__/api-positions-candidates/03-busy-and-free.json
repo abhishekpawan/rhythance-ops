@@ -16,7 +16,7 @@
           "experience": "1 year",
           "weekendAvailability": true,
           "availability": "Weekdays",
-          "similarityScore": 0.00300991305102838,
+          "similarityScore": 0.00301,
           "isAvailable": true,
           "status": "available"
         },
@@ -33,7 +33,7 @@
           "experience": "2 years",
           "weekendAvailability": true,
           "availability": "Any",
-          "similarityScore": 0.0040148291576777,
+          "similarityScore": 0.004015,
           "isAvailable": true,
           "status": "available"
         },
@@ -50,7 +50,7 @@
           "experience": "5 years",
           "weekendAvailability": false,
           "availability": "Any",
-          "similarityScore": 0.00502657211088675,
+          "similarityScore": 0.005027,
           "isAvailable": true,
           "status": "available"
         }
@@ -115,7 +115,7 @@
           "experience": "1 year",
           "weekendAvailability": true,
           "availability": "Weekdays",
-          "similarityScore": 0.00300991305102838,
+          "similarityScore": 0.00301,
           "isAvailable": true,
           "status": "available"
         },
@@ -132,7 +132,7 @@
           "experience": "2 years",
           "weekendAvailability": true,
           "availability": "Any",
-          "similarityScore": 0.0040148291576777,
+          "similarityScore": 0.004015,
           "isAvailable": true,
           "status": "available"
         },
@@ -149,7 +149,7 @@
           "experience": "5 years",
           "weekendAvailability": false,
           "availability": "Any",
-          "similarityScore": 0.00502657211088675,
+          "similarityScore": 0.005027,
           "isAvailable": true,
           "status": "available"
         }
@@ -197,7 +197,7 @@
           "experience": "1 year",
           "weekendAvailability": true,
           "availability": "Weekdays",
-          "similarityScore": 0.00300991305102838,
+          "similarityScore": 0.00301,
           "isAvailable": true,
           "status": "available"
         },
@@ -214,7 +214,7 @@
           "experience": "2 years",
           "weekendAvailability": true,
           "availability": "Any",
-          "similarityScore": 0.0040148291576777,
+          "similarityScore": 0.004015,
           "isAvailable": true,
           "status": "available"
         },
@@ -231,7 +231,7 @@
           "experience": "5 years",
           "weekendAvailability": false,
           "availability": "Any",
-          "similarityScore": 0.00502657211088675,
+          "similarityScore": 0.005027,
           "isAvailable": true,
           "status": "available"
         }
@@ -296,7 +296,7 @@
           "experience": "1 year",
           "weekendAvailability": true,
           "availability": "Weekdays",
-          "similarityScore": 0.00300991305102838,
+          "similarityScore": 0.00301,
           "isAvailable": true,
           "status": "available"
         },
@@ -313,7 +313,7 @@
           "experience": "2 years",
           "weekendAvailability": true,
           "availability": "Any",
-          "similarityScore": 0.0040148291576777,
+          "similarityScore": 0.004015,
           "isAvailable": true,
           "status": "available"
         },
@@ -330,7 +330,7 @@
           "experience": "5 years",
           "weekendAvailability": false,
           "availability": "Any",
-          "similarityScore": 0.00502657211088675,
+          "similarityScore": 0.005027,
           "isAvailable": true,
           "status": "available"
         }
