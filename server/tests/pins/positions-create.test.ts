@@ -1,7 +1,8 @@
 // API pins for POST /api/positions (R-8, recorded on the code as it is, before the split).
 //
-// `authorizeRoles(["admin", "recruiter"])`: all eight staff accounts create a position, although the screens offer Create
-// Position to admin, recruiter manager and recruiter director only (inbox 126, security); a jobseeker gets 403. The body
+// `authorizeExactRoles` with the three roles the Create Position screen is offered to (admin, recruiter manager and
+// recruiter director; the super admin is an admin): those four accounts create a position, the recruiter, the bookkeeper,
+// the accountant manager, sales and a jobseeker get 403 and nothing is stored (since DEV-11, inbox 126). The body
 // is the Create Position form's: required fields, dates, documents, the rates as text, the subcategory form (one row
 // per type, the first row is the one answered). The answer is the first row stored; the table holds the same row.
 //
@@ -10,7 +11,6 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { STAFF } from "../support/api";
 import { noTokenAnswers, pin } from "./module-helpers";
 import {
-  ALL_STAFF,
   answerOfRun,
   BEYOND_SCREEN,
   Body,
@@ -25,6 +25,7 @@ import {
   positionBody,
   positionCount,
   positionRow,
+  refusedWrites,
   SCREEN_WRITERS,
   seededState,
   subcategoryBody,
@@ -57,9 +58,9 @@ async function stored(r: Awaited<ReturnType<typeof post>>) {
 }
 
 describe("POST /api/positions", () => {
-  it("every staff account creates a position the same way, the maker is the caller; a jobseeker is refused (the screens offer it to four roles)", async () => {
+  it("the roles of the screen (and the super admin) create a position the same way, the maker is the caller; the other staff accounts and a jobseeker are refused and nothing is stored", async () => {
     const out: Record<string, any> = {};
-    for (const role of ALL_STAFF) {
+    for (const role of SCREEN_WRITERS) {
       const r = await post(role, positionBody(nextTitle("role")));
       expect(r.status, `${role}: ${r.text}`).toBe(201);
       const row = await positionRow(r.json.position.id);
@@ -67,15 +68,18 @@ describe("POST /api/positions", () => {
       expect(row.updated_by_user_id, role).toBe(STAFF[role].id);
       out[role] = await stored(r);
     }
-    for (const role of ALL_STAFF) expect(out[role], role).toEqual(out.admin);
-    const refused = await post("jobseeker", positionBody(nextTitle("js")));
-    expect(refused.status).toBe(403);
+    for (const role of SCREEN_WRITERS)
+      expect(out[role], role).toEqual(out.admin);
+    const before = await positionCount();
+    const refused = await refusedWrites(
+      [...BEYOND_SCREEN, "jobseeker"],
+      (who) => post(who, positionBody(nextTitle("refused"))),
+      async () => (await positionCount()) === before
+    );
     await pin(DIR, 1, "created by each staff role", {
-      roles: [...ALL_STAFF],
-      onlyTheScreensRoles: [...SCREEN_WRITERS],
-      beyondTheScreen: [...BEYOND_SCREEN],
+      roles: [...SCREEN_WRITERS],
       ...out.admin,
-      jobseeker: answerOfRun(refused),
+      refused,
       ...(await noTokenAnswers("/api/positions", {
         method: "POST",
         body: positionBody("R8 no token"),

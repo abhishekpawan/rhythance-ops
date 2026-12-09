@@ -1,7 +1,8 @@
 // API pins for PUT /api/positions/:id (R-8, recorded on the code as it is, before the split).
 //
-// `authorizeRoles(["admin", "recruiter"])`: all eight staff accounts change a position, although the screens offer Edit
-// Position to admin, recruiter manager and recruiter director only (inbox 126, security); a jobseeker gets 403. The same
+// `authorizeExactRoles` with the three roles the Edit Position screen is offered to (admin, recruiter manager and
+// recruiter director; the super admin is an admin): those four accounts change a position, the recruiter, the bookkeeper,
+// the accountant manager, sales and a jobseeker get 403 and nothing changes (since DEV-11, inbox 126). The same
 // required fields and date rules as the create (the date rule is skipped when the body says `isDraft`), then the body
 // replaces every column it names; what it leaves out is not written. When the dates change, the assignments follow
 // twice: the database trigger of migration 028 (against the database's own date) and the route's own cascade (against
@@ -71,9 +72,9 @@ async function assignments(positionId: string) {
 }
 
 describe("PUT /api/positions/:id", () => {
-  it("every staff account changes a position they did not make: 200, the same stored row, the editor is the caller, the maker stays; a jobseeker is refused", async () => {
+  it("the roles of the screen (and the super admin) change a position they did not make: 200, the same stored row, the editor is the caller, the maker stays; the other staff accounts and a jobseeker are refused", async () => {
     const out: Record<string, any> = {};
-    for (const role of ALL_STAFF) {
+    for (const role of SCREEN_WRITERS) {
       const made = await makePosition(
         role === "admin" ? "recruiter_manager" : "admin",
         "role"
@@ -99,10 +100,11 @@ describe("PUT /api/positions/:id", () => {
         row: plain(row),
       };
     }
-    for (const role of ALL_STAFF) expect(out[role], role).toEqual(out.admin);
+    for (const role of SCREEN_WRITERS)
+      expect(out[role], role).toEqual(out.admin);
     const target = await makePosition("admin", "js");
     const refused = await refusedWrites(
-      ["jobseeker"],
+      [...BEYOND_SCREEN, "jobseeker"],
       (who) =>
         put(
           who,
@@ -115,9 +117,7 @@ describe("PUT /api/positions/:id", () => {
       async () => (await positionRow(target.id)).city === "Toronto"
     );
     await pin(DIR, 1, "changed by each staff role", {
-      roles: [...ALL_STAFF],
-      onlyTheScreensRoles: [...SCREEN_WRITERS],
-      beyondTheScreen: [...BEYOND_SCREEN],
+      roles: [...SCREEN_WRITERS],
       ...out.admin,
       refused,
       ...(await noTokenAnswers(`/api/positions/${target.id}`, {
@@ -499,7 +499,7 @@ describe("PUT /api/positions/:id", () => {
     await sweepPositions();
     const made = await makePosition("admin", "log");
     await put(
-      "recruiter",
+      "recruiter_manager",
       made.id,
       positionBody(made.title, {
         positionCode: made.position_code,

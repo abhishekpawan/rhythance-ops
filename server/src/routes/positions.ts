@@ -7,6 +7,7 @@ import {
   authorizeRoles,
 } from "../middleware/auth.js";
 import { sanitizeInputs } from "../middleware/security.js";
+import { authorizePositionWriters } from "./positionWriteRoles.js";
 import { activityLogger } from "../middleware/activityLogger.js";
 import {
   getFeatureFlagSetting,
@@ -42,9 +43,7 @@ if (!supabaseUrl || !supabaseKey) {
 
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-/**
- * Convert camelCase to snake_case properly handling consecutive capital letters
- */
+/** Convert camelCase to snake_case properly handling consecutive capital letters */
 function camelToSnakeCase(str: string): string {
   // Special handling for known problematic fields
   if (str === "documentsRequired") return "documents_required";
@@ -1056,12 +1055,12 @@ router.get(
 /**
  * Create a new position
  * POST /api/positions
- * @access Private (Admin, Recruiter)
+ * @access Private (Admin, Recruiter Manager, Recruiter Director)
  */
 router.post(
   "/",
   authenticateToken,
-  authorizeRoles(["admin", "recruiter"]),
+  authorizePositionWriters,
   sanitizeInputs,
   activityLogger({
     onSuccess: (req, res) => ({
@@ -1296,12 +1295,12 @@ router.post(
 /**
  * Update an existing position
  * PUT /api/positions/:id
- * @access Private (Admin, Recruiter)
+ * @access Private (Admin, Recruiter Manager, Recruiter Director)
  */
 router.put(
   "/:id",
   authenticateToken,
-  authorizeRoles(["admin", "recruiter"]),
+  authorizePositionWriters,
   sanitizeInputs,
   activityLogger({
     onSuccess: (req, res) => ({

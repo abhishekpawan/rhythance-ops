@@ -3,23 +3,7 @@
     "admin",
     "superadmin",
     "recruiter_manager",
-    "recruiter_director",
-    "recruiter",
-    "bookkeeper",
-    "accountant_manager",
-    "sales"
-  ],
-  "onlyTheScreensRoles": [
-    "admin",
-    "superadmin",
-    "recruiter_manager",
     "recruiter_director"
-  ],
-  "beyondTheScreen": [
-    "recruiter",
-    "bookkeeper",
-    "accountant_manager",
-    "sales"
   ],
   "status": 200,
   "message": "Position updated successfully",
@@ -148,11 +132,39 @@
     "is_primary_subcategory": false
   },
   "refused": {
+    "recruiter": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter_manager, recruiter_director"
+      }
+    },
+    "bookkeeper": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter_manager, recruiter_director"
+      }
+    },
+    "accountant_manager": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter_manager, recruiter_director"
+      }
+    },
+    "sales": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter_manager, recruiter_director"
+      }
+    },
     "jobseeker": {
       "status": 403,
       "answer": {
         "error": "Access denied",
-        "message": "This resource is only accessible to: admin, recruiter"
+        "message": "This resource is only accessible to: admin, recruiter_manager, recruiter_director"
       }
     }
   },

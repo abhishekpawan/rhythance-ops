@@ -6,9 +6,11 @@
 //   PUT /api/positions/draft/:id    save over a draft: any staff account, whoever made it
 //   DELETE /api/positions/draft/:id delete a draft, its maker only
 //
-// All five are `authorizeRoles(["admin", "recruiter"])`: all eight staff accounts are let in, although the screens offer
-// Draft Positions to admin, recruiter manager and recruiter director (inbox 126, security); a jobseeker gets 403. The
-// list shows every draft and the reads and delete of one look at the maker, the save-over does not (inbox 129).
+// The reads and the delete are `authorizeRoles(["admin", "recruiter"])`: all eight staff accounts are let in; a jobseeker
+// gets 403. The two saves (POST, PUT) are `authorizeExactRoles` with the three roles the screens offer Draft Positions to
+// (admin, recruiter manager and recruiter director; the super admin is an admin): the recruiter, the bookkeeper, the
+// accountant manager, sales and a jobseeker get 403 and nothing is stored (since DEV-11, inbox 126). The list shows every
+// draft and the reads and delete of one look at the maker, the save-over does not (inbox 129).
 //
 // Writes only on drafts this file makes (title "R8 ..."), removed in `beforeAll` and `afterAll`; the three seeded drafts
 // are never written (`seededState` proves it).
@@ -207,9 +209,9 @@ describe("GET /api/positions/draft/:id", () => {
 });
 
 describe("POST /api/positions/draft", () => {
-  it("every staff account saves a draft the same way, the maker is the caller; a jobseeker is refused (the screens offer it to three roles)", async () => {
+  it("the roles of the screen (and the super admin) save a draft the same way, the maker is the caller; the other staff accounts and a jobseeker are refused and nothing is stored", async () => {
     const out: Record<string, any> = {};
-    for (const role of ALL_STAFF) {
+    for (const role of SCREEN_WRITERS) {
       const r = await post(
         role,
         draftBody(nextTitle("role"), { positionCode: "R8DRAFT" })
@@ -226,15 +228,18 @@ describe("POST /api/positions/draft", () => {
           r.json.lastUpdated === r.json.draft.last_updated,
       };
     }
-    for (const role of ALL_STAFF) expect(out[role], role).toEqual(out.admin);
-    const refused = await post("jobseeker", { title: nextTitle("js") });
-    expect(refused.status).toBe(403);
+    for (const role of SCREEN_WRITERS)
+      expect(out[role], role).toEqual(out.admin);
+    const before = await draftCount();
+    const refused = await refusedWrites(
+      [...BEYOND_SCREEN, "jobseeker"],
+      (who) => post(who, { title: nextTitle("refused") }),
+      async () => (await draftCount()) === before
+    );
     await pin(CREATE, 1, "saved by each staff role", {
-      roles: [...ALL_STAFF],
-      onlyTheScreensRoles: [...SCREEN_WRITERS],
-      beyondTheScreen: [...BEYOND_SCREEN],
+      roles: [...SCREEN_WRITERS],
       ...out.admin,
-      jobseeker: answerOfRun(refused),
+      refused,
       ...(await noTokenAnswers("/api/positions/draft", {
         method: "POST",
         body: { title: "R8" },
@@ -317,7 +322,7 @@ describe("POST /api/positions/draft", () => {
   it("the server logs nothing for a draft save (the action type is not in the table) and the seeded drafts are as they were", async () => {
     const before = await seededState();
     await sweepPositions();
-    await post("recruiter", {
+    await post("recruiter_manager", {
       title: "R8 logged draft",
       client: CLIENT.pacific,
       city: "Vancouver",
@@ -333,9 +338,9 @@ describe("POST /api/positions/draft", () => {
 });
 
 describe("PUT /api/positions/draft/:id", () => {
-  it("any staff account saves over a draft, whoever made it (the read and delete of a draft are the maker's only, inbox 129); a jobseeker is refused", async () => {
+  it("the roles of the screen (and the super admin) save over a draft, whoever made it (the read and delete of a draft are the maker's only, inbox 129); the other staff accounts and a jobseeker are refused and the draft is as it was", async () => {
     const out: Record<string, any> = {};
-    for (const role of ALL_STAFF) {
+    for (const role of SCREEN_WRITERS) {
       const made = await makeDraft(
         role === "admin" ? "recruiter_manager" : "admin",
         "own"
@@ -356,15 +361,16 @@ describe("PUT /api/positions/draft/:id", () => {
         row: plain(row),
       };
     }
-    for (const role of ALL_STAFF) expect(out[role], role).toEqual(out.admin);
+    for (const role of SCREEN_WRITERS)
+      expect(out[role], role).toEqual(out.admin);
     const target = await makeDraft("admin", "js");
     const refused = await refusedWrites(
-      ["jobseeker"],
+      [...BEYOND_SCREEN, "jobseeker"],
       (who) => put(who, target.id, { city: "Hacked" }),
       async () => (await draftRow(target.id)).city === null
     );
     await pin(UPDATE, 1, "saved over by each staff role", {
-      roles: [...ALL_STAFF],
+      roles: [...SCREEN_WRITERS],
       ...out.admin,
       refused,
       ...(await noTokenAnswers(`/api/positions/draft/${target.id}`, {
@@ -431,7 +437,7 @@ describe("PUT /api/positions/draft/:id", () => {
     const before = await seededState();
     await sweepPositions();
     const made = await makeDraft("admin", "log");
-    await put("recruiter", made.id, {
+    await put("recruiter_manager", made.id, {
       title: "R8 logged again",
       client: CLIENT.pacific,
       city: "Vancouver",

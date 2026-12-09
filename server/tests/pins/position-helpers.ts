@@ -5,11 +5,11 @@
 //   the reads (GET /, /client/:id, /:id, /generate-code/:id, /:id/assignments and the five draft routes):
 //     `authorizeRoles(["admin", "recruiter"])`, so all eight staff accounts (every internal role counts as
 //     "recruiter"); a jobseeker gets 403.
-//   POST /, PUT /:id and the draft writes (POST, PUT /:id, DELETE /:id): the same `authorizeRoles(["admin",
-//     "recruiter"])`, so all eight staff accounts may write, although the screens offer Create / Edit Position and Draft
-//     Positions to admin, recruiter_manager and recruiter_director only (client/src/constants/accessControl.ts,
-//     POSITION_CREATE_ROLES): the recruiter, the bookkeeper, the accountant manager and sales can change positions and
-//     drafts through the API (inbox 126, security).
+//   POST /, PUT /:id, POST /draft and PUT /draft/:id, since DEV-11 (inbox 126): `authorizeExactRoles` with the three
+//     roles the screens offer Create / Edit Position and Draft Positions to (admin, recruiter_manager and
+//     recruiter_director; the super admin is an admin; client/src/constants/accessControl.ts, POSITION_CREATE_ROLES), so
+//     four of the eight staff accounts; the recruiter, the bookkeeper, the accountant manager, sales and a jobseeker get
+//     403. DELETE /draft/:id and the draft reads are as they were (the maker's, any staff account).
 //   DELETE /:id and DELETE /:id/assign/:candidateId: `authorizeExactRoles(["admin", "recruiter_manager",
 //     "recruiter_director"])` (the super admin is an admin): the other four staff accounts and a jobseeker get 403.
 //   POST /:id/assign: `authorizeExactRoles(["admin", "recruiter", "recruiter_manager", "recruiter_director"])`: the
@@ -22,7 +22,13 @@
 // last-activity dates their inserts moved. The seeded positions, drafts and assignments are never written
 // (`seededState` proves it).
 import { expect } from "vitest";
-import { JOBSEEKERS, stack, supabase, staffEmails } from "../support/api";
+import {
+  JOBSEEKERS,
+  STAFF,
+  stack,
+  supabase,
+  staffEmails,
+} from "../support/api";
 import { putBackPositionWrites } from "../support/put-back.mjs";
 import { settle } from "./module-helpers";
 import {
@@ -76,7 +82,7 @@ export const SCREEN_WRITERS = [
   "recruiter_manager",
   "recruiter_director",
 ] as const;
-/** The staff accounts the screens do not offer them to, but whom the server lets create, change and save drafts. */
+/** The staff accounts the screens do not offer them to, and whom the server refuses to create, change and save drafts. */
 export const BEYOND_SCREEN = [
   "recruiter",
   "bookkeeper",
@@ -232,8 +238,31 @@ export async function makeSubcategory(who: Who, tag: string, over: Body = {}) {
   return r.json.position as Record<string, any>;
 }
 
-/** Makes a draft through the API and returns the answer's draft. */
+/**
+ * Makes a draft through the API and returns the answer's draft. An account the server no longer lets save a draft (the
+ * recruiter, bookkeeper, accountant manager and sales, inbox 126) is given a draft they "made" in the table itself, as
+ * the ones they saved before the change are: what is pinned about reading and deleting a draft is the maker's.
+ */
 export async function makeDraft(who: Who, tag: string, over: Body = {}) {
+  if ((BEYOND_SCREEN as readonly string[]).includes(who)) {
+    const id = crypto.randomUUID();
+    const now = new Date().toISOString();
+    const maker = STAFF[who as keyof typeof STAFF].id;
+    const r = await rest("position_drafts", "POST", {
+      id,
+      title: nextTitle(tag),
+      notes: NOTE,
+      ...over,
+      is_draft: true,
+      created_by_user_id: maker,
+      updated_by_user_id: maker,
+      created_at: now,
+      updated_at: now,
+      last_updated: now,
+    });
+    expect(r.status, r.text).toBeLessThan(300);
+    return (await draftRow(id)) as Record<string, any>;
+  }
   const r = await call(who, "/api/positions/draft", {
     method: "POST",
     body: { title: nextTitle(tag), notes: NOTE, ...over },

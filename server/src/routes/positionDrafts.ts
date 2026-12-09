@@ -2,6 +2,7 @@ import { Router, Request, Response } from "express";
 import { createClient } from "@supabase/supabase-js";
 import { authenticateToken, authorizeRoles } from "../middleware/auth.js";
 import { sanitizeInputs } from "../middleware/security.js";
+import { authorizePositionWriters } from "./positionWriteRoles.js";
 import { activityLogger } from "../middleware/activityLogger.js";
 import dotenv from "dotenv";
 import { PositionData } from "../types.js";
@@ -22,9 +23,7 @@ if (!supabaseUrl || !supabaseKey) {
 
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-/**
- * Convert camelCase to snake_case properly handling consecutive capital letters
- */
+/** Convert camelCase to snake_case properly handling consecutive capital letters */
 function camelToSnakeCase(str: string): string {
   // Special handling for known problematic fields
   if (str === "documentsRequired") return "documents_required";
@@ -427,12 +426,12 @@ router.get(
 /**
  * Save position draft
  * POST /api/positions/draft
- * @access Private (Admin, Recruiter)
+ * @access Private (Admin, Recruiter Manager, Recruiter Director)
  */
 router.post(
   "/",
   authenticateToken,
-  authorizeRoles(["admin", "recruiter"]),
+  authorizePositionWriters,
   sanitizeInputs,
   activityLogger({
     onSuccess: (req, res) => ({
@@ -592,12 +591,12 @@ router.post(
 /**
  * Update position draft
  * PUT /api/positions/draft
- * @access Private (Admin, Recruiter)
+ * @access Private (Admin, Recruiter Manager, Recruiter Director)
  */
 router.put(
   "/:id",
   authenticateToken,
-  authorizeRoles(["admin", "recruiter"]),
+  authorizePositionWriters,
   sanitizeInputs,
   activityLogger({
     onSuccess: (req, res) => ({
