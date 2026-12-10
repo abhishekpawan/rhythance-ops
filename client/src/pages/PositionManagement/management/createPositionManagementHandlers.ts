@@ -10,7 +10,6 @@ export function createPositionManagementHandlers(
   const {
     fetchPositions,
     navigate,
-    pagination,
     positionToDelete,
     setClientFilter,
     setDateFilter,
@@ -114,18 +113,6 @@ export function createPositionManagementHandlers(
     setPagination((prev) => ({ ...prev, limit: newLimit, page: 1 }));
   };
 
-  const handlePreviousPage = () => {
-    if (pagination.hasPrevPage) {
-      handlePageChange(pagination.page - 1);
-    }
-  };
-
-  const handleNextPage = () => {
-    if (pagination.hasNextPage) {
-      handlePageChange(pagination.page + 1);
-    }
-  };
-
   // Format date for display
   const formatDate = (dateString: string | undefined) => {
     return formatCalendarDate(dateString, "short", t("positionManagement.nA"));
@@ -141,8 +128,6 @@ export function createPositionManagementHandlers(
     resetFilters,
     handlePageChange,
     handleLimitChange,
-    handlePreviousPage,
-    handleNextPage,
     formatDate,
   };
 }

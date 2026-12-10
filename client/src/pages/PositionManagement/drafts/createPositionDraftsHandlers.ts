@@ -8,7 +8,6 @@ export function createPositionDraftsHandlers(
   const {
     draftToDelete,
     navigate,
-    pagination,
     setClientFilter,
     setCreatedDateFilter,
     setCreatorFilter,
@@ -116,18 +115,6 @@ export function createPositionDraftsHandlers(
     setPagination((prev) => ({ ...prev, limit: newLimit, page: 1 }));
   };
 
-  const handlePreviousPage = () => {
-    if (pagination.hasPrevPage) {
-      setPagination((prev) => ({ ...prev, page: prev.page - 1 }));
-    }
-  };
-
-  const handleNextPage = () => {
-    if (pagination.hasNextPage) {
-      setPagination((prev) => ({ ...prev, page: prev.page + 1 }));
-    }
-  };
-
   return {
     handleNavigateBack,
     handleEditDraft,
@@ -138,7 +125,5 @@ export function createPositionDraftsHandlers(
     resetFilters,
     handlePageChange,
     handleLimitChange,
-    handlePreviousPage,
-    handleNextPage,
   };
 }
