@@ -47,10 +47,15 @@ export function usePositionCreateEffects(
     watchedSubcategoryDetails,
     watchedSubcategoryPosition,
   } = ctx;
+  // The watched values are variables, so the dependency lists below can be read by the linter. `watch()` hands back a new
+  // object on every render, so this effect and the autosave one run on every render, as they always did.
+  const formValues = watch();
+  const startDateValue = watch("startDate");
+  const overtimeEnabled = watch("overtimeEnabled");
+
   useEffect(() => {
     if (isDirty) setHasUnsavedChanges(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [watch(), isDirty]);
+  }, [formValues, isDirty, setHasUnsavedChanges]);
 
   useEffect(() => {
     if ((isEditMode || isEditDraftMode) && clients.length > 0) {
@@ -80,8 +85,7 @@ export function usePositionCreateEffects(
           : t("positionCreate.createPosition")
       );
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isEditMode, isEditDraftMode, isSubcategory, t]);
+  }, [isEditMode, isEditDraftMode, isSubcategory, setPageTitle, t]);
 
   useEffect(() => {
     if (!isEditMode || !id) return;
@@ -109,8 +113,17 @@ export function usePositionCreateEffects(
       }
     };
     loadPosition();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id, isEditMode, reset, t]);
+  }, [
+    id,
+    isEditMode,
+    reset,
+    setError,
+    setHasUnsavedChanges,
+    setIsSubcategory,
+    setLoading,
+    setPositionId,
+    t,
+  ]);
 
   useEffect(() => {
     if (!isEditDraftMode || !id) return;
@@ -147,8 +160,19 @@ export function usePositionCreateEffects(
       }
     };
     loadDraft();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id, isEditDraftMode, methods, reset, t]);
+  }, [
+    id,
+    isEditDraftMode,
+    methods,
+    reset,
+    setDraftId,
+    setError,
+    setHasUnsavedChanges,
+    setIsSubcategory,
+    setLastSaved,
+    setLoading,
+    t,
+  ]);
 
   useEffect(() => {
     const handleBeforeUnload = (event: BeforeUnloadEvent) => {
@@ -172,12 +196,11 @@ export function usePositionCreateEffects(
     return () => {
       if (saveDraftInterval) clearInterval(saveDraftInterval);
     };
-  }, [hasUnsavedChanges, isEditMode, watch()]);
+  }, [handleSaveDraft, hasUnsavedChanges, isEditMode, formValues]);
 
   useEffect(() => {
-    const startDateValue = methods.watch("startDate");
     setMinEndDate(startDateValue || "");
-  }, [methods.watch("startDate")]);
+  }, [setMinEndDate, startDateValue]);
 
   useEffect(() => {
     if (isSubcategory) methods.setValue("showOnJobPortal", false);
@@ -221,7 +244,6 @@ export function usePositionCreateEffects(
   }, [isSubcategory, watchedSubcategoryDetails, methods]);
 
   useEffect(() => {
-    const overtimeEnabled = methods.watch("overtimeEnabled");
     if (!overtimeEnabled) {
       methods.setValue("overtimeHours", "");
       methods.setValue("overtimeBillRate", "");
@@ -232,7 +254,7 @@ export function usePositionCreateEffects(
         "overtimePayRate",
       ]);
     }
-  }, [methods.watch("overtimeEnabled"), methods]);
+  }, [overtimeEnabled, methods]);
 
   return {};
 }
