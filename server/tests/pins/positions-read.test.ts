@@ -15,6 +15,8 @@ import { makeClient, sweepClients } from "./client-helpers";
 import {
   ask,
   CLIENT,
+  makePosition,
+  patch,
   NO_SUCH_ID,
   POSITION,
   positionCount,
@@ -214,6 +216,25 @@ describe("GET /api/positions/client/:clientId", () => {
     const out: Record<string, unknown> = {};
     for (const [name, q] of cases) out[name] = await ask(`${base}?${qs(q)}`);
     await pin(BYCLIENT, 2, "filters and paging", out);
+  });
+
+  it("a row with no client name: the client's own list names it after its client, the all-positions list leaves it empty", async () => {
+    const made = await makePosition("admin", "noname");
+    await patch("positions", made.id, { client_name: null });
+    const byClient = await ask(
+      `/api/positions/client/${CLIENT.northwind}?search=${encodeURIComponent(made.title)}`
+    );
+    const all = await ask(
+      `/api/positions?search=${encodeURIComponent(made.title)}`
+    );
+    const nameOf = (a: any) => a.answer.positions.map((p: any) => p.clientName);
+    expect(nameOf(byClient)).toEqual(["Northwind Test Staffing Client"]);
+    expect(nameOf(all)).toEqual([null]);
+    await pin(BYCLIENT, 4, "a row with no client name", {
+      "the client's list": nameOf(byClient),
+      "the all-positions list": nameOf(all),
+    });
+    await sweepPositions();
   });
 
   it("a client nobody has is a 404, something that is not an id too", async () => {
