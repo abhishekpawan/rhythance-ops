@@ -1,4 +1,5 @@
 import { defineConfig, type Project } from "@playwright/test";
+import { isolatedLaunchOptions } from "./support/isolated-browser";
 
 // Every project, in the order they run on one machine: each data-writing chain waits for the one before, so no two
 // write the same tables at once.
@@ -171,8 +172,7 @@ export default defineConfig({
   // staff sign-in sends one (recorded, never delivered) code per login; the journeys share one database
   fullyParallel: true,
   workers: process.env.CI ? 2 : 3,
-  // CI only: one retry, and only for a spec file whose browser saw a network change (support/network-changed.ts)
-  retries: process.env.CI ? 1 : 0,
+  retries: 0,
   forbidOnly: !!process.env.CI,
   timeout: 60_000,
   expect: { timeout: 15_000 },
@@ -182,6 +182,8 @@ export default defineConfig({
   updateSnapshots: process.env.CI ? "none" : "missing",
   use: {
     browserName: "chromium",
+    // in its own network namespace where the machine asks for it (the CI runners: support/isolated-browser.ts)
+    launchOptions: isolatedLaunchOptions(),
     locale: "en-CA",
     timezoneId: "America/Toronto",
     trace: "retain-on-failure",

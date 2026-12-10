@@ -98,8 +98,6 @@ jobs:
     name: Unit tests and the full suite
     if: github.event_name == 'workflow_dispatch'
     runs-on: [self-hosted, linux, ci-pc]
-    env:
-      npm_config_store_dir: /home/runner/.pnpm-store  # one pnpm store for every runner on the machine
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -130,9 +128,11 @@ jobs:
         with:
           version: ${{ env.SUPABASE_CLI_VERSION }}
 
-      # Several jobs run side by side on the home PC, one per runner. Each runner sets CI_SLOT (1, 2, 3...) in its own
-      # .env, and the job's test database takes that slot's project id and ports, so jobs never share a database.
-      # Without CI_SLOT (one runner, or a machine of GitHub's) the file stays as it is.
+      # Several jobs run side by side on the home machines, one per runner. Each runner sets in its own .env: CI_SLOT
+      # (1, 2, 3...: the job's test database takes that slot's project id and ports, so jobs never share a database),
+      # npm_config_store_dir (one pnpm store per machine) and E2E_ISOLATE_NET=1 (the browser in its own network
+      # namespace, e2e/support/isolated-browser.ts). Without CI_SLOT (one runner, or a machine of GitHub's) the file
+      # stays as it is.
       - name: Test database for this runner
         working-directory: server
         run: |
@@ -219,8 +219,6 @@ jobs:
     needs: changes
     if: needs.changes.outputs.browser == 'true'
     runs-on: [self-hosted, linux, ci-pc]
-    env:
-      npm_config_store_dir: /home/runner/.pnpm-store  # one pnpm store for every runner on the machine
     # the test steps alone took 4 to 11 minutes per part on the home PC (run 48422055904), setup apart
     timeout-minutes: 50
     strategy:
@@ -264,9 +262,11 @@ jobs:
         working-directory: server
         run: pnpm install --frozen-lockfile
 
-      # Several jobs run side by side on the home PC, one per runner. Each runner sets CI_SLOT (1, 2, 3...) in its own
-      # .env, and the job's test database takes that slot's project id and ports, so jobs never share a database.
-      # Without CI_SLOT (one runner, or a machine of GitHub's) the file stays as it is.
+      # Several jobs run side by side on the home machines, one per runner. Each runner sets in its own .env: CI_SLOT
+      # (1, 2, 3...: the job's test database takes that slot's project id and ports, so jobs never share a database),
+      # npm_config_store_dir (one pnpm store per machine) and E2E_ISOLATE_NET=1 (the browser in its own network
+      # namespace, e2e/support/isolated-browser.ts). Without CI_SLOT (one runner, or a machine of GitHub's) the file
+      # stays as it is.
       - name: Test database for this runner
         working-directory: server
         run: |

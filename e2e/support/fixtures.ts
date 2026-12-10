@@ -3,7 +3,6 @@ import path from "node:path";
 import { expect, test as base, type Page } from "@playwright/test";
 import { FIXED_NOW } from "../../server/tests/seed/ids.mjs";
 import { PASSWORD, SMS_CODE, type Account } from "./accounts";
-import { watchNetworkChanges } from "./network-changed";
 import {
   blockOutside,
   KNOWN_OUTSIDE_HOSTS,
@@ -17,8 +16,6 @@ type Fixtures = {
   language: Language;
   /** Requests to hosts other than this machine that the page tried; all were aborted. */
   outsideRequests: { host: string; url: string }[];
-  /** Records a network change the browser saw; a retry is allowed only after one (support/network-changed.ts). */
-  networkChanges: void;
 };
 
 export const test = base.extend<Fixtures>({
@@ -48,14 +45,6 @@ export const test = base.extend<Fixtures>({
           .map((t) => t.url)
           .join(", ")}`
       ).toEqual([]);
-    },
-    { auto: true },
-  ],
-
-  networkChanges: [
-    async ({ context }, use, testInfo) => {
-      watchNetworkChanges(context, testInfo);
-      await use();
     },
     { auto: true },
   ],
