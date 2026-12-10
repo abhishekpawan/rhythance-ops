@@ -8,11 +8,15 @@ import {
 import { useAuth } from "../../../contexts/AuthContext";
 import { hasAnyExactAccessRole } from "../../../lib/auth";
 import { DELETE_POSITION_ROLES } from "../../../constants/accessControl";
+import { readAddressFilters } from "./positionManagementAddress";
 
 export function usePositionManagementState() {
   const { t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
+  // The filters start from the address (a bookmark, or the back button), so the first request already carries them; the
+  // effect that follows the address afterwards finds the same values and changes nothing (inbox 133).
+  const fromAddress = readAddressFilters(location.search);
   const [positions, setPositions] = useState<ExtendedPositionData[]>([]);
   const [pagination, setPagination] = useState<PaginationInfo>({
     page: 1,
@@ -26,18 +30,34 @@ export function usePositionManagementState() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [positionIdFilter, setPositionIdFilter] = useState("");
-  const [positionNumberFilter, setPositionNumberFilter] = useState("");
-  const [titleFilter, setTitleFilter] = useState("");
-  const [clientFilter, setClientFilter] = useState("");
-  const [locationFilter, setLocationFilter] = useState("");
-  const [employmentTermFilter, setEmploymentTermFilter] = useState("all");
-  const [employmentTypeFilter, setEmploymentTypeFilter] = useState("all");
-  const [positionCategoryFilter, setPositionCategoryFilter] = useState("all");
-  const [experienceFilter, setExperienceFilter] = useState("all");
-  const [showOnPortalFilter, setShowOnPortalFilter] = useState("all");
-  const [dateFilter, setDateFilter] = useState<string>("");
+  const [searchTerm, setSearchTerm] = useState(fromAddress.searchTerm);
+  const [positionIdFilter, setPositionIdFilter] = useState(
+    fromAddress.positionIdFilter
+  );
+  const [positionNumberFilter, setPositionNumberFilter] = useState(
+    fromAddress.positionNumberFilter
+  );
+  const [titleFilter, setTitleFilter] = useState(fromAddress.titleFilter);
+  const [clientFilter, setClientFilter] = useState(fromAddress.clientFilter);
+  const [locationFilter, setLocationFilter] = useState(
+    fromAddress.locationFilter
+  );
+  const [employmentTermFilter, setEmploymentTermFilter] = useState(
+    fromAddress.employmentTermFilter
+  );
+  const [employmentTypeFilter, setEmploymentTypeFilter] = useState(
+    fromAddress.employmentTypeFilter
+  );
+  const [positionCategoryFilter, setPositionCategoryFilter] = useState(
+    fromAddress.positionCategoryFilter
+  );
+  const [experienceFilter, setExperienceFilter] = useState(
+    fromAddress.experienceFilter
+  );
+  const [showOnPortalFilter, setShowOnPortalFilter] = useState(
+    fromAddress.showOnPortalFilter
+  );
+  const [dateFilter, setDateFilter] = useState(fromAddress.dateFilter);
   const [positionToDelete, setPositionToDelete] = useState<string | null>(null);
   const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
   const [positionToEdit, setPositionToEdit] = useState<string | null>(null);

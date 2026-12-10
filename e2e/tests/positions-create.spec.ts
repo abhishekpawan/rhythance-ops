@@ -608,7 +608,16 @@ for (const language of ["en", "fr"] as const) {
       const stored = await positionRow(source.id);
       expect(stored.assigned_jobseekers).toEqual([PEOPLE.sin]);
       await openCreate(page, language);
+      // the position dropdown is a skeleton while the client's positions load, and the dropdown that is second on the page
+      // then is the form's own client one: choose the position only once the answer is in and the skeleton is gone
+      const loaded = page.waitForResponse(
+        (r) =>
+          new URL(r.url()).pathname ===
+          `/api/positions/client/${CLIENT.northwind}`
+      );
       await choose(page, 0, "Northwind");
+      await loaded;
+      await expect(page.locator(".invoice-dropdown-skeleton")).toHaveCount(0);
       await choose(page, 1, "R8 Copy Source");
       await expect(page.locator("#description")).toHaveValue(
         "R8 journey position. Synthetic."

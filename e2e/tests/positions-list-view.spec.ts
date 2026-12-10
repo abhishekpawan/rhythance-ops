@@ -74,26 +74,21 @@ async function draftRows(page: Page, rows: number) {
   return lines.join("\n") + "\n";
 }
 
-/**
- * Opens the list with its filters set through the address. Opened with the query in the address, the page asks for the
- * whole list first and for the filtered one a moment later, and the whole list's answer comes last (it does the most
- * work), so the table ends unfiltered under a filled search box (inbox 133). The journey opens the list, waits until
- * it is quiet, then puts the query in the address the way the browser's own address change does: one request, one answer.
- */
-async function openList(
-  page: Page,
-  language: string,
-  query: string,
-  rowsBefore = 5
-) {
-  await page.goto(LIST);
+/** The requests the page makes for the positions list (the query strings), in order. */
+function listRequests(page: Page) {
+  const asked: string[] = [];
+  page.on("request", (r) => {
+    const { pathname, search } = new URL(r.url());
+    if (r.method() === "GET" && pathname === "/api/positions")
+      asked.push(search);
+  });
+  return asked;
+}
+
+/** Opens the list with its filters set through the address, as a bookmark does (one request, with the filters: inbox 133). */
+async function openList(page: Page, language: string, query: string) {
+  await page.goto(`${LIST}${query}`);
   await expect(page.locator("html")).toHaveAttribute("lang", language);
-  await listTable(page, rowsBefore);
-  if (!query) return;
-  await page.evaluate((q) => {
-    window.history.pushState({}, "", `/position-management${q}`);
-    window.dispatchEvent(new PopStateEvent("popstate"));
-  }, query);
 }
 
 const FILTERS: Array<[string, string, number]> = [
@@ -133,18 +128,84 @@ for (const language of ["en", "fr"] as const) {
       });
     }
 
+    base(
+      "opened from an address with filters (a bookmark), the list asks once, with those filters (inbox 133)",
+      async ({ page }) => {
+        const asked = listRequests(page);
+        await page.goto(
+          `${LIST}?search=Forklift&positionCategory=Warehouse&employmentTerm=Temporary`
+        );
+        await expect(page.locator("html")).toHaveAttribute("lang", language);
+        await listTable(page, 1);
+        await expect(page.locator(".search-input")).toHaveValue("Forklift");
+        await page.waitForLoadState("networkidle");
+        expect(asked).toHaveLength(1);
+        const q = new URLSearchParams(asked[0]);
+        expect(q.get("search")).toBe("Forklift");
+        expect(q.get("positionCategoryFilter")).toBe("Warehouse");
+        expect(q.get("employmentTermFilter")).toBe("Temporary");
+      }
+    );
+
+    base(
+      "the back button returns to the list with its address's filters: one request; a new address while the list is open: one request",
+      async ({ page }) => {
+        const asked = listRequests(page);
+        await page.goto(`${LIST}?search=Forklift`);
+        await listTable(page, 1);
+        await page.waitForLoadState("networkidle");
+        expect(asked).toHaveLength(1);
+        // open the position (the list is left), then go back: the page is built again from the address
+        await page.locator(".common-table tbody tr").first().click();
+        await expect(page).toHaveURL(/\/position-management\/view\//);
+        asked.length = 0;
+        await page.goBack();
+        await expect(page).toHaveURL(/search=Forklift/);
+        await listTable(page, 1);
+        await page.waitForLoadState("networkidle");
+        // the page may answer from what it kept (no request) but never asks for the whole list
+        expect(asked.length).toBeLessThanOrEqual(1);
+        for (const query of asked)
+          expect(new URLSearchParams(query).get("search")).toBe("Forklift");
+        // the address changes while the list is open (the browser's own address change): the filters follow
+        asked.length = 0;
+        await page.evaluate(() => {
+          window.history.pushState({}, "", "/position-management?title=ware");
+          window.dispatchEvent(new PopStateEvent("popstate"));
+        });
+        await listTable(page, 1);
+        await expect(page.locator(".search-input")).toHaveValue("");
+        await page.waitForLoadState("networkidle");
+        expect(asked).toHaveLength(1);
+        const q = new URLSearchParams(asked[0]);
+        expect(q.get("titleFilter")).toBe("ware");
+        expect(q.get("search")).toBeNull();
+      }
+    );
+
     base("typing in the boxes and the reset button", async ({ page }) => {
+      const asked = listRequests(page);
       await page.goto(LIST);
       await listTable(page, 5);
+      await page.waitForLoadState("networkidle");
+      expect(asked).toHaveLength(1);
+      // one change in a box is one request
       await page.locator(".search-input").fill("Loader");
       await listTable(page, 1);
+      await page.waitForLoadState("networkidle");
+      expect(asked).toHaveLength(2);
       await page.locator(".search-input").fill("");
       await page
         .locator(`input[placeholder="${WORDS[language].searchId}"]`)
         .fill("QL");
       await listTable(page, 1);
+      await page.waitForLoadState("networkidle");
+      const before = asked.length;
       await page.locator("button.reset-filters-btn").click();
       await listTable(page, 5);
+      await page.waitForLoadState("networkidle");
+      // back to the list asked for first: one request, or none when the page still holds that answer
+      expect(asked.length - before).toBeLessThanOrEqual(1);
     });
 
     base("two pages: ten to a page", async ({ page }) => {
@@ -158,6 +219,7 @@ for (const language of ["en", "fr"] as const) {
       }
       // newest first: the eighth made is on top, whatever the local database clock did between the creates
       await spreadCreatedAt("positions", ids);
+      const asked = listRequests(page);
       await page.goto(LIST);
       await expect(page.locator("html")).toHaveAttribute("lang", language);
       expect(await listTable(page, 10)).toMatchSnapshot([
@@ -166,13 +228,20 @@ for (const language of ["en", "fr"] as const) {
       ]);
       const bar = page.locator(".pagination-controls.bottom");
       await expect(bar).toBeVisible();
+      await page.waitForLoadState("networkidle");
+      const beforeNext = asked.length;
       await bar.locator("button.pagination-btn.next").click();
       expect(await listTable(page, 3)).toMatchSnapshot([
         "positions",
         `list-page-2.${language}.txt`,
       ]);
+      await page.waitForLoadState("networkidle");
+      expect(asked.length - beforeNext).toBe(1); // the next page: one request
+      const beforeSize = asked.length;
       await page.locator("#pageSize").selectOption("25");
       await listTable(page, 13);
+      await page.waitForLoadState("networkidle");
+      expect(asked.length - beforeSize).toBe(1); // a new page size: one request
       await expect(page.locator(".pagination-controls.bottom")).toHaveCount(0);
     });
 
@@ -183,7 +252,7 @@ for (const language of ["en", "fr"] as const) {
           positionCode: "R8DEL01",
         });
         const calls = watchPositionCalls(page);
-        await openList(page, language, "?title=R8%20Delete", 6);
+        await openList(page, language, "?title=R8%20Delete");
         await listTable(page, 1);
         await page
           .locator("button.delete-btn, .action-icon-btn.delete-btn")
