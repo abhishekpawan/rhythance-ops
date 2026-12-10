@@ -7,10 +7,10 @@ import { createPositionDraftsHandlers } from "./drafts/createPositionDraftsHandl
 import { usePositionDraftsEffects } from "./drafts/usePositionDraftsEffects";
 import { PositionDraftsHeader } from "./drafts/PositionDraftsHeader";
 import { PositionDraftsCardHeader } from "./drafts/PositionDraftsCardHeader";
-import { PositionDraftsPaginationTop } from "./drafts/PositionDraftsPaginationTop";
+import { Pagination } from "../../components/Pagination";
+import { positionPaginationLabels } from "./positionPaginationLabels";
 import { PositionDraftsTableHead } from "./drafts/PositionDraftsTableHead";
 import { PositionDraftsTableBody } from "./drafts/PositionDraftsTableBody";
-import { PositionDraftsPaginationBottom } from "./drafts/PositionDraftsPaginationBottom";
 import { PositionDraftsDeleteModal } from "./drafts/PositionDraftsDeleteModal";
 
 // Enhanced interface for PositionDraft to include creator/updater info
@@ -64,6 +64,11 @@ export function PositionDrafts() {
   };
   const { error } = view1;
   const view = view1;
+  const paginationWords = positionPaginationLabels(
+    view.t,
+    view.pagination,
+    "drafts"
+  );
 
   return (
     <div className="page-container">
@@ -76,7 +81,12 @@ export function PositionDrafts() {
           <PositionDraftsCardHeader {...view} />
 
           {/* Pagination Controls - Top */}
-          <PositionDraftsPaginationTop {...view} />
+          <Pagination
+            position="top"
+            pagination={view.pagination}
+            labels={paginationWords.labels}
+            onLimitChange={view.handleLimitChange}
+          />
 
           <div className="table-container">
             <table className="common-table">
@@ -86,7 +96,15 @@ export function PositionDrafts() {
           </div>
 
           {/* Pagination Controls - Bottom */}
-          <PositionDraftsPaginationBottom {...view} />
+          {!view.loading && (
+            <Pagination
+              position="bottom"
+              pagination={view.pagination}
+              labels={paginationWords.labels}
+              onPageChange={view.handlePageChange}
+              pageLabel={paginationWords.pageLabel}
+            />
+          )}
         </div>
       </div>
 

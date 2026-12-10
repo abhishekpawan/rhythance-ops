@@ -8,11 +8,11 @@ import { createPositionManagementHandlers } from "./management/createPositionMan
 import { usePositionManagementEffects } from "./management/usePositionManagementEffects";
 import { PositionManagementHeader } from "./management/PositionManagementHeader";
 import { PositionManagementCardHeader } from "./management/PositionManagementCardHeader";
-import { PositionManagementPaginationTop } from "./management/PositionManagementPaginationTop";
+import { Pagination } from "../../components/Pagination";
+import { positionPaginationLabels } from "./positionPaginationLabels";
 import { PositionManagementTableHeadFilters } from "./management/PositionManagementTableHeadFilters";
 import { PositionManagementTableHeadColumns } from "./management/PositionManagementTableHeadColumns";
 import { PositionManagementTableBody } from "./management/PositionManagementTableBody";
-import { PositionManagementPaginationBottom } from "./management/PositionManagementPaginationBottom";
 import { PositionManagementDeleteModal } from "./management/PositionManagementDeleteModal";
 import { PositionManagementEditModal } from "./management/PositionManagementEditModal";
 
@@ -40,6 +40,11 @@ export function PositionManagement() {
   };
   const { error, message } = view1;
   const view = view1;
+  const paginationWords = positionPaginationLabels(
+    view.t,
+    view.pagination,
+    "list"
+  );
 
   return (
     <div className="page-container">
@@ -53,7 +58,12 @@ export function PositionManagement() {
           <PositionManagementCardHeader {...view} />
 
           {/* Pagination Controls - Top */}
-          <PositionManagementPaginationTop {...view} />
+          <Pagination
+            position="top"
+            pagination={view.pagination}
+            labels={paginationWords.labels}
+            onLimitChange={view.handleLimitChange}
+          />
 
           <div className="table-container">
             <table className="common-table">
@@ -68,7 +78,15 @@ export function PositionManagement() {
           </div>
 
           {/* Pagination Controls - Bottom */}
-          <PositionManagementPaginationBottom {...view} />
+          {!view.loading && (
+            <Pagination
+              position="bottom"
+              pagination={view.pagination}
+              labels={paginationWords.labels}
+              onPageChange={view.handlePageChange}
+              pageLabel={paginationWords.pageLabel}
+            />
+          )}
         </div>
       </div>
 
