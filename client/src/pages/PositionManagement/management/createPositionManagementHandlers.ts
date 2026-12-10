@@ -1,5 +1,6 @@
 import { deletePosition } from "../../../services/api/position";
 import { formatCalendarDate } from "../../../utils/dateUtils";
+import { createPagingHandlers } from "../positionPaging";
 import type { usePositionManagementState } from "./usePositionManagementState";
 import type { usePositionManagementFetch } from "./usePositionManagementFetch";
 
@@ -105,13 +106,8 @@ export function createPositionManagementHandlers(
   };
 
   // Pagination handlers
-  const handlePageChange = (newPage: number) => {
-    setPagination((prev) => ({ ...prev, page: newPage }));
-  };
-
-  const handleLimitChange = (newLimit: number) => {
-    setPagination((prev) => ({ ...prev, limit: newLimit, page: 1 }));
-  };
+  const { handlePageChange, handleLimitChange } =
+    createPagingHandlers(setPagination);
 
   // Format date for display
   const formatDate = (dateString: string | undefined) => {

@@ -1,5 +1,6 @@
 import { deletePositionDraft } from "../../../services/api/position";
 import { formatDateTimeCanada } from "../../../utils/dateUtils";
+import { createPagingHandlers } from "../positionPaging";
 import type { usePositionDraftsState } from "./usePositionDraftsState";
 
 export function createPositionDraftsHandlers(
@@ -107,13 +108,8 @@ export function createPositionDraftsHandlers(
     setPagination((prev) => ({ ...prev, page: 1 }));
   };
 
-  const handlePageChange = (newPage: number) => {
-    setPagination((prev) => ({ ...prev, page: newPage }));
-  };
-
-  const handleLimitChange = (newLimit: number) => {
-    setPagination((prev) => ({ ...prev, limit: newLimit, page: 1 }));
-  };
+  const { handlePageChange, handleLimitChange } =
+    createPagingHandlers(setPagination);
 
   return {
     handleNavigateBack,
