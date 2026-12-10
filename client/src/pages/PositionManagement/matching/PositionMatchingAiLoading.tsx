@@ -50,18 +50,6 @@ export function PositionMatchingAiLoading(
               positionTitle: selectedPosition?.title || "",
             })}
           </p>
-          <div className="algorithm-metrics">
-            <span className="metric">
-              {t("positionMatching.ai.accuracy", {
-                percentage: (85 + Math.random() * 10).toFixed(1),
-              })}
-            </span>
-            <span className="metric">
-              {t("positionMatching.ai.processingVectors", {
-                count: (loadingMessageIndex + 1) * 1247,
-              })}
-            </span>
-          </div>
         </div>
       </div>
     </>

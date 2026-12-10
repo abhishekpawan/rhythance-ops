@@ -2272,12 +2272,11 @@
     "positionVacant": "Position Vacant",
     "ai": {
       "initializingEngine": "🧠 Initializing AI matching engine...",
-      "processingVectors": "Processing {{count}} vectors...",
+      "processingVectors": "Processing vectors...",
       "runningAnalysis": "⚡ Running neural network analysis...",
       "computingAlgorithms": "🎯 Computing similarity algorithms...",
       "optimizingPredictions": "🚀 Optimizing match predictions...",
       "processing": "AI Processing",
-      "accuracy": "Accuracy: {{percentage}}%",
       "trainingModels": "Training models on {{positionTitle}} parameters..."
     },
     "modal": {

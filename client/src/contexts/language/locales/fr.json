@@ -2272,12 +2272,11 @@
     "positionVacant": "Poste vacant",
     "ai": {
       "initializingEngine": "🧠 Initialisation du moteur de correspondance IA...",
-      "processingVectors": "Traitement de {{count}} vecteurs...",
+      "processingVectors": "Traitement des vecteurs...",
       "runningAnalysis": "⚡ Exécution de l'analyse du réseau neuronal...",
       "computingAlgorithms": "🎯 Calcul des algorithmes de similarité...",
       "optimizingPredictions": "🚀 Optimisation des prédictions de correspondance...",
       "processing": "Traitement IA",
-      "accuracy": "Précision : {{percentage}}%",
       "trainingModels": "Entraînement des modèles sur les paramètres {{positionTitle}}..."
     },
     "modal": {
