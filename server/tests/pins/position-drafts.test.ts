@@ -1,16 +1,17 @@
 // API pins for the five draft routes (R-8, recorded on the code as it is, before the split), mounted at
 // /api/positions/draft before /api/positions, so "draft" is never read as a position id:
 //   GET /api/positions/draft        every draft of everybody, with who made and who last changed it
-//   GET /api/positions/draft/:id    one draft, its maker only
+//   GET /api/positions/draft/:id    one draft, any staff account (drafts are shared, inbox 129)
 //   POST /api/positions/draft       save a new draft (nothing is required)
-//   PUT /api/positions/draft/:id    save over a draft: any staff account, whoever made it
-//   DELETE /api/positions/draft/:id delete a draft, its maker only
+//   PUT /api/positions/draft/:id    save over a draft: the three screen roles, whoever made it; the maker stays
+//   DELETE /api/positions/draft/:id delete a draft: any staff account, whoever made it
 //
 // The reads and the delete are `authorizeRoles(["admin", "recruiter"])`: all eight staff accounts are let in; a jobseeker
 // gets 403. The two saves (POST, PUT) are `authorizeExactRoles` with the three roles the screens offer Draft Positions to
 // (admin, recruiter manager and recruiter director; the super admin is an admin): the recruiter, the bookkeeper, the
-// accountant manager, sales and a jobseeker get 403 and nothing is stored (since DEV-11, inbox 126). The list shows every
-// draft and the reads and delete of one look at the maker, the save-over does not (inbox 129).
+// accountant manager, sales and a jobseeker get 403 and nothing is stored (since DEV-11, inbox 126). Drafts are shared
+// (inbox 129, R-8b): whoever a route lets in reads, saves over and deletes any draft; the maker stays the person who
+// made it, and the one who last saved is the caller.
 //
 // Writes only on drafts this file makes (title "R8 ..."), removed in `beforeAll` and `afterAll`; the three seeded drafts
 // are never written (`seededState` proves it).
@@ -172,12 +173,12 @@ describe("GET /api/positions/draft", () => {
 });
 
 describe("GET /api/positions/draft/:id", () => {
-  it("the maker reads their draft; every other account, the admin too, gets 403 (and a jobseeker 403 at the door)", async () => {
+  it("every staff account reads the recruiter's draft (drafts are shared); a jobseeker gets 403 at the door", async () => {
     const out: Record<string, unknown> = {};
     for (const role of [...ALL_STAFF])
       out[role] = await ask(`/api/positions/draft/${DRAFT.recruiter}`, role);
-    expect((out.recruiter as any).status).toBe(200);
-    expect((out.admin as any).status).toBe(403);
+    for (const role of ALL_STAFF)
+      expect((out[role] as any).status, role).toBe(200);
     await pin(ONE, 1, "one draft, by every role", {
       ...out,
       jobseeker: await ask(
@@ -188,7 +189,7 @@ describe("GET /api/positions/draft/:id", () => {
     });
   });
 
-  it("each seeded draft by its maker; a draft nobody has is a 404; not an id is a 500", async () => {
+  it("each seeded draft; a draft nobody has is a 404; not an id is a 500", async () => {
     await pin(ONE, 2, "the makers' own drafts and what is missing", {
       "the recruiter's": await ask(
         `/api/positions/draft/${DRAFT.recruiter}`,
@@ -338,7 +339,7 @@ describe("POST /api/positions/draft", () => {
 });
 
 describe("PUT /api/positions/draft/:id", () => {
-  it("the roles of the screen (and the super admin) save over a draft, whoever made it (the read and delete of a draft are the maker's only, inbox 129); the other staff accounts and a jobseeker are refused and the draft is as it was", async () => {
+  it("the roles of the screen (and the super admin) save over a draft, whoever made it, and the maker stays; the other staff accounts and a jobseeker are refused and the draft is as it was", async () => {
     const out: Record<string, any> = {};
     for (const role of SCREEN_WRITERS) {
       const made = await makeDraft(
@@ -401,6 +402,23 @@ describe("PUT /api/positions/draft/:id", () => {
       "a column that does not exist": answerOfRun(
         await put("admin", made.id, { bogus: 1 })
       ),
+      "the body names the maker: ignored, the maker stays": await (async () => {
+        const camel = await put("recruiter_manager", made.id, {
+          createdByUserId: STAFF.sales.id,
+        });
+        const snake = await put("recruiter_manager", made.id, {
+          created_by_user_id: STAFF.sales.id,
+        });
+        const row = await draftRow(made.id);
+        const roleOf = (id: string) =>
+          Object.keys(STAFF).find((r) => STAFF[r].id === id);
+        return {
+          camel: camel.status,
+          snake: snake.status,
+          madeBy: roleOf(row.created_by_user_id),
+          lastSavedBy: roleOf(row.updated_by_user_id),
+        };
+      })(),
       "only a title: what else is kept": {
         status: kept.status,
         kept: ["client", "city", "province", "client_name"].map((k) => [
@@ -451,7 +469,7 @@ describe("PUT /api/positions/draft/:id", () => {
 });
 
 describe("DELETE /api/positions/draft/:id", () => {
-  it("the maker deletes their draft; every other account, the admin too, gets 403 and the draft stays; a jobseeker gets 403 at the door", async () => {
+  it("every staff account deletes its own draft and someone else's (drafts are shared); a jobseeker gets 403 at the door", async () => {
     const out: Record<string, unknown> = {};
     for (const role of ALL_STAFF) {
       const mine = await makeDraft(role, "del");
@@ -463,16 +481,19 @@ describe("DELETE /api/positions/draft/:id", () => {
       expect(own.status, `${role}: ${own.text}`).toBe(200);
       expect(await draftRow(mine.id)).toBeNull();
       const notMine = await del(role, others.id);
-      expect(notMine.status, role).toBe(403);
-      expect(await draftRow(others.id), role).not.toBeNull();
+      expect(notMine.status, `${role}: ${notMine.text}`).toBe(200);
+      expect(await draftRow(others.id), role).toBeNull();
       out[role] = {
         own: { status: own.status, answer: { ...own.json, deletedId: "<id>" } },
-        someoneElses: answerOfRun(notMine),
+        someoneElses: {
+          status: notMine.status,
+          answer: { ...notMine.json, deletedId: "<id>" },
+        },
       };
     }
     for (const role of ALL_STAFF) expect(out[role], role).toEqual(out.admin);
     const target = await makeDraft("admin", "js");
-    await pin(DELETE, 1, "deleted by its maker only", {
+    await pin(DELETE, 1, "deleted by any staff role", {
       roles: [...ALL_STAFF],
       ...(out.admin as object),
       jobseeker: answerOfRun(await del("jobseeker", target.id)),
@@ -480,6 +501,7 @@ describe("DELETE /api/positions/draft/:id", () => {
         method: "DELETE",
       })),
     });
+    expect(await draftRow(target.id), "the jobseeker's refusal").not.toBeNull();
   });
 
   it("a draft nobody has is a 404, not an id a 500; the server logs nothing for the delete; the seeded drafts are as they were", async () => {
@@ -496,9 +518,6 @@ describe("DELETE /api/positions/draft/:id", () => {
     await pin(DELETE, 2, "what is refused and the activity line", {
       "no such draft": answerOfRun(await del("admin", NO_SUCH_ID)),
       "not an id": answerOfRun(await del("admin", "not-an-id")),
-      "a seeded draft by someone else": answerOfRun(
-        await del("admin", DRAFT.recruiter)
-      ),
       lines,
     });
     expect(await seededState()).toEqual(before);

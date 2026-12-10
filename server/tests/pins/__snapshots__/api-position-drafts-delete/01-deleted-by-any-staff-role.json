@@ -18,9 +18,11 @@
     }
   },
   "someoneElses": {
-    "status": 403,
+    "status": 200,
     "answer": {
-      "error": "You do not have permission to delete this draft"
+      "success": true,
+      "message": "Draft deleted successfully",
+      "deletedId": "<id>"
     }
   },
   "jobseeker": {

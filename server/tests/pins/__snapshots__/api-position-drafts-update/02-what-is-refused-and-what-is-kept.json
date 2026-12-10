@@ -23,6 +23,12 @@
       "error": "Failed to update draft"
     }
   },
+  "the body names the maker: ignored, the maker stays": {
+    "camel": 200,
+    "snake": 200,
+    "madeBy": "admin",
+    "lastSavedBy": "recruiter_manager"
+  },
   "only a title: what else is kept": {
     "status": 200,
     "kept": [

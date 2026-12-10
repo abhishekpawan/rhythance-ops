@@ -10,14 +10,18 @@
 import { type Page } from "@playwright/test";
 import { expect, signIn, test as base } from "../support/fixtures";
 import { jobseekers, PASSWORD, staff } from "../support/accounts";
+import { STAFF } from "../../server/tests/seed/ids.mjs";
 import { screenText } from "../support/screen";
 import { tableText } from "../support/ui";
 import {
   answered,
+  bodyOf,
   CLIENT,
   createDraftThroughServer,
   createPositionThroughServer,
   DRAFT,
+  draftRow,
+  fillPosition,
   POSITION,
   savedDrafts,
   savedPositions,
@@ -316,18 +320,67 @@ for (const language of ["en", "fr"] as const) {
 
   base.describe(`a draft of somebody else, in ${language}`, () => {
     base.use({ language });
+    base.afterEach(sweepPositions);
     base(
-      "is listed for the recruiter director and cannot be opened: the 403 signs the person out (inbox 109, 129)",
+      "a second write role opens, saves over and deletes the admin's draft: the maker stays (inbox 129)",
       async ({ page }) => {
-        // a person of their own, signed in afresh: the refusal ends their sessions, which must not be the shared admin's
+        // a person of their own, signed in afresh (not the shared admin's state)
         await signIn(page, staff.recruiter_director, true);
         await page.goto(DRAFTS);
         expect(await draftRows(page, 3)).toMatchSnapshot([
           "positions",
           `drafts-as-director.${language}.txt`,
         ]);
+        // the admin makes a draft: it is the newest change, so the first row
+        const made = await createDraftThroughServer({
+          title: "R8 Shared Draft",
+          client: CLIENT.northwind,
+          description: "R8 made by the admin",
+        });
+        expect(made.created_by_user_id).toBe(STAFF.admin.id);
+        const calls = watchPositionCalls(page);
+        await page.goto(DRAFTS);
+        await draftRows(page, 4);
+        // opens: the draft screen shows what the admin saved (before inbox 129 the 403 signed the person out)
         await page.locator(".action-icon-btn.edit-btn").first().click();
-        await expect(page).toHaveURL(/\/login$/, { timeout: 20_000 });
+        await expect(page).toHaveURL(
+          new RegExp(`/position-management/drafts/edit/${made.id}$`)
+        );
+        await expect(page.locator("#description")).toHaveValue(
+          "R8 made by the admin"
+        );
+        // saves over it: the draft is the director's last change, the admin stays its maker
+        await fillPosition(page, { description: "R8 changed by the director" });
+        await page
+          .getByRole("button", { name: WORDS[language].saveDraft })
+          .click();
+        const sent = await answered(calls.draftUpdates);
+        expect(new URL(sent.url()).pathname).toBe(
+          `/api/positions/draft/${made.id}`
+        );
+        expect(bodyOf(sent)).toMatchObject({
+          title: "R8 Shared Draft",
+          description: "R8 changed by the director",
+        });
+        await expect(async () => {
+          const row = await draftRow(made.id);
+          expect(row.description).toBe("R8 changed by the director");
+          expect(row.created_by_user_id).toBe(STAFF.admin.id);
+          expect(row.updated_by_user_id).toBe(STAFF.recruiter_director.id);
+        }).toPass({ timeout: 15_000 });
+        // deletes it
+        await page.goto(DRAFTS);
+        await draftRows(page, 4);
+        await page.locator(".action-icon-btn.delete-btn").first().click();
+        await page
+          .locator(".confirmation-modal .modal-actions button.danger")
+          .click();
+        const removed = await answered(calls.draftDeletes);
+        expect(new URL(removed.url()).pathname).toBe(
+          `/api/positions/draft/${made.id}`
+        );
+        await draftRows(page, 3);
+        expect(await draftRow(made.id)).toBeNull();
       }
     );
   });

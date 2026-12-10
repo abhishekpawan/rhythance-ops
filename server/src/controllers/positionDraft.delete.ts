@@ -7,10 +7,9 @@ export const deletePositionDraft = async (req: Request, res: Response) => {
       return res.status(401).json({ error: "Authentication required" });
     }
 
-    const userId = req.user.id;
     const { id } = req.params;
 
-    // Make sure the draft exists and belongs to the user
+    // Drafts are shared (inbox 129): whoever the route lets in deletes any draft; make sure it exists
     const { data: draft, error: checkError } = await supabase
       .from("position_drafts")
       .select("*")
@@ -24,12 +23,6 @@ export const deletePositionDraft = async (req: Request, res: Response) => {
 
     if (!draft) {
       return res.status(404).json({ error: "Draft not found" });
-    }
-
-    if (draft.created_by_user_id !== userId) {
-      return res
-        .status(403)
-        .json({ error: "You do not have permission to delete this draft" });
     }
 
     // Store draft data for activity logging

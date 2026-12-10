@@ -59,7 +59,7 @@ export const updatePositionDraft = async (req: Request, res: Response) => {
         return res.status(500).json({ error: "Failed to check draft status" });
       }
 
-      // If draft doesn't exist or doesn't belong to the user
+      // Drafts are shared (inbox 129): any caller the route lets in saves over any draft
       if (!existingDraft) {
         return res.status(404).json({ error: "Draft not found" });
       }
@@ -82,6 +82,9 @@ export const updatePositionDraft = async (req: Request, res: Response) => {
         },
         {} as Record<string, any>
       );
+
+      // The maker stays the person who made the draft: a maker named in the body is ignored
+      delete dbUpdateData.created_by_user_id;
 
       // Add client_name if client is provided
       if (client) {
