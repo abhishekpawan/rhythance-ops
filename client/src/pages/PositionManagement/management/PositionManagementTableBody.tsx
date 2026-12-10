@@ -1,4 +1,5 @@
 import { getClickableRowProps } from "../../../hooks/useClickableTableRow";
+import { EmptyState } from "../../../components/EmptyState";
 import { Eye, Pencil, Trash2 } from "lucide-react";
 import type { usePositionManagementState } from "./usePositionManagementState";
 import type { createPositionManagementHandlers } from "./createPositionManagementHandlers";
@@ -87,9 +88,10 @@ export function PositionManagementTableBody(
         ) : positions.length === 0 ? (
           <tr>
             <td colSpan={11} className="empty-state-cell">
-              <div className="empty-state">
-                <p>{t("positionManagement.emptyState.noPositions")}</p>
-              </div>
+              <EmptyState
+                className="empty-state"
+                description={t("positionManagement.emptyState.noPositions")}
+              />
             </td>
           </tr>
         ) : (

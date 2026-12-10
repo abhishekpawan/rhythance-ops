@@ -1,4 +1,5 @@
 import { Users } from "lucide-react";
+import { EmptyState } from "../../../components/EmptyState";
 import type { usePositionMatchingState } from "./usePositionMatchingState";
 
 export function PositionMatchingSelectPrompt(
@@ -7,11 +8,12 @@ export function PositionMatchingSelectPrompt(
   const { t } = props;
   return (
     <>
-      <div className="empty-state">
-        <Users className="empty-icon" size={48} />
-        <h3>{t("positionMatching.emptyState.selectPosition")}</h3>
-        <p>{t("positionMatching.emptyState.selectPositionDescription")}</p>
-      </div>
+      <EmptyState
+        className="empty-state"
+        icon={<Users className="empty-icon" size={48} />}
+        title={t("positionMatching.emptyState.selectPosition")}
+        description={t("positionMatching.emptyState.selectPositionDescription")}
+      />
     </>
   );
 }

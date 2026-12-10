@@ -1,4 +1,5 @@
 import { Users } from "lucide-react";
+import { EmptyState } from "../../../components/EmptyState";
 import type { usePositionMatchingState } from "./usePositionMatchingState";
 
 export function PositionMatchingNoJobseekers(
@@ -7,11 +8,12 @@ export function PositionMatchingNoJobseekers(
   const { t } = props;
   return (
     <>
-      <div className="empty-state">
-        <Users className="empty-icon" size={48} />
-        <h3>{t("positionMatching.emptyState.noJobseekers")}</h3>
-        <p>{t("positionMatching.emptyState.noJobseekersDescription")}</p>
-      </div>
+      <EmptyState
+        className="empty-state"
+        icon={<Users className="empty-icon" size={48} />}
+        title={t("positionMatching.emptyState.noJobseekers")}
+        description={t("positionMatching.emptyState.noJobseekersDescription")}
+      />
     </>
   );
 }

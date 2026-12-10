@@ -1,5 +1,6 @@
 import { Clock, User, Pencil, Trash2 } from "lucide-react";
 import { formatCalendarDate } from "../../../utils/dateUtils";
+import { EmptyState } from "../../../components/EmptyState";
 import type { usePositionDraftsState } from "./usePositionDraftsState";
 import type { createPositionDraftsHandlers } from "./createPositionDraftsHandlers";
 
@@ -91,19 +92,22 @@ export function PositionDraftsTableBody(
         ) : drafts.length === 0 ? (
           <tr>
             <td colSpan={10} className="empty-state-cell">
-              <div className="empty-state">
-                <p>{t("positionDrafts.emptyState.noDrafts")}</p>
-                <button
-                  className="button primary"
-                  onClick={() =>
-                    navigate("/position-management/create", {
-                      state: { isNewForm: true },
-                    })
-                  }
-                >
-                  {t("positionDrafts.emptyState.createNewPosition")}
-                </button>
-              </div>
+              <EmptyState
+                className="empty-state"
+                description={t("positionDrafts.emptyState.noDrafts")}
+                action={
+                  <button
+                    className="button primary"
+                    onClick={() =>
+                      navigate("/position-management/create", {
+                        state: { isNewForm: true },
+                      })
+                    }
+                  >
+                    {t("positionDrafts.emptyState.createNewPosition")}
+                  </button>
+                }
+              />
             </td>
           </tr>
         ) : (
