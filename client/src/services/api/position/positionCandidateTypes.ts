@@ -1,4 +1,3 @@
-import type { CandidateAssignment } from "./positionAssignmentTypes";
 import type { PositionData } from "./positionTypes";
 
 // Position Candidates API
@@ -34,19 +33,6 @@ export interface PositionCandidateFilters {
   onlyAvailable?: string;
   sortBy?: string;
   sortOrder?: string;
-}
-
-export interface PaginatedCandidateResponse {
-  assignments: CandidateAssignment[];
-  pagination: {
-    page: number;
-    limit: number;
-    total: number;
-    totalFiltered: number;
-    totalPages: number;
-    hasNextPage: boolean;
-    hasPrevPage: boolean;
-  };
 }
 
 export interface PaginatedCandidateResponse {
