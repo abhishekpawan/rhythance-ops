@@ -8,6 +8,7 @@ import {
   camelToSnakeCase,
   isCalendarDate,
   normalizeDateStr,
+  toCamelCaseRow,
 } from "../../src/services/position.helpers.js";
 import { applyPositionFilters } from "../../src/services/position.filters.js";
 import { applyPositionDraftFilters } from "../../src/services/positionDraft.filters.js";
@@ -84,6 +85,51 @@ describe("normalizeDateStr", () => {
     expect(normalizeDateStr("garbage")).toBe("garbage");
     expect(normalizeDateStr("2026-06-10 Tue")).toBe("2026-06-10 ");
     expect(normalizeDateStr("T10:00")).toBe("");
+  });
+});
+
+describe("toCamelCaseRow (R-8b step 6: the one copy of the loop the lists and the draft read had)", () => {
+  it("turns _x into X in every key and leaves the values as they are", () => {
+    const value = { a_b: 1 };
+    expect(
+      toCamelCaseRow({
+        start_date: "2026-01-01",
+        assigned_jobseekers: ["x"],
+        nested_value: value,
+      })
+    ).toEqual({
+      startDate: "2026-01-01",
+      assignedJobseekers: ["x"],
+      nestedValue: value,
+    });
+    expect(toCamelCaseRow({ n: value }).n).toBe(value);
+  });
+  it("the leading entries come first, in the order given, and the leading object is not changed", () => {
+    const leading = { clientName: "Apex", clientIsInactive: false };
+    const row = toCamelCaseRow({ id: "1", position_code: "P1" }, leading);
+    expect(Object.keys(row)).toEqual([
+      "clientName",
+      "clientIsInactive",
+      "id",
+      "positionCode",
+    ]);
+    expect(leading).toEqual({ clientName: "Apex", clientIsInactive: false });
+  });
+  it("odd: only an underscore before a lower-case letter counts; a digit, a capital, a trailing or a double underscore stay", () => {
+    expect(toCamelCaseRow({ a_1: 1, b_C: 2, c_: 3, d__e: 4, _f: 5 })).toEqual({
+      a_1: 1,
+      b_C: 2,
+      c_: 3,
+      d_E: 4,
+      F: 5,
+    });
+  });
+  it("a column of the row wins over a leading entry of the same name (the row is written after)", () => {
+    expect(
+      toCamelCaseRow({ client_name: "Row" }, { clientName: "Lead" })
+    ).toEqual({
+      clientName: "Row",
+    });
   });
 });
 

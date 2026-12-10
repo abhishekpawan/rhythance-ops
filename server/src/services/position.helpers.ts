@@ -53,3 +53,23 @@ export function isCalendarDate(d: string): boolean {
   const parsed = new Date(`${d}T00:00:00Z`);
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(d);
 }
+
+/**
+ * A row from the database with every key in camelCase, after the entries of `leading` (the order the answers have always
+ * had: the client's name first). The values are not touched.
+ */
+export function toCamelCaseRow(
+  row: Record<string, unknown>,
+  leading: Record<string, unknown> = {}
+): Record<string, any> {
+  return Object.entries(row).reduce(
+    (acc, [key, value]) => {
+      const camelKey = key.replace(/_([a-z])/g, (_, letter) =>
+        letter.toUpperCase()
+      );
+      acc[camelKey] = value;
+      return acc;
+    },
+    { ...leading } as Record<string, any>
+  );
+}

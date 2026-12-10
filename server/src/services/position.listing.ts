@@ -8,6 +8,7 @@ import {
   updatePositionAssignedJobseekers,
 } from "./position.assignments.sync.js";
 import { applyPositionFilters } from "./position.filters.js";
+import { toCamelCaseRow } from "./position.helpers.js";
 import { readPaging } from "./listPaging.js";
 import { queryText } from "./textFilters.js";
 
@@ -182,16 +183,7 @@ export function formatPositionRows(
       }
 
       // Convert snake_case to camelCase
-      return Object.entries(positionData).reduce(
-        (acc, [key, value]) => {
-          const camelKey = key.replace(/_([a-z])/g, (_, letter) =>
-            letter.toUpperCase()
-          );
-          acc[camelKey] = value;
-          return acc;
-        },
-        leading(position) as Record<string, any>
-      );
+      return toCamelCaseRow(positionData, leading(position));
     })
   );
 }

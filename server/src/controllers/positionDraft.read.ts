@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { supabase } from "../services/position.client.js";
+import { toCamelCaseRow } from "../services/position.helpers.js";
 
 export const getPositionDraft = async (req: Request, res: Response) => {
   try {
@@ -30,16 +31,7 @@ export const getPositionDraft = async (req: Request, res: Response) => {
     const { clients, ...draftData } = draft;
 
     // Convert snake_case to camelCase
-    const formattedDraft = Object.entries(draftData).reduce(
-      (acc, [key, value]) => {
-        const camelKey = key.replace(/_([a-z])/g, (_, letter) =>
-          letter.toUpperCase()
-        );
-        acc[camelKey] = value;
-        return acc;
-      },
-      { clientName } as Record<string, any>
-    );
+    const formattedDraft = toCamelCaseRow(draftData, { clientName });
 
     return res.status(200).json({
       draft: formattedDraft,
