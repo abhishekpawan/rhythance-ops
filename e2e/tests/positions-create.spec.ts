@@ -14,13 +14,17 @@
 // test made is removed after it (`sweepPositions`); the title options the dropdown shows are added for the run.
 import { type Page } from "@playwright/test";
 import { expect, test as base } from "../support/fixtures";
+import { STAFF } from "../../server/tests/seed/ids.mjs";
+import { choose } from "../support/ui";
 import {
   addOptions,
   answered,
+  assignThroughServer,
   bodyOf,
   CLIENT,
   createPositionThroughServer,
   draftRow,
+  PEOPLE,
   formErrors,
   fillPosition,
   formText,
@@ -39,6 +43,48 @@ base.describe.configure({ mode: "serial" });
 const CREATE = "/position-management/create";
 const LIST = /\/position-management$/;
 const NORTHWIND = "Northwind Test Staffing Client";
+
+/** The keys the Create Position form sends for an ordinary position, written by hand (the server keeps only these: inbox 128). */
+const CREATE_KEYS = [
+  "assignedTo",
+  "billRate",
+  "city",
+  "client",
+  "clientManager",
+  "description",
+  "documentsRequired",
+  "employmentTerm",
+  "employmentType",
+  "endDate",
+  "experience",
+  "isSubcategory",
+  "isSubcategoryForm",
+  "markup",
+  "notes",
+  "numberOfPositions",
+  "overtimeBillRate",
+  "overtimeEnabled",
+  "overtimeHours",
+  "overtimePayRate",
+  "payrateType",
+  "positionCategory",
+  "positionCode",
+  "positionNumber",
+  "postalCode",
+  "preferredPaymentMethod",
+  "premiumPayRate",
+  "projCompDate",
+  "province",
+  "regularPayRate",
+  "salesManager",
+  "showOnJobPortal",
+  "startDate",
+  "stat",
+  "streetAddress",
+  "taskTime",
+  "terms",
+  "title",
+];
 
 /** The page's own word for "Hourly": it starts the pay rate type with it, in the language of the screen. */
 const HOURLY = { en: "Hourly", fr: "Horaire" } as const;
@@ -535,6 +581,124 @@ for (const language of ["en", "fr"] as const) {
           city: "Ottawa",
           updated_by_user_id: row.created_by_user_id,
         });
+      }
+    );
+
+    // "Copy from a position" resets the form with every column of the source (the page keeps what it needs and the rest
+    // rides along in the form's values). R-8b step 2a (inbox 128): the server keeps only the keys the form sends.
+    /**
+     * A position made the way the form makes one (the optional boxes sent empty), with a jobseeker assigned, then the copy
+     * card with its client and position chosen, and the form filled from it (the code made again).
+     */
+    async function copyOfASource(page: Page) {
+      const source = await createPositionThroughServer("R8 Copy Source", {
+        positionCode: "R8COPY1",
+        positionNumber: "R8-N-7",
+        clientManager: "Test Recruiter Manager",
+        salesManager: "Test Sales",
+        premiumPayRate: "",
+        markup: "75",
+        billRate: "35.00",
+        experience: "0-6 Months",
+        assignedTo: "",
+        projCompDate: "",
+        taskTime: "",
+      });
+      await assignThroughServer(source.id, PEOPLE.sin);
+      const stored = await positionRow(source.id);
+      expect(stored.assigned_jobseekers).toEqual([PEOPLE.sin]);
+      await openCreate(page, language);
+      await choose(page, 0, "Northwind");
+      await choose(page, 1, "R8 Copy Source");
+      await expect(page.locator("#description")).toHaveValue(
+        "R8 journey position. Synthetic."
+      );
+      await expect(page.locator("#positionCode")).toHaveValue("NW004");
+      return stored;
+    }
+
+    base(
+      "copy from a position, then create: the body holds the form's keys, the row has its own id, stamps and maker and nobody assigned",
+      async ({ page }) => {
+        const calls = watchPositionCalls(page);
+        const source = await copyOfASource(page);
+        // a position the form made has no project completion date (null in the table): the form wants it typed (inbox 136)
+        await fillPosition(page, { projCompDate: "2027-05-31" });
+        await submit(page);
+        const sent = await answered(calls.creates);
+        // the copy's own columns (id, stamps, who is assigned, the embedding) stay in the form's values and never reach the
+        // body: the form's check keeps only the fields it knows
+        expect(Object.keys(bodyOf(sent)).sort()).toEqual(CREATE_KEYS);
+        await expect(page).toHaveURL(LIST, { timeout: 15_000 });
+        const rows = (await savedPositions()).filter((r) => r.id !== source.id);
+        expect(rows.length).toBe(1);
+        const [row] = rows;
+        expect(row.id).not.toBe(source.id);
+        expect(new Date(row.created_at).getTime()).toBeGreaterThan(
+          new Date(source.created_at).getTime()
+        );
+        expect(row).toMatchObject({
+          created_by_user_id: STAFF.admin.id,
+          updated_by_user_id: STAFF.admin.id,
+          assigned_jobseekers: [],
+          position_code: "NW004",
+          is_draft: false,
+          // what the copy carried
+          client: CLIENT.northwind,
+          title: "R8 Copy Source",
+          position_number: "R8-N-7",
+          description: "R8 journey position. Synthetic.",
+          city: "Toronto",
+          regular_pay_rate: "20",
+          markup: "75",
+          bill_rate: "35.00",
+          proj_comp_date: "2027-05-31",
+        });
+        // the source is as it was
+        expect((await positionRow(source.id)).assigned_jobseekers).toEqual([
+          PEOPLE.sin,
+        ]);
+      }
+    );
+
+    base(
+      "copy from a position, then save a draft: the body carries the copy's own columns, the draft is made without them",
+      async ({ page }) => {
+        const calls = watchPositionCalls(page);
+        const source = await copyOfASource(page);
+        await page
+          .getByRole("button", { name: WORDS[language].saveDraft })
+          .click();
+        const sent = await answered(calls.draftCreates);
+        // a draft is saved from the form's values as they are held, so the copy's own columns ride along; the server
+        // keeps only the draft's fields (R-8b step 2a, inbox 128). Before, the save was a 500 and no draft was made.
+        const keys = Object.keys(bodyOf(sent));
+        for (const key of [
+          "assignedJobseekers",
+          "createdAt",
+          "createdByUserId",
+          "isPrimarySubcategory",
+          "isSubcategory",
+          "jobEmbedding",
+          "subcategoryGroupId",
+          "updatedAt",
+        ])
+          expect(keys, key).toContain(key);
+        const [draft] = await savedDrafts();
+        expect((await savedDrafts()).length).toBe(1);
+        expect(draft).toMatchObject({
+          is_draft: true,
+          created_by_user_id: STAFF.admin.id,
+          client: CLIENT.northwind,
+          title: "R8 Copy Source",
+          position_code: "NW004",
+          description: "R8 journey position. Synthetic.",
+          city: "Toronto",
+        });
+        expect(draft.id).not.toBe(source.id);
+        // the stamp is the server's own (the test server's clock stands still), not the source's
+        expect(draft.created_at).not.toBe(source.created_at);
+        expect(draft.subcategory_group_id).toBeNull();
       }
     );
   });

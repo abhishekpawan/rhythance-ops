@@ -4,6 +4,7 @@ import { supabase } from "../services/position.client.js";
 import { camelToSnakeCase } from "../services/position.helpers.js";
 import { cleanDraftPayload } from "../services/positionDraft.helpers.js";
 import type { PositionData } from "../types.js";
+import { DRAFT_BODY_KEYS, keepKeys } from "../services/position.bodyKeys.js";
 
 export const updatePositionDraft = async (req: Request, res: Response) => {
   try {
@@ -12,7 +13,11 @@ export const updatePositionDraft = async (req: Request, res: Response) => {
     }
 
     const userId = req.user.id;
-    const positionData: Partial<PositionData> = req.body;
+    // Only the keys the form sends are kept (inbox 128): any other key, a column the form never sends included, is dropped
+    const positionData: Partial<PositionData> = keepKeys(
+      req.body,
+      DRAFT_BODY_KEYS
+    );
     const { id } = req.params;
 
     // Remove clientName as it's not in the database schema

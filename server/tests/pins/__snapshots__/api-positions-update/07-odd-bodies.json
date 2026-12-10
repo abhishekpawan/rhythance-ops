@@ -1,4 +1,11 @@
 {
+  "namesTheKeyTheStampAndWhoIsAssigned": {
+    "status": 200,
+    "theRowKeepsItsKey": true,
+    "aRowHasTheNewKey": false,
+    "createdAtKept": true,
+    "assigned": []
+  },
   "turnedIntoSubcategory": {
     "status": 200,
     "stored": {
@@ -12,10 +19,19 @@
   },
   "namedColumns": {
     "withAColumnThatDoesNotExist": {
-      "status": 500,
-      "answer": {
-        "error": "Failed to update position"
-      }
+      "status": 200
+    },
+    "theKeysOfOtherColumns": {
+      "status": 200,
+      "isDraft": false,
+      "updatedAtIsTheServers": true,
+      "lastEditorIsTheCaller": true,
+      "jobEmbedding": null,
+      "isPrimarySubcategory": false
+    },
+    "theMakerAndWhoIsAssignedNamed": {
+      "status": 200,
+      "assigned": []
     },
     "makerAfter": true
   }

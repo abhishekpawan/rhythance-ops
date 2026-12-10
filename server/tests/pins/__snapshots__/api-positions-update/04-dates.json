@@ -13,26 +13,30 @@
       "field": "endDate"
     }
   },
-  "end before start, isDraft true": {
-    "status": 200,
+  "end before start, isDraft true: the key is dropped, the date rule applies, nothing changed": {
+    "status": 400,
+    "answer": {
+      "error": "End date must be after start date",
+      "field": "endDate"
+    },
     "isDraftStored": false,
     "dates": [
-      "2027-02-01",
-      "2027-01-01"
+      "2027-01-04",
+      "2027-06-30"
     ]
   },
   "no end date: the old one stays": {
     "status": 200,
     "dates": [
       "2027-03-01",
-      "2027-01-01"
+      "2027-06-30"
     ]
   },
   "an empty end date: the old one stays": {
     "status": 200,
     "dates": [
       "2027-03-01",
-      "2027-01-01"
+      "2027-06-30"
     ]
   },
   "a date that is not a date": {

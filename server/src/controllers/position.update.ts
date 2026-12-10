@@ -10,6 +10,7 @@ import {
   resolveSubcategoryDetails,
 } from "../services/position.validation.js";
 import type { PositionData, SubcategoryPositionDetailInput } from "../types.js";
+import { keepKeys, POSITION_BODY_KEYS } from "../services/position.bodyKeys.js";
 
 export const updatePosition = async (req: Request, res: Response) => {
   try {
@@ -19,7 +20,8 @@ export const updatePosition = async (req: Request, res: Response) => {
 
     const userId = req.user.id;
     const { id } = req.params;
-    const positionData: PositionData = req.body;
+    // Only the keys the form sends are kept (inbox 128): any other key, a column the form never sends included, is dropped
+    const positionData: PositionData = keepKeys(req.body, POSITION_BODY_KEYS);
 
     // Create a clean copy without clientName and with fixed date fields
     const { cleanedData, detailPayload: detailPayloadPut } =

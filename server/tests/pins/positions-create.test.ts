@@ -350,7 +350,7 @@ describe("POST /api/positions", () => {
     });
   });
 
-  it("a position code twice is a 500; none is fine; the body decides columns the form never sends (inbox 128)", async () => {
+  it("a position code twice is a 500; none is fine; a key the form never sends is dropped (inbox 128)", async () => {
     const code = "R8DUP01";
     const first = await post(
       "admin",
@@ -376,9 +376,47 @@ describe("POST /api/positions", () => {
           positionBody(nextTitle("code"), { positionCode: "R8TOOLONG01" })
         )
       ),
-      "a field that is not a column": answerOfRun(
-        await post("admin", positionBody(nextTitle("code"), { bogus: 1 }))
-      ),
+      "a field that is not a column is dropped": await (async () => {
+        const r = await post(
+          "admin",
+          positionBody(nextTitle("code"), { bogus: 1 })
+        );
+        const row = await positionRow(r.json?.position?.id);
+        return {
+          status: r.status,
+          message: r.json?.message,
+          storedWithIt: row !== null && "bogus" in row,
+        };
+      })(),
+      "every other column the form never sends is dropped": await (async () => {
+        const other = "00000000-0000-4000-8000-0000000000f6";
+        const r = await post(
+          "admin",
+          positionBody(nextTitle("code"), {
+            isDraft: true,
+            updatedAt: "2020-01-01T00:00:00Z",
+            updatedByUserId: STAFF.sales.id,
+            created_by_user_id: STAFF.sales.id,
+            jobEmbedding: "not a vector",
+            subcategoryGroupId: other,
+            isPrimarySubcategory: true,
+            lastUpdated: "2020-01-01T00:00:00Z",
+          })
+        );
+        const row = await positionRow(r.json?.position?.id);
+        return {
+          status: r.status,
+          isDraft: row?.is_draft,
+          updatedAtIsTheServers: !String(row?.updated_at).startsWith("2020-"),
+          makerAndLastEditorAreTheCaller: [
+            row?.created_by_user_id,
+            row?.updated_by_user_id,
+          ].every((id) => id === STAFF.admin.id),
+          jobEmbedding: row?.job_embedding,
+          subcategoryGroupId: row?.subcategory_group_id,
+          isPrimarySubcategory: row?.is_primary_subcategory,
+        };
+      })(),
       "a province of three letters": answerOfRun(
         await post(
           "admin",
@@ -386,7 +424,7 @@ describe("POST /api/positions", () => {
         )
       ),
     };
-    // the body can name columns the form never sends: an id, the maker, stamps, who is assigned
+    // the body names columns the form never sends: an id, the maker, the stamp, who is assigned (all four are ignored)
     const forced = await post(
       "admin",
       positionBody(nextTitle("code"), {
@@ -399,11 +437,13 @@ describe("POST /api/positions", () => {
     );
     out["the body names the id, the maker, the stamp and who is assigned"] = {
       status: forced.status,
-      idKept:
-        forced.json?.position?.id === "00000000-0000-4000-8000-0000000000f1",
+      idIgnored:
+        forced.json?.position?.id !== "00000000-0000-4000-8000-0000000000f1",
       makerIsTheCaller:
         forced.json?.position?.created_by_user_id === STAFF.admin.id,
-      createdAtKept: forced.json?.position?.created_at,
+      createdAtIgnored: !String(forced.json?.position?.created_at).startsWith(
+        "2020-01-01"
+      ),
       assigned: forced.json?.position?.assigned_jobseekers,
       clientName: forced.json?.position?.client_name,
     };

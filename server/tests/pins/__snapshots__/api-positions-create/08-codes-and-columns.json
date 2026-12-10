@@ -139,11 +139,19 @@
       "error": "Failed to create position"
     }
   },
-  "a field that is not a column": {
-    "status": 500,
-    "answer": {
-      "error": "Failed to create position"
-    }
+  "a field that is not a column is dropped": {
+    "status": 201,
+    "message": "Position created successfully",
+    "storedWithIt": false
+  },
+  "every other column the form never sends is dropped": {
+    "status": 201,
+    "isDraft": false,
+    "updatedAtIsTheServers": true,
+    "makerAndLastEditorAreTheCaller": true,
+    "jobEmbedding": null,
+    "subcategoryGroupId": null,
+    "isPrimarySubcategory": false
   },
   "a province of three letters": {
     "status": 500,
@@ -153,12 +161,10 @@
   },
   "the body names the id, the maker, the stamp and who is assigned": {
     "status": 201,
-    "idKept": true,
+    "idIgnored": true,
     "makerIsTheCaller": true,
-    "createdAtKept": "2020-01-01T00:00:00+00:00",
-    "assigned": [
-      "00000000-0000-4000-8000-000000000011"
-    ],
+    "createdAtIgnored": true,
+    "assigned": [],
     "clientName": "Northwind Test Staffing Client"
   }
 }

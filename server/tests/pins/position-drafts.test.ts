@@ -298,9 +298,29 @@ describe("POST /api/positions/draft", () => {
       "the form's own flag is dropped": answerOfRun(
         await post("admin", { title: nextTitle("f"), isSubcategoryForm: true })
       ),
-      "a field that is not a column": answerOfRun(
+      "a field that is not a column is dropped": answerOfRun(
         await post("admin", { title: nextTitle("b"), bogus: 1 })
       ),
+      "isSubcategory is not a draft's column: dropped": answerOfRun(
+        await post("admin", { title: nextTitle("b"), isSubcategory: false })
+      ),
+      "what a position carries (a copy of one) is dropped": await (async () => {
+        const r = await post("admin", {
+          title: nextTitle("p"),
+          assignedJobseekers: [STAFF.sales.id],
+          jobEmbedding: "[1,2]",
+          isPrimarySubcategory: true,
+          isSubcategory: true,
+          createdAt: "2020-01-01T00:00:00Z",
+          subcategoryGroupId: "00000000-0000-4000-8000-0000000000f5",
+        });
+        const row = await draftRow(r.json?.draft?.id);
+        return {
+          status: r.status,
+          createdAtIsTheServers: !String(row?.created_at).startsWith("2020-"),
+          subcategoryGroupId: row?.subcategory_group_id,
+        };
+      })(),
       "the body names the id and the maker (both are replaced)": answerOfRun(
         await post("admin", {
           title: nextTitle("i"),
@@ -399,9 +419,37 @@ describe("PUT /api/positions/draft/:id", () => {
       "a client nobody has": answerOfRun(
         await put("admin", made.id, { client: NO_SUCH_ID })
       ),
-      "a column that does not exist": answerOfRun(
+      "a column that does not exist is dropped": answerOfRun(
         await put("admin", made.id, { bogus: 1 })
       ),
+      "isSubcategory is not a draft's column: dropped": answerOfRun(
+        await put("admin", made.id, { isSubcategory: false })
+      ),
+      "what a draft opened again sends back is ignored": await (async () => {
+        const row = await draftRow(made.id);
+        const r = await put("admin", made.id, {
+          id: made.id,
+          clientName: "Another Name",
+          createdAt: "2020-01-01T00:00:00Z",
+          createdByUserId: STAFF.sales.id,
+          updatedAt: "2020-01-01T00:00:00Z",
+          updatedByUserId: STAFF.sales.id,
+          lastUpdated: "2020-01-01T00:00:00Z",
+          subcategoryGroupId: "00000000-0000-4000-8000-0000000000f5",
+          notes: NOTE,
+        });
+        const after = await draftRow(made.id);
+        return {
+          status: r.status,
+          createdAtKept: after.created_at === row.created_at,
+          makerKept: after.created_by_user_id === row.created_by_user_id,
+          stampsAreTheServers: [after.updated_at, after.last_updated].every(
+            (t) => !String(t).startsWith("2020-")
+          ),
+          lastSavedBy: after.updated_by_user_id === STAFF.admin.id,
+          subcategoryGroupId: after.subcategory_group_id,
+        };
+      })(),
       "the body names the maker: ignored, the maker stays": await (async () => {
         const camel = await put("recruiter_manager", made.id, {
           createdByUserId: STAFF.sales.id,
@@ -417,6 +465,19 @@ describe("PUT /api/positions/draft/:id", () => {
           snake: snake.status,
           madeBy: roleOf(row.created_by_user_id),
           lastSavedBy: roleOf(row.updated_by_user_id),
+        };
+      })(),
+      "the body names another id (inbox 128)": await (async () => {
+        const other = "00000000-0000-4000-8000-0000000000f3";
+        const moving = await makeDraft("admin", "key");
+        const r = await put("admin", moving.id, {
+          id: other,
+          title: "R8 moved",
+        });
+        return {
+          status: r.status,
+          theRowKeepsItsKey: (await draftRow(moving.id)) !== null,
+          aRowHasTheNewKey: (await draftRow(other)) !== null,
         };
       })(),
       "only a title: what else is kept": {

@@ -230,7 +230,7 @@ describe("PUT /api/positions/:id", () => {
     await pin(DIR, 3, "what is refused", out);
   });
 
-  it("the dates: end on or before the start is a 400 unless the body says it is a draft; no end date and empty strings are fine", async () => {
+  it("the dates: end on or before the start is a 400, and a body that says it is a draft is not one: the key is dropped (inbox 128); no end date and empty strings are fine", async () => {
     const made = await makePosition("admin", "date");
     const body = (over: Body) =>
       positionBody(made.title, { positionCode: made.position_code, ...over });
@@ -255,8 +255,10 @@ describe("PUT /api/positions/:id", () => {
       made.id,
       body({ startDate: "2027-02-01", endDate: "2027-01-01", isDraft: true })
     );
-    out["end before start, isDraft true"] = {
-      status: draftBody.status,
+    out[
+      "end before start, isDraft true: the key is dropped, the date rule applies, nothing changed"
+    ] = {
+      ...answerOfRun(draftBody),
       isDraftStored: (await positionRow(made.id)).is_draft,
       dates: [
         (await positionRow(made.id)).start_date,
@@ -455,7 +457,7 @@ describe("PUT /api/positions/:id", () => {
     });
   });
 
-  it("an ordinary position can be turned into a subcategory one (no group is made), and the body can name columns the form never sends", async () => {
+  it("an ordinary position can be turned into a subcategory one (no group is made); a column the form never sends is dropped (inbox 128)", async () => {
     const made = await makePosition("admin", "turn");
     const turned = await put(
       "admin",
@@ -471,10 +473,54 @@ describe("PUT /api/positions/:id", () => {
         positionCode: forced.position_code,
         createdByUserId: STAFF.sales.id,
         assignedJobseekers: [jobseekerId("sin")],
+      })
+    );
+    const bogus = await put(
+      "admin",
+      forced.id,
+      positionBody(forced.title, {
+        positionCode: forced.position_code,
         bogus: 1,
       })
     );
+    const otherKeys = await put(
+      "admin",
+      forced.id,
+      positionBody(forced.title, {
+        positionCode: forced.position_code,
+        isDraft: true,
+        updatedAt: "2020-01-01T00:00:00Z",
+        updatedByUserId: STAFF.sales.id,
+        created_by_user_id: STAFF.sales.id,
+        jobEmbedding: "not a vector",
+        isPrimarySubcategory: true,
+      })
+    );
+    const droppedRow = await positionRow(forced.id);
+    // the body names the row's own key, the stamp and who is assigned (inbox 128)
+    const keyed = await makePosition("admin", "key");
+    const otherId = "00000000-0000-4000-8000-0000000000f4";
+    const keyedAnswer = await put(
+      "admin",
+      keyed.id,
+      positionBody(keyed.title, {
+        positionCode: keyed.position_code,
+        id: otherId,
+        createdAt: "2020-01-01T00:00:00Z",
+        assignedJobseekers: [jobseekerId("sin")],
+      })
+    );
+    const keyedAfter = await positionRow(keyed.id);
+    const keyedMoved = await positionRow(otherId);
     await pin(DIR, 7, "odd bodies", {
+      namesTheKeyTheStampAndWhoIsAssigned: {
+        status: keyedAnswer.status,
+        theRowKeepsItsKey: keyedAfter !== null,
+        aRowHasTheNewKey: keyedMoved !== null,
+        createdAtKept:
+          (keyedAfter ?? keyedMoved)?.created_at === keyed.created_at,
+        assigned: (keyedAfter ?? keyedMoved)?.assigned_jobseekers,
+      },
       turnedIntoSubcategory: {
         status: turned.status,
         stored: {
@@ -487,7 +533,22 @@ describe("PUT /api/positions/:id", () => {
         },
       },
       namedColumns: {
-        withAColumnThatDoesNotExist: answerOfRun(named),
+        withAColumnThatDoesNotExist: { status: bogus.status },
+        theKeysOfOtherColumns: {
+          status: otherKeys.status,
+          isDraft: droppedRow.is_draft,
+          updatedAtIsTheServers: !String(droppedRow.updated_at).startsWith(
+            "2020-"
+          ),
+          lastEditorIsTheCaller:
+            droppedRow.updated_by_user_id === STAFF.admin.id,
+          jobEmbedding: droppedRow.job_embedding,
+          isPrimarySubcategory: droppedRow.is_primary_subcategory,
+        },
+        theMakerAndWhoIsAssignedNamed: {
+          status: named.status,
+          assigned: (await positionRow(forced.id)).assigned_jobseekers,
+        },
         makerAfter:
           (await positionRow(forced.id)).created_by_user_id === STAFF.admin.id,
       },
