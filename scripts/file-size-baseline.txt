@@ -22,7 +22,6 @@
 2065 client/src/pages/JobseekerProfile/ProfileCreate.tsx
 473 client/src/pages/JobseekerProfile/profileSchemas.ts
 310 client/src/pages/Legal/TermsOfService.tsx
-693 client/src/pages/PositionManagement/PositionCreate.tsx
 756 client/src/pages/PositionManagement/PositionDrafts.tsx
 616 client/src/pages/PositionManagement/PositionView.tsx
 326 client/src/pages/PositionManagement/components/BasicDetailsSection.tsx

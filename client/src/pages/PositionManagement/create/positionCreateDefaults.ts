@@ -1,0 +1,2 @@
+export const DEFAULT_POSITION_PAYMENT_METHOD = "N/A";
+export const DEFAULT_POSITION_TERMS = "N/A";
