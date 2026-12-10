@@ -1,0 +1,182 @@
+/* Candidate Cards */
+.candidates-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.candidate-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-4);
+  transition: all var(--transition-fast);
+  animation: slideInFromLeft 0.3s ease-out;
+}
+
+.candidate-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.dark .candidate-card:hover {
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+}
+
+.candidate-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-3);
+}
+
+.candidate-info h4 {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text);
+  margin: 0 0 var(--spacing-1) 0;
+}
+
+.candidate-email,
+.candidate-mobile {
+  font-size: var(--font-size-small);
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.candidate-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.similarity-score {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+}
+
+.assign-btn,
+.remove-btn,
+.assigned-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  padding: var(--spacing-2) var(--spacing-3);
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.assign-btn {
+  background: var(--success);
+  color: white;
+}
+
+.assign-btn:hover:not(:disabled) {
+  background: var(--success);
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.assign-btn:disabled {
+  background: var(--text-muted);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.remove-btn {
+  background: var(--failure);
+  color: white;
+}
+
+.assigned-btn {
+  background: #2563eb;
+  color: white;
+  cursor: default;
+}
+
+.remove-btn:hover {
+  background: var(--failure);
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.assigned-btn:hover {
+  background: #2563eb;
+  opacity: 1;
+  transform: none;
+}
+
+.candidate-details {
+  border-top: 1px solid var(--border);
+  padding-top: var(--spacing-3);
+}
+
+.candidate-bio {
+  font-size: var(--font-size-small);
+  color: var(--text);
+  margin: 0 0 var(--spacing-3) 0;
+  line-height: 1.4;
+}
+
+.candidate-meta {
+  display: flex;
+  gap: var(--spacing-4);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  font-size: var(--font-size-small);
+  color: var(--text-muted);
+}
+
+.availability-badge {
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+}
+
+.availability-badge.available {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.availability-badge.unavailable {
+  background: var(--failure-bg);
+  color: var(--failure);
+}
+
+.availability-badge.weekend-available {
+  background: #e0f2fe;
+  color: #0277bd;
+  border: 1px solid #81d4fa;
+}
+
+.availability-badge.weekend-unavailable {
+  background: #fce4ec;
+  color: #c2185b;
+  border: 1px solid #f48fb1;
+}
+
+.dark .availability-badge.weekend-available {
+  background: rgba(2, 119, 189, 0.1);
+  color: #4fc3f7;
+}
+
+.dark .availability-badge.weekend-unavailable {
+  background: rgba(194, 24, 91, 0.1);
+  color: #f06292;
+}

@@ -1,0 +1,260 @@
+/* Content Areas */
+.candidates-content,
+.position-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-4);
+}
+
+.position-content {
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Custom scrollbar for WebKit browsers - Position Content */
+.position-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.position-content::-webkit-scrollbar-track {
+  background: transparent;
+  margin: var(--spacing-2) 0;
+}
+
+.position-content::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 20px;
+}
+
+.position-content::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-muted);
+}
+
+/* Empty and Loading States */
+.empty-state,
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* Advanced Loading State */
+.advanced-loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--text-muted);
+  background:
+    radial-gradient(
+      circle at 20% 50%,
+      rgba(0, 100, 255, 0.05) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 50%,
+      rgba(255, 0, 150, 0.05) 0%,
+      transparent 50%
+    ),
+    linear-gradient(135deg, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.01) 100%);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-6);
+  position: relative;
+  overflow: hidden;
+}
+
+.dark .advanced-loading-state {
+  background:
+    radial-gradient(
+      circle at 20% 50%,
+      rgba(0, 100, 255, 0.1) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 50%,
+      rgba(255, 0, 150, 0.1) 0%,
+      transparent 50%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.02) 0%,
+      rgba(255, 255, 255, 0.01) 100%
+    );
+}
+
+/* AI Loading Message */
+.ai-loading-message {
+  max-width: 450px;
+  width: 100%;
+  height: 100%;
+}
+
+.ai-loading-message h3 {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text);
+  margin: 0 0 var(--spacing-4) 0;
+  transition: all 0.3s ease;
+  animation: messageSlide 0.5s ease-out;
+  text-shadow: 0 0 20px rgba(0, 100, 255, 0.2);
+}
+
+.ai-progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: var(--spacing-3) 0;
+  position: relative;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.ai-progress-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--primary) 0%,
+    #4fc3f7 25%,
+    #00e676 50%,
+    #ff6b6b 75%,
+    var(--primary) 100%
+  );
+  background-size: 300% 100%;
+  animation: aiProgressShimmer 3s ease-in-out infinite;
+  transition: width 0.5s ease;
+  border-radius: 4px;
+  position: relative;
+}
+
+.progress-pulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  animation: progressPulse 2s ease-in-out infinite;
+}
+
+.ai-loading-subtitle {
+  font-size: var(--font-size-small);
+  color: var(--text-muted);
+  margin: var(--spacing-3) 0;
+  opacity: 0.9;
+  font-family: "Courier New", monospace;
+}
+
+.algorithm-metrics {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--spacing-3);
+  padding: var(--spacing-2) var(--spacing-3);
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border);
+}
+
+.dark .algorithm-metrics {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.metric {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: "Courier New", monospace;
+  animation: metricUpdate 1s ease-in-out infinite;
+}
+
+.loading-message {
+  max-width: 400px;
+  width: 100%;
+}
+
+.loading-message h3 {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text);
+  margin: 0 0 var(--spacing-4) 0;
+  transition: all 0.3s ease;
+  animation: messageSlide 0.5s ease-out;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: var(--spacing-3) 0;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--primary) 0%,
+    #4fc3f7 50%,
+    var(--primary) 100%
+  );
+  background-size: 200% 100%;
+  animation: progressShimmer 2s ease-in-out infinite;
+  transition: width 0.5s ease;
+  border-radius: 3px;
+}
+
+.loading-subtitle {
+  font-size: var(--font-size-small);
+  color: var(--text-muted);
+  margin: var(--spacing-2) 0 0 0;
+  opacity: 0.8;
+}
+
+/* AI Animations */
+
+@keyframes aiProgressShimmer {
+  0% {
+    background-position: -300% 0;
+  }
+  100% {
+    background-position: 300% 0;
+  }
+}
+
+@keyframes progressPulse {
+  0%,
+  100% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes metricUpdate {
+  0%,
+  90% {
+    opacity: 0.7;
+  }
+  95% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+}

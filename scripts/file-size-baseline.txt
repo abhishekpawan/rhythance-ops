@@ -34,8 +34,6 @@
 343 client/src/styles/pages/JobSeekerManagement.css
 1290 client/src/styles/pages/JobSeekerPositions.css
 3064 client/src/styles/pages/JobseekerProfileStyles.css
-435 client/src/styles/pages/PositionManagement.css
-1230 client/src/styles/pages/PositionMatching.css
 478 client/src/styles/pages/RecruiterHierarchy.css
 393 client/src/styles/pages/userProfile.css
 429 server/src/middleware/activityLogger.ts

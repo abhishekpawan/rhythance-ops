@@ -1,0 +1,230 @@
+.position-matching {
+  margin-left: 68px;
+  margin-top: 60px;
+}
+
+.position-matching-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--spacing-4);
+}
+
+.position-matching-content {
+  display: flex;
+  gap: var(--spacing-6);
+  align-items: flex-start;
+}
+
+/* Left Panel - Candidates (60%) */
+.candidates-panel {
+  width: 60%;
+  background: var(--card);
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: calc(100vh - 120px);
+}
+
+/* Right Panel - Position Management (40%) */
+.position-panel {
+  width: 36%;
+  background: var(--card);
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  min-height: calc(100vh - 120px);
+}
+
+/* Panel Headers */
+.panel-header {
+  padding: var(--spacing-5);
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+  flex-shrink: 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.header-icon {
+  color: var(--primary);
+}
+
+.panel-header h2 {
+  font-size: var(--font-size-subheader);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text);
+  margin: 0;
+}
+
+.position-badge {
+  background: var(--primary);
+  color: var(--card);
+  padding: var(--spacing-1) var(--spacing-3);
+  border-radius: 20px;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  animation: slideInFromRight 0.3s ease-out;
+}
+
+.position-badge-details {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  background: var(--primary);
+  color: var(--card);
+  padding: var(--spacing-1) var(--spacing-3);
+  border-radius: 20px;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  animation: slideInFromRight 0.3s ease-out;
+  flex-wrap: wrap;
+}
+
+.position-badge-title {
+  font-weight: var(--font-weight-semibold);
+}
+
+.position-badge-separator {
+  opacity: 0.6;
+  font-weight: var(--font-weight-light);
+}
+
+.position-badge-number,
+.position-badge-category,
+.position-badge-location {
+  opacity: 0.9;
+}
+
+/* Candidates Panel Styles */
+.candidates-filters {
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.filter-group {
+  display: flex;
+  gap: var(--spacing-3);
+}
+
+.search-input-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.search-icon {
+  position: absolute;
+  left: var(--spacing-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: var(--spacing-3) var(--spacing-3) var(--spacing-3) 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: var(--font-size-small);
+  transition: all var(--transition-fast);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+}
+
+.dark .search-input:focus {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+
+.filter-row {
+  display: flex;
+  gap: var(--spacing-3);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filter-select {
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: var(--font-size-small);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.filter-dropdown-wrapper {
+  min-width: 160px;
+  flex-shrink: 0;
+}
+
+.filter-dropdown-wrapper .custom-dropdown-container {
+  width: 100%;
+}
+
+.filter-dropdown-wrapper .custom-dropdown-trigger {
+  padding: var(--spacing-2) var(--spacing-3);
+  font-size: var(--font-size-small);
+  min-height: auto;
+}
+
+.checkbox-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-size: var(--font-size-small);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.checkbox-filter input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.assignment-email-toggle,
+.removal-email-toggle {
+  user-select: none;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: var(--border-radius);
+  transition: background-color var(--transition-fast);
+}
+
+.assignment-email-toggle:hover,
+.removal-email-toggle:hover {
+  background-color: var(--background-secondary, rgba(0, 0, 0, 0.04));
+}
+
+.assignment-email-toggle .email-toggle-icon,
+.removal-email-toggle .email-toggle-icon {
+  color: var(--primary);
+  flex-shrink: 0;
+}
