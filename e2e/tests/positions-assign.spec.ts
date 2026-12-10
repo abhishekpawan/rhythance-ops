@@ -303,19 +303,26 @@ for (const language of ["en", "fr"] as const) {
           await page.locator(`.jsp-tab.${tab}`).click();
           await expect(page.locator(`.jsp-tab.${tab}.active`)).toBeVisible();
           await expect(page.locator(".jsp-positions-container")).toBeVisible();
-          await page.waitForLoadState("networkidle");
-          await expect(page.locator(".loading-spinner")).toHaveCount(0);
-          // while it loads, the page shows skeletons, not the spinner: wait for the cards or the empty state
-          await expect(page.locator('[class*="jsp-skeleton"]')).toHaveCount(0);
-          await expect(
-            page.locator(".jsp-position-card, .jsp-empty-state").first()
-          ).toBeVisible();
-          expect(
-            await screenText(page, ".jsp-positions-container")
-          ).toMatchSnapshot([
-            "positions",
-            `my-positions-${tab}.${language}.txt`,
-          ]);
+          // The page fetches again when its translations finish loading (`t` is one of its fetch's dependencies), so
+          // on a slower machine the cards can give way to skeletons once more after they first showed (every run on
+          // the Windows PC, 2026-12-10). Retry the whole check until the page has settled and reads as pinned.
+          await expect(async () => {
+            await page.waitForLoadState("networkidle");
+            await expect(page.locator(".loading-spinner")).toHaveCount(0);
+            // while it loads, the page shows skeletons, not the spinner: wait for the cards or the empty state
+            await expect(page.locator('[class*="jsp-skeleton"]')).toHaveCount(
+              0
+            );
+            await expect(
+              page.locator(".jsp-position-card, .jsp-empty-state").first()
+            ).toBeVisible();
+            expect(
+              await screenText(page, ".jsp-positions-container")
+            ).toMatchSnapshot([
+              "positions",
+              `my-positions-${tab}.${language}.txt`,
+            ]);
+          }).toPass({ timeout: 20_000 });
         }
         expect(asked.length).toBeGreaterThan(0);
         for (const url of asked)
