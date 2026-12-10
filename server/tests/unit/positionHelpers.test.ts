@@ -6,6 +6,7 @@
 import { describe, expect, it } from "vitest";
 import {
   camelToSnakeCase,
+  isCalendarDate,
   normalizeDateStr,
 } from "../../src/services/position.helpers.js";
 import { applyPositionFilters } from "../../src/services/position.filters.js";
@@ -83,6 +84,25 @@ describe("normalizeDateStr", () => {
     expect(normalizeDateStr("garbage")).toBe("garbage");
     expect(normalizeDateStr("2026-06-10 Tue")).toBe("2026-06-10 ");
     expect(normalizeDateStr("T10:00")).toBe("");
+  });
+});
+
+describe("isCalendarDate (R-8b 2b, inbox 132)", () => {
+  it("true for a day that exists, leap day included", () => {
+    expect(isCalendarDate("2026-03-05")).toBe(true);
+    expect(isCalendarDate("2028-02-29")).toBe(true);
+    expect(isCalendarDate("2026-12-31")).toBe(true);
+  });
+  it("false for a day that does not exist, and for text that is not YYYY-MM-DD", () => {
+    expect(isCalendarDate("2027-02-30")).toBe(false);
+    expect(isCalendarDate("2027-02-29")).toBe(false);
+    expect(isCalendarDate("2026-13-01")).toBe(false);
+    expect(isCalendarDate("2026-00-10")).toBe(false);
+    expect(isCalendarDate("banana")).toBe(false);
+    expect(isCalendarDate("")).toBe(false);
+    expect(isCalendarDate("2026-3-5")).toBe(false);
+    expect(isCalendarDate("2026-03-05 ")).toBe(false);
+    expect(isCalendarDate("20260305")).toBe(false);
   });
 });
 

@@ -46,3 +46,10 @@ export function normalizeDateStr(d?: string | null): string | undefined {
   if (!d) return undefined;
   return d.split("T")[0];
 }
+
+/** True for a day that exists on the calendar, written YYYY-MM-DD (so not "banana", and not 30 February) */
+export function isCalendarDate(d: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
+  const parsed = new Date(`${d}T00:00:00Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(d);
+}

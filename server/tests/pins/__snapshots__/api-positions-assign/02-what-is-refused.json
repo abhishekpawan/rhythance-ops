@@ -66,15 +66,39 @@
     }
   },
   "no start date": {
-    "status": 500,
+    "status": 400,
     "answer": {
-      "error": "Failed to create assignment"
+      "error": "Start date is required"
     }
   },
   "a start date that is not a date": {
-    "status": 500,
+    "status": 400,
     "answer": {
-      "error": "Failed to create assignment"
+      "error": "Start date is not a valid date"
+    }
+  },
+  "an empty start date": {
+    "status": 400,
+    "answer": {
+      "error": "Start date is required"
+    }
+  },
+  "a start date that does not exist (30 February)": {
+    "status": 400,
+    "answer": {
+      "error": "Start date is not a valid date"
+    }
+  },
+  "a start date that is a number": {
+    "status": 400,
+    "answer": {
+      "error": "Start date is required"
+    }
+  },
+  "a start date that is null": {
+    "status": 400,
+    "answer": {
+      "error": "Start date is required"
     }
   }
 }

@@ -32,11 +32,27 @@
     }
   },
   "an empty end date": {
-    "status": 500,
-    "error": "Failed to create assignment"
+    "status": 200,
+    "assignment": {
+      "start_date": "2020-02-03",
+      "end_date": null,
+      "status": "active"
+    }
+  },
+  "an end date that is null": {
+    "status": 200,
+    "assignment": {
+      "start_date": "2020-02-03",
+      "end_date": null,
+      "status": "active"
+    }
+  },
+  "an end date that is not a date": {
+    "status": 400,
+    "error": "End date is not a valid date"
   },
   "the position afterwards": {
-    "assigned_jobseekers": 4,
+    "assigned_jobseekers": 5,
     "stored": [
       {
         "candidate": "sin",
@@ -58,6 +74,22 @@
       },
       {
         "candidate": "corp",
+        "start_date": "2020-02-03",
+        "end_date": null,
+        "status": "active"
+      },
+      {
+        "candidate": "hybridEt",
+        "start_date": "2020-02-03",
+        "end_date": null,
+        "status": "active"
+      }
+    ]
+  },
+  "the second position afterwards": {
+    "stored": [
+      {
+        "candidate": "sin",
         "start_date": "2020-02-03",
         "end_date": null,
         "status": "active"

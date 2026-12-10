@@ -1,7 +1,10 @@
 import { Request, Response } from "express";
 import { supabase } from "../services/position.client.js";
 import { syncAssignedJobseekers } from "../services/position.assignments.sync.js";
-import { normalizeDateStr } from "../services/position.helpers.js";
+import {
+  isCalendarDate,
+  normalizeDateStr,
+} from "../services/position.helpers.js";
 
 export const assignCandidate = async (req: Request, res: Response) => {
   try {
@@ -15,6 +18,27 @@ export const assignCandidate = async (req: Request, res: Response) => {
 
     if (!userId) {
       return res.status(401).json({ error: "Authentication required" });
+    }
+
+    // The assignment needs a start date that is a day on the calendar (a time after it is cut off); the end date may be
+    // left out or empty (open-ended, stored as null)
+    const cleanStartDate =
+      typeof startDate === "string" ? normalizeDateStr(startDate) : undefined;
+    if (!cleanStartDate) {
+      return res.status(400).json({ error: "Start date is required" });
+    }
+    if (!isCalendarDate(cleanStartDate)) {
+      return res.status(400).json({ error: "Start date is not a valid date" });
+    }
+    const cleanEndDate =
+      typeof endDate === "string" ? normalizeDateStr(endDate) : undefined;
+    if (
+      (endDate !== undefined &&
+        endDate !== null &&
+        typeof endDate !== "string") ||
+      (cleanEndDate !== undefined && !isCalendarDate(cleanEndDate))
+    ) {
+      return res.status(400).json({ error: "End date is not a valid date" });
     }
 
     // Get current position data
@@ -149,10 +173,7 @@ export const assignCandidate = async (req: Request, res: Response) => {
     }
 
     // Determine initial assignment status based on start_date
-    const cleanStartDate = normalizeDateStr(startDate);
-    const cleanEndDate = normalizeDateStr(endDate);
-    const initialStatus =
-      cleanStartDate && cleanStartDate > today ? "upcoming" : "active";
+    const initialStatus = cleanStartDate > today ? "upcoming" : "active";
 
     // Create assignment record
     const { data: newAssignment, error: assignmentError } = await supabase
@@ -160,8 +181,8 @@ export const assignCandidate = async (req: Request, res: Response) => {
       .insert({
         position_id: positionId,
         candidate_id: candidateId,
-        start_date: cleanStartDate || startDate,
-        end_date: cleanEndDate !== undefined ? cleanEndDate : endDate,
+        start_date: cleanStartDate,
+        end_date: cleanEndDate ?? null,
         status: initialStatus,
         created_by_user_id: userId,
         updated_by_user_id: userId,

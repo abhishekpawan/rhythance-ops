@@ -195,6 +195,26 @@ describe("POST /api/positions/:id/assign", () => {
           startDate: "banana",
         })
       ),
+      "an empty start date": answerOfRun(
+        await assign("admin", roomy.id, jobseekerId("cash"), {
+          startDate: "",
+        })
+      ),
+      "a start date that does not exist (30 February)": answerOfRun(
+        await assign("admin", roomy.id, jobseekerId("cash"), {
+          startDate: "2027-02-30",
+        })
+      ),
+      "a start date that is a number": answerOfRun(
+        await assign("admin", roomy.id, jobseekerId("cash"), {
+          startDate: 20270104,
+        })
+      ),
+      "a start date that is null": answerOfRun(
+        await assign("admin", roomy.id, jobseekerId("cash"), {
+          startDate: null,
+        })
+      ),
     };
     for (const [k, v] of Object.entries(out))
       expect((v as any).status, k).toBeGreaterThanOrEqual(400);
@@ -203,7 +223,7 @@ describe("POST /api/positions/:id/assign", () => {
     await pin(ASSIGN, 2, "what is refused", out);
   });
 
-  it("the dates decide the status: a start date after today is upcoming, one before is active; no end date is open-ended; an empty end date is a 500", async () => {
+  it("the dates decide the status: a start date after today is upcoming, one before is active; no end date, an empty one and null are open-ended (null in the table); an end date that is not a date is a 400", async () => {
     const made = await makePosition("admin", "dates", { numberOfPositions: 6 });
     const cases: Array<[string, string, Record<string, unknown>]> = [
       [
@@ -228,11 +248,30 @@ describe("POST /api/positions/:id/assign", () => {
         { startDate: "2020-02-03", endDate: "" },
       ],
     ];
+    // two more end dates on a second position (the five seeded jobseekers are all used on the first)
+    const second = await makePosition("admin", "dates2", {
+      numberOfPositions: 3,
+    });
+    const secondCases: Array<[string, string, Record<string, unknown>]> = [
+      [
+        "an end date that is null",
+        "sin",
+        { startDate: "2020-02-03", endDate: null },
+      ],
+      [
+        "an end date that is not a date",
+        "cash",
+        { startDate: "2020-02-03", endDate: "banana" },
+      ],
+    ];
     const out: Record<string, unknown> = {};
-    for (const [name, key, dates] of cases) {
+    for (const [positionId, name, key, dates] of [
+      ...cases.map(([n, k, d]) => [made.id, n, k, d] as const),
+      ...secondCases.map(([n, k, d]) => [second.id, n, k, d] as const),
+    ]) {
       const r = await assign(
         "admin",
-        made.id,
+        positionId,
         jobseekerId(key as keyof typeof JOBSEEKERS),
         {
           sendEmail: false,
@@ -257,6 +296,7 @@ describe("POST /api/positions/:id/assign", () => {
       ).length,
       stored: await rows(made.id),
     };
+    out["the second position afterwards"] = { stored: await rows(second.id) };
     await pin(ASSIGN, 3, "dates and status", out);
   });
 

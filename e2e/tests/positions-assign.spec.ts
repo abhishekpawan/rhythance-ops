@@ -185,6 +185,44 @@ for (const language of ["en", "fr"] as const) {
     });
 
     base(
+      "assign on a position with no end date: the page sends an empty end date, the assignment is open-ended (inbox 132)",
+      async ({ page }) => {
+        const open = await createPositionThroughServer("R8 Open Position", {
+          positionCode: "R8OPEN1",
+          startDate: "2028-01-03",
+          endDate: "",
+          numberOfPositions: 2,
+        });
+        await setEmbeddings(open.id);
+        const calls = watchPositionCalls(page);
+        await openMatching(page, language, 3, "R8 Open Position");
+        const before = mailCount();
+        await page.locator(".assign-btn").first().click();
+        await page
+          .locator(".confirmation-modal .modal-checkbox-input")
+          .uncheck();
+        await page.locator(".confirmation-modal button.success").click();
+        // before the fix this was a 500 and nobody was assigned; `answered` checks the answer is not an error
+        const sent = await answered(calls.assigns);
+        expect(bodyOf(sent)).toEqual({
+          candidateId: PEOPLE.corp,
+          startDate: "2028-01-03",
+          endDate: "",
+          sendEmail: false,
+        });
+        expect(await newMails(before, 0)).toEqual([]);
+        expect(await assignmentsOf(open.id)).toEqual([
+          {
+            candidate_id: PEOPLE.corp,
+            start_date: "2028-01-03",
+            end_date: null,
+            status: "upcoming",
+          },
+        ]);
+      }
+    );
+
+    base(
       "a position with no place left: every Assign button is shut",
       async ({ page }) => {
         const full = await createPositionThroughServer("R8 Full Position", {
