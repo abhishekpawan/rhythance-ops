@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
 
 const clock = path.resolve(
@@ -13,7 +13,8 @@ const run = (env: Record<string, string>) =>
       process.execPath,
       [
         "--import",
-        clock,
+        // a file URL: on Windows, --import refuses a plain absolute path (e:\...)
+        pathToFileURL(clock).href,
         "-e",
         `console.log(JSON.stringify({ now: new Date().toISOString(), ms: Date.now(), explicit: new Date("2020-01-02T03:04:05Z").toISOString(),
           arg: new Date(2020, 0, 2).getFullYear(), instance: new Date() instanceof Date, toronto: new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", dateStyle: "short" }).format(new Date()) }))`,

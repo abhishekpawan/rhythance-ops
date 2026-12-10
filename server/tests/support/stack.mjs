@@ -65,7 +65,11 @@ export function psql(
     ...process.env,
     PGOPTIONS: "-c rhythence.catch_up=new-database",
   };
-  return spawnSync("psql", args, { encoding: "utf8", env });
+  const r = spawnSync("psql", args, { encoding: "utf8", env });
+  // psql on Windows ends its lines with \r\n; every caller compares and splits on \n
+  if (typeof r.stdout === "string") r.stdout = r.stdout.replace(/\r\n/g, "\n");
+  if (typeof r.stderr === "string") r.stderr = r.stderr.replace(/\r\n/g, "\n");
+  return r;
 }
 
 /** Migration files in run order: 000 .. 034 (032 is the catch-up). */

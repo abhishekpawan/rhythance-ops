@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -21,7 +21,8 @@ beforeAll(() => {
     process.execPath,
     [
       "--import",
-      path.join(support, "outbound-guard.mjs"),
+      // a file URL: on Windows, --import refuses a plain absolute path (e:\...)
+      pathToFileURL(path.join(support, "outbound-guard.mjs")).href,
       path.join(here, "fixtures/outbound-probe.mjs"),
     ],
     {
