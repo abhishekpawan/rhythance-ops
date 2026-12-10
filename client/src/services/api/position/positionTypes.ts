@@ -164,3 +164,11 @@ export interface ClientPositionsResponse {
     hasPrevPage: boolean;
   };
 }
+
+/**
+ * What a draft save sends: the form's values as they are held. A draft opened again can hold null where the table holds
+ * nothing (a field nobody typed), and it goes back as null (inbox 136).
+ */
+export type PositionDraftData = {
+  [K in keyof PositionData]?: PositionData[K] | null;
+};

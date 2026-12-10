@@ -19,12 +19,13 @@ import { choose } from "../support/ui";
 import {
   addOptions,
   answered,
-  assignThroughServer,
+  assignmentsOf,
   bodyOf,
   CLIENT,
+  createDraftThroughServer,
   createPositionThroughServer,
   draftRow,
-  PEOPLE,
+  POSITION,
   formErrors,
   fillPosition,
   formText,
@@ -481,13 +482,8 @@ for (const language of ["en", "fr"] as const) {
           notes: "R8 journey notes",
         });
         await expect(page.locator("#billRate")).toHaveValue("35.00");
-        // the draft holds no project completion date, and the form reads that as null, which its check refuses without a
-        // word: the button does nothing, the box gets the focus, nothing is sent (inbox 136)
-        await submit(page);
-        await expect(page.locator("#projCompDate")).toBeFocused();
-        expect(calls.creates.length).toBe(0);
-        expect(await formErrors(page)).toBe("[]\n");
-        await fillPosition(page, { projCompDate: "2027-05-31" });
+        // the draft holds no project completion date (null in the table) and the form takes that as nothing typed: the
+        // button sends the position, the date goes back as it was (inbox 136)
         await submit(page);
         const created = await answered(calls.creates);
         const body = bodyOf(created);
@@ -501,7 +497,7 @@ for (const language of ["en", "fr"] as const) {
           markup: "75",
           billRate: "35.00",
           numberOfPositions: 2,
-          projCompDate: "2027-05-31",
+          projCompDate: null,
           // the draft kept NW004; the code is made again when a draft is opened, and the draft's own counts: NW005
           positionCode: "NW005",
         });
@@ -517,6 +513,92 @@ for (const language of ["en", "fr"] as const) {
         expect(await draftRow(made.id)).toBeNull();
         expect((await savedDrafts()).length).toBe(0);
         expect((await savedPositions()).length).toBe(1);
+      }
+    );
+
+    base(
+      "finish a draft whose empty fields are null: only what the form requires is typed, the null fields go back as null",
+      async ({ page }) => {
+        const calls = watchPositionCalls(page);
+        // a draft as the table holds one that was made without the optional boxes: they are null, not empty texts
+        const draft = await createDraftThroughServer({
+          client: CLIENT.northwind,
+          title: "R8 Null Draft",
+          startDate: "2027-01-04",
+          description: "R8 draft with null fields",
+          streetAddress: "1 Test Street",
+          city: "Toronto",
+          province: "ON",
+          postalCode: "M5V 0A1",
+          employmentTerm: "Temporary",
+          employmentType: "Full-time",
+          positionCategory: "Warehouse",
+          experience: "0-6 Months",
+          payrateType: "Hourly",
+          numberOfPositions: 2,
+          regularPayRate: "20",
+          billRate: "35.00",
+        });
+        expect(draft).toMatchObject({
+          markup: null,
+          client_manager: null,
+          sales_manager: null,
+          position_number: null,
+          premium_pay_rate: null,
+          assigned_to: null,
+          proj_comp_date: null,
+          task_time: null,
+          notes: null,
+          end_date: null,
+        });
+        await openCreate(
+          page,
+          language,
+          `/position-management/drafts/edit/${draft.id}`
+        );
+        await expect(page.locator("#description")).toHaveValue(
+          "R8 draft with null fields"
+        );
+        // the form requires an end date, notes and one document, and the draft has none of them
+        await fillPosition(page, {
+          endDate: "2027-06-30",
+          notes: "R8 finished draft",
+          sin: true,
+        });
+        await submit(page);
+        const created = await answered(calls.creates);
+        expect(bodyOf(created)).toMatchObject({
+          title: "R8 Null Draft",
+          endDate: "2027-06-30",
+          notes: "R8 finished draft",
+          markup: null,
+          clientManager: null,
+          salesManager: null,
+          assignedTo: null,
+          projCompDate: null,
+          taskTime: null,
+          premiumPayRate: null,
+          // the two the table cannot leave empty take the form's own default
+          preferredPaymentMethod: "N/A",
+          terms: "N/A",
+        });
+        await expect(page).toHaveURL(
+          /\/position-management\/drafts$|\/position-management$/,
+          { timeout: 15_000 }
+        );
+        const [row] = await savedPositions();
+        expect(row).toMatchObject({
+          title: "R8 Null Draft",
+          markup: null,
+          client_manager: null,
+          sales_manager: null,
+          assigned_to: null,
+          proj_comp_date: null,
+          task_time: null,
+          preferred_payment_method: "N/A",
+          terms: "N/A",
+        });
+        expect(await draftRow(draft.id)).toBeNull();
       }
     );
 
@@ -553,12 +635,8 @@ for (const language of ["en", "fr"] as const) {
           `edit-form.${language}.txt`,
         ]);
         await page.locator("#city").fill("Ottawa");
-        // a position the form made has no project completion date (null in the table), and the edit form's check refuses
-        // null without a word, as it does for a draft: the button does nothing until the date is typed (inbox 136)
-        await submit(page);
-        await expect(page.locator("#projCompDate")).toBeFocused();
-        expect(calls.updates.length).toBe(0);
-        await fillPosition(page, { projCompDate: "2027-05-31" });
+        // a position the form made has no project completion date (null in the table): the form takes that as nothing
+        // typed, the button sends the change and the date goes back as it was (inbox 136)
         await submit(page);
         const sent = await answered(calls.updates);
         expect(new URL(sent.url()).pathname).toBe(`/api/positions/${made.id}`);
@@ -573,12 +651,13 @@ for (const language of ["en", "fr"] as const) {
           markup: "75",
           billRate: "35.00",
           numberOfPositions: 2,
-          projCompDate: "2027-05-31",
+          projCompDate: null,
         });
         await expect(page).toHaveURL(LIST, { timeout: 15_000 });
         const row = await positionRow(made.id);
         expect(row).toMatchObject({
           city: "Ottawa",
+          proj_comp_date: null,
           updated_by_user_id: row.created_by_user_id,
         });
       }
@@ -587,26 +666,21 @@ for (const language of ["en", "fr"] as const) {
     // "Copy from a position" resets the form with every column of the source (the page keeps what it needs and the rest
     // rides along in the form's values). R-8b step 2a (inbox 128): the server keeps only the keys the form sends.
     /**
-     * A position made the way the form makes one (the optional boxes sent empty), with a jobseeker assigned, then the copy
-     * card with its client and position chosen, and the form filled from it (the code made again).
+     * The copy card with a client and one of its positions chosen, and the form filled from it (the code made again). The
+     * source is the seeded Warehouse Associate: its client manager, sales manager, position number, premium pay rate,
+     * overtime figures, assigned-to, project completion date and task time are all null in the table (inbox 136).
      */
     async function copyOfASource(page: Page) {
-      const source = await createPositionThroughServer("R8 Copy Source", {
-        positionCode: "R8COPY1",
-        positionNumber: "R8-N-7",
-        clientManager: "Test Recruiter Manager",
-        salesManager: "Test Sales",
-        premiumPayRate: "",
-        markup: "75",
-        billRate: "35.00",
-        experience: "0-6 Months",
-        assignedTo: "",
-        projCompDate: "",
-        taskTime: "",
+      const stored = await positionRow(POSITION.warehouse);
+      expect(stored).toMatchObject({
+        client_manager: null,
+        sales_manager: null,
+        position_number: null,
+        premium_pay_rate: null,
+        assigned_to: null,
+        proj_comp_date: null,
+        task_time: null,
       });
-      await assignThroughServer(source.id, PEOPLE.sin);
-      const stored = await positionRow(source.id);
-      expect(stored.assigned_jobseekers).toEqual([PEOPLE.sin]);
       await openCreate(page, language);
       // the position dropdown is a skeleton while the client's positions load, and the dropdown that is second on the page
       // then is the form's own client one: choose the position only once the answer is in and the skeleton is gone
@@ -618,9 +692,9 @@ for (const language of ["en", "fr"] as const) {
       await choose(page, 0, "Northwind");
       await loaded;
       await expect(page.locator(".invoice-dropdown-skeleton")).toHaveCount(0);
-      await choose(page, 1, "R8 Copy Source");
+      await choose(page, 1, "Warehouse Associate - ");
       await expect(page.locator("#description")).toHaveValue(
-        "R8 journey position. Synthetic."
+        "Pick and pack. Synthetic position."
       );
       await expect(page.locator("#positionCode")).toHaveValue("NW004");
       return stored;
@@ -631,13 +705,27 @@ for (const language of ["en", "fr"] as const) {
       async ({ page }) => {
         const calls = watchPositionCalls(page);
         const source = await copyOfASource(page);
-        // a position the form made has no project completion date (null in the table): the form wants it typed (inbox 136)
-        await fillPosition(page, { projCompDate: "2027-05-31" });
+        // the seeded source asks for what the form requires and the seed leaves out: one document and the notes
+        await fillPosition(page, { sin: true, notes: "R8 copied notes" });
         await submit(page);
         const sent = await answered(calls.creates);
         // the copy's own columns (id, stamps, who is assigned, the embedding) stay in the form's values and never reach the
         // body: the form's check keeps only the fields it knows
         expect(Object.keys(bodyOf(sent)).sort()).toEqual(CREATE_KEYS);
+        // the fields that were null in the source go as null, not as an empty text; the overtime figures go empty as for any
+        // position without overtime
+        expect(bodyOf(sent)).toMatchObject({
+          clientManager: null,
+          salesManager: null,
+          positionNumber: null,
+          premiumPayRate: null,
+          assignedTo: null,
+          projCompDate: null,
+          taskTime: null,
+          overtimeHours: "",
+          overtimeBillRate: "",
+          overtimePayRate: "",
+        });
         await expect(page).toHaveURL(LIST, { timeout: 15_000 });
         const rows = (await savedPositions()).filter((r) => r.id !== source.id);
         expect(rows.length).toBe(1);
@@ -654,19 +742,23 @@ for (const language of ["en", "fr"] as const) {
           is_draft: false,
           // what the copy carried
           client: CLIENT.northwind,
-          title: "R8 Copy Source",
-          position_number: "R8-N-7",
-          description: "R8 journey position. Synthetic.",
+          title: "Warehouse Associate",
+          description: "Pick and pack. Synthetic position.",
           city: "Toronto",
           regular_pay_rate: "20",
           markup: "75",
-          bill_rate: "35.00",
-          proj_comp_date: "2027-05-31",
+          bill_rate: "35",
+          // what was null in the source goes back as null: the body carries null, not an empty text
+          client_manager: null,
+          sales_manager: null,
+          position_number: null,
+          premium_pay_rate: null,
+          assigned_to: null,
+          proj_comp_date: null,
+          task_time: null,
         });
-        // the source is as it was
-        expect((await positionRow(source.id)).assigned_jobseekers).toEqual([
-          PEOPLE.sin,
-        ]);
+        // the source keeps its three assigned jobseekers
+        expect(await assignmentsOf(source.id)).toHaveLength(3);
       }
     );
 
@@ -699,10 +791,13 @@ for (const language of ["en", "fr"] as const) {
           is_draft: true,
           created_by_user_id: STAFF.admin.id,
           client: CLIENT.northwind,
-          title: "R8 Copy Source",
+          title: "Warehouse Associate",
           position_code: "NW004",
-          description: "R8 journey position. Synthetic.",
+          description: "Pick and pack. Synthetic position.",
           city: "Toronto",
+          client_manager: null,
+          position_number: null,
+          proj_comp_date: null,
         });
         expect(draft.id).not.toBe(source.id);
         // the stamp is the server's own (the test server's clock stands still), not the source's

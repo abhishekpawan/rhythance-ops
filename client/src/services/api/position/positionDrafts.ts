@@ -5,11 +5,11 @@ import type {
   PositionDraftFilters,
   PositionDraftResponse,
 } from "./positionDraftTypes";
-import type { PositionData } from "./positionTypes";
+import type { PositionDraftData } from "./positionTypes";
 
 // Position drafts management
 export const savePositionDraft = async (
-  draftData: Partial<PositionData>
+  draftData: PositionDraftData
 ): Promise<PositionDraftResponse> => {
   try {
     // For creating new drafts or updating drafts without an ID

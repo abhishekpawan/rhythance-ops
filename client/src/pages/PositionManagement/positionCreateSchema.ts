@@ -1,5 +1,25 @@
 import { z } from "zod";
 
+// A saved position or draft can hold null where the form wants text (the table keeps a field nobody typed as null): the form
+// reads null as "nothing typed", so such a position can be saved again without typing the empty fields (inbox 136). A field
+// that was null and is not touched goes back as null, so what the table holds does not change. (`z.preprocess` is not used:
+// once a field has failed, zod hands the next preprocessed field its raw value and the checks below would meet a null.)
+const optionalText = z.string().nullish();
+const flag = z
+  .boolean()
+  .nullish()
+  .transform((value) => value ?? false);
+const textOrDefault = (fallback: string) =>
+  z
+    .string()
+    .nullish()
+    .transform((value) => value ?? fallback);
+// null is "required" like an empty box, in the page's words
+const requiredText = (message: string) =>
+  z
+    .string({ invalid_type_error: message, required_error: message })
+    .min(1, { message });
+
 // Define form schema function to support translations
 export const createPositionFormSchema = (t: (key: string) => string) => {
   const detailRowSchema = z.object({
@@ -20,96 +40,84 @@ export const createPositionFormSchema = (t: (key: string) => string) => {
       .min(1, { message: t("positionCreate.errors.billRateRequired") }),
   });
 
+  const documentsSchema = z.object({
+    license: z.boolean().default(false),
+    driverAbstract: z.boolean().default(false),
+    tdgCertificate: z.boolean().default(false),
+    sin: z.boolean().default(false),
+    immigrationStatus: z.boolean().default(false),
+    passport: z.boolean().default(false),
+    cvor: z.boolean().default(false),
+    resume: z.boolean().default(false),
+    articlesOfIncorporation: z.boolean().default(false),
+    directDeposit: z.boolean().default(false),
+  });
+
   return z
     .object({
-      client: z
-        .string()
-        .min(1, { message: t("positionCreate.errors.clientRequired") }),
-      title: z
-        .string()
-        .min(1, { message: t("positionCreate.errors.titleRequired") }),
-      positionCode: z.string().optional(),
-      startDate: z
-        .string()
-        .min(1, { message: t("positionCreate.errors.startDateRequired") }),
-      endDate: z
-        .string()
-        .min(1, { message: t("positionCreate.errors.endDateRequired") }),
-      showOnJobPortal: z.boolean().default(false),
-      stat: z.boolean().default(false),
-      isSubcategoryForm: z.boolean().default(false),
-      subcategoryPosition: z.array(z.string()).default([]),
-      subcategoryPositionDetails: z.array(detailRowSchema).default([]),
-      clientManager: z.string().optional(),
-      salesManager: z.string().optional(),
-      positionNumber: z.string().optional(),
-      description: z
-        .string()
-        .min(1, { message: t("positionCreate.errors.descriptionRequired") }),
+      client: requiredText(t("positionCreate.errors.clientRequired")),
+      title: requiredText(t("positionCreate.errors.titleRequired")),
+      positionCode: optionalText,
+      startDate: requiredText(t("positionCreate.errors.startDateRequired")),
+      endDate: requiredText(t("positionCreate.errors.endDateRequired")),
+      showOnJobPortal: flag,
+      stat: flag,
+      isSubcategoryForm: flag,
+      subcategoryPosition: z
+        .array(z.string())
+        .nullish()
+        .transform((value) => value ?? []),
+      subcategoryPositionDetails: z
+        .array(detailRowSchema)
+        .nullish()
+        .transform((value) => value ?? []),
+      clientManager: optionalText,
+      salesManager: optionalText,
+      positionNumber: optionalText,
+      description: requiredText(t("positionCreate.errors.descriptionRequired")),
 
-      streetAddress: z
-        .string()
-        .min(1, { message: t("positionCreate.errors.streetAddressRequired") }),
-      city: z
-        .string()
-        .min(1, { message: t("positionCreate.errors.cityRequired") }),
-      province: z
-        .string()
-        .min(1, { message: t("positionCreate.errors.provinceRequired") }),
-      postalCode: z
-        .string()
-        .min(1, { message: t("positionCreate.errors.postalCodeRequired") }),
+      streetAddress: requiredText(
+        t("positionCreate.errors.streetAddressRequired")
+      ),
+      city: requiredText(t("positionCreate.errors.cityRequired")),
+      province: requiredText(t("positionCreate.errors.provinceRequired")),
+      postalCode: requiredText(t("positionCreate.errors.postalCodeRequired")),
 
-      employmentTerm: z
-        .string()
-        .min(1, { message: t("positionCreate.errors.employmentTermRequired") }),
-      employmentType: z
-        .string()
-        .min(1, { message: t("positionCreate.errors.employmentTypeRequired") }),
-      positionCategory: z
-        .string()
-        .min(1, {
-          message: t("positionCreate.errors.positionCategoryRequired"),
-        }),
-      experience: z
-        .string()
-        .min(1, { message: t("positionCreate.errors.experienceRequired") }),
+      employmentTerm: requiredText(
+        t("positionCreate.errors.employmentTermRequired")
+      ),
+      employmentType: requiredText(
+        t("positionCreate.errors.employmentTypeRequired")
+      ),
+      positionCategory: requiredText(
+        t("positionCreate.errors.positionCategoryRequired")
+      ),
+      experience: requiredText(t("positionCreate.errors.experienceRequired")),
 
-      documentsRequired: z.object({
-        license: z.boolean().default(false),
-        driverAbstract: z.boolean().default(false),
-        tdgCertificate: z.boolean().default(false),
-        sin: z.boolean().default(false),
-        immigrationStatus: z.boolean().default(false),
-        passport: z.boolean().default(false),
-        cvor: z.boolean().default(false),
-        resume: z.boolean().default(false),
-        articlesOfIncorporation: z.boolean().default(false),
-        directDeposit: z.boolean().default(false),
-      }),
+      documentsRequired: documentsSchema
+        .nullish()
+        .transform((value) => value ?? documentsSchema.parse({})),
 
       // Optional at schema level; enforced in superRefine for non-subcategory.
-      payrateType: z.string().optional(),
+      payrateType: optionalText,
       numberOfPositions: z.coerce.number().optional(),
-      regularPayRate: z.string().optional(),
-      premiumPayRate: z.string().optional(),
-      markup: z.string().optional(),
-      billRate: z.string().optional(),
+      regularPayRate: optionalText,
+      premiumPayRate: optionalText,
+      markup: optionalText,
+      billRate: optionalText,
 
-      overtimeEnabled: z.boolean().default(false),
-      overtimeHours: z.string().optional(),
-      overtimeBillRate: z.string().optional(),
-      overtimePayRate: z.string().optional(),
+      overtimeEnabled: flag,
+      overtimeHours: optionalText,
+      overtimeBillRate: optionalText,
+      overtimePayRate: optionalText,
 
-      preferredPaymentMethod: z.string().default("N/A"),
-      terms: z.string().default("N/A"),
+      preferredPaymentMethod: textOrDefault("N/A"),
+      terms: textOrDefault("N/A"),
 
-      notes: z
-        .string()
-        .min(1, { message: t("positionCreate.errors.notesRequired") }),
-      assignedTo: z.string().optional(),
-      projCompDate: z.string().optional(),
-      taskTime: z.string().optional(),
+      notes: requiredText(t("positionCreate.errors.notesRequired")),
+      assignedTo: optionalText,
+      projCompDate: optionalText,
+      taskTime: optionalText,
     })
     .superRefine((data, ctx) => {
       if (data.isSubcategoryForm) {
@@ -129,7 +137,9 @@ export const createPositionFormSchema = (t: (key: string) => string) => {
         if (details.length !== labels.length) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: t("positionCreate.errors.subcategoryPositionDetailsMismatch"),
+            message: t(
+              "positionCreate.errors.subcategoryPositionDetailsMismatch"
+            ),
             path: ["subcategoryPositionDetails"],
           });
           return;
@@ -151,7 +161,9 @@ export const createPositionFormSchema = (t: (key: string) => string) => {
         return;
       }
 
-      if (!Object.values(data.documentsRequired).some((value) => value === true)) {
+      if (
+        !Object.values(data.documentsRequired).some((value) => value === true)
+      ) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           message: t("positionCreate.errors.documentsRequired"),
