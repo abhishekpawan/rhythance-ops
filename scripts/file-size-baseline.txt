@@ -22,11 +22,9 @@
 2065 client/src/pages/JobseekerProfile/ProfileCreate.tsx
 473 client/src/pages/JobseekerProfile/profileSchemas.ts
 310 client/src/pages/Legal/TermsOfService.tsx
-326 client/src/pages/PositionManagement/components/BasicDetailsSection.tsx
 513 client/src/pages/RecruiterHierarchy.tsx
 319 client/src/services/api/auth.ts
 324 client/src/services/api/jobseeker.ts
-875 client/src/services/api/position.ts
 663 client/src/styles/components/CommonTable.css
 323 client/src/styles/components/CustomDropdown.css
 513 client/src/styles/components/form.css
