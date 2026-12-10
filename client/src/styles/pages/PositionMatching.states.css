@@ -157,27 +157,6 @@
   font-family: "Courier New", monospace;
 }
 
-.algorithm-metrics {
-  display: flex;
-  justify-content: space-between;
-  margin-top: var(--spacing-3);
-  padding: var(--spacing-2) var(--spacing-3);
-  background: rgba(0, 0, 0, 0.05);
-  border-radius: var(--border-radius);
-  border: 1px solid var(--border);
-}
-
-.dark .algorithm-metrics {
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.metric {
-  font-size: 12px;
-  color: var(--text-muted);
-  font-family: "Courier New", monospace;
-  animation: metricUpdate 1s ease-in-out infinite;
-}
-
 .loading-message {
   max-width: 400px;
   width: 100%;
@@ -241,20 +220,5 @@
   }
   50% {
     transform: translateX(100%);
-  }
-}
-
-@keyframes metricUpdate {
-  0%,
-  90% {
-    opacity: 0.7;
-  }
-  95% {
-    opacity: 1;
-    transform: scale(1.05);
-  }
-  100% {
-    opacity: 0.7;
-    transform: scale(1);
   }
 }
