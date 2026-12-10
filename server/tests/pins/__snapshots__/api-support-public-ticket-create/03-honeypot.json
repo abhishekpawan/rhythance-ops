@@ -1,0 +1,16 @@
+{
+  "answer": {
+    "status": 200,
+    "json": {
+      "success": true
+    }
+  },
+  "messagesSent": [
+    {
+      "to": [
+        "support@example.test"
+      ],
+      "subject": "[Test Portal] SUP-<number>: Sign-in help: I cannot sign in"
+    }
+  ]
+}

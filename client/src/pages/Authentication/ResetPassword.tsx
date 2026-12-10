@@ -11,6 +11,7 @@ import "../../styles/pages/ForgotPassword.css";
 import "../../styles/components/form.css";
 import "../../styles/components/button.css";
 import { AppHeader } from "../../components/AppHeader";
+import { AuthToolbar } from "../../components/SignedOutHelp/AuthToolbar";
 import { useAuth } from "../../contexts/AuthContext";
 import { useLanguage } from "../../contexts/language/language-provider";
 
@@ -154,20 +155,23 @@ type ResetPasswordFormData = z.infer<typeof resetPasswordSchema>;
     }
   };
 
+  // the same header buttons in every state: help, language and theme, then the way back
+  const headerActions = (
+    <>
+      <AuthToolbar />
+      <button className="button button-icon" onClick={() => navigate("/")}>
+        <ArrowLeft className="icon" size={16} />
+        <span>{t('reset.backToDashboard')}</span>
+      </button>
+    </>
+  );
+
   if (isVerifying) {
     return (
       <div className="page-container">
         <AppHeader
           title={t('reset.title')}
-          actions={
-            <button
-              className="button button-icon"
-              onClick={() => navigate("/")}
-            >
-              <ArrowLeft className="icon" size={16} />
-              <span>{t('reset.backToDashboard')}</span>
-            </button>
-          }
+          actions={headerActions}
           hideHamburgerMenu={!isAuthenticated}
         />
         <div className="centered-container">
@@ -192,15 +196,7 @@ type ResetPasswordFormData = z.infer<typeof resetPasswordSchema>;
       <div className="page-container">
         <AppHeader
           title={t('reset.title')}
-          actions={
-            <button
-              className="button button-icon"
-              onClick={() => navigate("/")}
-            >
-              <ArrowLeft className="icon" size={16} />
-              <span>{t('reset.backToDashboard')}</span>
-            </button>
-          }
+          actions={headerActions}
           hideHamburgerMenu={!isAuthenticated}
         />
         <div className="centered-container">
@@ -233,15 +229,7 @@ type ResetPasswordFormData = z.infer<typeof resetPasswordSchema>;
       <div className="page-container">
         <AppHeader
           title={t('reset.title')}
-          actions={
-            <button
-              className="button button-icon"
-              onClick={() => navigate("/")}
-            >
-              <ArrowLeft className="icon" size={16} />
-              <span>{t('reset.backToDashboard')}</span>
-            </button>
-          }
+          actions={headerActions}
           hideHamburgerMenu={!isAuthenticated}
         />
         <div className="centered-container">
@@ -276,12 +264,7 @@ type ResetPasswordFormData = z.infer<typeof resetPasswordSchema>;
     <div className="page-container">
       <AppHeader
         title={t('reset.title')}
-        actions={
-          <button className="button button-icon" onClick={() => navigate("/")}>
-            <ArrowLeft className="icon" size={16} />
-            <span>{t('reset.backToDashboard')}</span>
-          </button>
-        }
+        actions={headerActions}
         hideHamburgerMenu={!isAuthenticated}
       />
       <div className="centered-container">

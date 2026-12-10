@@ -51,6 +51,16 @@ Status changes and messages go through database functions (`support_change_statu
 
 The ticket list asks the database only for the columns its serializer writes for the viewer (`ticketColumnsFor` in `support.serializers.ts`): everyone but the agent gets no technical context, requester email, assignee or effort. A new column that a serializer should show must be added to that list too (the list pins fail if it is not).
 
+## Signed-out help
+
+People who cannot sign in (stuck on the phone code, a broken reset link, no access) reach support through a public form. `POST /api/support/public/tickets` (`server/src/routes/support/publicTicketCreate.ts`, mounted first in `routes/support/index.ts`, no auth) takes `{ name, email, message, locale?, context?, idempotencyKey, website? }` and answers `{ success: true }` and nothing else: no ticket number, and the same answer whether or not the address has an account (accounts are never looked up). A bad input is `400 { success: false, error, code: "INVALID_INPUT" }` (name 1 to 100 characters, a valid email of at most 254, message 1 to 4000, `idempotencyKey` a UUID).
+
+- **Stored as:** no requester (`requester_id` null), `requester_roles` `["signed_out"]` (the marker the code tests with `isSignedOutTicket`, `support.signedOut.ts`), type `bug`, urgency `blocked` (priority p1), title `Sign-in help: <first line, 80 characters>`. The context is cleaned like any other (no user).
+- **Limits** (`supportRateLimits.ts`, counted in memory, refusals included): 5 requests an hour per address (`req.ip`) and 50 an hour for the whole form; over either is a 429.
+- **Honeypot:** the field `website` is hidden in the form; a bot that fills it gets `{ success: true }` and nothing is stored or sent.
+- **Replay:** a key that already belongs to a ticket (anyone's) gets `{ success: true }`, no second ticket, no email.
+- **Emails:** only the support team is told (#16). Nothing is ever sent to the address the visitor typed when the ticket is created, so the form cannot be used to send mail to strangers. When an agent replies or sets `waiting_on_client` / `resolved` (#19, #20) the email does go to that address, but without the portal link (they cannot open it): it asks them to reply to the email, and the message carries the first support "to" address as reply-to. If no support address is set, the normal email is sent.
+
 ## Emails
 
 Five emails, #16 to #20, described in [email-triggers.md](../email-triggers.md). Notifications to the support team go to the Portal Settings `email.supportNotifyTo` / `email.supportNotifyCc`; if "to" is empty, no notification is sent.
@@ -61,7 +71,7 @@ Five emails, #16 to #20, described in [email-triggers.md](../email-triggers.md).
 | --- | --- |
 | Pages and components | `client/src/pages/Support/`; built on the shared pieces in `client/src/components/` (`Pagination`, `EmptyState`, `StatusBadge`, `Modal`, see [code-structure.md](../development/code-structure.md)) |
 | API client | `client/src/services/api/support.ts` |
-| Routes | `server/src/routes/support/` (`tickets.ts`, `ticketActions.ts`, `attachments.ts`) |
+| Routes | `server/src/routes/support/` (`tickets.ts`, `ticketActions.ts`, `attachments.ts`, `publicTicketCreate.ts`) |
 | Services | `server/src/services/support.*.ts` (permissions, email, attachments, serializers, context, errors) |
 | Schema | `server/src/db/migration_v2/027_support_module.sql` (tables `support_tickets`, `support_ticket_messages`, `support_ticket_attachments`, `support_ticket_status_events`; private storage bucket; RLS) |
 | Texts | `client/src/contexts/language/locales/{en,fr}/support.json` |

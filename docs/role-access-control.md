@@ -141,6 +141,7 @@ These routes inherit the menu-page access above.
 - Reports subpages under `/reports/*` use `Reports`
 - Onboarding consent: `/onboarding-consent` uses common authenticated user access
 - Public routes (no auth required): `/consent` (document signing), `/terms-of-service`, `/privacy-policy`
+- Public API endpoint for the signed-out help form: `POST /api/support/public/tickets` (no token, rate limited, creates a support ticket and tells the support team; see [features/support-tickets.md](features/support-tickets.md))
 
 ## Implementation Notes
 

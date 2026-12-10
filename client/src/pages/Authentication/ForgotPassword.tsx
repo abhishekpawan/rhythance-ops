@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { resetPassword } from "../../lib/auth";
 import { ArrowLeft, MailCheck } from "lucide-react";
 import { AppHeader } from "../../components/AppHeader";
+import { AuthToolbar } from "../../components/SignedOutHelp/AuthToolbar";
 import "../../styles/variables.css";
 import "../../styles/pages/ForgotPassword.css";
 import "../../styles/components/form.css";
@@ -60,6 +61,7 @@ export function ForgotPassword() {
       <div className={`page-container ${hideHamburgerMenu ? "hide-hamburger-menu" : ""}`}>
         <AppHeader
           title={t('forgot.title')}
+          actions={<AuthToolbar />}
           hideHamburgerMenu={hideHamburgerMenu}
         />
         <div className="centered-container">
@@ -101,6 +103,7 @@ export function ForgotPassword() {
     <div className={`page-container ${hideHamburgerMenu ? "hide-hamburger-menu" : ""}`}>
       <AppHeader
         title={t('forgot.title')}
+        actions={<AuthToolbar />}
         hideHamburgerMenu={hideHamburgerMenu}
       />
       <div className="centered-container">

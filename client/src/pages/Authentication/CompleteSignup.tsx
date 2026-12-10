@@ -7,8 +7,7 @@ import { completeOnboardingAPI, sendOtpAPI, verifyOtpAPI, checkPhoneAvailability
 import { Eye, EyeOff, CheckCircle, AlertCircle, Check } from "lucide-react";
 import { isValidPhoneNumber } from "../../utils/validation";
 import { useLanguage } from "../../contexts/language/language-provider";
-import { ThemeToggle } from "../../components/theme-toggle";
-import { LanguageToggle } from "../../components/LanguageToggle";
+import { AuthToolbar } from "../../components/SignedOutHelp/AuthToolbar";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 import "../../styles/variables.css";
@@ -62,12 +61,7 @@ export function CompleteSignup() {
   const [checkingPhone, setCheckingPhone] = useState(false);
 
   // Header actions component
-  const headerActions = (
-    <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-      <LanguageToggle />
-      <ThemeToggle />
-    </div>
-  );
+  const headerActions = <AuthToolbar />;
 
   const {
     register,

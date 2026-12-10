@@ -1,0 +1,40 @@
+{
+  "messagesSent": [
+    {
+      "to": [
+        "support@example.test"
+      ],
+      "subject": "[Test Portal] SUP-<number>: Sign-in help: I cannot sign in"
+    },
+    {
+      "to": [
+        "reply-to-<uuid>@example.test"
+      ],
+      "replyTo": [
+        "support@example.test"
+      ],
+      "asksReplyByEmail": true,
+      "subject": "[Test Portal] SUP-<number>: Sign-in help: I cannot sign in"
+    },
+    {
+      "to": [
+        "reply-to-<uuid>@example.test"
+      ],
+      "replyTo": [
+        "support@example.test"
+      ],
+      "asksReplyByEmail": true,
+      "subject": "[Test Portal] SUP-<number>: Sign-in help: I cannot sign in"
+    },
+    {
+      "to": [
+        "reply-to-<uuid>@example.test"
+      ],
+      "replyTo": [
+        "support@example.test"
+      ],
+      "asksReplyByEmail": true,
+      "subject": "[Test Portal] SUP-<number>: Sign-in help: I cannot sign in"
+    }
+  ]
+}

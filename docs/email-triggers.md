@@ -122,6 +122,7 @@ Last verified against the code: November 2026.
 - Files: `server/src/services/support.email.ts`, `server/src/routes/support/`. Templates: `support-*.ts`. From address: no-reply sender. Subject: `[{PORTAL_NAME}] SUP-0001: {title}`.
 - Emails to the support team (#16, #17, #18) go to the portal settings `email.supportNotifyTo` (CC `email.supportNotifyCc`); **if the "to" setting is empty nothing is sent**.
 - Emails to the requester (#19, #20) go to the requester's email. Internal notes never email the requester.
+- **Tickets raised from the signed-out help form** (`requester_roles` contains `signed_out`, `POST /api/support/public/tickets`): the creation email (#16) goes to the support team only, never to the typed address. #19 and #20 go to that address with **reply-to set to the first `email.supportNotifyTo` address** and, instead of the portal link and button, one sentence asking them to reply to the email (the templates take `replyByEmail`). If `email.supportNotifyTo` is empty these emails look like the normal ones. Code: `server/src/services/support.signedOut.ts`.
 - All support emails are fire-and-forget; failures are logged only. See [features/support-tickets.md](features/support-tickets.md).
 
 ## Settings and variables used for email

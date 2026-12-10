@@ -8,6 +8,7 @@ import "../../styles/variables.css";
 import "../../styles/pages/TwoFactorAuth.css";
 import "../../styles/components/button.css";
 import { AppHeader } from "../../components/AppHeader";
+import { AuthToolbar } from "../../components/SignedOutHelp/AuthToolbar";
 import { useLanguage } from "../../contexts/language/language-provider";
 
 export function TwoFactorAuth() {
@@ -112,6 +113,7 @@ export function TwoFactorAuth() {
     <>
       <AppHeader
         title={t('auth.twoFactorAuth')}
+        actions={<AuthToolbar />}
         hideHamburgerMenu={true}
       />
       <div className="centered-container">

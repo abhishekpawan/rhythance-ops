@@ -6,6 +6,7 @@ import "../../styles/variables.css";
 import "../../styles/pages/VerificationPending.css";
 import "../../styles/components/button.css";
 import { AppHeader } from "../../components/AppHeader";
+import { AuthToolbar } from "../../components/SignedOutHelp/AuthToolbar";
 import { useLanguage } from "../../contexts/language/language-provider";
 
 export function VerificationPending() {
@@ -52,7 +53,10 @@ export function VerificationPending() {
 
   return (
     <div className="page-container">
-      <AppHeader title={t('verificationPending.title')} />
+      <AppHeader
+        title={t('verificationPending.title')}
+        actions={<AuthToolbar />}
+      />
       <div className="centered-container">
         <div className="centered-card">
           <div className="icon-circle">

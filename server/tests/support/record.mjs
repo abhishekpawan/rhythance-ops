@@ -22,11 +22,17 @@ export function describeMail(msg) {
     to: list(msg.to),
     cc: list(msg.cc),
     bcc: list(msg.bcc),
+    // only when set, so every other recorded message keeps its shape
+    ...(msg.replyTo ? { replyTo: list(msg.replyTo) } : {}),
     from: typeof msg.from === "string" ? msg.from : msg.from?.email,
     subject: msg.subject,
     templateId: msg.templateId,
     attachments: (msg.attachments ?? []).map((a) => a.filename),
     htmlLength: typeof msg.html === "string" ? msg.html.length : 0,
     textLength: typeof msg.text === "string" ? msg.text.length : 0,
+    // true when the text asks the reader to answer by email (the signed-out support replies); never the text itself
+    ...(/reply to this email/i.test(String(msg.text ?? ""))
+      ? { asksReplyByEmail: true }
+      : {}),
   };
 }

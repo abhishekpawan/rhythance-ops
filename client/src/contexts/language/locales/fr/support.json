@@ -210,6 +210,30 @@
       "invalidTransition": "Changement de statut non autorisé pour ce ticket.",
       "updateFailed": "Impossible de mettre à jour le ticket. Veuillez réessayer.",
       "reopenWindowExpired": "Le délai de réouverture de 14 jours est expiré. Veuillez créer un nouveau ticket."
+    },
+    "signedOutHelp": {
+      "helpButton": "Aide",
+      "helpAriaLabel": "Obtenir de l'aide pour se connecter",
+      "title": "Besoin d'aide pour vous connecter?",
+      "intro": "Dites-nous ce qui ne va pas et nous vous répondrons par courriel.",
+      "nameLabel": "Votre nom",
+      "emailLabel": "Votre courriel",
+      "messageLabel": "Qu'est-ce qui ne va pas?",
+      "messagePlaceholder": "Par exemple : je ne reçois pas le code sur mon téléphone",
+      "passwordWarning": "Ne saisissez jamais votre mot de passe ici.",
+      "send": "Envoyer",
+      "sending": "Envoi en cours...",
+      "close": "Fermer",
+      "success": "Merci, nous avons bien reçu votre message. Nous répondrons à {{email}} dès que possible.",
+      "errors": {
+        "nameRequired": "Veuillez saisir votre nom.",
+        "nameTooLong": "Votre nom ne doit pas dépasser 100 caractères.",
+        "emailInvalid": "Veuillez saisir une adresse courriel valide.",
+        "messageRequired": "Veuillez nous dire ce qui ne va pas.",
+        "messageTooLong": "Votre message ne doit pas dépasser 4000 caractères.",
+        "rateLimited": "Trop de demandes. Veuillez réessayer dans quelques instants.",
+        "generic": "Une erreur s'est produite. Veuillez réessayer."
+      }
     }
   },
   "navigation": {

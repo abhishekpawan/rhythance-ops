@@ -1,0 +1,36 @@
+{
+  "answer": {
+    "status": 200,
+    "json": {
+      "success": true
+    }
+  },
+  "stored": {
+    "requester_id": null,
+    "requester_name": "Ada Visitor",
+    "requester_email": "success-<uuid>@example.test",
+    "requester_roles": [
+      "signed_out"
+    ],
+    "type": "bug",
+    "urgency": "blocked",
+    "priority": "p1",
+    "status": "open",
+    "title": "Sign-in help: TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "locale": "fr-CA-and-",
+    "context": {
+      "roles": [],
+      "route": "/login",
+      "language": "fr",
+      "deployment": "Test Portal"
+    }
+  },
+  "messagesSent": [
+    {
+      "to": [
+        "support@example.test"
+      ],
+      "subject": "[Test Portal] SUP-<number>: Sign-in help: TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+    }
+  ]
+}

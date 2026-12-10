@@ -6,7 +6,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { validateCredentials, demoLogin } from "../../lib/auth";
 import { authErrorMessage } from "../../services/api/authErrors";
 import { Eye, EyeOff } from "lucide-react";
-import { ThemeToggle } from "../../components/theme-toggle";
 import { useLanguage } from "../../contexts/language/language-provider";
 import "../../styles/variables.css";
 import "../../styles/pages/Login.css";
@@ -15,7 +14,7 @@ import "../../styles/components/button.css";
 import "../../styles/components/demo-login-modal.css";
 import loginLogo from "../../assets/brand/login.png";
 import motionFalconLogo from "../../assets/logos/motion-falcon-logo.png";
-import { LanguageToggle } from "../../components/LanguageToggle";
+import { AuthToolbar } from "../../components/SignedOutHelp/AuthToolbar";
 import { DemoLoginModal } from "../../components/DemoLoginModal";
 
 export function Login() {
@@ -161,7 +160,7 @@ export function Login() {
       {/* Login Form Column (right in Login) */}
       <div className="auth-column">
         <div className="toggle-container">
-          <LanguageToggle /> <ThemeToggle />
+          <AuthToolbar />
         </div>
         <div className="form-container">
           <h1 className="auth-title">{t("auth.login")}</h1>

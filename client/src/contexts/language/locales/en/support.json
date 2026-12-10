@@ -210,6 +210,30 @@
       "invalidTransition": "Invalid status transition for this ticket.",
       "updateFailed": "Failed to update ticket. Please try again.",
       "reopenWindowExpired": "The 14-day reopen window has expired. Please raise a new ticket."
+    },
+    "signedOutHelp": {
+      "helpButton": "Help",
+      "helpAriaLabel": "Get help signing in",
+      "title": "Need help signing in?",
+      "intro": "Tell us what's going wrong and we'll reply by email.",
+      "nameLabel": "Your name",
+      "emailLabel": "Your email",
+      "messageLabel": "What's going wrong?",
+      "messagePlaceholder": "For example: I don't receive the code on my phone",
+      "passwordWarning": "Never type your password here.",
+      "send": "Send",
+      "sending": "Sending...",
+      "close": "Close",
+      "success": "Thanks, we got your message. We'll reply to {{email}} as soon as we can.",
+      "errors": {
+        "nameRequired": "Please enter your name.",
+        "nameTooLong": "Your name must be 100 characters or fewer.",
+        "emailInvalid": "Please enter a valid email address.",
+        "messageRequired": "Please tell us what's going wrong.",
+        "messageTooLong": "Your message must be 4000 characters or fewer.",
+        "rateLimited": "Too many requests. Please try again in a little while.",
+        "generic": "Something went wrong. Please try again."
+      }
     }
   },
   "navigation": {

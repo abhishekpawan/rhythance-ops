@@ -5,10 +5,10 @@
 1097 client/src/components/HamburgerMenu.tsx
 576 client/src/lib/auth.ts
 843 client/src/pages/AllUsersManagement.tsx
-574 client/src/pages/Authentication/CompleteSignup.tsx
-304 client/src/pages/Authentication/Login.tsx
-366 client/src/pages/Authentication/ResetPassword.tsx
-608 client/src/pages/Authentication/Signup.tsx
+568 client/src/pages/Authentication/CompleteSignup.tsx
+303 client/src/pages/Authentication/Login.tsx
+349 client/src/pages/Authentication/ResetPassword.tsx
+607 client/src/pages/Authentication/Signup.tsx
 928 client/src/pages/JobseekerManagement/JobSeekerManagement.tsx
 694 client/src/pages/JobseekerManagement/JobSeekerPositions.tsx
 2611 client/src/pages/JobseekerManagement/JobSeekerProfile.tsx

@@ -5,7 +5,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerUser } from "../../lib/auth";
 import { Eye, EyeOff, Check } from "lucide-react";
-import { ThemeToggle } from "../../components/theme-toggle";
 import { isValidPhoneNumber } from "../../utils/validation";
 import "../../styles/variables.css";
 import "../../styles/pages/Signup.css";
@@ -24,7 +23,7 @@ import {
   verifyOtpAPI,
 } from "../../services/api/auth";
 import { authErrorMessage } from "../../services/api/authErrors";
-import { LanguageToggle } from "../../components/LanguageToggle";
+import { AuthToolbar } from "../../components/SignedOutHelp/AuthToolbar";
 import { useLanguage } from "../../contexts/language/language-provider";
 import { usePortalSetting } from "../../contexts/PortalSettingsContext";
 
@@ -576,7 +575,7 @@ export function Signup() {
       {/* Company Branding Column */}
       <div className="auth-column brand">
         <div className="toggle-container">
-          <LanguageToggle /> <ThemeToggle />
+          <AuthToolbar />
         </div>
         <div className="brand-content">
           <div className="brand-logo">

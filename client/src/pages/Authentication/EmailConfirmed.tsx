@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlertCircle, CheckCircle, MailCheck } from "lucide-react";
 import { AppHeader } from "../../components/AppHeader";
+import { AuthToolbar } from "../../components/SignedOutHelp/AuthToolbar";
 import { supabase } from "../../lib/supabaseClient";
 import { sendConfirmationWelcomeEmails } from "../../services/api/auth";
 import { clearTokenCache } from "../../services/api/index";
@@ -133,7 +134,7 @@ export function EmailConfirmed() {
 
   return (
     <div className="page-container">
-      <AppHeader title="Email confirmed" />
+      <AppHeader title="Email confirmed" actions={<AuthToolbar />} />
       <div className="centered-container">
         <div className="centered-card">
           <div className="icon-circle" style={iconStyle}>

@@ -8,6 +8,7 @@ import { renderSupportAgentReplyEmail } from "../email-templates/support-agent-r
 import { renderSupportStatusChangedEmail } from "../email-templates/support-status-changed.js";
 import { DbSupportTicket, SupportTicket } from "../types.js";
 import { getPortalSettingSync } from "./portalSettings.js";
+import { signedOutReplyOptions } from "./support.signedOut.js";
 
 if (process.env.SENDGRID_API_KEY) {
   sgMail.setApiKey(process.env.SENDGRID_API_KEY);
@@ -215,6 +216,7 @@ export async function sendAgentReplyEmail(
     return;
   }
 
+  const { replyTo, replyByEmail } = signedOutReplyOptions(ticket, getAgentRecipients());
   const ticketUrl = `${getClientUrl()}/support/${ticketId}`;
   const subject = buildSubject(ticketNumber, title);
 
@@ -225,6 +227,7 @@ export async function sendAgentReplyEmail(
     body,
     attachmentCount,
     ticketUrl,
+    replyByEmail,
   });
 
   const msg: sgMail.MailDataRequired = {
@@ -233,6 +236,7 @@ export async function sendAgentReplyEmail(
     subject,
     html,
     text,
+    ...(replyTo ? { replyTo } : {}),
   };
 
   try {
@@ -260,6 +264,7 @@ export async function sendStatusChangedEmail(
     return;
   }
 
+  const { replyTo, replyByEmail } = signedOutReplyOptions(ticket, getAgentRecipients());
   const ticketUrl = `${getClientUrl()}/support/${ticketId}`;
   const subject = buildSubject(ticketNumber, title);
 
@@ -269,6 +274,7 @@ export async function sendStatusChangedEmail(
     requesterName,
     newStatus,
     ticketUrl,
+    replyByEmail,
   });
 
   const msg: sgMail.MailDataRequired = {
@@ -277,6 +283,7 @@ export async function sendStatusChangedEmail(
     subject,
     html,
     text,
+    ...(replyTo ? { replyTo } : {}),
   };
 
   try {

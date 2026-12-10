@@ -17,6 +17,8 @@ export interface SupportAgentReplyEmailVars {
   body: string;
   attachmentCount?: number;
   ticketUrl: string;
+  /** Signed-out requester: no portal link, they answer by replying to the email. */
+  replyByEmail?: boolean;
 }
 
 export function renderSupportAgentReplyEmail(vars: SupportAgentReplyEmailVars): { html: string; text: string } {
@@ -41,11 +43,13 @@ export function renderSupportAgentReplyEmail(vars: SupportAgentReplyEmailVars): 
   ${attachmentNote}
 </div>
 
-<p style="${S.p}">You can view the full discussion thread or reply directly in the portal:</p>
+${vars.replyByEmail
+  ? `<p style="${S.p}">Just reply to this email if you need anything else.</p>`
+  : `<p style="${S.p}">You can view the full discussion thread or reply directly in the portal:</p>
 
 <div style="${S.btnWrap}">
   <a href="${vars.ticketUrl}" style="${btn}">View and Reply to Ticket</a>
-</div>
+</div>`}
 
 <p style="${S.pLast}">Best regards,<br><strong style="${S.strong}">The Support Team at ${portalName}</strong></p>
 `;
@@ -60,7 +64,7 @@ Support Team Response:
 ${vars.body}
 
 ${attCount > 0 ? `Attachments: ${attCount} file(s)\n` : ""}
-View and reply to ticket: ${vars.ticketUrl}
+${vars.replyByEmail ? "Just reply to this email if you need anything else." : `View and reply to ticket: ${vars.ticketUrl}`}
 
 ${textFooter(portalName)}
 `;
