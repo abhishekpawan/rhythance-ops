@@ -1,0 +1,57 @@
+import type { usePositionDraftsState } from "./usePositionDraftsState";
+import type { createPositionDraftsHandlers } from "./createPositionDraftsHandlers";
+
+export function PositionDraftsPaginationTop(
+  props: Pick<ReturnType<typeof usePositionDraftsState>, "t" | "pagination"> &
+    Pick<ReturnType<typeof createPositionDraftsHandlers>, "handleLimitChange">
+) {
+  const { handleLimitChange, pagination, t } = props;
+  return (
+    <>
+      <div className="pagination-controls top">
+        <div className="pagination-info">
+          <span className="pagination-text">
+            {t("positionDrafts.pagination.showing", {
+              start: Math.min(
+                (pagination.page - 1) * pagination.limit + 1,
+                pagination.total
+              ),
+              end: Math.min(
+                pagination.page * pagination.limit,
+                pagination.total
+              ),
+              total: pagination.total,
+            })}
+            {pagination.totalFiltered !== pagination.total && (
+              <span className="filtered-info">
+                {" "}
+                {t("positionDrafts.pagination.filtered", {
+                  total: pagination.total,
+                })}
+              </span>
+            )}
+          </span>
+        </div>
+        <div className="pagination-size-selector">
+          <label htmlFor="pageSize" className="page-size-label">
+            {t("positionDrafts.pagination.show")}:
+          </label>
+          <select
+            id="pageSize"
+            value={pagination.limit}
+            onChange={(e) => handleLimitChange(parseInt(e.target.value))}
+            className="page-size-select"
+          >
+            <option value={10}>10</option>
+            <option value={25}>25</option>
+            <option value={50}>50</option>
+            <option value={100}>100</option>
+          </select>
+          <span className="page-size-label">
+            {t("positionDrafts.pagination.perPage")}
+          </span>
+        </div>
+      </div>
+    </>
+  );
+}
