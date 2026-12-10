@@ -259,7 +259,12 @@ for (const language of ["en", "fr"] as const) {
             language,
             browser: expect.stringMatching(/^Chrome \d+$/),
             // the OS of the machine the journeys run on (lib/supportContext.ts reads it from the user agent)
-            os: process.platform === "darwin" ? "macOS" : "Linux",
+            os:
+              process.platform === "darwin"
+                ? "macOS"
+                : process.platform === "win32"
+                  ? "Windows"
+                  : "Linux",
             consoleErrors: expect.any(Array),
             failedRequests: expect.any(Array),
           }),
