@@ -37,4 +37,4 @@ employmentTerm: Temporary
 employmentType: Full-time
 positionCategory: Warehouse
 experience: 0-6 Months
-payrateType: Hourly
+payrateType: Horaire

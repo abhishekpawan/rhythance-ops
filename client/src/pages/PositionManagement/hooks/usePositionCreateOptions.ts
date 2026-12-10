@@ -8,15 +8,19 @@ import {
   POSITION_CATEGORIES,
 } from "../../../constants/formOptions";
 import { getDropdownOptionsByType } from "../../../services/api/dropdownOptions";
+import { payrateTypeLabel } from "../../../utils/positionDisplay";
 
-const toDropdownOptions = (values: readonly string[]): DropdownOption[] =>
+const toDropdownOptions = (
+  values: readonly string[],
+  label: (value: string) => string = (value) => value
+): DropdownOption[] =>
   values.map((value) => ({
     id: value,
     value,
-    label: value,
+    label: label(value),
   }));
 
-export function usePositionCreateOptions() {
+export function usePositionCreateOptions(t: (key: string) => string) {
   const [dynamicTitles, setDynamicTitles] = useState<string[]>([]);
   const [subcategoryPositionOptions, setSubcategoryPositionOptions] = useState<
     string[]
@@ -43,7 +47,10 @@ export function usePositionCreateOptions() {
   }, []);
 
   return {
-    titleOptions: useMemo(() => toDropdownOptions(dynamicTitles), [dynamicTitles]),
+    titleOptions: useMemo(
+      () => toDropdownOptions(dynamicTitles),
+      [dynamicTitles]
+    ),
     subcategoryPositionDropdownOptions: useMemo(
       () => toDropdownOptions(subcategoryPositionOptions),
       [subcategoryPositionOptions]
@@ -61,6 +68,11 @@ export function usePositionCreateOptions() {
       []
     ),
     experienceOptions: useMemo(() => toDropdownOptions(EXPERIENCE_LEVELS), []),
-    payrateTypeOptions: useMemo(() => toDropdownOptions(PAYRATE_TYPES), []),
+    // the value stays English, the label is the page's language
+    payrateTypeOptions: useMemo(
+      () =>
+        toDropdownOptions(PAYRATE_TYPES, (value) => payrateTypeLabel(value, t)),
+      [t]
+    ),
   };
 }

@@ -70,7 +70,7 @@ Documents requis:
 {"sin":false,"cvor":false,"resume":false,"license":false,"passport":false,"directDeposit":false,"driverAbstract":false,"tdgCertificate":false,"immigrationStatus":false,"articlesOfIncorporation":false}
 Détails du poste
 Type de taux de rémunération:
-Hourly
+Horaire
 Nombre de postes:
 4
 Taux de rémunération régulier:

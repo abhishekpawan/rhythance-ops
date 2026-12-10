@@ -1,3 +1,4 @@
+import { PAYRATE_TYPES } from "../../../constants/formOptions";
 import { usePositionCreateOptions } from "../hooks/usePositionCreateOptions";
 import { useForm, useFieldArray } from "react-hook-form";
 import {
@@ -36,7 +37,7 @@ export function usePositionCreateForm(
     positionCategoryOptions,
     experienceOptions,
     payrateTypeOptions,
-  } = usePositionCreateOptions();
+  } = usePositionCreateOptions(t);
 
   const id = params.id || location.state?.id;
   const methods = useForm<PositionFormData>({
@@ -56,7 +57,7 @@ export function usePositionCreateForm(
         articlesOfIncorporation: false,
         directDeposit: false,
       },
-      payrateType: t("positionCreate.defaults.hourly"),
+      payrateType: PAYRATE_TYPES[0], // "Hourly" in every language: the stored value is the English one
       preferredPaymentMethod: DEFAULT_POSITION_PAYMENT_METHOD,
       terms: DEFAULT_POSITION_TERMS,
       isSubcategoryForm: defaultSubcategory,

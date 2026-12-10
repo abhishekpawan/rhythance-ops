@@ -1,5 +1,6 @@
 import { ExtendedPositionData } from "./positionViewTypes";
 import { normalizeSubcategoryPositionArray } from "../../../utils/positionDisplay";
+import { payrateTypeLabel } from "../../../utils/positionDisplay";
 import type { usePositionViewState } from "./usePositionViewState";
 import type { createPositionViewHandlers } from "./createPositionViewHandlers";
 
@@ -169,7 +170,7 @@ export function PositionViewDetailsGrid(
                     <div className="detail-group">
                       {renderDetailItem(
                         t("positionManagement.payrateType"),
-                        detail.payrateType
+                        payrateTypeLabel(detail.payrateType, t)
                       )}
                       {renderDetailItem(
                         t("positionManagement.numberOfPositions"),
@@ -202,7 +203,7 @@ export function PositionViewDetailsGrid(
             <div className="detail-group">
               {renderDetailItem(
                 t("positionManagement.payrateType"),
-                position.payrateType
+                payrateTypeLabel(position.payrateType, t)
               )}
               {renderDetailItem(
                 t("positionManagement.numberOfPositions"),

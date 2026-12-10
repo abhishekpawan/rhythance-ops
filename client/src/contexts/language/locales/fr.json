@@ -2566,8 +2566,12 @@
       "positionUpdated": "Poste mis à jour avec succès",
       "positionCreated": "Poste créé avec succès"
     },
-    "defaults": {
-      "hourly": "Horaire"
+    "payrateTypes": {
+      "hourly": "Horaire",
+      "daily": "Quotidien",
+      "monthly": "Mensuel",
+      "salary": "Salaire",
+      "commission": "Commission"
     },
     "modal": {
       "unsavedChanges": "Modifications non sauvegardées",

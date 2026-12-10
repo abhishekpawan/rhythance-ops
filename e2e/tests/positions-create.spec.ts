@@ -7,8 +7,8 @@
 // request body the browser sends, written here by hand: every key and value the form holds when the person presses the
 // button. The bill rate is money: the page works it out from the pay rate and the markup (and the markup from the bill
 // rate), to the cent, and the body carries what the boxes show. After each save the row the database holds is read back.
-// What is sent is the same in both languages except the pay rate type the form starts with, which the page writes in
-// the language of the screen ("Hourly" or "Horaire", inbox 135).
+// What is sent is the same in both languages: the pay rate type is the English value ("Hourly") whatever the language of the
+// screen, which only shows it in its own words (inbox 135).
 //
 // The tests run one after the other (they write positions and drafts, and the list journeys read them): everything a
 // test made is removed after it (`sweepPositions`); the title options the dropdown shows are added for the run.
@@ -87,9 +87,6 @@ const CREATE_KEYS = [
   "title",
 ];
 
-/** The page's own word for "Hourly": it starts the pay rate type with it, in the language of the screen. */
-const HOURLY = { en: "Hourly", fr: "Horaire" } as const;
-
 /** The form open and ready: the clients are loaded (the dropdown is not a skeleton) and the first box is there. */
 async function openCreate(page: Page, language: string, path = CREATE) {
   await page.goto(path);
@@ -129,7 +126,7 @@ const DOCUMENTS_OFF = {
   articlesOfIncorporation: false,
   directDeposit: false,
 };
-const bodyOfMinimal = (language: "en" | "fr") => ({
+const bodyOfMinimal = () => ({
   client: CLIENT.northwind,
   title: "R8 Journey Title",
   positionCode: "NW004",
@@ -152,7 +149,7 @@ const bodyOfMinimal = (language: "en" | "fr") => ({
   positionCategory: "Warehouse",
   experience: "0-6 Months",
   documentsRequired: { ...DOCUMENTS_OFF, sin: true },
-  payrateType: HOURLY[language],
+  payrateType: "Hourly",
   numberOfPositions: 2,
   regularPayRate: "20",
   premiumPayRate: "",
@@ -217,7 +214,7 @@ for (const language of ["en", "fr"] as const) {
         await expect(page.locator("#billRate")).toHaveValue("35.00");
         await submit(page);
         const sent = await answered(calls.creates);
-        expect(bodyOf(sent)).toEqual(bodyOfMinimal(language));
+        expect(bodyOf(sent)).toEqual(bodyOfMinimal());
         await expect(page).toHaveURL(LIST, { timeout: 15_000 });
         const rows = await savedPositions();
         expect(rows.length).toBe(1);
@@ -231,7 +228,7 @@ for (const language of ["en", "fr"] as const) {
           regular_pay_rate: "20",
           markup: "75",
           bill_rate: "35.00",
-          payrate_type: HOURLY[language],
+          payrate_type: "Hourly",
           preferred_payment_method: "N/A",
           terms: "N/A",
           is_draft: false,
@@ -271,7 +268,7 @@ for (const language of ["en", "fr"] as const) {
       await submit(page);
       const sent = await answered(calls.creates);
       expect(bodyOf(sent)).toEqual({
-        ...bodyOfMinimal(language),
+        ...bodyOfMinimal(),
         title: "R8 Other Title",
         positionNumber: "R8-N-1",
         showOnJobPortal: true,
@@ -423,7 +420,7 @@ for (const language of ["en", "fr"] as const) {
           description: "R8 draft description",
           isDraft: true,
           isSubcategoryForm: false,
-          payrateType: HOURLY[language],
+          payrateType: "Hourly",
           preferredPaymentMethod: "N/A",
           terms: "N/A",
         });

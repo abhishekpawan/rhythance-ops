@@ -1,3 +1,19 @@
+import { PAYRATE_TYPES } from "../constants/formOptions";
+
+/**
+ * The pay rate type as the page's language writes it. The value stored and sent is the English one ("Hourly"), whatever
+ * the language of the page (inbox 135); a value that is not one of the five (an old row, a typed one) is shown as it is.
+ */
+export function payrateTypeLabel(
+  value: string | null | undefined,
+  t: (key: string) => string
+): string {
+  if (!value) return "";
+  return (PAYRATE_TYPES as readonly string[]).includes(value)
+    ? t(`positionCreate.payrateTypes.${value.toLowerCase()}`)
+    : value;
+}
+
 export interface PositionDisplayFields {
   title?: string | null;
   isSubcategory?: boolean | null;

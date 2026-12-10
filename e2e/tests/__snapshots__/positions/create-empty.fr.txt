@@ -37,4 +37,4 @@ employmentTerm: Sélectionner le terme d'emploi
 employmentType: Sélectionner le type d'emploi
 positionCategory: Sélectionner la catégorie de poste
 experience: Sélectionner le niveau d'expérience
-payrateType: Sélectionner le type de taux de rémunération
+payrateType: Horaire

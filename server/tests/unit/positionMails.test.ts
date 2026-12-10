@@ -72,6 +72,23 @@ describe("buildAssignmentEmail", () => {
     expect(mail.html).toContain("Forklift Operator");
     expect(mail.html).toContain("Nora");
   });
+  it("the pay rate type is printed as it is stored: the English value (R-8b 3d, inbox 135), and an old row's other word unchanged", () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    const english = buildAssignmentEmail({
+      ...base,
+      handbookAttachment: null,
+      attachHandbook: false,
+    });
+    expect(english.text).toContain("$20.50 / Hourly");
+    expect(english.html).toContain("/ Hourly");
+    const old = buildAssignmentEmail({
+      ...base,
+      position: { ...position, payrate_type: "Horaire" },
+      handbookAttachment: null,
+      attachHandbook: false,
+    });
+    expect(old.text).toContain("$20.50 / Horaire");
+  });
   it("uses the first word of the name, and 'Candidate' when there is no name", () => {
     vi.spyOn(console, "log").mockImplementation(() => {});
     const noName = buildAssignmentEmail({
