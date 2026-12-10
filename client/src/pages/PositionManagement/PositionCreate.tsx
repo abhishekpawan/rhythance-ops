@@ -8,6 +8,7 @@ import { usePositionCreateForm } from "./create/usePositionCreateForm";
 import { createPositionCreateHandlers } from "./create/createPositionCreateHandlers";
 import { usePositionCreateEffects } from "./create/usePositionCreateEffects";
 import { PositionCreateHeader } from "./create/PositionCreateHeader";
+import { PositionCreateLastSaved } from "./create/PositionCreateLastSaved";
 import { PositionCreateSubcategoryBanner } from "./create/PositionCreateSubcategoryBanner";
 import { PositionCreateCopyFrom } from "./create/PositionCreateCopyFrom";
 import { PositionCreateForm } from "./create/PositionCreateForm";
@@ -50,7 +51,7 @@ export function PositionCreate(props: PositionCreateProps) {
     titleOptions,
     ...view
   } = view1;
-  const { error, lastSaved, success, t } = view;
+  const { error, lastSaved, success } = view;
 
   const demoAutoFillWidget = usePositionDemoAutoFill({
     methods,
@@ -69,13 +70,7 @@ export function PositionCreate(props: PositionCreateProps) {
       <div className="client-create">
         {error && <div className="error-message">{error}</div>}
         {success && <div className="success-message">{success}</div>}
-        {lastSaved && (
-          <div className="last-saved">
-            {t("positionCreate.info.lastSaved", {
-              date: new Date(lastSaved).toLocaleString(),
-            })}
-          </div>
-        )}
+        <PositionCreateLastSaved lastSaved={lastSaved} />
 
         <PositionCreateSubcategoryBanner {...view} />
 

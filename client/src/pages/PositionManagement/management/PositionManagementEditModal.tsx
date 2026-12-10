@@ -8,6 +8,7 @@ export function PositionManagementEditModal(
     | "t"
     | "navigate"
     | "positionToEdit"
+    | "positions"
     | "setShowEditConfirmation"
     | "setPositionToEdit"
   >
@@ -15,17 +16,21 @@ export function PositionManagementEditModal(
   const {
     navigate,
     positionToEdit,
+    positions,
     setPositionToEdit,
     setShowEditConfirmation,
     showEditConfirmation,
     t,
   } = props;
+  const position = positions.find((p) => p.id === positionToEdit);
   return (
     <>
       <ConfirmationModal
         isOpen={showEditConfirmation}
         title={t("positionManagement.editModal.title")}
-        message={t("positionManagement.editModal.message", { title: "" })}
+        message={t("positionManagement.editModal.message", {
+          title: position?.title ?? "",
+        })}
         confirmText={t("positionManagement.editModal.confirm")}
         cancelText={t("positionManagement.editModal.cancel")}
         confirmButtonClass="primary"

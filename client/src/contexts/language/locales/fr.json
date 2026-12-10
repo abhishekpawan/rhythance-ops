@@ -2097,7 +2097,7 @@
     },
     "deleteModal": {
       "title": "Supprimer le poste",
-      "message": "Êtes-vous sûr de vouloir supprimer le poste \"{{title}}\" ? Cette action ne peut pas être annulée.{{error}}",
+      "message": "Êtes-vous sûr de vouloir supprimer le poste \"{{title}}\" ? Cette action ne peut pas être annulée.",
       "confirm": "Supprimer le poste",
       "deleting": "Suppression...",
       "cancel": "Annuler",
@@ -2494,7 +2494,7 @@
       "net90": "Net 90"
     },
     "info": {
-      "lastSaved": "Dernière sauvegarde : {date}",
+      "lastSaved": "Dernière sauvegarde : {{date}}",
       "addressAutoFill": "Note : Les détails d'adresse sont automatiquement remplis à partir du client sélectionné mais peuvent être modifiés si nécessaire",
       "positionIdRegenerated": "L'ID de poste est régénéré lors de l'édition des brouillons pour assurer l'unicité",
       "billRateAutoCalc": "Se calcule automatiquement lorsque la majoration ou le taux de salaire change",

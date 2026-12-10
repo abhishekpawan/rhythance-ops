@@ -1,4 +1,4 @@
 Delete Position
-Are you sure you want to delete the position ""? This action cannot be undone.{{error}}
+Are you sure you want to delete the position "R8 Delete Me"? This action cannot be undone.
 Cancel
 Delete Position

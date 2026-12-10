@@ -2097,7 +2097,7 @@
     },
     "deleteModal": {
       "title": "Delete Position",
-      "message": "Are you sure you want to delete the position \"{{title}}\"? This action cannot be undone.{{error}}",
+      "message": "Are you sure you want to delete the position \"{{title}}\"? This action cannot be undone.",
       "confirm": "Delete Position",
       "deleting": "Deleting...",
       "cancel": "Cancel",
@@ -2494,7 +2494,7 @@
       "net90": "Net 90"
     },
     "info": {
-      "lastSaved": "Last saved: {date}",
+      "lastSaved": "Last saved: {{date}}",
       "addressAutoFill": "Note: Address details are auto-filled from the selected client but can be modified if needed",
       "positionIdRegenerated": "Position ID is regenerated when editing drafts to ensure uniqueness",
       "billRateAutoCalc": "Auto-calculates when markup or pay rate changes",

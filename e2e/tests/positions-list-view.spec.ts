@@ -258,7 +258,7 @@ for (const language of ["en", "fr"] as const) {
           .locator("button.delete-btn, .action-icon-btn.delete-btn")
           .first()
           .click();
-        // the page fills the title and the error into the message with nothing (inbox 134): the text is pinned as it is
+        // the message names the position and ends without a placeholder (inbox 134)
         const modal = page.locator(".modal-overlay, [role=dialog]").first();
         await expect(modal).toContainText(WORDS[language].deleteModalTitle);
         expect(await screenText(page, ".modal-overlay")).toMatchSnapshot([
@@ -417,6 +417,13 @@ for (const language of ["en", "fr"] as const) {
         );
         await expect(page.locator("#description")).toHaveValue(
           "R8 made by the admin"
+        );
+        // the draft screen says when the draft was last saved, in the page's language (inbox 134; the test server's clock
+        // stands still at 10:00 on 17 November 2026 in Toronto)
+        await expect(page.locator(".last-saved")).toHaveText(
+          language === "fr"
+            ? "Dernière sauvegarde : 17 nov. 2026, 10 h 00"
+            : "Last saved: Nov 17, 2026, 10:00 a.m."
         );
         // saves over it: the draft is the director's last change, the admin stays its maker
         await fillPosition(page, { description: "R8 changed by the director" });

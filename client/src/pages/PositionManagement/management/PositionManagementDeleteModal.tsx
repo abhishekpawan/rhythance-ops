@@ -28,15 +28,16 @@ export function PositionManagementDeleteModal(
     showDeleteConfirmation,
     t,
   } = props;
+  const position = positions.find((p) => p.id === positionToDelete);
   return (
     <>
       <ConfirmationModal
         isOpen={showDeleteConfirmation}
         title={t("positionManagement.deleteModal.title")}
         message={`${t("positionManagement.deleteModal.message", {
-          title: "",
+          title: position?.title ?? "",
         })}${
-          positions.find((p) => p.id === positionToDelete)?.isSubcategory
+          position?.isSubcategory
             ? `\n\n${t("positionManagement.deleteModal.subcategoryWarning")}`
             : ""
         }${
