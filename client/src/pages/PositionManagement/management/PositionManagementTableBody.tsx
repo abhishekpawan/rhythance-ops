@@ -1,5 +1,6 @@
 import { getClickableRowProps } from "../../../hooks/useClickableTableRow";
 import { EmptyState } from "../../../components/EmptyState";
+import { StatusBadge } from "../../../components/StatusBadge";
 import { Eye, Pencil, Trash2 } from "lucide-react";
 import type { usePositionManagementState } from "./usePositionManagementState";
 import type { createPositionManagementHandlers } from "./createPositionManagementHandlers";
@@ -104,13 +105,19 @@ export function PositionManagementTableBody(
             >
               <td className="status-cell position-type-cell">
                 {position.isSubcategory ? (
-                  <span className="position-type-badge position-type-subcategory">
-                    {t("positionManagement.positionTypeBadgeSubcategory")}
-                  </span>
+                  <StatusBadge
+                    variant="plain"
+                    baseClass="position-type-badge"
+                    tone="position-type-subcategory"
+                    label={t("positionManagement.positionTypeBadgeSubcategory")}
+                  />
                 ) : (
-                  <span className="position-type-badge position-type-normal">
-                    {t("positionManagement.positionTypeBadgeNormal")}
-                  </span>
+                  <StatusBadge
+                    variant="plain"
+                    baseClass="position-type-badge"
+                    tone="position-type-normal"
+                    label={t("positionManagement.positionTypeBadgeNormal")}
+                  />
                 )}
               </td>
               <td className="position-id-cell">
@@ -123,9 +130,12 @@ export function PositionManagementTableBody(
               <td className="client-cell">
                 {position.clientName}
                 {Boolean(position.clientIsInactive) && (
-                  <span className="inactive-badge inactive-badge-sm">
-                    Inactive
-                  </span>
+                  <StatusBadge
+                    variant="plain"
+                    baseClass="inactive-badge"
+                    tone="inactive-badge-sm"
+                    label="Inactive"
+                  />
                 )}
               </td>
               <td className="date-cell">

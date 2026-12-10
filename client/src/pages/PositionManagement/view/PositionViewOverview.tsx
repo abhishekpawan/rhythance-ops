@@ -1,4 +1,5 @@
 import { Briefcase, Users, User, Mail, Phone } from "lucide-react";
+import { StatusBadge } from "../../../components/StatusBadge";
 import type { createPositionViewTitle } from "./createPositionViewTitle";
 import type { createPositionViewHandlers } from "./createPositionViewHandlers";
 import type { usePositionViewState } from "./usePositionViewState";
@@ -120,9 +121,12 @@ export function PositionViewOverview(
                           <p className="jobseeker-name">
                             {jobseeker.name}
                             {jobseeker.isInactive && (
-                              <span className="inactive-badge inactive-badge-sm">
-                                Inactive
-                              </span>
+                              <StatusBadge
+                                variant="plain"
+                                baseClass="inactive-badge"
+                                tone="inactive-badge-sm"
+                                label="Inactive"
+                              />
                             )}
                           </p>
                           <div className="jobseeker-contact">
