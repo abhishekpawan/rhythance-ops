@@ -1,10 +1,8 @@
 import { useLanguage } from "../../../contexts/language/language-provider";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useState } from "react";
-import {
-  ExtendedPositionData,
-  PaginationInfo,
-} from "./positionManagementTypes";
+import { ExtendedPositionData } from "./positionManagementTypes";
+import type { PaginationInfo } from "../positionPaging";
 import { useAuth } from "../../../contexts/AuthContext";
 import { hasAnyExactAccessRole } from "../../../lib/auth";
 import { DELETE_POSITION_ROLES } from "../../../constants/accessControl";

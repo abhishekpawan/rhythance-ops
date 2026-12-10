@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { useLanguage } from "../../../contexts/language/language-provider";
 import { useState } from "react";
 import { PositionDraft } from "../../../services/api/position";
-import { PaginationInfo } from "./positionDraftsTypes";
+import type { PaginationInfo } from "../positionPaging";
 
 export function usePositionDraftsState() {
   const navigate = useNavigate();

@@ -1,5 +1,5 @@
 import type { PaginationLabels } from "../../components/Pagination";
-import type { PaginationInfo } from "./management/positionManagementTypes";
+import type { PaginationInfo } from "./positionPaging";
 
 type Translate = (
   key: string,

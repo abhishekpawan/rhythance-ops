@@ -4,7 +4,8 @@ import {
   PositionData,
   PositionCandidate,
 } from "../../../services/api/position";
-import { AssignedJobseeker, PaginationInfo } from "./positionMatchingTypes";
+import { AssignedJobseeker } from "./positionMatchingTypes";
+import type { PaginationInfo } from "../positionPaging";
 import { useAuth } from "../../../contexts/AuthContext";
 import { useLanguage } from "../../../contexts/language/language-provider";
 import { useNavigate, useSearchParams } from "react-router-dom";
