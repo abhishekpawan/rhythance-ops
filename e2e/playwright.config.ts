@@ -171,7 +171,8 @@ export default defineConfig({
   // staff sign-in sends one (recorded, never delivered) code per login; the journeys share one database
   fullyParallel: true,
   workers: process.env.CI ? 2 : 3,
-  retries: 0,
+  // CI only: one retry, and only for a group whose browser saw the home PC's network change (support/network-changed.ts)
+  retries: process.env.CI ? 1 : 0,
   forbidOnly: !!process.env.CI,
   timeout: 60_000,
   expect: { timeout: 15_000 },
