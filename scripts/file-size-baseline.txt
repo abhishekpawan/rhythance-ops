@@ -48,8 +48,6 @@
 429 server/src/middleware/activityLogger.ts
 850 server/src/routes/auth.ts
 2766 server/src/routes/jobseekers.ts
-727 server/src/routes/positionDrafts.ts
-2531 server/src/routes/positions.ts
 986 server/src/routes/profile.ts
 765 server/src/routes/user.ts
 520 server/src/types.ts
