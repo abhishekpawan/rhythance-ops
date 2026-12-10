@@ -98,24 +98,35 @@ jobs:
     name: Unit tests and the full suite
     if: github.event_name == 'workflow_dispatch'
     runs-on: [self-hosted, linux, ci-pc]
+    env:
+      npm_config_store_dir: /home/runner/.pnpm-store  # one pnpm store for every runner on the machine
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
+      # each runner installs pnpm in its own folder (jobs run side by side); the package store is shared and kept
       - uses: pnpm/action-setup@v4
         with:
           version: ${{ env.PNPM_VERSION }}
+          dest: ~/setup-pnpm/${{ runner.name }}
 
+      # no GitHub cache here: the runner keeps Node and the pnpm store between runs, and restoring the cache over
+      # the home connection took 7 to 10 minutes a job
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: pnpm
-          cache-dependency-path: |
-            client/pnpm-lock.yaml
-            server/pnpm-lock.yaml
 
-      # the Supabase CLI starts the local test database in Docker (the runner has Docker and psql)
-      - uses: supabase/setup-cli@v1
+      # the Supabase CLI starts the local test database in Docker (the runner has Docker and psql). The home PC's
+      # runners have the pinned version installed; it is downloaded only when missing or a different version.
+      - id: cli
+        name: Supabase CLI on the runner?
+        run: |
+          if [ "$(supabase --version 2>/dev/null)" = "$SUPABASE_CLI_VERSION" ]; then
+            echo "have=true" >> "$GITHUB_OUTPUT"; echo "using the runner's Supabase CLI $SUPABASE_CLI_VERSION"
+          fi
+
+      - if: steps.cli.outputs.have != 'true'
+        uses: supabase/setup-cli@v1
         with:
           version: ${{ env.SUPABASE_CLI_VERSION }}
 
@@ -208,8 +219,9 @@ jobs:
     needs: changes
     if: needs.changes.outputs.browser == 'true'
     runs-on: [self-hosted, linux, ci-pc]
-    # all 461 in one job took 48.7 of 50 minutes (R-7s); expected per part: core about 19,
-    # invoices-clients about 24, consent about 10 minutes, each with its own setup
+    env:
+      npm_config_store_dir: /home/runner/.pnpm-store  # one pnpm store for every runner on the machine
+    # the test steps alone took 4 to 11 minutes per part on the home PC (run 48422055904), setup apart
     timeout-minutes: 50
     strategy:
       fail-fast: false  # one part failing still lets the others finish and report
@@ -218,20 +230,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # each runner installs pnpm in its own folder (jobs run side by side); the package store is shared and kept
       - uses: pnpm/action-setup@v4
         with:
           version: ${{ env.PNPM_VERSION }}
+          dest: ~/setup-pnpm/${{ runner.name }}
 
+      # no GitHub cache here: the runner keeps Node and the pnpm store between runs, and restoring the cache over
+      # the home connection took 7 to 10 minutes a job
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: pnpm
-          cache-dependency-path: |
-            client/pnpm-lock.yaml
-            server/pnpm-lock.yaml
-            e2e/pnpm-lock.yaml
 
-      - uses: supabase/setup-cli@v1
+      # the Supabase CLI starts the local test database in Docker (the runner has Docker and psql). The home PC's
+      # runners have the pinned version installed; it is downloaded only when missing or a different version.
+      - id: cli
+        name: Supabase CLI on the runner?
+        run: |
+          if [ "$(supabase --version 2>/dev/null)" = "$SUPABASE_CLI_VERSION" ]; then
+            echo "have=true" >> "$GITHUB_OUTPUT"; echo "using the runner's Supabase CLI $SUPABASE_CLI_VERSION"
+          fi
+
+      - if: steps.cli.outputs.have != 'true'
+        uses: supabase/setup-cli@v1
         with:
           version: ${{ env.SUPABASE_CLI_VERSION }}
 
