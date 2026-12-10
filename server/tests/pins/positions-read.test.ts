@@ -109,7 +109,7 @@ describe("GET /api/positions", () => {
     await pin(LIST, 3, "the column filters", out);
   });
 
-  it("paging: pages of two, past the last page, and the values the server does not guard", async () => {
+  it("paging: pages of two, past the last page, and the values the server falls back from", async () => {
     const cases: Array<[string, Record<string, string>]> = [
       ["page 1 of 3", { page: "1", limit: "2" }],
       ["page 2 of 3", { page: "2", limit: "2" }],
@@ -136,9 +136,9 @@ describe("GET /api/positions", () => {
     await pin(LIST, 4, "paging", out);
   });
 
-  it("text made to look like a filter, and a date that is not a date, are answered as they are today", async () => {
-    // the search text is put into one `or(...)` filter: a comma, a bracket, a quote or a percent sign is part of the
-    // filter text and changes what the database is asked (each answer is stored as it is)
+  it("text made to look like a filter is matched as text, a date that is not a date is ignored, a parameter sent twice counts as empty (inbox 137)", async () => {
+    // the text is matched as text (R-8b step 2c): a comma, a bracket, a quote or a percent sign is part of the text and
+    // changes nothing about what the database is asked; `positions-search-values.test.ts` works the expected rows out
     const texts: Array<[string, string]> = [
       ["a comma", "a,b"],
       ["a comma and a filter written into the text", "zzz,id.not.is.null"],

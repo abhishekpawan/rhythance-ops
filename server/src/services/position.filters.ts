@@ -1,5 +1,16 @@
 // The positions list's filters and column lists: no database, no network. Moved out of routes/positions.ts
 // unchanged (R-8s). applyPositionFilters only calls methods on the query it is given.
+//
+// Since R-8b step 2c (inbox 137) the text of a search box or a column filter is matched as text (the helpers of the clients
+// lists, `textFilters.ts`): nothing in it is read as filter syntax or as a pattern, and a date that is not a date is ignored.
+import { anyContainsText, containsText } from "./textFilters.js";
+
+/** The day a date filter names, or null when it is not a date (the filter is then ignored, as on the clients lists) */
+export function dayOf(filter: string | undefined) {
+  if (!filter) return null;
+  const day = new Date(filter);
+  return Number.isNaN(day.getTime()) ? null : day;
+}
 
 // Columns of GET /api/positions
 export const POSITIONS_LIST_SELECT = `
@@ -106,30 +117,39 @@ export function applyPositionFilters(
 
   // Global search across multiple fields
   if (search && search.trim().length > 0) {
-    const searchTerm = search.trim();
-    query = query.or(
-      `position_code.ilike.%${searchTerm}%,position_number.ilike.%${searchTerm}%,title.ilike.%${searchTerm}%,city.ilike.%${searchTerm}%,province.ilike.%${searchTerm}%,employment_term.ilike.%${searchTerm}%,employment_type.ilike.%${searchTerm}%,position_category.ilike.%${searchTerm}%,experience.ilike.%${searchTerm}%,client_name.ilike.%${searchTerm}%`
+    query = anyContainsText(
+      query,
+      [
+        "position_code",
+        "position_number",
+        "title",
+        "city",
+        "province",
+        "employment_term",
+        "employment_type",
+        "position_category",
+        "experience",
+        "client_name",
+      ],
+      search.trim()
     );
   }
 
   // Individual column filters
   if (positionIdFilter && positionIdFilter.trim().length > 0) {
-    query = query.ilike("position_code", `%${positionIdFilter.trim()}%`);
+    query = containsText(query, "position_code", positionIdFilter.trim());
   }
 
   if (positionNumberFilter && positionNumberFilter.trim().length > 0) {
-    query = query.ilike("position_number", `%${positionNumberFilter.trim()}%`);
+    query = containsText(query, "position_number", positionNumberFilter.trim());
   }
 
   if (titleFilter && titleFilter.trim().length > 0) {
-    query = query.ilike("title", `%${titleFilter.trim()}%`);
+    query = containsText(query, "title", titleFilter.trim());
   }
 
   if (locationFilter && locationFilter.trim().length > 0) {
-    const locationTerm = locationFilter.trim();
-    query = query.or(
-      `city.ilike.%${locationTerm}%,province.ilike.%${locationTerm}%`
-    );
+    query = anyContainsText(query, ["city", "province"], locationFilter.trim());
   }
 
   if (employmentTermFilter && employmentTermFilter !== "all") {
@@ -154,8 +174,8 @@ export function applyPositionFilters(
     query = query.eq("show_on_job_portal", showOnPortal);
   }
 
-  if (dateFilter) {
-    const filterDate = new Date(dateFilter);
+  const filterDate = dayOf(dateFilter);
+  if (filterDate) {
     const nextDay = new Date(filterDate);
     nextDay.setDate(nextDay.getDate() + 1);
     query = query
@@ -164,7 +184,7 @@ export function applyPositionFilters(
   }
 
   if (clientFilter && clientFilter.trim().length > 0) {
-    query = query.ilike("client_name", `%${clientFilter.trim()}%`);
+    query = containsText(query, "client_name", clientFilter.trim());
   }
 
   if (isSubcategoryFilter && isSubcategoryFilter !== "all") {

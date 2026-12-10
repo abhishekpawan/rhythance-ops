@@ -4,6 +4,8 @@ import {
   applyPositionDraftFilters,
   POSITION_DRAFTS_LIST_SELECT,
 } from "../services/positionDraft.filters.js";
+import { readPaging } from "../services/listPaging.js";
+import { queryText } from "../services/textFilters.js";
 
 // Interface for position draft database record
 interface DbPositionDraft {
@@ -28,22 +30,21 @@ export const listPositionDrafts = async (req: Request, res: Response) => {
       return res.status(401).json({ error: "Authentication required" });
     }
 
-    // Parse query parameters
-    const page = parseInt(req.query.page as string) || 1;
-    const limit = parseInt(req.query.limit as string) || 10;
-    const search = (req.query.search as string) || "";
-    const titleFilter = (req.query.titleFilter as string) || "";
-    const clientFilter = (req.query.clientFilter as string) || "";
-    const positionIdFilter = (req.query.positionIdFilter as string) || "";
-    const positionCodeFilter = (req.query.positionCodeFilter as string) || "";
-    const creatorFilter = (req.query.creatorFilter as string) || "";
-    const updaterFilter = (req.query.updaterFilter as string) || "";
-    const dateFilter = (req.query.dateFilter as string) || "";
-    const createdDateFilter = (req.query.createdDateFilter as string) || "";
-    const startDateFilter = (req.query.startDateFilter as string) || "";
+    // Parse query parameters. A text that is not text (sent twice) counts as empty, and a page or size that is not a whole
+    // number of 1 or more is the default (R-8b step 2c, inbox 137).
+    const text = (name: string) => queryText(req.query[name]);
+    const search = text("search");
+    const titleFilter = text("titleFilter");
+    const clientFilter = text("clientFilter");
+    const positionIdFilter = text("positionIdFilter");
+    const positionCodeFilter = text("positionCodeFilter");
+    const creatorFilter = text("creatorFilter");
+    const updaterFilter = text("updaterFilter");
+    const dateFilter = text("dateFilter");
+    const createdDateFilter = text("createdDateFilter");
+    const startDateFilter = text("startDateFilter");
 
-    // Calculate offset
-    const offset = (page - 1) * limit;
+    const { page, limit, offset } = readPaging(req.query);
 
     // Build base query with selected fields for better performance
     let baseQuery = supabase

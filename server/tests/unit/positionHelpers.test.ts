@@ -1,6 +1,6 @@
 // The position routes' pure helpers (services/position.helpers.ts, position.filters.ts, positionDraft.filters.ts and
 // positionDraft.helpers.ts, moved out of routes/positions.ts and routes/positionDrafts.ts by R-8s): every branch, with
-// today's answers, the odd ones included (marked "odd"). A case that changes here changes what the list screens ask the
+// the answers they give now, the odd ones included (marked "odd"; the text filters and the dates changed in R-8b 2c). A case that changes here changes what the list screens ask the
 // database or what a saved position or draft stores: stop and ask. The files import nothing that reaches Supabase, so
 // no fake values are needed. The filter functions get a recording stand-in for the query and only the calls are read.
 import { describe, expect, it } from "vitest";
@@ -141,17 +141,25 @@ describe("applyPositionFilters", () => {
       "client_name",
     ];
     expect(calls).toEqual([
-      ["or", columns.map((c) => `${c}.ilike.%Fork%`).join(",")],
+      ["or", columns.map((c) => `${c}.imatch."Fork"`).join(",")],
     ]);
   });
-  it("odd: the term goes into the or() text as typed (a comma splits it into conditions, % and _ are wildcards)", () => {
+  it("the term is matched as text (R-8b 2c): quoted in the or(), so a comma stays in it, and every character a pattern reads is escaped", () => {
     const { query, calls } = fakeQuery();
     applyPositionFilters(query, {
       search: "a,b",
       showAllSiblingsFilter: "true",
     });
     expect(calls).toHaveLength(1);
-    expect(calls[0][1]).toContain("position_code.ilike.%a,b%,position_number");
+    expect(calls[0][1]).toContain('position_code.imatch."a,b",position_number');
+    const hard = fakeQuery();
+    applyPositionFilters(hard.query, {
+      search: '100%_(x)*"\\',
+      showAllSiblingsFilter: "true",
+    });
+    expect(hard.calls[0][1]).toContain(
+      'position_code.imatch."100%_\\\\(x\\\\)\\\\*\\"\\\\\\\\",'
+    );
   });
   it("a search or text filter of only spaces does nothing", () => {
     const { query, calls } = fakeQuery();
@@ -166,7 +174,7 @@ describe("applyPositionFilters", () => {
     });
     expect(calls).toEqual([]);
   });
-  it("the column text filters use ilike with the trimmed value", () => {
+  it("the column text filters match the trimmed value as text (imatch, a literal pattern)", () => {
     const { query, calls } = fakeQuery();
     applyPositionFilters(query, {
       positionIdFilter: " AB-1 ",
@@ -176,10 +184,10 @@ describe("applyPositionFilters", () => {
       showAllSiblingsFilter: "true",
     });
     expect(calls).toEqual([
-      ["ilike", "position_code", "%AB-1%"],
-      ["ilike", "position_number", "%7%"],
-      ["ilike", "title", "%Fork%"],
-      ["ilike", "client_name", "%Apex%"],
+      ["filter", "position_code", "imatch", "AB-1"],
+      ["filter", "position_number", "imatch", "7"],
+      ["filter", "title", "imatch", "Fork"],
+      ["filter", "client_name", "imatch", "Apex"],
     ]);
   });
   it("location: one or() over city and province", () => {
@@ -188,7 +196,7 @@ describe("applyPositionFilters", () => {
       locationFilter: " Ont ",
       showAllSiblingsFilter: "true",
     });
-    expect(calls).toEqual([["or", "city.ilike.%Ont%,province.ilike.%Ont%"]]);
+    expect(calls).toEqual([["or", 'city.imatch."Ont",province.imatch."Ont"']]);
   });
   it("the choice filters use eq with the value, and 'all' or nothing skips them", () => {
     const { query, calls } = fakeQuery();
@@ -276,11 +284,10 @@ describe("applyPositionFilters", () => {
       ["lt", "start_date", "2026-02-01"],
     ]);
   });
-  it("odd: a date that is not a date throws a RangeError (the list answers with a server error)", () => {
-    const { query } = fakeQuery();
-    expect(() =>
-      applyPositionFilters(query, { dateFilter: "garbage" })
-    ).toThrow(RangeError);
+  it("a date that is not a date is ignored (R-8b 2c; it threw a RangeError and the list answered with a server error)", () => {
+    const { query, calls } = fakeQuery();
+    applyPositionFilters(query, { dateFilter: "garbage" });
+    expect(calls).toEqual([SIBLINGS]);
   });
   it("applies everything in one fixed order", () => {
     const { query, calls } = fakeQuery();
@@ -302,9 +309,9 @@ describe("applyPositionFilters", () => {
     });
     expect(calls.map((c) => `${c[0]}:${String(c[1]).split(".")[0]}`)).toEqual([
       "or:position_code",
-      "ilike:position_code",
-      "ilike:position_number",
-      "ilike:title",
+      "filter:position_code",
+      "filter:position_number",
+      "filter:title",
       "or:city",
       "eq:employment_term",
       "eq:employment_type",
@@ -313,7 +320,7 @@ describe("applyPositionFilters", () => {
       "eq:show_on_job_portal",
       "gte:start_date",
       "lt:start_date",
-      "ilike:client_name",
+      "filter:client_name",
       "eq:is_subcategory",
       "or:is_subcategory",
     ]);
@@ -332,11 +339,11 @@ describe("applyPositionDraftFilters", () => {
     expect(calls).toEqual([
       [
         "or",
-        "title.ilike.%Fork%,position_code.ilike.%Fork%,position_number.ilike.%Fork%,client_name.ilike.%Fork%",
+        'title.imatch."Fork",position_code.imatch."Fork",position_number.imatch."Fork",client_name.imatch."Fork"',
       ],
     ]);
   });
-  it("the text filters use ilike with the trimmed value; spaces only do nothing", () => {
+  it("the text filters match the trimmed value as text (imatch); spaces only do nothing", () => {
     const { query, calls } = fakeQuery();
     applyPositionDraftFilters(query, {
       titleFilter: " T ",
@@ -345,10 +352,10 @@ describe("applyPositionDraftFilters", () => {
       positionCodeFilter: " N ",
     });
     expect(calls).toEqual([
-      ["ilike", "title", "%T%"],
-      ["ilike", "client_name", "%C%"],
-      ["ilike", "position_code", "%P%"],
-      ["ilike", "position_number", "%N%"],
+      ["filter", "title", "imatch", "T"],
+      ["filter", "client_name", "imatch", "C"],
+      ["filter", "position_code", "imatch", "P"],
+      ["filter", "position_number", "imatch", "N"],
     ]);
     const blank = fakeQuery();
     applyPositionDraftFilters(blank.query, {
@@ -363,10 +370,10 @@ describe("applyPositionDraftFilters", () => {
   it("odd: positionIdFilter looks in position_code and positionCodeFilter in position_number", () => {
     const { query, calls } = fakeQuery();
     applyPositionDraftFilters(query, { positionIdFilter: "1" });
-    expect(calls).toEqual([["ilike", "position_code", "%1%"]]);
+    expect(calls).toEqual([["filter", "position_code", "imatch", "1"]]);
     const other = fakeQuery();
     applyPositionDraftFilters(other.query, { positionCodeFilter: "1" });
-    expect(other.calls).toEqual([["ilike", "position_number", "%1%"]]);
+    expect(other.calls).toEqual([["filter", "position_number", "imatch", "1"]]);
   });
   it("the three date filters: from midnight UTC of that day up to the next, as full timestamps", () => {
     const { query, calls } = fakeQuery();
@@ -392,11 +399,14 @@ describe("applyPositionDraftFilters", () => {
     });
     expect(calls).toEqual([]);
   });
-  it("odd: a date that is not a date throws a RangeError", () => {
-    const { query } = fakeQuery();
-    expect(() =>
-      applyPositionDraftFilters(query, { dateFilter: "garbage" })
-    ).toThrow(RangeError);
+  it("a date that is not a date is ignored, each of the three (R-8b 2c; it threw a RangeError)", () => {
+    const { query, calls } = fakeQuery();
+    applyPositionDraftFilters(query, {
+      dateFilter: "garbage",
+      createdDateFilter: "2026-13-45",
+      startDateFilter: "x",
+    });
+    expect(calls).toEqual([]);
   });
 });
 

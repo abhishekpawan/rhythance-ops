@@ -8,49 +8,47 @@ import {
   applyPositionFilters,
   CLIENT_POSITIONS_LIST_SELECT,
 } from "../services/position.filters.js";
+import { readPaging } from "../services/listPaging.js";
+import { queryText } from "../services/textFilters.js";
 
 export const listClientPositions = async (req: Request, res: Response) => {
   try {
     const { clientId } = req.params;
 
-    // Extract pagination and filter parameters from query
+    // Extract pagination and filter parameters from query. A text that is not text (sent twice) counts as empty, and a
+    // page or size that is not a whole number of 1 or more is the default (R-8b step 2c, inbox 137).
+    const text = (name: string) => queryText(req.query[name]);
     const {
-      page = "1",
-      limit = "10",
-      search = "",
-      positionIdFilter = "",
-      positionNumberFilter = "",
-      titleFilter = "",
-      locationFilter = "",
-      employmentTermFilter = "",
-      employmentTypeFilter = "",
-      positionCategoryFilter = "",
-      experienceFilter = "",
-      showOnPortalFilter = "",
-      dateFilter = "",
-      isSubcategoryFilter = "",
-      showAllSiblings = "",
-    } = req.query as {
-      page?: string;
-      limit?: string;
-      search?: string;
-      positionIdFilter?: string;
-      positionNumberFilter?: string;
-      titleFilter?: string;
-      locationFilter?: string;
-      employmentTermFilter?: string;
-      employmentTypeFilter?: string;
-      positionCategoryFilter?: string;
-      experienceFilter?: string;
-      showOnPortalFilter?: string;
-      dateFilter?: string;
-      isSubcategoryFilter?: string;
-      showAllSiblings?: string;
+      search,
+      positionIdFilter,
+      positionNumberFilter,
+      titleFilter,
+      locationFilter,
+      employmentTermFilter,
+      employmentTypeFilter,
+      positionCategoryFilter,
+      experienceFilter,
+      showOnPortalFilter,
+      dateFilter,
+      isSubcategoryFilter,
+      showAllSiblings,
+    } = {
+      search: text("search"),
+      positionIdFilter: text("positionIdFilter"),
+      positionNumberFilter: text("positionNumberFilter"),
+      titleFilter: text("titleFilter"),
+      locationFilter: text("locationFilter"),
+      employmentTermFilter: text("employmentTermFilter"),
+      employmentTypeFilter: text("employmentTypeFilter"),
+      positionCategoryFilter: text("positionCategoryFilter"),
+      experienceFilter: text("experienceFilter"),
+      showOnPortalFilter: text("showOnPortalFilter"),
+      dateFilter: text("dateFilter"),
+      isSubcategoryFilter: text("isSubcategoryFilter"),
+      showAllSiblings: text("showAllSiblings"),
     };
 
-    const pageNum = parseInt(page);
-    const limitNum = parseInt(limit);
-    const offset = (pageNum - 1) * limitNum;
+    const { page: pageNum, limit: limitNum, offset } = readPaging(req.query);
 
     // Verify that the client exists
     const { data: client, error: clientError } = await supabase

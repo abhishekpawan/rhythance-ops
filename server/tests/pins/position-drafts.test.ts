@@ -146,7 +146,7 @@ describe("GET /api/positions/draft", () => {
     await pin(LIST, 3, "paging", out);
   });
 
-  it("text made to look like a filter, and a date that is not a date, are answered as they are today", async () => {
+  it("text made to look like a filter is matched as text, a date that is not a date is ignored (inbox 137)", async () => {
     const texts: Array<[string, string]> = [
       ["a comma", "a,b"],
       ["a comma and a filter written into the text", "zzz,id.not.is.null"],
