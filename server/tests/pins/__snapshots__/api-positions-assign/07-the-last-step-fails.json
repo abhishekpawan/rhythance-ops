@@ -1,0 +1,17 @@
+{
+  "answer": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to assign candidate"
+    }
+  },
+  "theAssignmentStays": [
+    {
+      "candidate": "sin",
+      "start_date": "2098-01-05",
+      "end_date": "2098-06-30",
+      "status": "upcoming"
+    }
+  ],
+  "theListWasNotWritten": []
+}

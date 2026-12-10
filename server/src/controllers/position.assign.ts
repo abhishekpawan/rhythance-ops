@@ -260,12 +260,12 @@ export const assignCandidate = async (req: Request, res: Response) => {
 
     if (updateError) {
       console.error("Error updating position:", updateError);
-      // Assignment was already deleted, but position update failed
-      // This creates an inconsistent state, but we cannot easily rollback the deletion
+      // The assignment row was already made and stays (nothing is rolled back); only the position's own
+      // assigned_jobseekers list was not written
       console.error(
-        "Warning: Assignment was deleted but position update failed. Manual intervention may be required."
+        `Warning: assignment ${newAssignment.id} was created but the position's assigned jobseekers list was not updated. Manual intervention may be required.`
       );
-      return res.status(500).json({ error: "Failed to remove candidate" });
+      return res.status(500).json({ error: "Failed to assign candidate" });
     }
 
     return res.status(200).json({

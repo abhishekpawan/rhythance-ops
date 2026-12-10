@@ -11,7 +11,8 @@
 //
 // Writes only on positions this file makes (title "R8 ..."), whose assignments go with them.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { JOBSEEKERS } from "../support/api";
+import { JOBSEEKERS, stack } from "../support/api";
+import { psql } from "../support/stack.mjs";
 import { noTokenAnswers, pin } from "./module-helpers";
 import {
   answerOfRun,
@@ -361,6 +362,45 @@ describe("POST /api/positions/:id/assign", () => {
     // (a profile with no e-mail address cannot be tested: the column is NOT NULL, so the route's "no address, no mail"
     // line is never reached)
     await pin(ASSIGN, 5, "the assignment e-mail", out);
+  });
+
+  it("when the last step fails (writing the assigned list back to the position) the answer says assign, and the new assignment stays", async () => {
+    // A fault made in the local test database for this one position only: the write of its assigned list fails. The
+    // assignment row is made first, so it stays (nothing is rolled back).
+    const dbUrl = stack().dbUrl;
+    const run = (sql: string) => {
+      const r = psql(dbUrl, { sql, singleTransaction: false });
+      expect(r.status, r.stderr).toBe(0);
+    };
+    const made = await makePosition("admin", "fault", {
+      numberOfPositions: 2,
+    });
+    run(`
+      CREATE OR REPLACE FUNCTION public.r8_fail_assigned_write() RETURNS trigger AS $$
+      BEGIN
+        IF NEW.title LIKE 'R8 fault%' AND NEW.assigned_jobseekers IS DISTINCT FROM OLD.assigned_jobseekers THEN
+          RAISE EXCEPTION 'R8 fault: the assigned list cannot be written';
+        END IF;
+        RETURN NEW;
+      END $$ LANGUAGE plpgsql;
+      DROP TRIGGER IF EXISTS r8_fail_assigned_write ON public.positions;
+      CREATE TRIGGER r8_fail_assigned_write BEFORE UPDATE ON public.positions
+        FOR EACH ROW EXECUTE FUNCTION public.r8_fail_assigned_write();`);
+    let r;
+    try {
+      r = await assign("admin", made.id, jobseekerId("sin"), {
+        sendEmail: false,
+      });
+    } finally {
+      run(`
+        DROP TRIGGER IF EXISTS r8_fail_assigned_write ON public.positions;
+        DROP FUNCTION IF EXISTS public.r8_fail_assigned_write();`);
+    }
+    await pin(ASSIGN, 7, "the last step fails", {
+      answer: answerOfRun(r),
+      theAssignmentStays: await rows(made.id),
+      theListWasNotWritten: (await positionRow(made.id)).assigned_jobseekers,
+    });
   });
 
   it("the server logs the assignment (who, the position, the client, whether a mail was asked for) and the seeded rows are as they were", async () => {
