@@ -1994,7 +1994,7 @@ router.post(
       // No usage of position.client_name or position.number_of_positions in this route
 
       // Get candidate name for activity logging
-      const { data: candidateDetails, error: candidateNameError } =
+      const { data: candidateDetails } =
         await supabase
           .from("jobseeker_profiles")
           .select("first_name, last_name")
@@ -2352,7 +2352,7 @@ router.delete(
       }
 
       // Get client info
-      const { data: client, error: clientError } = await supabase
+      const { data: client } = await supabase
         .from("clients")
         .select("id, company_name")
         .eq("id", position.client)
