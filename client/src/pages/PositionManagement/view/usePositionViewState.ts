@@ -1,7 +1,7 @@
 import { useLanguage } from "../../../contexts/language/language-provider";
 import { useNavigate, useParams } from "react-router-dom";
 import { useState } from "react";
-import { ExtendedPositionData } from "./positionViewTypes";
+import type { ExtendedPositionData } from "../positionRowCase";
 
 export function usePositionViewState() {
   const { t } = useLanguage();

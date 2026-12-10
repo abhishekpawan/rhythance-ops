@@ -2,7 +2,6 @@ import "../../styles/pages/PositionManagement.css";
 import "../../styles/components/header.css";
 import "../../styles/components/CommonTable.css";
 import { usePositionManagementState } from "./management/usePositionManagementState";
-import { createPositionManagementConvert } from "./management/createPositionManagementConvert";
 import { usePositionManagementFetch } from "./management/usePositionManagementFetch";
 import { createPositionManagementHandlers } from "./management/createPositionManagementHandlers";
 import { usePositionManagementEffects } from "./management/usePositionManagementEffects";
@@ -18,10 +17,8 @@ import { PositionManagementEditModal } from "./management/PositionManagementEdit
 
 export function PositionManagement() {
   const r_usePositionManagementState = usePositionManagementState();
-  const r_createPositionManagementConvert = createPositionManagementConvert();
   const r_usePositionManagementFetch = usePositionManagementFetch({
     ...r_usePositionManagementState,
-    ...r_createPositionManagementConvert,
   });
   const r_createPositionManagementHandlers = createPositionManagementHandlers({
     ...r_usePositionManagementState,
@@ -33,7 +30,6 @@ export function PositionManagement() {
   });
   const view1 = {
     ...r_usePositionManagementState,
-    ...r_createPositionManagementConvert,
     ...r_usePositionManagementFetch,
     ...r_createPositionManagementHandlers,
     ...r_usePositionManagementEffects,

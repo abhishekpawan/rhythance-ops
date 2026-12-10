@@ -1,4 +1,4 @@
-import { ExtendedPositionData } from "./positionViewTypes";
+import type { ExtendedPositionData } from "../positionRowCase";
 import { normalizeSubcategoryPositionArray } from "../../../utils/positionDisplay";
 import { payrateTypeLabel } from "../../../utils/positionDisplay";
 import type { usePositionViewState } from "./usePositionViewState";

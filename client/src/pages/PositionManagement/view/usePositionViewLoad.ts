@@ -4,14 +4,12 @@ import {
   getPositionAssignments,
 } from "../../../services/api/position";
 import type { usePositionViewState } from "./usePositionViewState";
-import type { createPositionViewConvert } from "./createPositionViewConvert";
+import { convertToCamelCase } from "../positionRowCase";
 
 export function usePositionViewLoad(
-  ctx: ReturnType<typeof usePositionViewState> &
-    ReturnType<typeof createPositionViewConvert>
+  ctx: ReturnType<typeof usePositionViewState>
 ) {
   const {
-    convertToCamelCase,
     id,
     setAssignedJobseekers,
     setAssignedJobseekersLoading,

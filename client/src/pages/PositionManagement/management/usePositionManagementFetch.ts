@@ -4,15 +4,13 @@ import {
   getPositions,
 } from "../../../services/api/position";
 import type { usePositionManagementState } from "./usePositionManagementState";
-import type { createPositionManagementConvert } from "./createPositionManagementConvert";
+import { convertToCamelCase } from "../positionRowCase";
 
 export function usePositionManagementFetch(
-  ctx: ReturnType<typeof usePositionManagementState> &
-    ReturnType<typeof createPositionManagementConvert>
+  ctx: ReturnType<typeof usePositionManagementState>
 ) {
   const {
     clientFilter,
-    convertToCamelCase,
     dateFilter,
     employmentTermFilter,
     employmentTypeFilter,

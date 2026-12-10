@@ -2,7 +2,6 @@ import "../../styles/pages/ClientView.css";
 import "../../styles/pages/PositionManagement.css";
 import "../../styles/components/header.css";
 import { usePositionViewState } from "./view/usePositionViewState";
-import { createPositionViewConvert } from "./view/createPositionViewConvert";
 import { usePositionViewLoad } from "./view/usePositionViewLoad";
 import { createPositionViewHandlers } from "./view/createPositionViewHandlers";
 import { createPositionViewTitle } from "./view/createPositionViewTitle";
@@ -15,17 +14,14 @@ import { PositionViewEditModal } from "./view/PositionViewEditModal";
 
 export function PositionView() {
   const r_usePositionViewState = usePositionViewState();
-  const r_createPositionViewConvert = createPositionViewConvert();
   const r_usePositionViewLoad = usePositionViewLoad({
     ...r_usePositionViewState,
-    ...r_createPositionViewConvert,
   });
   const r_createPositionViewHandlers = createPositionViewHandlers({
     ...r_usePositionViewState,
   });
   const view1 = {
     ...r_usePositionViewState,
-    ...r_createPositionViewConvert,
     ...r_usePositionViewLoad,
     ...r_createPositionViewHandlers,
   };
