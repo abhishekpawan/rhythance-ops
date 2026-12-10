@@ -30,15 +30,12 @@ export const updatePosition = async (req: Request, res: Response) => {
     let orderedSubcategoryDetailsPut:
       SubcategoryPositionDetailInput[] | undefined;
 
-    // Validate dates only for non-draft positions
-    if (!cleanedData.isDraft) {
-      // For existing positions, we need to validate differently since they might have past start dates
-      if (endDateIsNotAfterStartDate(cleanedData)) {
-        return res.status(400).json({
-          error: "End date must be after start date",
-          field: "endDate",
-        });
-      }
+    // The end date must be after the start date (`isDraft` is not a key the form sends, so it never skipped this: step 2a)
+    if (endDateIsNotAfterStartDate(cleanedData)) {
+      return res.status(400).json({
+        error: "End date must be after start date",
+        field: "endDate",
+      });
     }
 
     // Ensure numberOfPositions is a number
