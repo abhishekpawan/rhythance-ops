@@ -20,17 +20,36 @@ import {
 import dotenv from "dotenv";
 import { PositionData, SubcategoryPositionDetailInput } from "../types.js";
 import {
-  validateSubcategoryPositionDetails,
-  applyFirstSubcategoryDetailToMainPosition,
-} from "../subcategoryPositionDetails.js";
+  camelToSnakeCase,
+  normalizeDateStr,
+} from "../services/position.helpers.js";
+import {
+  applyPositionFilters,
+  CLIENT_POSITIONS_LIST_SELECT,
+  POSITIONS_LIST_SELECT,
+} from "../services/position.filters.js";
+import {
+  cleanPositionPayload,
+  endDateIsNotAfterStartDate,
+  findMissingRequiredField,
+  hasNoDocumentRequired,
+  resolveSubcategoryDetails,
+} from "../services/position.validation.js";
+import {
+  assignJobseekerActivity,
+  createPositionActivity,
+  deletePositionActivity,
+  removeJobseekerActivity,
+  updatePositionActivity,
+} from "../services/position.activity.js";
+import {
+  buildAssignmentEmail,
+  buildRemovalEmail,
+} from "../services/position.assignment.mail.js";
 import {
   emailNotifier,
   getAssignmentFromEmail,
 } from "../middleware/emailNotifier.js";
-import { jobseekerAssignmentTextTemplate } from "../email-templates/jobseeker-assignment-txt.js";
-import { jobseekerAssignmentHtmlTemplate } from "../email-templates/jobseeker-assignment-html.js";
-import { jobseekerRemovalHtmlTemplate } from "../email-templates/jobseeker-removal-html.js";
-import { jobseekerRemovalTextTemplate } from "../email-templates/jobseeker-removal-txt.js";
 
 dotenv.config();
 
@@ -46,52 +65,6 @@ if (!supabaseUrl || !supabaseKey) {
 }
 
 const supabase = createClient(supabaseUrl, supabaseKey);
-
-/** Convert camelCase to snake_case properly handling consecutive capital letters */
-function camelToSnakeCase(str: string): string {
-  // Special handling for known problematic fields
-  if (str === "documentsRequired") return "documents_required";
-
-  // For other fields, general algorithm
-  let result = "";
-  let prevChar = "";
-
-  for (let i = 0; i < str.length; i++) {
-    const char = str[i];
-
-    if (i === 0) {
-      // First character is always lowercase
-      result += char.toLowerCase();
-    } else if (char === char.toUpperCase() && char !== char.toLowerCase()) {
-      // This is a capital letter
-
-      // If previous char was also uppercase and not the first char, don't add another underscore
-      if (
-        prevChar === prevChar.toUpperCase() &&
-        prevChar !== prevChar.toLowerCase() &&
-        i > 1
-      ) {
-        result += char.toLowerCase();
-      } else {
-        result += "_" + char.toLowerCase();
-      }
-    } else {
-      result += char;
-    }
-
-    prevChar = char;
-  }
-
-  return result;
-}
-
-/**
- * Helper function to normalize date string to YYYY-MM-DD
- */
-function normalizeDateStr(d?: string | null): string | undefined {
-  if (!d) return undefined;
-  return d.split("T")[0];
-}
 
 /**
  * Helper function to sync assigned_jobseekers array with active assignments
@@ -303,33 +276,9 @@ router.get(
       const offset = (pageNum - 1) * limitNum;
 
       // Build the base query with all necessary fields
-      let baseQuery = supabase.from("positions").select(`
-          id,
-          position_code,
-          position_number,
-          title,
-          start_date,
-          end_date,
-          city, 
-          province,
-          employment_term,
-          employment_type, 
-          position_category,
-          experience,
-          show_on_job_portal,
-          stat,
-          created_at,
-          client,
-          client_name,
-          assigned_jobseekers,
-          number_of_positions,
-          payrate_type,
-          regular_pay_rate,
-          premium_pay_rate,
-          bill_rate,
-          is_subcategory,
-          subcategory_position
-        `);
+      let baseQuery = supabase
+        .from("positions")
+        .select(POSITIONS_LIST_SELECT);
 
       // Apply all filters at database level
       baseQuery = applyPositionFilters(baseQuery, {
@@ -582,41 +531,7 @@ router.get(
       // Build the base query with all necessary fields, filtered by client
       let baseQuery = supabase
         .from("positions")
-        .select(
-          `
-          id,
-          position_code, 
-          position_number,
-          title,
-          start_date,
-          end_date,
-          employment_term,
-          employment_type, 
-          position_category,
-          experience,
-          show_on_job_portal,
-          stat,
-          created_at,
-          client_name,
-          assigned_jobseekers,
-          number_of_positions,
-          payrate_type,
-          regular_pay_rate,
-          premium_pay_rate,
-          bill_rate,
-          preferred_payment_method,
-          terms,
-          markup,
-          overtime_enabled,
-          overtime_hours,
-          overtime_bill_rate,
-          overtime_pay_rate,
-          city,
-          province,
-          is_subcategory,
-          subcategory_position
-        `
-        )
+        .select(CLIENT_POSITIONS_LIST_SELECT)
         .eq("client", clientId);
 
       // Apply additional filters at database level (excluding clientFilter since we're already filtering by client)
@@ -805,121 +720,6 @@ router.get(
 );
 
 /**
- * Helper function to apply filters to a Supabase query
- */
-function applyPositionFilters(
-  query: any,
-  filters: {
-    search?: string;
-    positionIdFilter?: string;
-    positionNumberFilter?: string;
-    titleFilter?: string;
-    clientFilter?: string;
-    locationFilter?: string;
-    employmentTermFilter?: string;
-    employmentTypeFilter?: string;
-    positionCategoryFilter?: string;
-    experienceFilter?: string;
-    showOnPortalFilter?: string;
-    dateFilter?: string;
-    isSubcategoryFilter?: string;
-    showAllSiblingsFilter?: string;
-  }
-) {
-  const {
-    search,
-    positionIdFilter,
-    positionNumberFilter,
-    titleFilter,
-    clientFilter,
-    locationFilter,
-    employmentTermFilter,
-    employmentTypeFilter,
-    positionCategoryFilter,
-    experienceFilter,
-    showOnPortalFilter,
-    dateFilter,
-    isSubcategoryFilter,
-    showAllSiblingsFilter,
-  } = filters;
-
-  // Global search across multiple fields
-  if (search && search.trim().length > 0) {
-    const searchTerm = search.trim();
-    query = query.or(
-      `position_code.ilike.%${searchTerm}%,position_number.ilike.%${searchTerm}%,title.ilike.%${searchTerm}%,city.ilike.%${searchTerm}%,province.ilike.%${searchTerm}%,employment_term.ilike.%${searchTerm}%,employment_type.ilike.%${searchTerm}%,position_category.ilike.%${searchTerm}%,experience.ilike.%${searchTerm}%,client_name.ilike.%${searchTerm}%`
-    );
-  }
-
-  // Individual column filters
-  if (positionIdFilter && positionIdFilter.trim().length > 0) {
-    query = query.ilike("position_code", `%${positionIdFilter.trim()}%`);
-  }
-
-  if (positionNumberFilter && positionNumberFilter.trim().length > 0) {
-    query = query.ilike("position_number", `%${positionNumberFilter.trim()}%`);
-  }
-
-  if (titleFilter && titleFilter.trim().length > 0) {
-    query = query.ilike("title", `%${titleFilter.trim()}%`);
-  }
-
-  if (locationFilter && locationFilter.trim().length > 0) {
-    const locationTerm = locationFilter.trim();
-    query = query.or(
-      `city.ilike.%${locationTerm}%,province.ilike.%${locationTerm}%`
-    );
-  }
-
-  if (employmentTermFilter && employmentTermFilter !== "all") {
-    query = query.eq("employment_term", employmentTermFilter);
-  }
-
-  if (employmentTypeFilter && employmentTypeFilter !== "all") {
-    query = query.eq("employment_type", employmentTypeFilter);
-  }
-
-  if (positionCategoryFilter && positionCategoryFilter !== "all") {
-    query = query.eq("position_category", positionCategoryFilter);
-  }
-
-  if (experienceFilter && experienceFilter !== "all") {
-    query = query.eq("experience", experienceFilter);
-  }
-
-  if (showOnPortalFilter && showOnPortalFilter !== "all") {
-    const showOnPortal =
-      showOnPortalFilter === "true" || showOnPortalFilter === "Yes";
-    query = query.eq("show_on_job_portal", showOnPortal);
-  }
-
-  if (dateFilter) {
-    const filterDate = new Date(dateFilter);
-    const nextDay = new Date(filterDate);
-    nextDay.setDate(nextDay.getDate() + 1);
-    query = query
-      .gte("start_date", filterDate.toISOString().split("T")[0])
-      .lt("start_date", nextDay.toISOString().split("T")[0]);
-  }
-
-  if (clientFilter && clientFilter.trim().length > 0) {
-    query = query.ilike("client_name", `%${clientFilter.trim()}%`);
-  }
-
-  if (isSubcategoryFilter && isSubcategoryFilter !== "all") {
-    const isSubcategory = isSubcategoryFilter === "true";
-    query = query.eq("is_subcategory", isSubcategory);
-  }
-
-  // Hide sibling subcategory types from lists to visually group them unless explicitly requested
-  if (showAllSiblingsFilter !== "true") {
-    query = query.or("is_subcategory.eq.false,is_primary_subcategory.eq.true");
-  }
-
-  return query;
-}
-
-/**
  * Get position by ID
  * GET /api/positions/:id
  * @access Private (Admin, Recruiter)
@@ -1066,31 +866,7 @@ router.post(
   authenticateToken,
   authorizePositionWriters,
   sanitizeInputs,
-  activityLogger({
-    onSuccess: (req, res) => ({
-      actionType: "create_position",
-      actionVerb: "created",
-      primaryEntityType: "position",
-      primaryEntityId: res.locals.newPosition?.id,
-      primaryEntityName: req.body.title,
-      secondaryEntityType: "client",
-      secondaryEntityId: req.body.client,
-      secondaryEntityName: res.locals.clientName,
-      displayMessage: `Created position "${req.body.title}" for client "${res.locals.clientName}"`,
-      category: "position_management",
-      priority: "normal",
-      metadata: {
-        positionCode: res.locals.newPosition?.position_code,
-        startDate: req.body.startDate,
-        employmentTerm: req.body.employmentTerm,
-        employmentType: req.body.employmentType,
-        numberOfPositions: req.body.numberOfPositions,
-        regularPayRate: req.body.regularPayRate,
-        billRate: req.body.billRate,
-        location: `${req.body.city}, ${req.body.province}`,
-      },
-    }),
-  }),
+  activityLogger({ onSuccess: createPositionActivity }),
   async (req: Request, res: Response) => {
     try {
       if (!req.user || !req.user.id) {
@@ -1101,45 +877,18 @@ router.post(
       const positionData: PositionData = req.body;
 
       // Create a clean copy without clientName and with fixed date fields
-      const cleanedData: PositionData = { ...positionData };
-
-      // Remove clientName property if it exists
-      if ((cleanedData as any).clientName !== undefined) {
-        delete (cleanedData as any).clientName;
-      }
-
-      const detailPayload = (cleanedData as Record<string, unknown>)
-        .subcategoryPositionDetails as
-        | SubcategoryPositionDetailInput[]
-        | undefined;
-      delete (cleanedData as Record<string, unknown>)
-        .subcategoryPositionDetails;
-
-      delete (cleanedData as Record<string, unknown>).isSubcategoryForm;
+      const { cleanedData, detailPayload } = cleanPositionPayload(positionData);
 
       let orderedSubcategoryDetails:
         | SubcategoryPositionDetailInput[]
         | undefined;
 
-      // Handle empty date fields
-      if (cleanedData.startDate === "") cleanedData.startDate = undefined;
-      if (cleanedData.endDate === "") cleanedData.endDate = undefined;
-      if (cleanedData.projCompDate === "") cleanedData.projCompDate = undefined;
-
       // Validate date values
-      if (cleanedData.startDate) {
-        const startDate = new Date(cleanedData.startDate);
-
-        // If endDate is provided, validate it's after startDate
-        if (cleanedData.endDate) {
-          const endDate = new Date(cleanedData.endDate);
-          if (endDate <= startDate) {
-            return res.status(400).json({
-              error: "End date must be after start date",
-              field: "endDate",
-            });
-          }
-        }
+      if (endDateIsNotAfterStartDate(cleanedData)) {
+        return res.status(400).json({
+          error: "End date must be after start date",
+          field: "endDate",
+        });
       }
 
       // Ensure numberOfPositions is a number
@@ -1147,52 +896,21 @@ router.post(
         cleanedData.numberOfPositions = Number(cleanedData.numberOfPositions);
       }
 
-      if (cleanedData.isSubcategory) {
-        const v = validateSubcategoryPositionDetails(
-          cleanedData.subcategoryPosition,
-          detailPayload
-        );
-        if (!v.ok) {
-          return res.status(400).json({ error: v.error });
-        }
-        orderedSubcategoryDetails = v.orderedRows;
-        applyFirstSubcategoryDetailToMainPosition(
-          cleanedData,
-          v.orderedRows[0]
-        );
-      } else {
-        orderedSubcategoryDetails = undefined;
+      const subcategory = resolveSubcategoryDetails(
+        cleanedData,
+        detailPayload
+      );
+      if (!subcategory.ok) {
+        return res.status(400).json({ error: subcategory.error });
       }
+      orderedSubcategoryDetails = subcategory.orderedRows;
 
       // Validate required fields
-      const requiredFields = [
-        "client",
-        "title",
-        "startDate",
-        "description",
-        "streetAddress",
-        "city",
-        "province",
-        "postalCode",
-        "employmentTerm",
-        "employmentType",
-        "positionCategory",
-        "experience",
-        "payrateType",
-        "numberOfPositions",
-        "regularPayRate",
-        "billRate",
-        "preferredPaymentMethod",
-        "terms",
-        "notes",
-      ];
-
-      for (const field of requiredFields) {
-        if (!cleanedData[field as keyof PositionData]) {
-          return res
-            .status(400)
-            .json({ error: `Missing required field: ${field}` });
-        }
+      const missingField = findMissingRequiredField(cleanedData);
+      if (missingField) {
+        return res
+          .status(400)
+          .json({ error: `Missing required field: ${missingField}` });
       }
 
       // Check if client exists
@@ -1211,12 +929,7 @@ router.post(
       res.locals.clientName = client.company_name;
 
       // Validate documents required - at least one must be selected (regular positions only)
-      const documentsRequired = cleanedData.documentsRequired || {};
-      const hasAtLeastOneDoc = Object.values(documentsRequired).some(
-        (v) => v === true
-      );
-
-      if (!cleanedData.isSubcategory && !hasAtLeastOneDoc) {
+      if (hasNoDocumentRequired(cleanedData)) {
         return res.status(400).json({
           error: "At least one document must be required",
           field: "documentsRequired",
@@ -1306,34 +1019,7 @@ router.put(
   authenticateToken,
   authorizePositionWriters,
   sanitizeInputs,
-  activityLogger({
-    onSuccess: (req, res) => ({
-      actionType: "update_position",
-      actionVerb: "updated",
-      primaryEntityType: "position",
-      primaryEntityId: req.params.id,
-      primaryEntityName: req.body.title,
-      secondaryEntityType: "client",
-      secondaryEntityId: req.body.client,
-      secondaryEntityName: res.locals.clientName,
-      displayMessage: `Updated position "${req.body.title}" for client "${res.locals.clientName}"`,
-      category: "position_management",
-      priority: "normal",
-      metadata: {
-        positionCode: res.locals.updatedPosition?.position_code,
-        startDate: req.body.startDate,
-        employmentTerm: req.body.employmentTerm,
-        employmentType: req.body.employmentType,
-        numberOfPositions: req.body.numberOfPositions,
-        regularPayRate: req.body.regularPayRate,
-        billRate: req.body.billRate,
-        location: `${req.body.city}, ${req.body.province}`,
-        updatedFields: Object.keys(req.body).filter(
-          (key) => key !== "clientName"
-        ),
-      },
-    }),
-  }),
+  activityLogger({ onSuccess: updatePositionActivity }),
   async (req: Request, res: Response) => {
     try {
       if (!req.user || !req.user.id) {
@@ -1345,47 +1031,21 @@ router.put(
       const positionData: PositionData = req.body;
 
       // Create a clean copy without clientName and with fixed date fields
-      const cleanedData: PositionData = { ...positionData };
-
-      // Remove clientName property if it exists
-      if ((cleanedData as any).clientName !== undefined) {
-        delete (cleanedData as any).clientName;
-      }
-
-      const detailPayloadPut = (cleanedData as Record<string, unknown>)
-        .subcategoryPositionDetails as
-        | SubcategoryPositionDetailInput[]
-        | undefined;
-      delete (cleanedData as Record<string, unknown>)
-        .subcategoryPositionDetails;
-
-      delete (cleanedData as Record<string, unknown>).isSubcategoryForm;
+      const { cleanedData, detailPayload: detailPayloadPut } =
+        cleanPositionPayload(positionData);
 
       let orderedSubcategoryDetailsPut:
         | SubcategoryPositionDetailInput[]
         | undefined;
 
-      // Handle empty date fields
-      if (cleanedData.startDate === "") cleanedData.startDate = undefined;
-      if (cleanedData.endDate === "") cleanedData.endDate = undefined;
-      if (cleanedData.projCompDate === "") cleanedData.projCompDate = undefined;
-
       // Validate dates only for non-draft positions
       if (!cleanedData.isDraft) {
         // For existing positions, we need to validate differently since they might have past start dates
-        if (cleanedData.startDate) {
-          const startDate = new Date(cleanedData.startDate);
-
-          // If endDate is provided, validate it's after startDate
-          if (cleanedData.endDate) {
-            const endDate = new Date(cleanedData.endDate);
-            if (endDate <= startDate) {
-              return res.status(400).json({
-                error: "End date must be after start date",
-                field: "endDate",
-              });
-            }
-          }
+        if (endDateIsNotAfterStartDate(cleanedData)) {
+          return res.status(400).json({
+            error: "End date must be after start date",
+            field: "endDate",
+          });
         }
       }
 
@@ -1394,22 +1054,14 @@ router.put(
         cleanedData.numberOfPositions = Number(cleanedData.numberOfPositions);
       }
 
-      if (cleanedData.isSubcategory) {
-        const v = validateSubcategoryPositionDetails(
-          cleanedData.subcategoryPosition,
-          detailPayloadPut
-        );
-        if (!v.ok) {
-          return res.status(400).json({ error: v.error });
-        }
-        orderedSubcategoryDetailsPut = v.orderedRows;
-        applyFirstSubcategoryDetailToMainPosition(
-          cleanedData,
-          v.orderedRows[0]
-        );
-      } else {
-        orderedSubcategoryDetailsPut = undefined;
+      const subcategory = resolveSubcategoryDetails(
+        cleanedData,
+        detailPayloadPut
+      );
+      if (!subcategory.ok) {
+        return res.status(400).json({ error: subcategory.error });
       }
+      orderedSubcategoryDetailsPut = subcategory.orderedRows;
 
       // Check if position exists
       const { data: existingPosition, error: positionCheckError } =
@@ -1424,34 +1076,11 @@ router.put(
       }
 
       // Validate required fields
-      const requiredFields = [
-        "client",
-        "title",
-        "startDate",
-        "description",
-        "streetAddress",
-        "city",
-        "province",
-        "postalCode",
-        "employmentTerm",
-        "employmentType",
-        "positionCategory",
-        "experience",
-        "payrateType",
-        "numberOfPositions",
-        "regularPayRate",
-        "billRate",
-        "preferredPaymentMethod",
-        "terms",
-        "notes",
-      ];
-
-      for (const field of requiredFields) {
-        if (!cleanedData[field as keyof PositionData]) {
-          return res
-            .status(400)
-            .json({ error: `Missing required field: ${field}` });
-        }
+      const missingField = findMissingRequiredField(cleanedData);
+      if (missingField) {
+        return res
+          .status(400)
+          .json({ error: `Missing required field: ${missingField}` });
       }
 
       // Check if client exists
@@ -1470,12 +1099,7 @@ router.put(
       res.locals.clientName = client.company_name;
 
       // Validate documents required - at least one must be selected (regular positions only)
-      const documentsRequired = cleanedData.documentsRequired || {};
-      const hasAtLeastOneDoc = Object.values(documentsRequired).some(
-        (v) => v === true
-      );
-
-      if (!cleanedData.isSubcategory && !hasAtLeastOneDoc) {
+      if (hasNoDocumentRequired(cleanedData)) {
         return res.status(400).json({
           error: "At least one document must be required",
           field: "documentsRequired",
@@ -1641,35 +1265,7 @@ router.delete(
   "/:id",
   authenticateToken,
   authorizeExactRoles(["admin", "recruiter_manager", "recruiter_director"]),
-  activityLogger({
-    onSuccess: (req, res) => ({
-      actionType: "delete_position",
-      actionVerb: "deleted",
-      primaryEntityType: "position",
-      primaryEntityId: req.params.id,
-      primaryEntityName:
-        res.locals.deletedPosition?.title || `Position ID: ${req.params.id}`,
-      secondaryEntityType: "client",
-      secondaryEntityId: res.locals.deletedPosition?.client,
-      secondaryEntityName: res.locals.deletedPosition?.client_name,
-      displayMessage: `Deleted position "${
-        res.locals.deletedPosition?.title || req.params.id
-      }"`,
-      category: "position_management",
-      priority: "high",
-      metadata: {
-        positionCode: res.locals.deletedPosition?.position_code,
-        clientName: res.locals.deletedPosition?.client_name,
-        startDate: res.locals.deletedPosition?.start_date,
-        employmentTerm: res.locals.deletedPosition?.employment_term,
-        employmentType: res.locals.deletedPosition?.employment_type,
-        numberOfPositions: res.locals.deletedPosition?.number_of_positions,
-        location: res.locals.deletedPosition
-          ? `${res.locals.deletedPosition.city}, ${res.locals.deletedPosition.province}`
-          : null,
-      },
-    }),
-  }),
+  activityLogger({ onSuccess: deletePositionActivity }),
   async (req: Request, res: Response) => {
     try {
       const { id } = req.params;
@@ -1738,37 +1334,7 @@ router.post(
     "recruiter_director",
   ]),
   sanitizeInputs,
-  activityLogger({
-    onSuccess: (req, res) => ({
-      actionType: "assign_jobseeker",
-      actionVerb: "assigned",
-      primaryEntityType: "jobseeker",
-      primaryEntityId: req.body.candidateId,
-      primaryEntityName:
-        res.locals.candidateName || `Candidate ID: ${req.body.candidateId}`,
-      secondaryEntityType: "position",
-      secondaryEntityId: req.params.id,
-      secondaryEntityName: res.locals.positionTitle,
-      tertiaryEntityType: "client",
-      tertiaryEntityId: res.locals.clientId,
-      tertiaryEntityName: res.locals.clientName,
-      displayMessage: `Assigned candidate "${
-        res.locals.candidateName || req.body.candidateId
-      }" to position "${res.locals.positionTitle}"`,
-      category: "position_management",
-      priority: "normal",
-      status: "active",
-      metadata: {
-        startDate: req.body.startDate,
-        endDate: req.body.endDate,
-        assignmentId: res.locals.newAssignment?.id,
-        positionCode: res.locals.positionCode,
-        totalAssignedCandidates: res.locals.totalAssigned,
-        sendEmail:
-          req.body.sendEmail !== false && req.body.sendEmail !== "false",
-      },
-    }),
-  }),
+  activityLogger({ onSuccess: assignJobseekerActivity }),
   emailNotifier({
     onSuccessEmail: async (req: Request, res: Response) => {
       const shouldSendEmail =
@@ -1874,55 +1440,14 @@ router.post(
         }
       }
 
-      // Prepare variables for template
-      const templateVars = {
-        jobseeker_first_name: candidateName?.split(" ")[0] || "Candidate",
-        title: res.locals.position?.title || "",
-        client_name: res.locals.position?.client_name || "",
-        street_address: res.locals.position?.street_address || "",
-        city: res.locals.position?.city || "",
-        province: res.locals.position?.province || "",
-        postal_code: res.locals.position?.postal_code || "",
-        employment_type: res.locals.position?.employment_type || "",
-        employment_term: res.locals.position?.employment_term || "",
-        start_date: res.locals.position?.start_date || "",
-        end_date: res.locals.position?.end_date || "",
-        position_category: res.locals.position?.position_category || "",
-        experience: res.locals.position?.experience || "",
-        payrate_type: res.locals.position?.payrate_type || "",
-        regular_pay_rate: res.locals.position?.regular_pay_rate || "",
-        premium_pay_rate: res.locals.position?.premium_pay_rate || "",
-        task_time: res.locals.position?.task_time || "",
-      };
-      // Use template functions
-      const html = jobseekerAssignmentHtmlTemplate(templateVars);
-      const text = jobseekerAssignmentTextTemplate(templateVars);
-      // Extract subject (first line from text template)
-      const [subjectLine, ...bodyLines] = text.split("\n");
-      const subject = subjectLine.replace("Subject:", "").trim();
-
-      // Prepare email data with attachment if available
-      const emailData: any = {
-        to: candidateEmail,
+      return buildAssignmentEmail({
+        candidateName,
+        position: res.locals.position,
+        candidateEmail,
         from: getAssignmentFromEmail(),
-        subject,
-        text: bodyLines.join("\n").trim(),
-        html,
-      };
-
-      // Add attachment if handbook was downloaded successfully
-      if (handbookAttachment) {
-        emailData.attachments = [handbookAttachment];
-        console.log(
-          "[EmailNotifier] Added employee handbook attachment to email"
-        );
-      } else if (attachHandbook) {
-        console.log(
-          "[EmailNotifier] No handbook attachment available, sending email without attachment"
-        );
-      }
-
-      return emailData;
+        handbookAttachment,
+        attachHandbook,
+      });
     },
   }),
   async (req: Request, res: Response) => {
@@ -2195,43 +1720,7 @@ router.delete(
   "/:id/assign/:candidateId",
   authenticateToken,
   authorizeExactRoles(["admin", "recruiter_manager", "recruiter_director"]),
-  activityLogger({
-    onSuccess: (req, res) => {
-      const rawSendEmail =
-        req.query.sendEmail !== undefined
-          ? req.query.sendEmail
-          : req.body?.sendEmail;
-      const shouldSendEmail =
-        rawSendEmail !== false &&
-        rawSendEmail !== "false" &&
-        rawSendEmail !== 0 &&
-        rawSendEmail !== "0";
-
-      return {
-        actionType: "remove_jobseeker",
-        actionVerb: "removed",
-        primaryEntityType: "jobseeker",
-        primaryEntityId: req.params.candidateId,
-        primaryEntityName: res.locals.candidateName,
-        secondaryEntityType: "position",
-        secondaryEntityId: req.params.id,
-        secondaryEntityName: res.locals.positionTitle,
-        tertiaryEntityType: "client",
-        tertiaryEntityId: res.locals.clientId,
-        tertiaryEntityName: res.locals.clientName,
-        displayMessage: `Removed candidate \"${res.locals.candidateName}\" from position \"${res.locals.positionTitle}\"`,
-        category: "position_management",
-        priority: "normal",
-        status: "removed",
-        metadata: {
-          removedAssignmentId: res.locals.removedAssignmentId,
-          positionCode: res.locals.positionCode,
-          remainingAssigned: res.locals.remainingAssigned,
-          sendEmail: shouldSendEmail,
-        },
-      };
-    },
-  }),
+  activityLogger({ onSuccess: removeJobseekerActivity }),
   emailNotifier({
     onSuccessEmail: async (req: Request, res: Response) => {
       const rawSendEmail =
@@ -2266,32 +1755,12 @@ router.delete(
         }
       }
       if (!candidateEmail) return null;
-      // Prepare variables for template
-      const templateVars = {
-        jobseeker_first_name: candidateName?.split(" ")[0] || "Candidate",
-        title: res.locals.position?.title || "",
-        city: res.locals.position?.city || "",
-        province: res.locals.position?.province || "",
-        employment_type: res.locals.position?.employment_type || "",
-        employment_term: res.locals.position?.employment_term || "",
-        start_date: res.locals.position?.start_date || "",
-        end_date: res.locals.position?.end_date || "",
-        position_category: res.locals.position?.position_category || "",
-        experience: res.locals.position?.experience || "",
-        number_of_positions: res.locals.position?.number_of_positions || "",
-      };
-      const html = jobseekerRemovalHtmlTemplate(templateVars);
-      const text = jobseekerRemovalTextTemplate(templateVars);
-      // Extract subject (first line from text template)
-      const [subjectLine, ...bodyLines] = text.split("\n");
-      const subject = subjectLine.replace("Subject:", "").trim();
-      return {
-        to: candidateEmail,
+      return buildRemovalEmail({
+        candidateName,
+        position: res.locals.position,
+        candidateEmail,
         from: getAssignmentFromEmail(),
-        subject,
-        text: bodyLines.join("\n").trim(),
-        html,
-      };
+      });
     },
   }),
   async (req: Request, res: Response) => {

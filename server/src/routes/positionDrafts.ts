@@ -7,6 +7,17 @@ import { activityLogger } from "../middleware/activityLogger.js";
 import dotenv from "dotenv";
 import { PositionData } from "../types.js";
 import { v4 as uuidv4 } from "uuid";
+import { camelToSnakeCase } from "../services/position.helpers.js";
+import {
+  applyPositionDraftFilters,
+  POSITION_DRAFTS_LIST_SELECT,
+} from "../services/positionDraft.filters.js";
+import { cleanDraftPayload } from "../services/positionDraft.helpers.js";
+import {
+  createPositionDraftActivity,
+  deletePositionDraftActivity,
+  updatePositionDraftActivity,
+} from "../services/positionDraft.activity.js";
 
 dotenv.config();
 
@@ -23,44 +34,6 @@ if (!supabaseUrl || !supabaseKey) {
 
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-/** Convert camelCase to snake_case properly handling consecutive capital letters */
-function camelToSnakeCase(str: string): string {
-  // Special handling for known problematic fields
-  if (str === "documentsRequired") return "documents_required";
-
-  // For other fields, general algorithm
-  let result = "";
-  let prevChar = "";
-
-  for (let i = 0; i < str.length; i++) {
-    const char = str[i];
-
-    if (i === 0) {
-      // First character is always lowercase
-      result += char.toLowerCase();
-    } else if (char === char.toUpperCase() && char !== char.toLowerCase()) {
-      // This is a capital letter
-
-      // If previous char was also uppercase and not the first char, don't add another underscore
-      if (
-        prevChar === prevChar.toUpperCase() &&
-        prevChar !== prevChar.toLowerCase() &&
-        i > 1
-      ) {
-        result += char.toLowerCase();
-      } else {
-        result += "_" + char.toLowerCase();
-      }
-    } else {
-      result += char;
-    }
-
-    prevChar = char;
-  }
-
-  return result;
-}
-
 // Interface for position draft database record
 interface DbPositionDraft {
   id: string;
@@ -76,89 +49,6 @@ interface DbPositionDraft {
   updated_at: string;
   created_by_user_id: string;
   updated_by_user_id: string;
-}
-
-// Helper function to apply filters to position drafts query
-function applyPositionDraftFilters(
-  query: any,
-  filters: {
-    search?: string;
-    titleFilter?: string;
-    clientFilter?: string;
-    positionIdFilter?: string;
-    positionCodeFilter?: string;
-    creatorFilter?: string;
-    updaterFilter?: string;
-    dateFilter?: string;
-    createdDateFilter?: string;
-    startDateFilter?: string;
-  }
-) {
-  const {
-    search,
-    titleFilter,
-    clientFilter,
-    positionIdFilter,
-    positionCodeFilter,
-    dateFilter,
-    createdDateFilter,
-    startDateFilter,
-  } = filters;
-
-  // Global search across multiple fields
-  if (search && search.trim()) {
-    const searchTerm = search.trim();
-    query = query.or(
-      `title.ilike.%${searchTerm}%,position_code.ilike.%${searchTerm}%,position_number.ilike.%${searchTerm}%,client_name.ilike.%${searchTerm}%`
-    );
-  }
-
-  // Individual field filters
-  if (titleFilter && titleFilter.trim()) {
-    query = query.ilike("title", `%${titleFilter.trim()}%`);
-  }
-
-  if (clientFilter && clientFilter.trim()) {
-    query = query.ilike("client_name", `%${clientFilter.trim()}%`);
-  }
-
-  if (positionIdFilter && positionIdFilter.trim()) {
-    query = query.ilike("position_code", `%${positionIdFilter.trim()}%`);
-  }
-
-  if (positionCodeFilter && positionCodeFilter.trim()) {
-    query = query.ilike("position_number", `%${positionCodeFilter.trim()}%`);
-  }
-
-  // Date filters
-  if (dateFilter) {
-    const filterDate = new Date(dateFilter);
-    const nextDay = new Date(filterDate);
-    nextDay.setDate(nextDay.getDate() + 1);
-    query = query
-      .gte("updated_at", filterDate.toISOString())
-      .lt("updated_at", nextDay.toISOString());
-  }
-
-  if (createdDateFilter) {
-    const filterDate = new Date(createdDateFilter);
-    const nextDay = new Date(filterDate);
-    nextDay.setDate(nextDay.getDate() + 1);
-    query = query
-      .gte("created_at", filterDate.toISOString())
-      .lt("created_at", nextDay.toISOString());
-  }
-
-  if (startDateFilter) {
-    const filterDate = new Date(startDateFilter);
-    const nextDay = new Date(filterDate);
-    nextDay.setDate(nextDay.getDate() + 1);
-    query = query
-      .gte("start_date", filterDate.toISOString())
-      .lt("start_date", nextDay.toISOString());
-  }
-
-  return query;
 }
 
 /**
@@ -194,20 +84,9 @@ router.get(
       const offset = (page - 1) * limit;
 
       // Build base query with selected fields for better performance
-      let baseQuery = supabase.from("position_drafts").select(`
-          id,
-          title,
-          client_name,
-          position_code,
-          position_number,
-          start_date,
-          show_on_job_portal,
-          last_updated,
-          created_at,
-          updated_at,
-          created_by_user_id,
-          updated_by_user_id
-        `);
+      let baseQuery = supabase
+        .from("position_drafts")
+        .select(POSITION_DRAFTS_LIST_SELECT);
 
       // Get total count (unfiltered)
       const { count: totalCount, error: countError } = await supabase
@@ -433,50 +312,7 @@ router.post(
   authenticateToken,
   authorizePositionWriters,
   sanitizeInputs,
-  activityLogger({
-    onSuccess: (req, res) => ({
-      actionType: "create_position_draft",
-      actionVerb: "created",
-      primaryEntityType: "position_draft",
-      primaryEntityId: res.locals.savedDraft?.id,
-      primaryEntityName:
-        res.locals.draftData?.title ||
-        req.body.title ||
-        "Untitled Position Draft",
-      secondaryEntityType:
-        res.locals.draftData?.client || req.body.client ? "client" : undefined,
-      secondaryEntityId: res.locals.draftData?.client || req.body.client,
-      secondaryEntityName: res.locals.clientName,
-      displayMessage: `Created position draft "${
-        res.locals.draftData?.title ||
-        req.body.title ||
-        "Untitled Position Draft"
-      }"${
-        res.locals.clientName ? ` for client "${res.locals.clientName}"` : ""
-      }`,
-      category: "position_management",
-      priority: "normal",
-      metadata: {
-        positionCode:
-          res.locals.draftData?.positionCode || req.body.positionCode,
-        startDate: res.locals.draftData?.startDate || req.body.startDate,
-        employmentTerm:
-          res.locals.draftData?.employmentTerm || req.body.employmentTerm,
-        employmentType:
-          res.locals.draftData?.employmentType || req.body.employmentType,
-        numberOfPositions:
-          res.locals.draftData?.numberOfPositions || req.body.numberOfPositions,
-        location:
-          (res.locals.draftData?.city && res.locals.draftData?.province) ||
-          (req.body.city && req.body.province)
-            ? `${res.locals.draftData?.city || req.body.city}, ${
-                res.locals.draftData?.province || req.body.province
-              }`
-            : null,
-        isDraft: true,
-      },
-    }),
-  }),
+  activityLogger({ onSuccess: createPositionDraftActivity }),
   async (req: Request, res: Response) => {
     try {
       if (!req.user || !req.user.id) {
@@ -514,23 +350,9 @@ router.post(
       res.locals.draftData = positionDataWithoutClientName;
       res.locals.clientName = client?.company_name;
 
-      // Handle empty date fields - convert empty strings to null
-      // Using a type-safe approach to avoid TypeScript errors
-      const dataWithNullDates = { ...positionDataWithoutClientName };
-      delete (dataWithNullDates as Record<string, unknown>).isSubcategoryForm;
-      if (dataWithNullDates.startDate === "")
-        dataWithNullDates.startDate = undefined;
-      if (dataWithNullDates.endDate === "")
-        dataWithNullDates.endDate = undefined;
-      if (dataWithNullDates.projCompDate === "")
-        dataWithNullDates.projCompDate = undefined;
-
-      // Ensure numberOfPositions is a number
-      if (dataWithNullDates.numberOfPositions !== undefined) {
-        dataWithNullDates.numberOfPositions = Number(
-          dataWithNullDates.numberOfPositions
-        );
-      }
+      const dataWithNullDates = cleanDraftPayload(
+        positionDataWithoutClientName
+      );
 
       // Generate a new UUID for the draft
       const draftId = uuidv4();
@@ -598,50 +420,7 @@ router.put(
   authenticateToken,
   authorizePositionWriters,
   sanitizeInputs,
-  activityLogger({
-    onSuccess: (req, res) => ({
-      actionType: "update_position_draft",
-      actionVerb: "updated",
-      primaryEntityType: "position_draft",
-      primaryEntityId: req.params.id,
-      primaryEntityName:
-        res.locals.draftData?.title ||
-        req.body.title ||
-        "Untitled Position Draft",
-      secondaryEntityType:
-        res.locals.draftData?.client || req.body.client ? "client" : undefined,
-      secondaryEntityId: res.locals.draftData?.client || req.body.client,
-      secondaryEntityName: res.locals.clientName,
-      displayMessage: `Updated position draft "${
-        res.locals.draftData?.title ||
-        req.body.title ||
-        "Untitled Position Draft"
-      }"${
-        res.locals.clientName ? ` for client "${res.locals.clientName}"` : ""
-      }`,
-      category: "position_management",
-      priority: "normal",
-      metadata: {
-        positionCode:
-          res.locals.draftData?.positionCode || req.body.positionCode,
-        startDate: res.locals.draftData?.startDate || req.body.startDate,
-        employmentTerm:
-          res.locals.draftData?.employmentTerm || req.body.employmentTerm,
-        employmentType:
-          res.locals.draftData?.employmentType || req.body.employmentType,
-        numberOfPositions:
-          res.locals.draftData?.numberOfPositions || req.body.numberOfPositions,
-        location:
-          (res.locals.draftData?.city && res.locals.draftData?.province) ||
-          (req.body.city && req.body.province)
-            ? `${res.locals.draftData?.city || req.body.city}, ${
-                res.locals.draftData?.province || req.body.province
-              }`
-            : null,
-        isDraft: true,
-      },
-    }),
-  }),
+  activityLogger({ onSuccess: updatePositionDraftActivity }),
   async (req: Request, res: Response) => {
     try {
       if (!req.user || !req.user.id) {
@@ -680,23 +459,9 @@ router.put(
       res.locals.draftData = positionDataWithoutClientName;
       res.locals.clientName = client?.company_name;
 
-      // Handle empty date fields - convert empty strings to null
-      // Using a type-safe approach to avoid TypeScript errors
-      const dataWithNullDates = { ...positionDataWithoutClientName };
-      delete (dataWithNullDates as Record<string, unknown>).isSubcategoryForm;
-      if (dataWithNullDates.startDate === "")
-        dataWithNullDates.startDate = undefined;
-      if (dataWithNullDates.endDate === "")
-        dataWithNullDates.endDate = undefined;
-      if (dataWithNullDates.projCompDate === "")
-        dataWithNullDates.projCompDate = undefined;
-
-      // Ensure numberOfPositions is a number
-      if (dataWithNullDates.numberOfPositions !== undefined) {
-        dataWithNullDates.numberOfPositions = Number(
-          dataWithNullDates.numberOfPositions
-        );
-      }
+      const dataWithNullDates = cleanDraftPayload(
+        positionDataWithoutClientName
+      );
 
       // Check if we're updating an existing draft or creating a new one
       if (id) {
@@ -901,42 +666,7 @@ router.delete(
   "/:id",
   authenticateToken,
   authorizeRoles(["admin", "recruiter"]),
-  activityLogger({
-    onSuccess: (req, res) => ({
-      actionType: "delete_position_draft",
-      actionVerb: "deleted",
-      primaryEntityType: "position_draft",
-      primaryEntityId: req.params.id,
-      primaryEntityName:
-        res.locals.deletedDraft?.title || `Position Draft ID: ${req.params.id}`,
-      secondaryEntityType: res.locals.deletedDraft?.client_name
-        ? "client"
-        : undefined,
-      secondaryEntityId: res.locals.deletedDraft?.client,
-      secondaryEntityName: res.locals.deletedDraft?.client_name,
-      displayMessage: `Deleted position draft "${
-        res.locals.deletedDraft?.title || req.params.id
-      }"${
-        res.locals.deletedDraft?.client_name
-          ? ` for client "${res.locals.deletedDraft.client_name}"`
-          : ""
-      }`,
-      category: "position_management",
-      priority: "normal",
-      metadata: {
-        positionCode: res.locals.deletedDraft?.position_code,
-        startDate: res.locals.deletedDraft?.start_date,
-        employmentTerm: res.locals.deletedDraft?.employment_term,
-        employmentType: res.locals.deletedDraft?.employment_type,
-        numberOfPositions: res.locals.deletedDraft?.number_of_positions,
-        location:
-          res.locals.deletedDraft?.city && res.locals.deletedDraft?.province
-            ? `${res.locals.deletedDraft.city}, ${res.locals.deletedDraft.province}`
-            : null,
-        isDraft: true,
-      },
-    }),
-  }),
+  activityLogger({ onSuccess: deletePositionDraftActivity }),
   async (req: Request, res: Response) => {
     try {
       if (!req.user || !req.user.id) {
