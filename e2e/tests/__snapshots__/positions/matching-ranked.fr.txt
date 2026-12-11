@@ -62,13 +62,13 @@ Client: Northwind Test Staffing Client
 Code: R8MATCH1
 Emplacement: Toronto, ON
 Postes: 2 disponible(s)
-Date de début: Jan 3, 2028
+Date de début: 3 janv. 2028
 Créé: <date>
-Emploi: Temporary / Full-time
-Catégorie: Warehouse
-Expérience requise: None
+Emploi: Temporaire / Temps plein
+Catégorie: Entrepôt
+Expérience requise: Aucun
 Portail d'emploi: Masqué
-Date de fin: Jun 30, 2028
+Date de fin: 30 juin 2028
 Statut d'attribution
 0
 Attribué

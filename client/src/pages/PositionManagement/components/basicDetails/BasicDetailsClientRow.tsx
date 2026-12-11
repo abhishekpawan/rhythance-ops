@@ -68,7 +68,7 @@ export function BasicDetailsClientRow(
               searchable={true}
               clearable={true}
               onClear={() => setValue("client", "")}
-              emptyMessage="No clients found"
+              emptyMessage={t("positionCreate.emptyMessages.noClients")}
             />
           )}
           {errors.client && (

@@ -5,7 +5,7 @@ import {
   removeCandidateFromPosition,
 } from "../../../services/api/position";
 import { positionHasEnded } from "../../../utils/positionEnded";
-import { formatCalendarDate } from "../../../utils/dateUtils";
+import { positionDay } from "../positionDates";
 import { DropdownOption } from "../../../components/CustomDropdown";
 import type { usePositionMatchingState } from "./usePositionMatchingState";
 import type { usePositionMatchingFetch } from "./usePositionMatchingFetch";
@@ -23,6 +23,7 @@ export function usePositionMatchingHandlers(
     canRemoveAssignedJobseekers,
     clients,
     fetchAssignedJobseekers,
+    language,
     pagination,
     positions,
     selectedPosition,
@@ -95,7 +96,7 @@ export function usePositionMatchingHandlers(
           // inbox 139: the server's own message ("Failed to create assignment") does not say why
           setStatusWithTimeout(
             t("positionMatching.errors.positionEnded", {
-              date: formatCalendarDate(selectedPosition.endDate),
+              date: positionDay(selectedPosition.endDate, language),
             }),
             "error"
           );

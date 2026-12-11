@@ -1,7 +1,7 @@
 import { ConfirmationModal } from "../../../components/ConfirmationModal";
 import { positionHasEnded } from "../../../utils/positionEnded";
 import { ModalWarning } from "../PositionMatchingNotices";
-import { formatCalendarDate } from "../../../utils/dateUtils";
+import { positionDay } from "../positionDates";
 import { PositionCandidate } from "../../../services/api/position";
 import { Mail } from "lucide-react";
 import type { usePositionMatchingState } from "./usePositionMatchingState";
@@ -12,6 +12,7 @@ export function PositionMatchingModal(
     ReturnType<typeof usePositionMatchingState>,
     | "confirmationModal"
     | "t"
+    | "language"
     | "selectedPosition"
     | "modalSendEmail"
     | "setModalSendEmail"
@@ -32,6 +33,7 @@ export function PositionMatchingModal(
     confirmationModal,
     getConfirmationMessage,
     handleModalConfirm,
+    language,
     modalSendEmail,
     selectedPosition,
     setModalSendEmail,
@@ -57,6 +59,7 @@ export function PositionMatchingModal(
         confirmButtonClass={
           confirmationModal.action === "assign" ? "success" : "danger"
         }
+        cancelText={t("buttons.cancel")}
         onConfirm={handleModalConfirm}
         onCancel={closeConfirmationModal}
       >
@@ -65,7 +68,7 @@ export function PositionMatchingModal(
             {positionHasEnded(selectedPosition?.endDate) && (
               <ModalWarning
                 text={t("positionMatching.modal.positionEndedWarning", {
-                  date: formatCalendarDate(selectedPosition?.endDate),
+                  date: positionDay(selectedPosition?.endDate, language),
                 })}
               />
             )}

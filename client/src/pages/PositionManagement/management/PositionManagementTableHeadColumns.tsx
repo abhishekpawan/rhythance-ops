@@ -4,6 +4,7 @@ import {
   POSITION_CATEGORIES,
   EXPERIENCE_LEVELS,
 } from "../../../constants/formOptions";
+import { positionOptionLabel } from "../../../utils/positionDisplay";
 import type { usePositionManagementState } from "./usePositionManagementState";
 
 export function PositionManagementTableHeadColumns(
@@ -69,7 +70,7 @@ export function PositionManagementTableHeadColumns(
               </option>
               {EMPLOYMENT_TERMS.map((term) => (
                 <option key={term} value={term}>
-                  {term}
+                  {positionOptionLabel(term, t)}
                 </option>
               ))}
             </select>
@@ -92,7 +93,7 @@ export function PositionManagementTableHeadColumns(
               </option>
               {EMPLOYMENT_TYPES.map((type) => (
                 <option key={type} value={type}>
-                  {type}
+                  {positionOptionLabel(type, t)}
                 </option>
               ))}
             </select>
@@ -115,7 +116,7 @@ export function PositionManagementTableHeadColumns(
               </option>
               {POSITION_CATEGORIES.map((category) => (
                 <option key={category} value={category}>
-                  {category}
+                  {positionOptionLabel(category, t)}
                 </option>
               ))}
             </select>
@@ -138,7 +139,7 @@ export function PositionManagementTableHeadColumns(
               </option>
               {EXPERIENCE_LEVELS.map((level) => (
                 <option key={level} value={level}>
-                  {level}
+                  {positionOptionLabel(level, t)}
                 </option>
               ))}
             </select>

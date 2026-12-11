@@ -2034,6 +2034,20 @@
     "projectCompletionDate": "Project Completion Date",
     "taskTime": "Task Time",
     "noEndDate": "No end date (ongoing)",
+    "unknown": "Unknown",
+    "to": "to",
+    "documentNames": {
+      "license": "License",
+      "driverAbstract": "Driver Abstract",
+      "tdgCertificate": "Tdg Certificate",
+      "sin": "Sin",
+      "immigrationStatus": "Immigration Status",
+      "passport": "Passport",
+      "cvor": "Cvor",
+      "resume": "Resume",
+      "articlesOfIncorporation": "Articles Of Incorporation",
+      "directDeposit": "Direct Deposit"
+    },
     "none": "None",
     "nA": "N/A",
     "subcategoryBadge": "SUB",
@@ -2310,6 +2324,7 @@
     "candidate": "Candidate",
     "notSpecified": "Not specified",
     "unknownClient": "Unknown Client",
+    "payRateLabel": "Pay Rate",
     "unknownCity": "Unknown City",
     "unknownProvince": "Unknown Province"
   },
@@ -2360,7 +2375,10 @@
       "deleteConfirmation": "Are you sure you want to delete this draft? This action cannot be undone."
     },
     "messages": {
-      "draftDeletedSuccess": "Draft deleted successfully"
+      "draftDeletedSuccess": "Draft deleted successfully",
+      "draftDeleteFailed": "Failed to delete draft",
+      "draftsFetchFailed": "Failed to fetch drafts",
+      "unknownUser": "Unknown"
     }
   },
   "positionCreate": {
@@ -2516,7 +2534,8 @@
       "errorLoadingPosition": "Failed to load position"
     },
     "emptyMessages": {
-      "noJobTitles": "No job titles found"
+      "noJobTitles": "No job titles found",
+      "noClients": "No clients found"
     },
     "buttons": {
       "saving": "Saving...",
@@ -2571,6 +2590,29 @@
       "monthly": "Monthly",
       "salary": "Salary",
       "commission": "Commission"
+    },
+    "optionLabels": {
+      "permanent": "Permanent",
+      "contract": "Contract",
+      "temporary": "Temporary",
+      "fullTime": "Full-time",
+      "partTime": "Part-time",
+      "casual": "Casual",
+      "driver": "Driver",
+      "warehouse": "Warehouse",
+      "forklifter": "Forklifter",
+      "office": "Office",
+      "management": "Management",
+      "sales": "Sales",
+      "technician": "Technician",
+      "other": "Other",
+      "months06": "0-6 Months",
+      "months612": "6-12 Months",
+      "years12": "1-2 Years",
+      "years23": "2-3 Years",
+      "years34": "3-4 Years",
+      "years45": "4-5 Years",
+      "years5Plus": "5+ Years"
     },
     "modal": {
       "unsavedChanges": "Unsaved Changes",

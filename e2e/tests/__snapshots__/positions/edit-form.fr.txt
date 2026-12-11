@@ -33,8 +33,8 @@ projCompDate:
 taskTime: 
 client: Northwind Test Staffing Client
 title: R8 Journey Title
-employmentTerm: Temporary
-employmentType: Full-time
-positionCategory: Warehouse
-experience: 0-6 Months
+employmentTerm: Temporaire
+employmentType: Temps plein
+positionCategory: Entrepôt
+experience: 0-6 mois
 payrateType: Horaire

@@ -7,7 +7,7 @@ Prairie Test Foods Client
 ID du poste:
 PF001
 Durée:
-Aug 15, 2026 to Oct 31, 2026 (77 jours)
+15 août 2026 au 31 oct. 2026 (77 jours)
 Créé:
 <date>
 Mis à jour:
@@ -30,9 +30,9 @@ Prairie Test Foods Client
 ID du poste:
 PF001
 Date de début:
-Aug 15, 2026
+15 août 2026
 Date de fin:
-Oct 31, 2026
+31 oct. 2026
 Afficher sur le portail d'emploi:
 Non
 STAT:
@@ -56,16 +56,16 @@ Code postal:
 T2P 1A1
 Catégorisation d'emploi
 Terme d'emploi:
-Temporary
+Temporaire
 Type d'emploi:
-Full-time
+Temps plein
 Catégorie de poste:
 Food
 Expérience:
-None
+Aucun
 Documents requis
 Documents requis:
-{"sin":false,"cvor":false,"resume":false,"license":false,"passport":false,"directDeposit":false,"driverAbstract":false,"tdgCertificate":false,"immigrationStatus":false,"articlesOfIncorporation":false}
+Aucun
 Détails du poste
 Type de taux de rémunération:
 Horaire
@@ -82,7 +82,7 @@ Heures supplémentaires activées:
 Non
 Paiement et facturation
 Méthode de paiement préférée:
-Direct Deposit
+Dépôt direct
 Conditions:
 Net 45
 Notes

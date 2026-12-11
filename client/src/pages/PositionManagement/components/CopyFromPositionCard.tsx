@@ -81,7 +81,7 @@ export function CopyFromPositionCard({
                 copyFromSelectedPosition
                   ? {
                       id: copyFromSelectedPosition.id || "",
-                      label: `${getPositionDisplayTitle(copyFromSelectedPosition, t("positionCreate.copyFrom.notSpecified"))} - ${copyFromSelectedPosition.positionNumber || t("positionCreate.copyFrom.notSpecified")}`,
+                      label: `${getPositionDisplayTitle(copyFromSelectedPosition, t("positionCreate.copyFrom.notSpecified"), t("positionManagement.positionTypeBadgeSubcategory"))} - ${copyFromSelectedPosition.positionNumber || t("positionCreate.copyFrom.notSpecified")}`,
                       sublabel: positionMatchingStyleDropdownSublabel(
                         copyFromSelectedPosition,
                         t
@@ -111,7 +111,8 @@ export function CopyFromPositionCard({
           <h3 className="copy-from-selected-title">
             {getPositionDisplayTitle(
               copyFromSelectedPosition,
-              t("positionCreate.copyFrom.notSpecified")
+              t("positionCreate.copyFrom.notSpecified"),
+              t("positionManagement.positionTypeBadgeSubcategory")
             )}
           </h3>
           <p className="form-hint copy-from-hint">

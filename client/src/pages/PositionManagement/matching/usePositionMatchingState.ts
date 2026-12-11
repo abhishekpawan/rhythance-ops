@@ -56,7 +56,7 @@ export function usePositionMatchingState() {
   );
 
   const { user } = useAuth();
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
@@ -120,6 +120,7 @@ export function usePositionMatchingState() {
     statusType,
     setStatusType,
     user,
+    language,
     t,
     navigate,
     searchParams,

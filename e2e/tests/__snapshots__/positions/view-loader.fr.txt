@@ -7,7 +7,7 @@ Pacific Test Warehousing Client
 ID du poste:
 PW001
 Durée:
-Oct 1, 2026 (en cours)
+1 oct. 2026 (en cours)
 Créé:
 <date>
 Mis à jour:
@@ -20,7 +20,7 @@ Assignés:
 Disponibles:
 3
 Demandeurs d'emploi assignés
-Ely EtransferInactive
+Ely EtransferInactif
 jobseeker.hybrid.et@example.test
 +15555550115
 Gérer l'assignation du poste
@@ -32,7 +32,7 @@ Pacific Test Warehousing Client
 ID du poste:
 PW001
 Date de début:
-Oct 1, 2026
+1 oct. 2026
 Date de fin:
 Aucune date de fin (en cours)
 Afficher sur le portail d'emploi:
@@ -58,16 +58,16 @@ Code postal:
 V6B 1A1
 Catégorisation d'emploi
 Terme d'emploi:
-Temporary
+Temporaire
 Type d'emploi:
-Part-time
+Temps partiel
 Catégorie de poste:
-Warehouse
+Entrepôt
 Expérience:
-None
+Aucun
 Documents requis
 Documents requis:
-{"sin":false,"cvor":false,"resume":false,"license":false,"passport":false,"directDeposit":false,"driverAbstract":false,"tdgCertificate":false,"immigrationStatus":false,"articlesOfIncorporation":false}
+Aucun
 Détails du poste
 Type de taux de rémunération:
 Horaire

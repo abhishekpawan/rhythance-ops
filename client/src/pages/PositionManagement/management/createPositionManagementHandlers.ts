@@ -1,5 +1,5 @@
 import { deletePosition } from "../../../services/api/position";
-import { formatCalendarDate } from "../../../utils/dateUtils";
+import { positionDay } from "../positionDates";
 import { createPagingHandlers } from "../positionPaging";
 import type { usePositionManagementState } from "./usePositionManagementState";
 import type { usePositionManagementFetch } from "./usePositionManagementFetch";
@@ -32,6 +32,7 @@ export function createPositionManagementHandlers(
     setShowEditConfirmation,
     setShowOnPortalFilter,
     setTitleFilter,
+    language,
     t,
   } = ctx;
   const handleCreatePosition = () => {
@@ -111,7 +112,7 @@ export function createPositionManagementHandlers(
 
   // Format date for display
   const formatDate = (dateString: string | undefined) => {
-    return formatCalendarDate(dateString, "short", t("positionManagement.nA"));
+    return positionDay(dateString, language, t("positionManagement.nA"));
   };
 
   return {

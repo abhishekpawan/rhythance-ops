@@ -39,8 +39,10 @@ export function usePositionViewLoad(
               id: assignment.id,
               name: assignment.jobseekerProfile
                 ? `${assignment.jobseekerProfile.first_name} ${assignment.jobseekerProfile.last_name}`
-                : "Unknown",
-              email: assignment.jobseekerProfile?.email || "N/A",
+                : t("positionManagement.unknown"),
+              email:
+                assignment.jobseekerProfile?.email ||
+                t("positionManagement.nA"),
               mobile: assignment.jobseekerProfile?.mobile || undefined,
               isInactive: assignment.jobseekerProfile?.is_inactive || false,
             }));

@@ -9,7 +9,7 @@ import { DELETE_POSITION_ROLES } from "../../../constants/accessControl";
 import { readAddressFilters } from "./positionManagementAddress";
 
 export function usePositionManagementState() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   // The filters start from the address (a bookmark, or the back button), so the first request already carries them; the
@@ -66,6 +66,7 @@ export function usePositionManagementState() {
   const canDeletePositions = hasAnyExactAccessRole(user, DELETE_POSITION_ROLES);
 
   return {
+    language,
     t,
     navigate,
     location,

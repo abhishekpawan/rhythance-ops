@@ -7,7 +7,7 @@ Quebec Test Logistics Client
 ID du poste:
 QL001
 Durée:
-Oct 1, 2026 to Feb 28, 2027 (150 jours)
+1 oct. 2026 au 28 févr. 2027 (150 jours)
 Créé:
 <date>
 Mis à jour:
@@ -32,9 +32,9 @@ Quebec Test Logistics Client
 ID du poste:
 QL001
 Date de début:
-Oct 1, 2026
+1 oct. 2026
 Date de fin:
-Feb 28, 2027
+28 févr. 2027
 Afficher sur le portail d'emploi:
 Non
 STAT:
@@ -58,16 +58,16 @@ Code postal:
 H2Y 1A1
 Catégorisation d'emploi
 Terme d'emploi:
-Temporary
+Temporaire
 Type d'emploi:
-Full-time
+Temps plein
 Catégorie de poste:
 Logistics
 Expérience:
-None
+Aucun
 Documents requis
 Documents requis:
-{"sin":false,"cvor":false,"resume":false,"license":false,"passport":false,"directDeposit":false,"driverAbstract":false,"tdgCertificate":false,"immigrationStatus":false,"articlesOfIncorporation":false}
+Aucun
 Détails du poste
 Type de taux de rémunération:
 Horaire
@@ -86,7 +86,7 @@ Heures supplémentaires activées:
 Non
 Paiement et facturation
 Méthode de paiement préférée:
-Direct Deposit
+Dépôt direct
 Conditions:
 Net 15
 Notes

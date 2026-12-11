@@ -1,6 +1,10 @@
 import type { ExtendedPositionData } from "../positionRowCase";
+import { PositionViewClosingSections } from "./PositionViewClosingSections";
 import { normalizeSubcategoryPositionArray } from "../../../utils/positionDisplay";
-import { payrateTypeLabel } from "../../../utils/positionDisplay";
+import {
+  payrateTypeLabel,
+  positionOptionLabel,
+} from "../../../utils/positionDisplay";
 import type { usePositionViewState } from "./usePositionViewState";
 import type { createPositionViewHandlers } from "./createPositionViewHandlers";
 
@@ -107,19 +111,19 @@ export function PositionViewDetailsGrid(
           <div className="detail-group">
             {renderDetailItem(
               t("positionManagement.employmentTerm"),
-              position.employmentTerm
+              positionOptionLabel(position.employmentTerm, t)
             )}
             {renderDetailItem(
               t("positionManagement.employmentType"),
-              position.employmentType
+              positionOptionLabel(position.employmentType, t)
             )}
             {renderDetailItem(
               t("positionManagement.positionCategory"),
-              position.positionCategory
+              positionOptionLabel(position.positionCategory, t)
             )}
             {renderDetailItem(
               t("positionManagement.experience"),
-              position.experience
+              positionOptionLabel(position.experience, t)
             )}
           </div>
         </div>
@@ -257,43 +261,7 @@ export function PositionViewDetailsGrid(
           </div>
         </div>
 
-        <div className="payment-section section-card">
-          <h2 className="section-title">
-            {t("positionManagement.paymentBillings")}
-          </h2>
-          <div className="detail-group">
-            {renderDetailItem(
-              t("positionManagement.preferredPaymentMethod"),
-              position.preferredPaymentMethod
-            )}
-            {renderDetailItem(t("positionManagement.terms"), position.terms)}
-          </div>
-        </div>
-
-        <div className="notes-section section-card">
-          <h2 className="section-title">{t("positionManagement.notes")}</h2>
-          <div className="detail-group">
-            {renderDetailItem(t("positionManagement.notes"), position.notes)}
-          </div>
-        </div>
-
-        <div className="tasks-section section-card">
-          <h2 className="section-title">{t("positionManagement.tasks")}</h2>
-          <div className="detail-group">
-            {renderDetailItem(
-              t("positionManagement.assignedTo"),
-              position.assignedTo
-            )}
-            {renderDetailItem(
-              t("positionManagement.projectCompletionDate"),
-              formatDate(position.projCompDate)
-            )}
-            {renderDetailItem(
-              t("positionManagement.taskTime"),
-              position.taskTime
-            )}
-          </div>
-        </div>
+        <PositionViewClosingSections {...props} />
       </div>
     </>
   );

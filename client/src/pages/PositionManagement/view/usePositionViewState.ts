@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { ExtendedPositionData } from "../positionRowCase";
 
 export function usePositionViewState() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
   const [position, setPosition] = useState<ExtendedPositionData | null>(null);
@@ -24,6 +24,7 @@ export function usePositionViewState() {
   const [showEditConfirmation, setShowEditConfirmation] = useState(false);
 
   return {
+    language,
     t,
     navigate,
     id,

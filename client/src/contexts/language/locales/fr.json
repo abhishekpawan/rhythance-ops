@@ -2034,6 +2034,20 @@
     "projectCompletionDate": "Date d'achèvement du projet",
     "taskTime": "Temps de tâche",
     "noEndDate": "Aucune date de fin (en cours)",
+    "unknown": "Inconnu",
+    "to": "au",
+    "documentNames": {
+      "license": "Permis",
+      "driverAbstract": "Extrait de conducteur",
+      "tdgCertificate": "Certificat TDG",
+      "sin": "NAS",
+      "immigrationStatus": "Statut d'immigration",
+      "passport": "Passeport",
+      "cvor": "CVOR",
+      "resume": "CV",
+      "articlesOfIncorporation": "Statuts de constitution",
+      "directDeposit": "Dépôt direct"
+    },
     "none": "Aucun",
     "nA": "N/A",
     "subcategoryBadge": "SOUS",
@@ -2310,6 +2324,7 @@
     "candidate": "Candidat",
     "notSpecified": "Non spécifié",
     "unknownClient": "Client inconnu",
+    "payRateLabel": "Taux de rémunération",
     "unknownCity": "Ville inconnue",
     "unknownProvince": "Province inconnue"
   },
@@ -2360,7 +2375,10 @@
       "deleteConfirmation": "Êtes-vous sûr de vouloir supprimer ce brouillon ? Cette action ne peut pas être annulée."
     },
     "messages": {
-      "draftDeletedSuccess": "Brouillon supprimé avec succès"
+      "draftDeletedSuccess": "Brouillon supprimé avec succès",
+      "draftDeleteFailed": "Échec de la suppression du brouillon",
+      "draftsFetchFailed": "Échec du chargement des brouillons",
+      "unknownUser": "Inconnu"
     }
   },
   "positionCreate": {
@@ -2516,7 +2534,8 @@
       "errorLoadingPosition": "Échec du chargement du poste"
     },
     "emptyMessages": {
-      "noJobTitles": "Aucun titre d'emploi trouvé"
+      "noJobTitles": "Aucun titre d'emploi trouvé",
+      "noClients": "Aucun client trouvé"
     },
     "buttons": {
       "saving": "Sauvegarde...",
@@ -2571,6 +2590,29 @@
       "monthly": "Mensuel",
       "salary": "Salaire",
       "commission": "Commission"
+    },
+    "optionLabels": {
+      "permanent": "Permanent",
+      "contract": "Contrat",
+      "temporary": "Temporaire",
+      "fullTime": "Temps plein",
+      "partTime": "Temps partiel",
+      "casual": "Occasionnel",
+      "driver": "Chauffeur",
+      "warehouse": "Entrepôt",
+      "forklifter": "Cariste",
+      "office": "Bureau",
+      "management": "Gestion",
+      "sales": "Ventes",
+      "technician": "Technicien",
+      "other": "Autre",
+      "months06": "0-6 mois",
+      "months612": "6-12 mois",
+      "years12": "1-2 ans",
+      "years23": "2-3 ans",
+      "years34": "3-4 ans",
+      "years45": "4-5 ans",
+      "years5Plus": "5+ ans"
     },
     "modal": {
       "unsavedChanges": "Modifications non sauvegardées",

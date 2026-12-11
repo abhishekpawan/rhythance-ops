@@ -125,7 +125,7 @@ export function PositionViewOverview(
                                 variant="plain"
                                 baseClass="inactive-badge"
                                 tone="inactive-badge-sm"
-                                label="Inactive"
+                                label={t("status.inactive")}
                               />
                             )}
                           </p>

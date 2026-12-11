@@ -1,5 +1,5 @@
 import { Clock, User, Pencil, Trash2 } from "lucide-react";
-import { formatCalendarDate } from "../../../utils/dateUtils";
+import { positionDay } from "../positionDates";
 import { EmptyState } from "../../../components/EmptyState";
 import type { usePositionDraftsState } from "./usePositionDraftsState";
 import type { createPositionDraftsHandlers } from "./createPositionDraftsHandlers";
@@ -7,7 +7,7 @@ import type { createPositionDraftsHandlers } from "./createPositionDraftsHandler
 export function PositionDraftsTableBody(
   props: Pick<
     ReturnType<typeof usePositionDraftsState>,
-    "loading" | "pagination" | "drafts" | "t" | "navigate"
+    "loading" | "pagination" | "drafts" | "t" | "navigate" | "language"
   > &
     Pick<
       ReturnType<typeof createPositionDraftsHandlers>,
@@ -20,6 +20,7 @@ export function PositionDraftsTableBody(
     formatDate,
     formatUserInfo,
     handleEditDraft,
+    language,
     loading,
     navigate,
     pagination,
@@ -121,7 +122,7 @@ export function PositionDraftsTableBody(
                 {draft.startDate && (
                   <div className="date-with-icon">
                     <Clock size={12} />
-                    <span>{formatCalendarDate(draft.startDate)}</span>
+                    <span>{positionDay(draft.startDate, language)}</span>
                   </div>
                 )}
               </td>

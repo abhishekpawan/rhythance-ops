@@ -7,7 +7,7 @@ Northwind Test Staffing Client
 ID du poste:
 NW002
 Durée:
-Sep 15, 2026 (en cours)
+15 sept. 2026 (en cours)
 Créé:
 <date>
 Mis à jour:
@@ -32,7 +32,7 @@ Northwind Test Staffing Client
 ID du poste:
 NW002
 Date de début:
-Sep 15, 2026
+15 sept. 2026
 Date de fin:
 Aucune date de fin (en cours)
 Afficher sur le portail d'emploi:
@@ -58,16 +58,16 @@ Code postal:
 M5V 0A1
 Catégorisation d'emploi
 Terme d'emploi:
-Temporary
+Temporaire
 Type d'emploi:
-Full-time
+Temps plein
 Catégorie de poste:
-Warehouse
+Entrepôt
 Expérience:
 1 year
 Documents requis
 Documents requis:
-{"sin":false,"cvor":false,"resume":false,"license":false,"passport":false,"directDeposit":false,"driverAbstract":false,"tdgCertificate":false,"immigrationStatus":false,"articlesOfIncorporation":false}
+Aucun
 Détails du poste
 Type de taux de rémunération:
 Horaire
@@ -90,7 +90,7 @@ Taux de rémunération des heures supplémentaires:
 30
 Paiement et facturation
 Méthode de paiement préférée:
-Direct Deposit
+Dépôt direct
 Conditions:
 Net 30
 Notes

@@ -1,14 +1,12 @@
-import {
-  formatDateTimeCanada,
-  formatCalendarDate,
-  parseCalendarParts,
-} from "../../../utils/dateUtils";
+import { parseCalendarParts } from "../../../utils/dateUtils";
+import { documentsRequiredLabel } from "../../../utils/positionDisplay";
+import { positionDay, positionMoment } from "../positionDates";
 import type { usePositionViewState } from "./usePositionViewState";
 
 export function createPositionViewHandlers(
   ctx: ReturnType<typeof usePositionViewState>
 ) {
-  const { id, navigate, setShowEditConfirmation, t } = ctx;
+  const { id, language, navigate, setShowEditConfirmation, t } = ctx;
   const handleNavigateBack = () => {
     navigate("/position-management");
   };
@@ -23,11 +21,11 @@ export function createPositionViewHandlers(
 
   // Format date with type checking
   const formatDate = (dateString?: string | null) => {
-    if (!dateString) return "N/A";
+    if (!dateString) return t("positionManagement.nA");
     if (dateString.includes("T")) {
-      return formatDateTimeCanada(dateString);
+      return positionMoment(dateString, language, t("positionManagement.nA"));
     }
-    return formatCalendarDate(dateString);
+    return positionDay(dateString, language, t("positionManagement.nA"));
   };
 
   // Format date range to show duration
@@ -37,12 +35,12 @@ export function createPositionViewHandlers(
   ) => {
     if (!startDate) return t("positionManagement.nA");
 
-    const formattedStart = formatCalendarDate(startDate);
+    const formattedStart = positionDay(startDate, language);
 
     if (!endDate)
       return `${formattedStart} (${t("positionManagement.ongoing")})`;
 
-    const formattedEnd = formatCalendarDate(endDate);
+    const formattedEnd = positionDay(endDate, language);
 
     // Calculate duration in days
     const startParts = parseCalendarParts(startDate);
@@ -58,7 +56,7 @@ export function createPositionViewHandlers(
       Math.round((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24))
     );
 
-    return `${formattedStart} to ${formattedEnd} (${durationDays} ${t("positionManagement.days")})`;
+    return `${formattedStart} ${t("positionManagement.to")} ${formattedEnd} (${durationDays} ${t("positionManagement.days")})`;
   };
 
   const renderDetailItem = (
@@ -74,16 +72,10 @@ export function createPositionViewHandlers(
         ? t("positionManagement.yes")
         : t("positionManagement.no");
     } else if (typeof value === "object") {
-      // Handle documents required object
-      if (label === "Documents Required" && value) {
-        const documents = Object.entries(value)
-          .filter(([, isRequired]) => isRequired)
-          .map(([doc]) => formatDocumentName(doc))
-          .join(", ");
-        displayValue = documents || t("positionManagement.none");
-      } else {
-        displayValue = JSON.stringify(value);
-      }
+      // the one object shown here is the documents required; the label is not compared (the French page has its own)
+      displayValue = Array.isArray(value)
+        ? JSON.stringify(value)
+        : documentsRequiredLabel(value, t) || t("positionManagement.none");
     } else {
       displayValue = value;
     }
@@ -96,14 +88,6 @@ export function createPositionViewHandlers(
     );
   };
 
-  // Format document names for better display
-  const formatDocumentName = (docKey: string) => {
-    // Convert camelCase to space-separated words
-    return docKey
-      .replace(/([A-Z])/g, " $1")
-      .replace(/^./, (str) => str.toUpperCase());
-  };
-
   return {
     handleNavigateBack,
     handleNavigateToMatching,
@@ -111,6 +95,5 @@ export function createPositionViewHandlers(
     formatDate,
     formatDateRange,
     renderDetailItem,
-    formatDocumentName,
   };
 }

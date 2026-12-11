@@ -1,5 +1,5 @@
 import { deletePositionDraft } from "../../../services/api/position";
-import { formatDateTimeCanada } from "../../../utils/dateUtils";
+import { positionMoment } from "../positionDates";
 import { createPagingHandlers } from "../positionPaging";
 import type { usePositionDraftsState } from "./usePositionDraftsState";
 
@@ -8,6 +8,7 @@ export function createPositionDraftsHandlers(
 ) {
   const {
     draftToDelete,
+    language,
     navigate,
     setClientFilter,
     setCreatedDateFilter,
@@ -60,7 +61,9 @@ export function createPositionDraftsHandlers(
     } catch (err) {
       console.error("Error deleting draft:", err);
       const errorMessage =
-        err instanceof Error ? err.message : "Failed to delete draft";
+        err instanceof Error
+          ? err.message
+          : t("positionDrafts.messages.draftDeleteFailed");
       setError(errorMessage);
 
       // Auto-hide error after 3 seconds
@@ -75,14 +78,14 @@ export function createPositionDraftsHandlers(
 
   // Format date for display
   const formatDate = (dateString: string) => {
-    return formatDateTimeCanada(dateString);
+    return positionMoment(dateString, language);
   };
 
   // Helper to format user information
   const formatUserInfo = (
     details: { name: string; email?: string } | null | undefined
   ): string => {
-    if (!details) return "Unknown";
+    if (!details) return t("positionDrafts.messages.unknownUser");
 
     if (details.name && details.email) {
       return `${details.name} (${details.email})`;
@@ -91,7 +94,7 @@ export function createPositionDraftsHandlers(
     } else if (details.email) {
       return details.email;
     }
-    return "Unknown";
+    return t("positionDrafts.messages.unknownUser");
   };
 
   const resetFilters = () => {

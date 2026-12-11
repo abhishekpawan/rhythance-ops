@@ -10,20 +10,18 @@ import {
   Award,
   Eye,
 } from "lucide-react";
-import {
-  formatCalendarDate,
-  formatDateTimeCanada,
-} from "../../../utils/dateUtils";
+import { positionOptionLabel } from "../../../utils/positionDisplay";
+import { positionDay, positionMoment } from "../positionDates";
 import type { usePositionMatchingState } from "./usePositionMatchingState";
 
 export function PositionMatchingDetails(
-  props: Pick<ReturnType<typeof usePositionMatchingState>, "t"> & {
+  props: Pick<ReturnType<typeof usePositionMatchingState>, "t" | "language"> & {
     selectedPosition: NonNullable<
       ReturnType<typeof usePositionMatchingState>["selectedPosition"]
     >;
   }
 ) {
-  const { selectedPosition, t } = props;
+  const { language, selectedPosition, t } = props;
   return (
     <>
       {/* Position Details */}
@@ -68,7 +66,7 @@ export function PositionMatchingDetails(
                 <Calendar size={14} />
                 <span>
                   <strong>{t("positionMatching.details.startDate")}:</strong>{" "}
-                  {formatCalendarDate(selectedPosition.startDate)}
+                  {positionDay(selectedPosition.startDate, language)}
                 </span>
               </div>
             )}
@@ -77,7 +75,7 @@ export function PositionMatchingDetails(
                 <Clock size={14} />
                 <span>
                   <strong>{t("positionMatching.details.created")}:</strong>{" "}
-                  {formatDateTimeCanada(selectedPosition.createdAt)}
+                  {positionMoment(selectedPosition.createdAt, language)}
                 </span>
               </div>
             )}
@@ -87,8 +85,8 @@ export function PositionMatchingDetails(
               <BriefcaseIcon size={14} />
               <span>
                 <strong>{t("positionMatching.details.employment")}:</strong>{" "}
-                {selectedPosition.employmentTerm} /{" "}
-                {selectedPosition.employmentType}
+                {positionOptionLabel(selectedPosition.employmentTerm, t)} /{" "}
+                {positionOptionLabel(selectedPosition.employmentType, t)}
               </span>
             </div>
             {selectedPosition.positionCategory && (
@@ -96,7 +94,7 @@ export function PositionMatchingDetails(
                 <Shield size={14} />
                 <span>
                   <strong>{t("positionMatching.details.category")}:</strong>{" "}
-                  {selectedPosition.positionCategory}
+                  {positionOptionLabel(selectedPosition.positionCategory, t)}
                 </span>
               </div>
             )}
@@ -107,7 +105,7 @@ export function PositionMatchingDetails(
                   <strong>
                     {t("positionMatching.details.experienceRequired")}:
                   </strong>{" "}
-                  {selectedPosition.experience}
+                  {positionOptionLabel(selectedPosition.experience, t)}
                 </span>
               </div>
             )}
@@ -125,7 +123,7 @@ export function PositionMatchingDetails(
                 <Calendar size={14} />
                 <span>
                   <strong>{t("positionMatching.details.endDate")}:</strong>{" "}
-                  {formatCalendarDate(selectedPosition.endDate)}
+                  {positionDay(selectedPosition.endDate, language)}
                 </span>
               </div>
             )}

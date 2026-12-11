@@ -8,7 +8,10 @@ import {
   POSITION_CATEGORIES,
 } from "../../../constants/formOptions";
 import { getDropdownOptionsByType } from "../../../services/api/dropdownOptions";
-import { payrateTypeLabel } from "../../../utils/positionDisplay";
+import {
+  payrateTypeLabel,
+  positionOptionLabel,
+} from "../../../utils/positionDisplay";
 
 const toDropdownOptions = (
   values: readonly string[],
@@ -55,20 +58,35 @@ export function usePositionCreateOptions(t: (key: string) => string) {
       () => toDropdownOptions(subcategoryPositionOptions),
       [subcategoryPositionOptions]
     ),
+    // the value stays English, the label is the page's language
     employmentTermOptions: useMemo(
-      () => toDropdownOptions(EMPLOYMENT_TERMS),
-      []
+      () =>
+        toDropdownOptions(EMPLOYMENT_TERMS, (value) =>
+          positionOptionLabel(value, t)
+        ),
+      [t]
     ),
     employmentTypeOptions: useMemo(
-      () => toDropdownOptions(EMPLOYMENT_TYPES),
-      []
+      () =>
+        toDropdownOptions(EMPLOYMENT_TYPES, (value) =>
+          positionOptionLabel(value, t)
+        ),
+      [t]
     ),
     positionCategoryOptions: useMemo(
-      () => toDropdownOptions(POSITION_CATEGORIES),
-      []
+      () =>
+        toDropdownOptions(POSITION_CATEGORIES, (value) =>
+          positionOptionLabel(value, t)
+        ),
+      [t]
     ),
-    experienceOptions: useMemo(() => toDropdownOptions(EXPERIENCE_LEVELS), []),
-    // the value stays English, the label is the page's language
+    experienceOptions: useMemo(
+      () =>
+        toDropdownOptions(EXPERIENCE_LEVELS, (value) =>
+          positionOptionLabel(value, t)
+        ),
+      [t]
+    ),
     payrateTypeOptions: useMemo(
       () =>
         toDropdownOptions(PAYRATE_TYPES, (value) => payrateTypeLabel(value, t)),

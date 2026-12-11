@@ -60,7 +60,7 @@ export function usePositionMatchingOptions(
       positions.map((position) => ({
         id: position.id || "",
         value: position.id || "",
-        label: `${getPositionDisplayTitle(position, t("positionMatching.notSpecified"))} - ${position.positionNumber || t("positionMatching.notSpecified")}`,
+        label: `${getPositionDisplayTitle(position, t("positionMatching.notSpecified"), t("positionManagement.positionTypeBadgeSubcategory"))} - ${position.positionNumber || t("positionMatching.notSpecified")}`,
         sublabel: positionMatchingStyleDropdownSublabel(position, t),
       })),
     [positions, t]

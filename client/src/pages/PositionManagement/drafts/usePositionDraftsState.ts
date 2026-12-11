@@ -6,7 +6,7 @@ import type { PaginationInfo } from "../positionPaging";
 
 export function usePositionDraftsState() {
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const [drafts, setDrafts] = useState<PositionDraft[]>([]);
   const [pagination, setPagination] = useState<PaginationInfo>({
     page: 1,
@@ -37,6 +37,7 @@ export function usePositionDraftsState() {
 
   return {
     navigate,
+    language,
     t,
     drafts,
     setDrafts,

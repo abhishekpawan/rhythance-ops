@@ -486,6 +486,66 @@ for (const language of ["en", "fr"] as const) {
         ).toMatchSnapshot(["positions", `view-${key}.${language}.txt`]);
       });
     }
+    base(
+      "the options, documents, payment terms and dates of a position are written in the page's language",
+      async ({ page }) => {
+        const made = await createPositionThroughServer("R8 View Words", {
+          positionCategory: "Driver",
+          experience: "5+ Years",
+          preferredPaymentMethod: "Cheque",
+          terms: "Due on Receipt",
+          documentsRequired: {
+            sin: true,
+            cvor: true,
+            tdgCertificate: true,
+            articlesOfIncorporation: true,
+            directDeposit: true,
+          },
+        });
+        try {
+          await page.goto(`/position-management/view/${made.id}`);
+          await expect(page.locator("html")).toHaveAttribute("lang", language);
+          await expect(page.locator(".client-main")).toBeVisible();
+          await expect(page.locator(".skeleton-text")).toHaveCount(0);
+          const text = await screenText(page, ".client-view-container");
+          // the value stored is English either way; the line shown is not (the documents were once the raw JSON)
+          const shown = {
+            en: [
+              "Temporary",
+              "Full-time",
+              "Driver",
+              "5+ Years",
+              "Cheque",
+              "Due on Receipt",
+              "Jan 4, 2027 to Jun 30, 2027 (177 days)",
+              "Sin",
+              "Cvor",
+              "Tdg Certificate",
+              "Articles Of Incorporation",
+              "Direct Deposit",
+            ],
+            fr: [
+              "Temporaire",
+              "Temps plein",
+              "Chauffeur",
+              "5+ ans",
+              "Chèque",
+              "Dû à réception",
+              "4 janv. 2027 au 30 juin 2027 (177 jours)",
+              "NAS",
+              "CVOR",
+              "Certificat TDG",
+              "Statuts de constitution",
+              "Dépôt direct",
+            ],
+          }[language];
+          for (const words of shown) expect(text).toContain(words);
+          expect(text).not.toContain('{"');
+        } finally {
+          await sweepPositions();
+        }
+      }
+    );
     base("a position nobody has", async ({ page }) => {
       await page.goto(
         "/position-management/view/00000000-0000-4000-8000-0000000000ee"

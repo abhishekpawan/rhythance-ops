@@ -27,6 +27,7 @@ import {
   setEmbeddings,
   sweepPositions,
   watchPositionCalls,
+  WORDS,
 } from "../support/position-screens";
 
 base.describe.configure({ mode: "serial" });
@@ -423,8 +424,7 @@ for (const language of ["en", "fr"] as const) {
         );
         await page
           .locator(".confirmation-modal")
-          // the box's Cancel is not translated (ConfirmationModal's default label): "Cancel" in French too
-          .getByRole("button", { name: "Cancel", exact: true })
+          .getByRole("button", { name: WORDS[language].cancel, exact: true })
           .click();
         await expect(page.locator(".confirmation-modal")).toHaveCount(0);
         expect(calls.assigns).toHaveLength(0);

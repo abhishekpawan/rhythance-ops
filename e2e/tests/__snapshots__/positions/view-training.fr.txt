@@ -7,7 +7,7 @@ Northwind Test Staffing Client
 ID du poste:
 NW003
 Durée:
-Sep 1, 2026 to Mar 31, 2027 (211 jours)
+1 sept. 2026 au 31 mars 2027 (211 jours)
 Créé:
 <date>
 Mis à jour:
@@ -30,9 +30,9 @@ Northwind Test Staffing Client
 ID du poste:
 NW003
 Date de début:
-Sep 1, 2026
+1 sept. 2026
 Date de fin:
-Mar 31, 2027
+31 mars 2027
 Afficher sur le portail d'emploi:
 Non
 STAT:
@@ -58,16 +58,16 @@ Code postal:
 M5V 0A1
 Catégorisation d'emploi
 Terme d'emploi:
-Temporary
+Temporaire
 Type d'emploi:
-Full-time
+Temps plein
 Catégorie de poste:
-Warehouse
+Entrepôt
 Expérience:
-None
+Aucun
 Documents requis
 Documents requis:
-{"sin":false,"cvor":false,"resume":false,"license":false,"passport":false,"directDeposit":false,"driverAbstract":false,"tdgCertificate":false,"immigrationStatus":false,"articlesOfIncorporation":false}
+Aucun
 Détails du poste
 Type de taux de rémunération:
 Horaire
@@ -84,7 +84,7 @@ Heures supplémentaires activées:
 Non
 Paiement et facturation
 Méthode de paiement préférée:
-Direct Deposit
+Dépôt direct
 Conditions:
 Net 30
 Notes

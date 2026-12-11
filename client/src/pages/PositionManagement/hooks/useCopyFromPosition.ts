@@ -45,7 +45,7 @@ export function useCopyFromPosition({
       copyFromPositions.map((position) => ({
         id: position.id || "",
         value: position.id || "",
-        label: `${getPositionDisplayTitle(position, t("positionCreate.copyFrom.notSpecified"))} - ${position.positionNumber || t("positionCreate.copyFrom.notSpecified")}`,
+        label: `${getPositionDisplayTitle(position, t("positionCreate.copyFrom.notSpecified"), t("positionManagement.positionTypeBadgeSubcategory"))} - ${position.positionNumber || t("positionCreate.copyFrom.notSpecified")}`,
         sublabel: positionMatchingStyleDropdownSublabel(position, t),
       })),
     [copyFromPositions, t]

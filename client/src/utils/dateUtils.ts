@@ -69,12 +69,26 @@ export type CalendarDateFormat = "short" | "long" | "iso" | "slash" | "default";
 export function formatCalendarDate(
   dateStr: string | null | undefined,
   format: CalendarDateFormat = "short",
-  fallback: string = "N/A"
+  fallback: string = "N/A",
+  language: "en" | "fr" = "en"
 ): string {
   const parts = parseCalendarParts(dateStr);
   if (!parts) return fallback;
 
   const { year, month, day } = parts;
+
+  // French writes "1 sept. 2026": the calendar day is kept in UTC so that no time zone can move it.
+  if (language === "fr" && format !== "iso" && format !== "slash") {
+    return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString(
+      "fr-CA",
+      {
+        timeZone: "UTC",
+        year: "numeric",
+        month: format === "long" ? "long" : "short",
+        day: "numeric",
+      }
+    );
+  }
 
   switch (format) {
     case "long":

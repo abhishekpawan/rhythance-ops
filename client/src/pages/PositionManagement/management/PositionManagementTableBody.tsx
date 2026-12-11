@@ -2,6 +2,7 @@ import { getClickableRowProps } from "../../../hooks/useClickableTableRow";
 import { EmptyState } from "../../../components/EmptyState";
 import { StatusBadge } from "../../../components/StatusBadge";
 import { Eye, Pencil, Trash2 } from "lucide-react";
+import { positionOptionLabel } from "../../../utils/positionDisplay";
 import type { usePositionManagementState } from "./usePositionManagementState";
 import type { createPositionManagementHandlers } from "./createPositionManagementHandlers";
 
@@ -134,7 +135,7 @@ export function PositionManagementTableBody(
                     variant="plain"
                     baseClass="inactive-badge"
                     tone="inactive-badge-sm"
-                    label="Inactive"
+                    label={t("status.inactive")}
                   />
                 )}
               </td>
@@ -147,16 +148,20 @@ export function PositionManagementTableBody(
                 {position.city}, {position.province}
               </td>
               <td className="employment-term-cell">
-                {position.employmentTerm || t("positionManagement.nA")}
+                {positionOptionLabel(position.employmentTerm, t) ||
+                  t("positionManagement.nA")}
               </td>
               <td className="employment-type-cell">
-                {position.employmentType || t("positionManagement.nA")}
+                {positionOptionLabel(position.employmentType, t) ||
+                  t("positionManagement.nA")}
               </td>
               <td className="position-category-cell">
-                {position.positionCategory || t("positionManagement.nA")}
+                {positionOptionLabel(position.positionCategory, t) ||
+                  t("positionManagement.nA")}
               </td>
               <td className="experience-cell">
-                {position.experience || t("positionManagement.nA")}
+                {positionOptionLabel(position.experience, t) ||
+                  t("positionManagement.nA")}
               </td>
               {/* <td className="status-cell">
                         <span

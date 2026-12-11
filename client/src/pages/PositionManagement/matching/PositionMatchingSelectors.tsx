@@ -79,7 +79,7 @@ export function PositionMatchingSelectors(
               selectedPosition
                 ? {
                     id: selectedPosition.id || "",
-                    label: `${getPositionDisplayTitle(selectedPosition, t("positionMatching.notSpecified"))} - ${selectedPosition.positionNumber || t("positionMatching.notSpecified")}`,
+                    label: `${getPositionDisplayTitle(selectedPosition, t("positionMatching.notSpecified"), t("positionManagement.positionTypeBadgeSubcategory"))} - ${selectedPosition.positionNumber || t("positionMatching.notSpecified")}`,
                     sublabel: positionMatchingStyleDropdownSublabel(
                       selectedPosition,
                       t

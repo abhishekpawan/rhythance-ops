@@ -19,6 +19,7 @@ export function usePositionDraftsFetch(
     setLoading,
     setPagination,
     startDateFilter,
+    t,
     titleFilter,
     updaterFilter,
   } = ctx;
@@ -66,7 +67,9 @@ export function usePositionDraftsFetch(
     } catch (err) {
       console.error("Error fetching drafts:", err);
       const errorMessage =
-        err instanceof Error ? err.message : "Failed to fetch drafts";
+        err instanceof Error
+          ? err.message
+          : t("positionDrafts.messages.draftsFetchFailed");
       setError(errorMessage);
     } finally {
       setLoading(false);

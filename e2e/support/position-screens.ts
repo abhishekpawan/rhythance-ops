@@ -427,11 +427,47 @@ export const POSITION_DROPDOWNS = new Set([
   "payrateType",
 ]);
 
-/** Fills the form in the order of the screen: boxes typed, check boxes set, dropdowns chosen by text. */
+/** What the form's own options say on the French page, by the English value each one stores (titles and clients are data). */
+export const FRENCH_OPTION_TEXT: Record<string, string> = {
+  Permanent: "Permanent",
+  Contract: "Contrat",
+  Temporary: "Temporaire",
+  "Full-time": "Temps plein",
+  "Part-time": "Temps partiel",
+  Casual: "Occasionnel",
+  Driver: "Chauffeur",
+  Warehouse: "Entrepôt",
+  Forklifter: "Cariste",
+  Office: "Bureau",
+  Management: "Gestion",
+  Sales: "Ventes",
+  Technician: "Technicien",
+  Other: "Autre",
+  "0-6 Months": "0-6 mois",
+  "6-12 Months": "6-12 mois",
+  "1-2 Years": "1-2 ans",
+  "2-3 Years": "2-3 ans",
+  "3-4 Years": "3-4 ans",
+  "4-5 Years": "4-5 ans",
+  "5+ Years": "5+ ans",
+  Hourly: "Horaire",
+  Daily: "Quotidien",
+  Monthly: "Mensuel",
+  Salary: "Salaire",
+};
+
+/** Fills the form in the order of the screen: boxes typed, check boxes set, dropdowns chosen by text (in the page's language). */
 export async function fillPosition(page: Page, values: FormValues) {
+  const french =
+    (await page.evaluate(() => document.documentElement.lang)) === "fr";
   for (const [id, value] of Object.entries(values)) {
     if (typeof value === "boolean") await tick(page, id, value);
-    else if (POSITION_DROPDOWNS.has(id)) await pick(page, id, value);
+    else if (POSITION_DROPDOWNS.has(id))
+      await pick(
+        page,
+        id,
+        french ? (FRENCH_OPTION_TEXT[value] ?? value) : value
+      );
     else await typeInto(page, id, String(value));
   }
 }
