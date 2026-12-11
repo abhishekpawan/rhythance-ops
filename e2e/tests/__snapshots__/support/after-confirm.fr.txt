@@ -1,7 +1,7 @@
 Actualiser
 Retour aux tickets
-Ticket confirmé comme résolu.
 SUP-NNNN: The invoice list is blank in fr
+Ticket confirmé comme résolu.
 SUP-NNNN
 Je propose une amélioration
 Fermé

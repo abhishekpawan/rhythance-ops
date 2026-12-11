@@ -1,7 +1,7 @@
 Actualiser
 Retour aux tickets
-Le ticket a été rouvert.
 SUP-NNNN: The invoice list is blank in fr
+Le ticket a été rouvert.
 SUP-NNNN
 Je propose une amélioration
 En cours

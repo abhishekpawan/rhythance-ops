@@ -1,7 +1,7 @@
 Refresh
 Back to tickets
-Ticket has been reopened.
 SUP-NNNN: The invoice list is blank in en
+Ticket has been reopened.
 SUP-NNNN
 I want a new feature
 In progress
