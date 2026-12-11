@@ -158,6 +158,9 @@ export function AppHeader({
               />
             </div>
           </div>
+          <div className="page-title-container">
+            <h1 className="page-title">{title}</h1>
+          </div>
           <div className="header-actions">
             {showCompanySwitcher && switcherOptions.length > 0 && (
               <div className="portal-switcher" ref={companySwitcherRef}>
@@ -239,10 +242,6 @@ export function AppHeader({
         onRefresh={statusType === "error" ? handleRefreshPage : undefined}
         duration={6000}
       />
-      <div className="page-title-container">
-        <h1 className="page-title">{title}</h1>
-      </div>
-
       {/* Render the hamburger menu outside of the header for proper positioning */}
       {!hideHamburgerMenu && (
         <HamburgerMenu
