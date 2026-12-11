@@ -363,6 +363,36 @@ for (const language of ["en", "fr"] as const) {
     );
 
     base(
+      "a subcategory row: the bill rate follows its pay rate and markup, the markup follows its bill rate, to the cent",
+      async ({ page }) => {
+        await openCreate(
+          page,
+          language,
+          "/position-management/create-subcategory"
+        );
+        await page
+          .locator(".custom-dropdown-trigger", { hasText: /types \(/i })
+          .first()
+          .click();
+        await page
+          .locator(".custom-dropdown-option", { hasText: "R8 Training" })
+          .first()
+          .click();
+        await page.mouse.click(2, 2);
+        const row = (field: string) =>
+          page.locator(`[name="subcategoryPositionDetails.0.${field}"]`);
+        await expect(row("regularPayRate")).toBeVisible();
+        await row("regularPayRate").fill("19.99");
+        await row("markup").fill("33.5");
+        await expect(row("billRate")).toHaveValue("26.69"); // 19.99 x 1.335 = 26.68665
+        await row("billRate").fill("40");
+        await expect(row("markup")).toHaveValue("100.10"); // 20.01 / 19.99
+        await row("regularPayRate").fill("10");
+        await expect(row("billRate")).toHaveValue("20.01"); // the markup (100.10) follows the new pay rate
+      }
+    );
+
+    base(
       "the form's own refusals: the browser's, the form's, and the end date after the start",
       async ({ page }) => {
         const calls = watchPositionCalls(page);
