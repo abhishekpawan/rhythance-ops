@@ -1,0 +1,33 @@
+/* Layout of the Positions list, drafts list and create page (R-8b step 8; layout standard 1) */
+
+/* "Last saved" sits in the same 1,200 px column as the form below it, not at the far left of the page (create and draft
+   pages; at widths under 1,200 px the column is the whole page, as the form is). */
+.last-saved.position-last-saved {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* At phone and small tablet widths the card's title, the search box and the reset button stack instead of running past
+   the right edge: the lists no longer scroll sideways (inbox 123). The search box's 300 px minimum is what pushed the
+   page to 611 px at 360 px. */
+@media (max-width: 700px) {
+  .card-header.position-card-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .position-card-header .search-box {
+    flex-wrap: wrap;
+  }
+
+  /* the icon stays on the input's row (it is centred on the whole box otherwise, now two rows high) */
+  .position-card-header .search-icon {
+    top: 0.95rem;
+  }
+
+  .position-card-header .search-input {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+}

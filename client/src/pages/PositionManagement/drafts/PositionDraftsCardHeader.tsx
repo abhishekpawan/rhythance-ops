@@ -12,7 +12,7 @@ export function PositionDraftsCardHeader(
   const { resetFilters, searchTerm, setSearchTerm, t } = props;
   return (
     <>
-      <div className="card-header">
+      <div className="card-header position-card-header">
         <h2>{t("positionDrafts.yourSavedDrafts")}</h2>
         <div className="filter-container">
           <div className="search-box">

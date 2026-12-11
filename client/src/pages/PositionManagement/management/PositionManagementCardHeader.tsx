@@ -12,7 +12,7 @@ export function PositionManagementCardHeader(
   const { resetFilters, searchTerm, setSearchTerm, t } = props;
   return (
     <>
-      <div className="card-header">
+      <div className="card-header position-card-header">
         <h2>{t("positionManagement.positionsTitle")}</h2>
         <div className="filter-container">
           <div className="search-box">

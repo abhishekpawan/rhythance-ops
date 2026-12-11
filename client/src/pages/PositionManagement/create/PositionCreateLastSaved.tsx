@@ -6,7 +6,7 @@ export function PositionCreateLastSaved(props: { lastSaved: string | null }) {
   const { language, t } = useLanguage();
   if (!props.lastSaved) return null;
   return (
-    <div className="last-saved">
+    <div className="last-saved position-last-saved">
       {t("positionCreate.info.lastSaved", {
         date: formatDateTimeCanada(
           props.lastSaved,
