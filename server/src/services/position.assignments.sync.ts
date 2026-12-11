@@ -1,8 +1,23 @@
 import { supabase } from "./position.client.js";
 import { normalizeDateStr } from "./position.helpers.js";
+import { dueStatus } from "./position.assignmentStatus.js";
 
 // The three functions that keep a position's assigned_jobseekers list and its assignments' dates and statuses in step
 // (the 028 date cascade is the last one). They talk to the database. Moved out of routes/positions.ts unchanged (R-8s).
+
+/**
+ * The update that moves one assignment to `status`. It is returned as it is, not awaited: the readers that change the
+ * table in passing `void` it and the check before a new assignment `await`s it, as they always did.
+ */
+export function setAssignmentStatus(
+  id: string,
+  status: "completed" | "active"
+) {
+  return supabase
+    .from("position_candidate_assignments")
+    .update({ status, updated_at: new Date().toISOString() })
+    .eq("id", id);
+}
 
 /**
  * Helper function to sync assigned_jobseekers array with active assignments
@@ -30,29 +45,13 @@ export async function syncAssignedJobseekers(
 
     const validCandidateIds: string[] = [];
     for (const assignment of activeAssignments) {
-      const normEndDate = normalizeDateStr(assignment.end_date);
-      const normStartDate = normalizeDateStr(assignment.start_date);
-
-      if (normEndDate && normEndDate < today) {
-        // Expired assignment - update status to completed in background
-        void supabase
-          .from("position_candidate_assignments")
-          .update({ status: "completed", updated_at: new Date().toISOString() })
-          .eq("id", assignment.id);
-      } else if (
-        assignment.status === "upcoming" &&
-        normStartDate &&
-        normStartDate <= today
-      ) {
-        // Upcoming assignment that has reached start date - promote to active
-        void supabase
-          .from("position_candidate_assignments")
-          .update({ status: "active", updated_at: new Date().toISOString() })
-          .eq("id", assignment.id);
-        validCandidateIds.push(assignment.candidate_id);
-      } else {
-        validCandidateIds.push(assignment.candidate_id);
+      const due = dueStatus(assignment, today);
+      if (due) {
+        // Expired: completed; upcoming and started: active. Written in the background.
+        void setAssignmentStatus(assignment.id, due);
       }
+      // an expired assignment is not a valid candidate any more; a promoted one is
+      if (due !== "completed") validCandidateIds.push(assignment.candidate_id);
     }
 
     return Array.from(new Set(validCandidateIds));

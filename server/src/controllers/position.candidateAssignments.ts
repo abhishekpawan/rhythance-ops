@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { supabase } from "../services/position.client.js";
-import { normalizeDateStr } from "../services/position.helpers.js";
+import { dueStatus } from "../services/position.assignmentStatus.js";
+import { setAssignmentStatus } from "../services/position.assignments.sync.js";
 import {
   candidateAssignmentsAccess,
   withoutAgencyMoney,
@@ -80,31 +81,10 @@ export const getCandidateAssignments = async (req: Request, res: Response) => {
 
     if (statusRecords) {
       for (const assignment of statusRecords) {
-        const normEnd = normalizeDateStr(assignment.end_date);
-        const normStart = normalizeDateStr(assignment.start_date);
-
-        if (assignment.status === "active" && normEnd && normEnd < today) {
-          void supabase
-            .from("position_candidate_assignments")
-            .update({
-              status: "completed",
-              updated_at: new Date().toISOString(),
-            })
-            .eq("id", assignment.id);
-          assignment.status = "completed";
-        } else if (
-          assignment.status === "upcoming" &&
-          normStart &&
-          normStart <= today
-        ) {
-          void supabase
-            .from("position_candidate_assignments")
-            .update({
-              status: "active",
-              updated_at: new Date().toISOString(),
-            })
-            .eq("id", assignment.id);
-          assignment.status = "active";
+        const due = dueStatus(assignment, today, { expiredOnlyIfActive: true });
+        if (due) {
+          void setAssignmentStatus(assignment.id, due);
+          assignment.status = due;
         }
 
         if (assignment.status === "active") {

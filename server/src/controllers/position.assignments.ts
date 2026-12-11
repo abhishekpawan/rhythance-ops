@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { supabase } from "../services/position.client.js";
-import { normalizeDateStr } from "../services/position.helpers.js";
+import { dueStatus } from "../services/position.assignmentStatus.js";
+import { setAssignmentStatus } from "../services/position.assignments.sync.js";
 
 export const getPositionAssignments = async (req: Request, res: Response) => {
   try {
@@ -46,32 +47,11 @@ export const getPositionAssignments = async (req: Request, res: Response) => {
     let assignments = rawAssignments || [];
     if (activeOnly === "true") {
       assignments = assignments.filter((assignment) => {
-        const normEndDate = normalizeDateStr(assignment.end_date);
-        const normStartDate = normalizeDateStr(assignment.start_date);
-
-        if (normEndDate && normEndDate < today) {
-          // Expired assignment - transition status in background
-          void supabase
-            .from("position_candidate_assignments")
-            .update({
-              status: "completed",
-              updated_at: new Date().toISOString(),
-            })
-            .eq("id", assignment.id);
-          return false;
-        } else if (
-          assignment.status === "upcoming" &&
-          normStartDate &&
-          normStartDate <= today
-        ) {
-          // Started upcoming assignment - promote to active
-          void supabase
-            .from("position_candidate_assignments")
-            .update({
-              status: "active",
-              updated_at: new Date().toISOString(),
-            })
-            .eq("id", assignment.id);
+        const due = dueStatus(assignment, today);
+        if (due) {
+          // Expired: transition to completed in the background and leave it out; started upcoming: promote to active
+          void setAssignmentStatus(assignment.id, due);
+          if (due === "completed") return false;
           assignment.status = "active";
         }
         return (

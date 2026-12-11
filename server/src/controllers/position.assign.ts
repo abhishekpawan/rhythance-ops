@@ -1,6 +1,10 @@
 import { Request, Response } from "express";
 import { supabase } from "../services/position.client.js";
-import { syncAssignedJobseekers } from "../services/position.assignments.sync.js";
+import {
+  setAssignmentStatus,
+  syncAssignedJobseekers,
+} from "../services/position.assignments.sync.js";
+import { dueStatus } from "../services/position.assignmentStatus.js";
 import {
   isCalendarDate,
   normalizeDateStr,
@@ -145,16 +149,9 @@ export const assignCandidate = async (req: Request, res: Response) => {
     const today = new Date().toISOString().split("T")[0];
 
     if (existingAssignment) {
-      const normExistingEndDate = normalizeDateStr(existingAssignment.end_date);
-      if (normExistingEndDate && normExistingEndDate < today) {
+      if (dueStatus(existingAssignment, today) === "completed") {
         // Past assignment that was not yet marked completed; mark it completed and allow new assignment
-        await supabase
-          .from("position_candidate_assignments")
-          .update({
-            status: "completed",
-            updated_at: new Date().toISOString(),
-          })
-          .eq("id", existingAssignment.id);
+        await setAssignmentStatus(existingAssignment.id, "completed");
       } else {
         return res
           .status(400)
