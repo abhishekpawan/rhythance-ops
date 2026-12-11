@@ -1,7 +1,7 @@
 Actualiser
 Retour aux tickets
-Les paramètres de l'agent ont été mis à jour avec succès.
 SUP-NNNN: The invoice list is blank in fr
+Les paramètres de l'agent ont été mis à jour avec succès.
 SUP-NNNN
 Je propose une amélioration
 Résolu - veuillez confirmer

@@ -1,7 +1,7 @@
 Refresh
 Back to tickets
-Agent controls updated successfully.
 SUP-NNNN: The invoice list is blank in en
+Agent controls updated successfully.
 SUP-NNNN
 I want a new feature
 Fixed - please confirm
