@@ -12,7 +12,7 @@ Every portal is its own deployment **with its own Supabase database** and its ow
 | AllStaff | `allstaff-production` | app.allstaff.ca | |
 | CanHire | `canhire-production` | app.canhiresolutions.ca | the older address app.hiresolutions.ca redirects here |
 | Godspeed | `godspeed-production` | app.godspeedxp.com | shown to users as "Godspeed Workforce" |
-| GD Workforce | `hdgroup-production` | app.hdgroup.ca | HD Group was renamed GD Workforce; the branch name is the old one |
+| GD Workforce | `hdgroup-production` | app.gdworkforce.com | HD Group was renamed GD Workforce; the branch name is the old one, and the older address app.hdgroup.ca redirects here |
 | Demo | `multiple-login-demo` | demo deployment | integration branch, also the demo; has the demo widgets and the demo database |
 | Public demo | `public-main` | demo.rhythence.com | public mirror repo `rhythance-ops`, brand "Rhythence"; shares the demo's database and backend |
 

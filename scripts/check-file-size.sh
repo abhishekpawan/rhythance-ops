@@ -81,6 +81,14 @@ if [ "$mode" = "--update" ]; then
   exit 0
 fi
 
+# In the hook (--staged) a STALE entry is a reminder, not a failure: on a production branch a page can be shorter than
+# the dev page the shared baseline records (demo code removed), and CI checks the baseline in full on multiple-login-demo.
+if [ "$mode" = "--staged" ] && grep -q '^STALE' "$tmp"; then
+  grep '^STALE' "$tmp" | sed 's/^STALE /note: stale baseline entry, /'
+  grep -v '^STALE' "$tmp" > "$tmp.keep"
+  mv "$tmp.keep" "$tmp"
+fi
+
 if [ -s "$tmp" ]; then
   sort "$tmp"
   echo "file-size check failed ($(wc -l < "$tmp" | tr -d ' ') problem(s)). See docs/development/testing.md, 'File-size ratchet'."
