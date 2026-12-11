@@ -115,7 +115,7 @@ Mounted in [`server/src/index.ts`](../../../server/src/index.ts): `/api/position
 | Aspect | Behavior |
 |--------|----------|
 | **Who (UI)** | `POSITION_DRAFT_ROLES` = admin, recruiter_manager, recruiter_director |
-| **Who (API)** | Saving (`POST`, `PUT`): the same three roles as the UI (`authorizeExactRoles`; the super admin is an admin). Reading the list or one draft and deleting: `authorizeRoles(["admin", "recruiter"])` — expands to all `RECRUITER_ACCESS_ROLES` (includes plain `recruiter`, bookkeeper, sales, etc.) |
+| **Who (API)** | Saving (`POST`, `PUT`): the same three roles as the UI (`authorizeExactRoles`; the super admin is an admin). Reading the list or one draft and deleting: `authorizeRoles(["admin", "recruiter"])` — expands to all `RECRUITER_ACCESS_ROLES` (includes plain `recruiter`, bookkeeper, sales, etc.). **Drafts are shared** (R-8b): any account the draft routes let in opens, changes and deletes any draft, whoever made it; the maker stays the one who created it and the last saver is recorded |
 | **Manual save** | “Save draft” — requires **client** + valid start/end date order only (not full Zod) |
 | **Auto-save** | `setInterval` **60 seconds** when `hasUnsavedChanges && !isEditMode` in [`PositionCreate.tsx`](../../../client/src/pages/PositionManagement/PositionCreate.tsx) (L433–443) — runs during create and draft-edit, not published-position edit |
 | **Publish** | `createPosition` then `deletePositionDraft` when publishing from draft |
@@ -172,7 +172,7 @@ Frontend uses **exact** role match (`hasAnyExactAccessRole` in [`client/src/lib/
 | List / view | `POSITION_LIST_ROLES`: admin, recruiter, bookkeeper, recruiter_manager, accountant_manager, recruiter_director | `authorizeRoles` admin + expanded recruiter |
 | Create / edit / drafts UI | `POSITION_CREATE_ROLES` / `POSITION_DRAFT_ROLES`: admin, recruiter_manager, recruiter_director | `authorizeExactRoles` — **aligned** |
 | Delete position | `DELETE_POSITION_ROLES` (UI): admin, recruiter_manager, recruiter_director | `authorizeExactRoles` — **aligned** |
-| Draft API | Draft roles | saving: `authorizeExactRoles` — **aligned**; reading and deleting a draft: `authorizeRoles` (any staff role, the maker's own drafts) |
+| Draft API | Draft roles | saving: `authorizeExactRoles` — **aligned**; reading and deleting a draft: `authorizeRoles` (any staff role, **any** draft: drafts are shared since R-8b, like client drafts) |
 
 **Mismatches for marketing accuracy:**
 
@@ -196,7 +196,7 @@ Frontend uses **exact** role match (`hasAnyExactAccessRole` in [`client/src/lib/
 
 | Fully working | Partial / gap |
 |---------------|----------------|
-| CRUD, view, list filters, auto codes, drafts (manual + 60s auto-save), subcategory invoicing rows, copy-from, rate calculator | No shift scheduling fields; `isSubcategoryFilter` not in list UI; draft list not per-user; draft PUT ownership; creator/updater filter pagination; payment fields N/A on create form; role UI stricter than API for create/drafts |
+| CRUD, view, list filters, auto codes, drafts (manual + 60s auto-save), subcategory invoicing rows, copy-from, rate calculator | No shift scheduling fields; `isSubcategoryFilter` not in list UI; draft list not per-user (by decision: drafts are shared); creator/updater filter pagination; payment fields N/A on create form; role UI stricter than API for create/drafts |
 
 ---
 
@@ -512,7 +512,7 @@ These are **documented for accuracy**, not fixed in this deliverable:
 |-----|------|
 | `TRUE AS is_available` in matching RPC | Matching |
 | `sortBy` / `sortOrder` ignored after RPC | Matching |
-| Draft list org-wide; PUT without ownership check | Drafts |
+| Draft list org-wide; draft read, save and delete without an ownership check (by decision, R-8b: drafts are shared like client drafts) | Drafts |
 | Creator/updater draft filters post-pagination | Drafts |
 | `CalendarFilters` commented out; event click stub | Calendar |
 | Assignment status lifecycle (`upcoming` / `completed`) | Assignments |

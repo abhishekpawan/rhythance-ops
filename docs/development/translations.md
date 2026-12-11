@@ -15,6 +15,7 @@ Every piece of text a user can see goes through the translation system. This pag
 - Interpolation: `t("userManagement.pagination.showing", { start: 1, end: 10, total: 100 })` with `{{start}}` placeholders; the same placeholders in both languages.
 - Add every new key to **both** languages in the same change; same structure and nesting.
 - A component imports `useLanguage`, takes `t`, and renders no literal UI strings.
+- **A stored option value stays English and only its label is translated** (a dropdown's `value` is what is saved and sent; its `label` goes through `t()`). Positions: `positionOptionLabel`, `payrateTypeLabel` and `documentsRequiredLabel` in `utils/positionDisplay.ts` turn the stored value into the page's language, and a value they do not know is shown as it is. **Dates** go in the page's language too: `formatCalendarDate(date, "short", fallback, language)` and `formatDateTimeCanada(..., locale)` (French uses `fr-CA` and the 24-hour clock); see `pages/PositionManagement/positionDates.ts`.
 
 ## Where the texts live
 
