@@ -466,7 +466,9 @@ export async function fillPosition(page: Page, values: FormValues) {
       await pick(
         page,
         id,
-        french ? (FRENCH_OPTION_TEXT[value] ?? value) : value
+        french && typeof value === "string"
+          ? (FRENCH_OPTION_TEXT[value] ?? value)
+          : value
       );
     else await typeInto(page, id, String(value));
   }
