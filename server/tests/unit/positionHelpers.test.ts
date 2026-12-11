@@ -8,6 +8,7 @@ import {
   camelToSnakeCase,
   isCalendarDate,
   normalizeDateStr,
+  subcategoryRow,
   toCamelCaseRow,
 } from "../../src/services/position.helpers.js";
 import { applyPositionFilters } from "../../src/services/position.filters.js";
@@ -130,6 +131,50 @@ describe("toCamelCaseRow (R-8b step 6: the one copy of the loop the lists and th
     ).toEqual({
       clientName: "Row",
     });
+  });
+});
+
+describe("subcategoryRow (R-8b step 6: the one copy of what create and update made by hand)", () => {
+  const base = {
+    title: "Warehouse",
+    city: "Toronto",
+    payrate_type: "Hourly",
+    number_of_positions: 9,
+    regular_pay_rate: "1",
+    premium_pay_rate: "2",
+    markup: "3",
+    bill_rate: "4",
+  };
+  const detail = {
+    subcategoryPosition: "Training",
+    payrateType: "Daily",
+    numberOfPositions: 2,
+    regularPayRate: "20",
+    premiumPayRate: "",
+    markup: "70",
+    billRate: "34",
+  };
+  it("the position's columns, the title with the type, and the type's own rates, group and primary flag", () => {
+    expect(subcategoryRow(base, detail, true, "g1")).toEqual({
+      title: "Warehouse - Training",
+      city: "Toronto",
+      is_primary_subcategory: true,
+      subcategory_position: "Training",
+      subcategory_group_id: "g1",
+      payrate_type: "Daily",
+      number_of_positions: 2,
+      regular_pay_rate: "20",
+      premium_pay_rate: "",
+      markup: "70",
+      bill_rate: "34",
+    });
+  });
+  it("a later row is not primary, a new group has no id yet (null), and the base is not changed", () => {
+    const row = subcategoryRow(base, detail, false, null);
+    expect(row.is_primary_subcategory).toBe(false);
+    expect(row.subcategory_group_id).toBeNull();
+    expect(base.title).toBe("Warehouse");
+    expect(base.regular_pay_rate).toBe("1");
   });
 });
 

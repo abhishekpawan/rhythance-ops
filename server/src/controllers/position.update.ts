@@ -1,7 +1,10 @@
 import { Request, Response } from "express";
 import { supabase } from "../services/position.client.js";
 import { syncPositionAssignmentsDates } from "../services/position.assignments.sync.js";
-import { camelToSnakeCase } from "../services/position.helpers.js";
+import {
+  camelToSnakeCase,
+  subcategoryRow,
+} from "../services/position.helpers.js";
 import {
   cleanPositionPayload,
   endDateIsNotAfterStartDate,
@@ -153,20 +156,13 @@ export const updatePosition = async (req: Request, res: Response) => {
       }
 
       // Update existing or Insert new
-      let isFirst = true;
-      for (const det of orderedSubcategoryDetailsPut) {
-        const detailData = { ...dbPositionData };
-        detailData.is_primary_subcategory = isFirst;
-        isFirst = false;
-        detailData.title = `${dbPositionData.title} - ${det.subcategoryPosition}`;
-        detailData.subcategory_position = det.subcategoryPosition;
-        detailData.subcategory_group_id = groupId;
-        detailData.payrate_type = det.payrateType;
-        detailData.number_of_positions = det.numberOfPositions;
-        detailData.regular_pay_rate = det.regularPayRate;
-        detailData.premium_pay_rate = det.premiumPayRate;
-        detailData.markup = det.markup;
-        detailData.bill_rate = det.billRate;
+      for (const [index, det] of orderedSubcategoryDetailsPut.entries()) {
+        const detailData = subcategoryRow(
+          dbPositionData,
+          det,
+          index === 0,
+          groupId
+        );
 
         if (existingMap.has(det.subcategoryPosition)) {
           const rowId = existingMap.get(det.subcategoryPosition);

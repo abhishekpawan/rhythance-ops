@@ -1,7 +1,10 @@
 import { Request, Response } from "express";
 import crypto from "node:crypto";
 import { supabase } from "../services/position.client.js";
-import { camelToSnakeCase } from "../services/position.helpers.js";
+import {
+  camelToSnakeCase,
+  subcategoryRow,
+} from "../services/position.helpers.js";
 import {
   cleanPositionPayload,
   endDateIsNotAfterStartDate,
@@ -104,22 +107,9 @@ export const createPosition = async (req: Request, res: Response) => {
       orderedSubcategoryDetails.length > 0
     ) {
       newGroupId = crypto.randomUUID();
-      let isFirst = true;
-      insertData = orderedSubcategoryDetails.map((det) => {
-        const detailData = { ...dbPositionData };
-        detailData.is_primary_subcategory = isFirst;
-        isFirst = false;
-        detailData.title = `${dbPositionData.title} - ${det.subcategoryPosition}`;
-        detailData.subcategory_position = det.subcategoryPosition;
-        detailData.subcategory_group_id = newGroupId;
-        detailData.payrate_type = det.payrateType;
-        detailData.number_of_positions = det.numberOfPositions;
-        detailData.regular_pay_rate = det.regularPayRate;
-        detailData.premium_pay_rate = det.premiumPayRate;
-        detailData.markup = det.markup;
-        detailData.bill_rate = det.billRate;
-        return detailData;
-      });
+      insertData = orderedSubcategoryDetails.map((det, index) =>
+        subcategoryRow(dbPositionData, det, index === 0, newGroupId)
+      );
     } else {
       insertData = [dbPositionData];
     }

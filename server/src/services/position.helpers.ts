@@ -1,5 +1,6 @@
 // The positions routes' pure helpers: no database, no network. Moved out of routes/positions.ts unchanged
 // (R-8s); routes/positionDrafts.ts had an identical copy of camelToSnakeCase and now uses this one.
+import type { SubcategoryPositionDetailInput } from "../types.js";
 
 /** Convert camelCase to snake_case properly handling consecutive capital letters */
 export function camelToSnakeCase(str: string): string {
@@ -72,4 +73,29 @@ export function toCamelCaseRow(
     },
     { ...leading } as Record<string, any>
   );
+}
+
+/**
+ * One row of a subcategory position (R-8b step 6; the create and the update both made it by hand): the position's own
+ * columns with the title and the rate columns of one type. `base` is the position's columns in snake_case; the first
+ * row of the group is the primary one.
+ */
+export function subcategoryRow(
+  base: Record<string, any>,
+  detail: SubcategoryPositionDetailInput,
+  isPrimary: boolean,
+  groupId: string | null
+): Record<string, any> {
+  const row = { ...base };
+  row.is_primary_subcategory = isPrimary;
+  row.title = `${base.title} - ${detail.subcategoryPosition}`;
+  row.subcategory_position = detail.subcategoryPosition;
+  row.subcategory_group_id = groupId;
+  row.payrate_type = detail.payrateType;
+  row.number_of_positions = detail.numberOfPositions;
+  row.regular_pay_rate = detail.regularPayRate;
+  row.premium_pay_rate = detail.premiumPayRate;
+  row.markup = detail.markup;
+  row.bill_rate = detail.billRate;
+  return row;
 }
