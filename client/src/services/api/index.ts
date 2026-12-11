@@ -65,6 +65,25 @@ const api = axios.create({
 let cachedToken: string | null = null;
 let tokenExpiryTime: number | null = null;
 
+// The token is kept until a minute before its own end (`expires_at`, seconds since 1970). `expires_in` is the token's
+// whole lifetime, not what is left of it: counting from the moment the token was read kept an old token past its end, the
+// server refused it as expired and the person was signed out (CanHire, 2026-12-11).
+const rememberToken = (session: { access_token: string; expires_at?: number }) => {
+  cachedToken = session.access_token;
+  tokenExpiryTime = session.expires_at
+    ? session.expires_at * 1000 - 60 * 1000
+    : Date.now() + 4 * 60 * 1000;
+};
+
+// When Supabase refreshes the token by itself (or the person signs out), the cache follows at once
+supabase.auth.onAuthStateChange((_event, session) => {
+  if (session?.access_token) rememberToken(session);
+  else {
+    cachedToken = null;
+    tokenExpiryTime = null;
+  }
+});
+
 // Function to get token with caching
 const getAuthToken = async () => {
   // If we have a cached token that isn't expired, use it
@@ -77,11 +96,7 @@ const getAuthToken = async () => {
   const { data } = await supabase.auth.getSession();
 
   if (data.session?.access_token) {
-    cachedToken = data.session.access_token;
-    // Set expiry time to 1 minute before actual expiry to be safe
-    // If expiry is not available, cache for 55 minutes (default Supabase token lasts 1 hour)
-    const expiresIn = data.session.expires_in || 3600;
-    tokenExpiryTime = currentTime + (expiresIn - 300) * 1000;
+    rememberToken(data.session);
     return cachedToken;
   }
 
@@ -230,8 +245,23 @@ api.interceptors.response.use(
       (error.response.status === 401 || error.response.status === 403) &&
       !isPublicSignInCall(error.config?.url)
     ) {
-      // Global handler: sign out user, clear token, redirect to login
-      await import('../../lib/supabaseClient').then(({ supabase }) => supabase.auth.signOut());
+      // An expired token is renewed once and the request sent again; the person is signed out only when that fails
+      const config = error.config as (AxiosRequestConfig & { _retriedAfterRefresh?: boolean }) | undefined;
+      const expiredToken =
+        error.response.status === 403 &&
+        error.response.data?.error === "Invalid or expired token";
+      if (expiredToken && config && !config._retriedAfterRefresh) {
+        const { data, error: refreshError } = await supabase.auth.refreshSession();
+        if (!refreshError && data.session?.access_token) {
+          rememberToken(data.session);
+          config._retriedAfterRefresh = true;
+          if (config.method?.toLowerCase() === "get") delete requestCache[getCacheKey(config)];
+          return api(config);
+        }
+      }
+      // Sign out on this device only: a global sign-out also ended the person's sessions on every other device
+      await supabase.auth.signOut({ scope: "local" });
+      clearTokenCache();
       localStorage.removeItem('supabase.auth.token');
       window.location.href = '/login';
     }

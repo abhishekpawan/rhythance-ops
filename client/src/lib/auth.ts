@@ -409,8 +409,8 @@ export const isEmailVerified = async () => {
 // Logout user
 export const logoutUser = async () => {
   try {
-    // First, call Supabase signOut to invalidate the session server-side
-    const { error } = await supabase.auth.signOut();
+    // End this device's session only: the default (global) also signed the person out on every other device
+    const { error } = await supabase.auth.signOut({ scope: "local" });
     if (error) throw error;
 
     // Clear any localStorage items that might contain auth data
