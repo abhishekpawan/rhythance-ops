@@ -91,6 +91,7 @@ describe("getPositionDisplayTitle", () => {
 describe("positionMatchingStyleDropdownSublabel", () => {
   const t = (key: string) =>
     ({
+      "positionMatching.payRateLabel": "Pay Rate",
       "positionMatching.notSpecified": "N/S",
       "positionMatching.unknownCity": "?city",
       "positionMatching.unknownProvince": "?prov",
