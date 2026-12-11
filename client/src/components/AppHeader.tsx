@@ -158,9 +158,6 @@ export function AppHeader({
               />
             </div>
           </div>
-          <div className="page-title-container">
-            <h1 className="page-title">{title}</h1>
-          </div>
           <div className="header-actions">
             {showCompanySwitcher && switcherOptions.length > 0 && (
               <div className="portal-switcher" ref={companySwitcherRef}>
@@ -230,6 +227,10 @@ export function AppHeader({
               </div>
             )}
             {actions}
+          </div>
+          {/* after the buttons in the page's text order (as before TOPBAR-1); the grid shows it between logo and buttons */}
+          <div className="page-title-container">
+            <h1 className="page-title">{title}</h1>
           </div>
         </div>
       </header>

@@ -69,6 +69,8 @@
 }
 
 .header-actions {
+  grid-column: 3;
+  grid-row: 1;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -77,6 +79,8 @@
 
 /* Page Title Styles */
 .page-title-container {
+  grid-column: 2;
+  grid-row: 1;
   display: flex;
   justify-content: center;
   min-width: 0;
@@ -97,8 +101,8 @@
 
 /* Status message styles removed - now using Toast component */
 
-/* Responsive adjustments for header. Up to 768px the bar is unchanged for now: the logo over the buttons, and the title
-   the fixed box centred on the window (TOPBAR-1 step 2 decides the narrow layout). */
+/* Up to 768px the bar keeps its older layout (the logo over the buttons, the title a fixed box centred on the window):
+   the portal is desktop-first and narrow widths are not designed (Abhishek, 2026-12-11). */
 @media (max-width: 768px) {
   .header-main {
     display: flex;
