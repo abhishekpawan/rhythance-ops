@@ -91,7 +91,7 @@ To pin a new module: add `tests/pins/<module>.test.ts` with `pinEndpoint` for ea
 
 ### Support pins
 
-`tests/pins/support-{read,create,messages,actions,patch}.test.ts` with the helpers in `support-helpers.ts`. Support answers **404, never 401 or 403**, to a signed-in person who may not do something (the client signs a user out on those), so these pins are written per role instead of with `pinEndpoint`:
+`tests/pins/support-{read,create,messages,actions,patch}.test.ts` with the helpers in `support-helpers.ts`. Support answers **404, never 401 or 403**, to a signed-in person who may not do something (when it was written the client signed a user out on both; since 2026-12-15 only a 401 or a bad-token 403 does, and any other 403 is shown by the screen), so these pins are written per role instead of with `pinEndpoint`:
 
 - **Who may do what** (from the routes and `src/services/support.permissions.ts`): any staff role may raise a ticket, a jobseeker may not (404); the agent is the super admin; shared viewers (admin and the three recruiter roles) may list and open every ticket but write only on their own; only the owner may confirm; owner and agent may reopen; only the agent may change status, priority, title, assignee or hours (PATCH); files are visible to the owner, admins and the agent, and a file on an internal note to the agent alone. Each test states this in a line of code worked out from the route, then stores the answers.
 - **Reads** (`support-read.test.ts`) ask the five seeded tickets as every account on the fixed-clock server and store `{ role: { status, answer } }` per case in `__snapshots__/api-support-<endpoint>/`. It first removes any ticket the other files made, so the read pins always see the five seeded ones.
