@@ -62,3 +62,51 @@ test("a token still refused after renewing it signs the person out on this devic
   expect(auth.logouts.length).toBeGreaterThan(0);
   for (const r of auth.logouts) expect(new URL(r.url()).searchParams.get("scope")).toBe("local");
 });
+
+// Inbox 149: every 403 used to sign the person out. A refusal for a role or an owner says nothing about the session.
+test("a page refused for the person's role shows its error and the person stays signed in", async ({
+  page,
+}) => {
+  await signIn(page, staff.admin, true);
+  const auth = watchAuth(page);
+  // a jobseeker's page: the real server refuses staff
+  const refusal = page.waitForResponse((r) =>
+    r.url().includes("/api/consent/jobseeker-onboarding-consent")
+  );
+  await page.goto("/onboarding-consent");
+  expect((await refusal).status()).toBe(403);
+  await expect(page.locator(".ccp-error-message")).toHaveText(
+    "Failed to load consent document"
+  );
+  await expect(page).toHaveURL(/\/onboarding-consent$/);
+  await page.goto("/dashboard");
+  await expect(page.locator(".dashboard-heading")).toContainText(
+    staff.admin.name
+  );
+  await expect(page).toHaveURL(/\/dashboard$/);
+  expect(auth.logouts).toHaveLength(0);
+});
+
+test("a 401 still signs the person out, on this device only", async ({
+  page,
+}) => {
+  await signIn(page, staff.admin, true);
+  const auth = watchAuth(page);
+  await page.route(
+    (url) => url.pathname.startsWith("/api/"),
+    (route) =>
+      route.fulfill({
+        status: 401,
+        contentType: "application/json",
+        body: JSON.stringify({
+          error: "Phone verification required",
+          code: "TWO_FACTOR_REQUIRED",
+        }),
+      })
+  );
+  await page.reload();
+  await expect(page).toHaveURL(/\/login$/, { timeout: 20_000 });
+  expect(auth.logouts.length).toBeGreaterThan(0);
+  for (const r of auth.logouts)
+    expect(new URL(r.url()).searchParams.get("scope")).toBe("local");
+});

@@ -240,16 +240,17 @@ api.interceptors.response.use(
       });
     }
 
+    // Only a bad session signs the person out: a 401, or the 403 for a bad token. Any other 403 is a refusal for a role
+    // or an owner: the session is good and the screen shows the error (inbox 149).
+    const expiredToken =
+      error.response?.status === 403 &&
+      error.response.data?.error === "Invalid or expired token";
     if (
-      error.response &&
-      (error.response.status === 401 || error.response.status === 403) &&
+      (error.response?.status === 401 || expiredToken) &&
       !isPublicSignInCall(error.config?.url)
     ) {
       // An expired token is renewed once and the request sent again; the person is signed out only when that fails
       const config = error.config as (AxiosRequestConfig & { _retriedAfterRefresh?: boolean }) | undefined;
-      const expiredToken =
-        error.response.status === 403 &&
-        error.response.data?.error === "Invalid or expired token";
       if (expiredToken && config && !config._retriedAfterRefresh) {
         const { data, error: refreshError } = await supabase.auth.refreshSession();
         if (!refreshError && data.session?.access_token) {
