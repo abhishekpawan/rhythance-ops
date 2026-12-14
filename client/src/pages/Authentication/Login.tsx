@@ -53,11 +53,9 @@ export function Login() {
       // Use the new secure credential validation
       const result = await validateCredentials(data.email, data.password);
 
-      // Check if email is verified - check both emailVerified flag and user metadata
+      // Only email_confirmed_at counts: the copy in user_metadata can be stale (inbox 150)
       const isEmailVerified =
-        result.emailVerified !== false &&
-        result.user?.email_confirmed_at &&
-        result.user.user_metadata?.email_verified !== false;
+        result.emailVerified !== false && result.user?.email_confirmed_at;
 
       if (!isEmailVerified) {
         // If not verified, redirect to verification pending page

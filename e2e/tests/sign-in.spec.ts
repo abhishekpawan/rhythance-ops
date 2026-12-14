@@ -2,6 +2,7 @@
 // jobseekers land where they should, and the Reports menu is open to the roles the client lets in (and
 // sends the others back to the dashboard). Expected texts are written by hand from the translation files
 // (client/src/contexts/language/locales); expected access from client/src/constants/accessControl.ts.
+import { type Page } from "@playwright/test";
 import { expect, signIn, test } from "../support/fixtures";
 import {
   jobseekers,
@@ -152,4 +153,43 @@ test("the language switch on the login page changes the language, and it is kept
   await expect(page.locator(".dashboard-heading")).toHaveText(
     "Bienvenue, Test Admin!Administrateur"
   );
+});
+
+// Inbox 150: the account's email_confirmed_at decides. Its copy in user_metadata (email_verified) can be stale: an
+// account confirmed by hand kept `false` there and was sent to "verify your email" after the right password.
+async function changeSignInUser(
+  page: Page,
+  change: (user: Record<string, any>) => void
+) {
+  await page.route("**/api/auth/validate-credentials", async (route) => {
+    const response = await route.fetch();
+    const body = await response.json();
+    expect(body.user.email_confirmed_at).toBeTruthy();
+    change(body.user);
+    await route.fulfill({ response, json: body });
+  });
+}
+
+test("a confirmed account whose metadata still says not verified signs in", async ({
+  page,
+}) => {
+  await changeSignInUser(page, (user) => {
+    user.user_metadata.email_verified = false;
+  });
+  await signIn(page, staff.recruiter, true);
+  await expect(page).toHaveURL(/\/dashboard$/);
+});
+
+test("an account that is not confirmed is sent to the verification page", async ({
+  page,
+}) => {
+  await changeSignInUser(page, (user) => {
+    user.email_confirmed_at = null;
+    user.user_metadata.email_verified = true;
+  });
+  await page.goto("/login");
+  await page.locator("#email").fill(staff.recruiter.email);
+  await page.locator("#password").fill(PASSWORD);
+  await page.locator('form button[type="submit"]').click();
+  await expect(page).toHaveURL(/\/verification-pending$/);
 });

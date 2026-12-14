@@ -6,7 +6,7 @@
 576 client/src/lib/auth.ts
 843 client/src/pages/AllUsersManagement.tsx
 568 client/src/pages/Authentication/CompleteSignup.tsx
-303 client/src/pages/Authentication/Login.tsx
+301 client/src/pages/Authentication/Login.tsx
 349 client/src/pages/Authentication/ResetPassword.tsx
 607 client/src/pages/Authentication/Signup.tsx
 928 client/src/pages/JobseekerManagement/JobSeekerManagement.tsx
