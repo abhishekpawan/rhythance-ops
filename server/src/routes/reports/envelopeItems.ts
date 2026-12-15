@@ -2,6 +2,7 @@ import {
   checkClientInactive,
   checkJobseekerInactive,
 } from "./clientActivity.js";
+import { hybridEnvelopeInfo } from "./envelopeConsolidation.js";
 
 /** Helper to build envelope report items for a single timesheet row, handling hybrid payment splits dynamically. */
 export function buildEnvelopeItemsForRow(
@@ -144,6 +145,8 @@ export function buildEnvelopeItemsForRow(
 
   const isHybridProfile =
     profilePm === "SIN and cash" || profilePm === "SIN and e-Transfer";
+  // what the biweekly merge needs to split SIN and cash once per pay (envelopeConsolidation.ts)
+  const hybrid = isHybridProfile ? hybridEnvelopeInfo(jp, calcPayRate) : null;
 
   // Check if row is already split in DB
   const isAlreadySplit =
@@ -195,6 +198,7 @@ export function buildEnvelopeItemsForRow(
     return [
       {
         ...baseItemData,
+        _hybrid: hybrid,
         pay_method: effectivePm,
         position_category: resolvedPositionCategory,
         position_name: resolvedPositionName,
@@ -235,6 +239,7 @@ export function buildEnvelopeItemsForRow(
     const sinPay = sinRegular * regPayRateNum + bonusAmt - dedAmt;
     items.push({
       ...baseItemData,
+      _hybrid: hybrid,
       pay_method: "SIN",
       position_category: resolvedPositionCategory,
       position_name: resolvedPositionName,
@@ -268,6 +273,7 @@ export function buildEnvelopeItemsForRow(
 
     items.push({
       ...baseItemData,
+      _hybrid: hybrid,
       pay_method: secondaryMethod,
       position_category: resolvedPositionCategory,
       position_name: resolvedPositionName,
