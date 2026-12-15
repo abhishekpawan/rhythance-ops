@@ -245,9 +245,15 @@ api.interceptors.response.use(
     const expiredToken =
       error.response?.status === 403 &&
       error.response.data?.error === "Invalid or expired token";
+    // A password-reset link signs staff in without the phone code, so the server refuses that session. On the reset
+    // page that is expected: the new password goes straight to Supabase, then the person signs in with the code (inbox 155).
+    const resettingPassword =
+      error.response?.data?.code === "TWO_FACTOR_REQUIRED" &&
+      window.location.pathname === "/reset-password";
     if (
       (error.response?.status === 401 || expiredToken) &&
-      !isPublicSignInCall(error.config?.url)
+      !isPublicSignInCall(error.config?.url) &&
+      !resettingPassword
     ) {
       // An expired token is renewed once and the request sent again; the person is signed out only when that fails
       const config = error.config as (AxiosRequestConfig & { _retriedAfterRefresh?: boolean }) | undefined;

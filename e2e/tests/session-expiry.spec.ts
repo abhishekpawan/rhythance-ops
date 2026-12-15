@@ -110,3 +110,35 @@ test("a 401 still signs the person out, on this device only", async ({
   for (const r of auth.logouts)
     expect(new URL(r.url()).searchParams.get("scope")).toBe("local");
 });
+
+// Staff password reset (Godspeed, 2026-12-15, inbox 155): the reset link signs the person in without the phone code, the
+// server answers "phone verification required" to the app's first calls, and the page signed them out before they
+// could type a new password. On the reset page that answer is expected and the form stays.
+test("the password-reset page stays open when the server asks for the phone code", async ({
+  page,
+}) => {
+  await signIn(page, staff.admin, true);
+  const auth = watchAuth(page);
+  let refused = 0;
+  await page.route(
+    (url) => url.pathname.startsWith("/api/"),
+    (route) => {
+      refused += 1;
+      return route.fulfill({
+        status: 401,
+        contentType: "application/json",
+        body: JSON.stringify({
+          error: "Phone verification required",
+          code: "TWO_FACTOR_REQUIRED",
+        }),
+      });
+    }
+  );
+  await page.goto("/reset-password");
+  await expect(page.locator("#password")).toBeVisible({ timeout: 20_000 });
+  await expect.poll(() => refused).toBeGreaterThan(0);
+  await page.waitForTimeout(3_000);
+  await expect(page).toHaveURL(/\/reset-password$/);
+  await expect(page.locator("#password")).toBeVisible();
+  expect(auth.logouts).toHaveLength(0);
+});
