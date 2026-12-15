@@ -10,6 +10,11 @@ const allProfiles = Object.values(PROFILES);
 const NOVEMBER = { startDate: "2026-11-01", endDate: "2026-11-30" };
 const EVERYTHING = { startDate: "2026-01-01", endDate: "2026-12-31" };
 const NOTHING = { startDate: "2025-01-01", endDate: "2025-01-31" };
+// ids no profile has (inbox 153: a selection of several hundred jobseekers)
+const UNKNOWN_IDS = Array.from(
+  { length: 600 },
+  (_, i) => `00000000-0000-4000-8000-${String(900000000000 + i)}`
+);
 
 pinEndpoint(
   "/api/reports/timesheet",
@@ -81,6 +86,14 @@ pinEndpoint(
       name: "a period without dates",
       body: { jobseekerIds: allProfiles, weekPeriods: [{}] },
       status: 400,
+    },
+    {
+      // inbox 153: several hundred jobseekers in one query failed; the answer is case 01's
+      name: "all jobseekers and 600 unknown ids, 25 Oct to 14 Nov",
+      body: {
+        jobseekerIds: [...allProfiles, ...UNKNOWN_IDS],
+        weekPeriods: [{ start: "2026-10-25", end: "2026-11-14" }],
+      },
     },
   ],
   { tiesBy: "week_start_date" }

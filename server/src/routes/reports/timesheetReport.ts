@@ -7,6 +7,24 @@ import { mapTimesheetReportRows } from "./timesheetReportRows.js";
 
 const router = Router();
 
+const JOBSEEKER_BATCH = 100;
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Earliest start and latest end of the periods, when every usable period has plain YYYY-MM-DD dates; else null. */
+function weekPeriodsSpan(
+  weekPeriods: any[]
+): { start: string; end: string } | null {
+  const usable = weekPeriods.filter((wp: any) => wp && wp.start && wp.end);
+  if (
+    usable.length === 0 ||
+    !usable.every((wp: any) => ISO_DATE.test(wp.start) && ISO_DATE.test(wp.end))
+  )
+    return null;
+  const starts = usable.map((wp: any) => wp.start as string).sort();
+  const ends = usable.map((wp: any) => wp.end as string).sort();
+  return { start: starts[0], end: ends[ends.length - 1] };
+}
+
 // POST /api/reports/timesheet
 router.post(
   "/timesheet",
@@ -67,13 +85,17 @@ router.post(
         }
       }
 
-      // Use Supabase RPC to run raw SQL (if enabled), otherwise use supabase-js query builder (less flexible for OR logic)
-      // For now, use supabase-js query builder for compatibility
-      // Fallback: Use supabase-js for most filters, then filter week periods in JS
-      const { data, error } = await supabase
-        .from("timesheets")
-        .select(
-          `
+      // The jobseekers are asked in batches (inbox 153): the database echoes the whole query back in a reply header
+      // (Content-Location) and Node refuses reply headers over 16 KB, so one query naming several hundred jobseekers
+      // failed ("fetch failed"). Only weeks inside the chosen periods' span are read; the periods are matched below.
+      const span = weekPeriodsSpan(weekPeriods);
+      const data: any[] = [];
+      let error: unknown = null;
+      for (let i = 0; i < jobseekerIds.length && !error; i += JOBSEEKER_BATCH) {
+        let query = supabase
+          .from("timesheets")
+          .select(
+            `
           jobseeker_profiles:jobseeker_profile_id (
             employee_id, license_number, passport_number, first_name, last_name, mobile, email, hst_gst, payment_method, cash_deduction, last_activity_at, created_at
           ),
@@ -82,9 +104,24 @@ router.post(
           ),
           week_start_date, week_end_date, total_regular_hours, total_overtime_hours, regular_pay_rate, premium_pay_rate, overtime_pay_rate, total_jobseeker_pay, bonus_amount, deduction_amount, created_at, invoice_number, position_id, line_payment_method, is_bulk, bulk_breakdown
         `
-        )
-        .in("jobseeker_profile_id", jobseekerIds)
-        .order("week_start_date", { ascending: true });
+          )
+          .in(
+            "jobseeker_profile_id",
+            jobseekerIds.slice(i, i + JOBSEEKER_BATCH)
+          );
+        if (span) {
+          query = query
+            .gte("week_start_date", span.start)
+            .lte("week_end_date", span.end);
+        }
+        const batch = await query.order("week_start_date", { ascending: true });
+        if (batch.error) error = batch.error;
+        else data.push(...(batch.data || []));
+      }
+      // one order for the merged batches, as one query gave (stable: a single batch keeps its own order)
+      data.sort((a, b) =>
+        String(a.week_start_date).localeCompare(String(b.week_start_date))
+      );
 
       if (error) {
         console.error("Error fetching timesheet report:", error);
