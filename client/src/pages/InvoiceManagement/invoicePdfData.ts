@@ -54,7 +54,8 @@ export function buildInvoicePdfData(input: InvoicePdfInput): PDFInvoiceData {
     invoiceDate: invoiceDate,
     dueDate: dueDate,
     client: {
-      companyName: selectedClient.companyName || "",
+      companyName:
+        selectedClient.billingName?.trim() || selectedClient.companyName || "",
       address: [
         selectedClient.streetAddress1 || "",
         selectedClient.city1 || "",

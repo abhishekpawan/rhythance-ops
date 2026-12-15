@@ -6,7 +6,7 @@ page 1: 595.3 x 841.9 pt
 454.3, 774.8: Etobicoke ON, M9W 5X1
 451.8, 760.8: GST/HST No. 825183387
 40.0, 713.0: Bill To:
-40.0, 688.0: Northwind Test Staffing Client
+40.0, 688.0: Northwind Test Billing
 40.0, 671.2: 1
 48.3, 671.2: Test Street
 40.0, 657.2: Toronto
