@@ -2312,6 +2312,7 @@
     "errors": {
       "allPositionsFilled": "All positions are filled for this role",
       "assignCandidateFailed": "Failed to assign candidate",
+      "alreadyAssignedForDates": "{{candidateName}} is already assigned to this position for some of these dates. Change the dates of the existing assignment instead.",
       "assignCandidateGeneric": "Failed to assign candidate. Please try again.",
       "removeCandidateFailed": "Failed to remove candidate",
       "removeCandidateGeneric": "Failed to remove candidate. Please try again.",

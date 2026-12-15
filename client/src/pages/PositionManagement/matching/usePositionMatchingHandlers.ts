@@ -92,6 +92,14 @@ export function usePositionMatchingHandlers(
             }),
             "success"
           );
+        } else if (response.code === "ASSIGNMENT_OVERLAP") {
+          // inbox 154: already on this position for some of these dates
+          setStatusWithTimeout(
+            t("positionMatching.errors.alreadyAssignedForDates", {
+              candidateName: candidate.name,
+            }),
+            "error"
+          );
         } else if (positionHasEnded(selectedPosition.endDate)) {
           // inbox 139: the server's own message ("Failed to create assignment") does not say why
           setStatusWithTimeout(

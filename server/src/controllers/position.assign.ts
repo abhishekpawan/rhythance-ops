@@ -5,6 +5,7 @@ import {
   syncAssignedJobseekers,
 } from "../services/position.assignments.sync.js";
 import { dueStatus } from "../services/position.assignmentStatus.js";
+import { findOverlappingAssignment } from "../services/position.assignmentOverlap.js";
 import {
   isCalendarDate,
   normalizeDateStr,
@@ -157,6 +158,26 @@ export const assignCandidate = async (req: Request, res: Response) => {
           .status(400)
           .json({ error: "Candidate already assigned to this position" });
       }
+    }
+
+    // The same person on the same position over the same days twice (inbox 154): refused
+    const { overlap, error: overlapError } = await findOverlappingAssignment(
+      positionId,
+      candidateId,
+      cleanStartDate,
+      cleanEndDate ?? null
+    );
+    if (overlapError) {
+      console.error("Error checking overlapping assignment:", overlapError);
+      return res
+        .status(500)
+        .json({ error: "Failed to check existing assignment" });
+    }
+    if (overlap) {
+      return res.status(400).json({
+        error: "Candidate already assigned to this position for these dates",
+        code: "ASSIGNMENT_OVERLAP",
+      });
     }
 
     // Get current active assignments for this position (automatically cleans expired ones)

@@ -2312,6 +2312,7 @@
     "errors": {
       "allPositionsFilled": "Tous les postes sont pourvus pour ce rôle",
       "assignCandidateFailed": "Échec de l'attribution du candidat",
+      "alreadyAssignedForDates": "{{candidateName}} est déjà affecté(e) à ce poste pour une partie de ces dates. Modifiez plutôt les dates de l'affectation existante.",
       "assignCandidateGeneric": "Échec de l'attribution du candidat. Veuillez réessayer.",
       "removeCandidateFailed": "Échec du retrait du candidat",
       "removeCandidateGeneric": "Échec du retrait du candidat. Veuillez réessayer.",

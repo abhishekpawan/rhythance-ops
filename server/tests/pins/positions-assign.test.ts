@@ -321,6 +321,59 @@ describe("POST /api/positions/:id/assign", () => {
     });
   });
 
+  it("a second assignment of the same jobseeker over days of an earlier one is refused (inbox 154); one after it, or over a cancelled one, is not", async () => {
+    const made = await makePosition("admin", "overlap", {
+      numberOfPositions: 3,
+    });
+    const sin = jobseekerId("sin");
+    expect(
+      (await assign("admin", made.id, sin, { sendEmail: false })).status
+    ).toBe(200);
+    const [first] = await assignmentRows(made.id);
+    // an earlier assignment, ended and marked completed: 6 Jan to 30 Jun 2025
+    await patch("position_candidate_assignments", first.id, {
+      start_date: "2025-01-06",
+      end_date: "2025-06-30",
+      status: "completed",
+    });
+    for (const [startDate, endDate] of [
+      ["2025-06-01", "2025-12-31"], // starts before it ends
+      ["2024-12-01", "2025-01-06"], // ends on its first day
+      ["2025-02-01", ""], // open-ended, starts inside it
+    ]) {
+      const refused = await assign("admin", made.id, sin, {
+        sendEmail: false,
+        startDate,
+        endDate,
+      });
+      expect(refused.status, `${startDate} to ${endDate}`).toBe(400);
+      expect(refused.json).toEqual({
+        error: "Candidate already assigned to this position for these dates",
+        code: "ASSIGNMENT_OVERLAP",
+      });
+    }
+    expect(await assignmentRows(made.id)).toHaveLength(1);
+    // the day after it ended: accepted
+    const after = await assign("admin", made.id, sin, {
+      sendEmail: false,
+      startDate: "2025-07-01",
+      endDate: "2025-08-31",
+    });
+    expect(after.status).toBe(200);
+    // a cancelled assignment over the same days does not count
+    const [, second] = await assignmentRows(made.id);
+    await patch("position_candidate_assignments", second.id, {
+      status: "cancelled",
+    });
+    const overCancelled = await assign("admin", made.id, sin, {
+      sendEmail: false,
+      startDate: "2025-07-15",
+      endDate: "2025-08-15",
+    });
+    expect(overCancelled.status).toBe(200);
+    expect(await assignmentRows(made.id)).toHaveLength(3);
+  });
+
   it('the e-mail: to the jobseeker only, from the assignments address, once; `sendEmail` false and "false" send none, anything else sends', async () => {
     const out: Record<string, unknown> = {};
     const values: Array<[string, unknown]> = [

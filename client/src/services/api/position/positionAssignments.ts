@@ -34,6 +34,8 @@ export const assignCandidateToPosition = async (
 ): Promise<{
   success: boolean;
   message: string;
+  /** the server's refusal code, e.g. ASSIGNMENT_OVERLAP */
+  code?: string;
   assignedJobseekers: string[];
   position: PositionData;
   assignment?: Record<string, unknown>;
@@ -61,10 +63,13 @@ export const assignCandidateToPosition = async (
       assignment: response.data.assignment,
     };
   } catch (error: unknown) {
-    const axiosError = error as { response?: { data?: { error?: string } } };
+    const axiosError = error as {
+      response?: { data?: { error?: string; code?: string } };
+    };
     console.error("Error assigning candidate to position:", error);
     return {
       success: false,
+      code: axiosError.response?.data?.code,
       message: axiosError.response?.data?.error || "Failed to assign candidate",
       assignedJobseekers: [],
       position: {} as PositionData,
