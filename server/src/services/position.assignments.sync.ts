@@ -6,8 +6,9 @@ import { dueStatus } from "./position.assignmentStatus.js";
 // (the 028 date cascade is the last one). They talk to the database. Moved out of routes/positions.ts unchanged (R-8s).
 
 /**
- * The update that moves one assignment to `status`. It is returned as it is, not awaited: the readers that change the
- * table in passing `void` it and the check before a new assignment `await`s it, as they always did.
+ * The update that moves one assignment to `status`, for the check before a new assignment (which awaits it). Reads never
+ * move a status: the nightly job `daily_update_job_status` (database function update_job_status) does (inbox 145). A read
+ * works out the due status for its answer only.
  */
 export function setAssignmentStatus(
   id: string,
@@ -46,10 +47,6 @@ export async function syncAssignedJobseekers(
     const validCandidateIds: string[] = [];
     for (const assignment of activeAssignments) {
       const due = dueStatus(assignment, today);
-      if (due) {
-        // Expired: completed; upcoming and started: active. Written in the background.
-        void setAssignmentStatus(assignment.id, due);
-      }
       // an expired assignment is not a valid candidate any more; a promoted one is
       if (due !== "completed") validCandidateIds.push(assignment.candidate_id);
     }

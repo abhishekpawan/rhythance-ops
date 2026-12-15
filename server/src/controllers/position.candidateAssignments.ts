@@ -1,7 +1,6 @@
 import { Request, Response } from "express";
 import { supabase } from "../services/position.client.js";
 import { dueStatus } from "../services/position.assignmentStatus.js";
-import { setAssignmentStatus } from "../services/position.assignments.sync.js";
 import {
   candidateAssignmentsAccess,
   withoutAgencyMoney,
@@ -59,7 +58,8 @@ export const getCandidateAssignments = async (req: Request, res: Response) => {
       return res.status(404).json({ error: "Candidate not found" });
     }
 
-    // Get status counts for this candidate and lazily auto-update expired or upcoming statuses
+    // Get status counts for this candidate, counting expired or started assignments by their due status (the stored
+    // status is moved by the nightly job, daily_update_job_status, not by this read: inbox 145)
     const today = new Date().toISOString().split("T")[0];
     const { data: statusRecords, error: statusCountError } = await supabase
       .from("position_candidate_assignments")
@@ -82,10 +82,7 @@ export const getCandidateAssignments = async (req: Request, res: Response) => {
     if (statusRecords) {
       for (const assignment of statusRecords) {
         const due = dueStatus(assignment, today, { expiredOnlyIfActive: true });
-        if (due) {
-          void setAssignmentStatus(assignment.id, due);
-          assignment.status = due;
-        }
+        if (due) assignment.status = due;
 
         if (assignment.status === "active") {
           counts.active++;

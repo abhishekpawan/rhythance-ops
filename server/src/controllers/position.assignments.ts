@@ -1,7 +1,6 @@
 import { Request, Response } from "express";
 import { supabase } from "../services/position.client.js";
 import { dueStatus } from "../services/position.assignmentStatus.js";
-import { setAssignmentStatus } from "../services/position.assignments.sync.js";
 
 export const getPositionAssignments = async (req: Request, res: Response) => {
   try {
@@ -49,8 +48,8 @@ export const getPositionAssignments = async (req: Request, res: Response) => {
       assignments = assignments.filter((assignment) => {
         const due = dueStatus(assignment, today);
         if (due) {
-          // Expired: transition to completed in the background and leave it out; started upcoming: promote to active
-          void setAssignmentStatus(assignment.id, due);
+          // Expired: left out; started upcoming: shown as active. The stored status is moved by the nightly job
+          // (daily_update_job_status), not by this read (inbox 145)
           if (due === "completed") return false;
           assignment.status = "active";
         }

@@ -3,7 +3,8 @@
 // (with its counts) and the check before a new assignment. The rule: an assignment whose end date has passed is completed,
 // and an upcoming one whose start date has come is active. The date cascade of a position's own dates
 // (`position.assignments.sync.ts`, syncPositionAssignmentsDates) works the status out from both dates and stays as it is.
-// Reads that write (inbox 138) are kept as they were: the callers still change the table while they read.
+// Reads never write a status (inbox 145): their `void` writes were never sent (a Supabase query runs only when awaited)
+// and were removed; the stored status is moved every night at 04:00 UTC by `daily_update_job_status`.
 import { normalizeDateStr } from "./position.helpers.js";
 
 /**
