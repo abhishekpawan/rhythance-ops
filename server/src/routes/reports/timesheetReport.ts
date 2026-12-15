@@ -4,10 +4,11 @@ import { supabase } from "./supabase.js";
 import { timesheetWeekWithinRange } from "../../utils/timesheetDateRange.js";
 import { checkClientInactive } from "./clientActivity.js";
 import { mapTimesheetReportRows } from "./timesheetReportRows.js";
+import { ID_BATCH, selectInBatches } from "./idBatches.js";
 
 const router = Router();
 
-const JOBSEEKER_BATCH = 100;
+const JOBSEEKER_BATCH = ID_BATCH;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /** Earliest start and latest end of the periods, when every usable period has plain YYYY-MM-DD dates; else null. */
@@ -186,12 +187,15 @@ router.post(
       );
       let clientInfoMap: Record<string, any> = {};
       if (clientIdsSet.size > 0) {
-        const { data: clientsData, error: clientsError } = await supabase
-          .from("clients")
-          .select(
-            "id, company_name, list_name, currency, pay_cycle, last_activity_at, created_at"
-          )
-          .in("id", Array.from(clientIdsSet));
+        const { data: clientsData, error: clientsError } =
+          await selectInBatches(clientIdsSet, (batch) =>
+            supabase
+              .from("clients")
+              .select(
+                "id, company_name, list_name, currency, pay_cycle, last_activity_at, created_at"
+              )
+              .in("id", batch)
+          );
         if (!clientsError && clientsData) {
           clientsData.forEach((c: any) => {
             clientInfoMap[c.id] = c;

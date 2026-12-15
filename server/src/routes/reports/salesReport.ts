@@ -1,6 +1,7 @@
 import { Router, Request, Response } from "express";
 import { authenticateToken, authorizeRoles } from "../../middleware/auth.js";
 import { supabase } from "./supabase.js";
+import { selectInBatches } from "./idBatches.js";
 import {
   checkClientInactive,
   checkJobseekerInactive,
@@ -51,12 +52,16 @@ router.post(
       }
 
       // Get client information and position details
-      const { data: clientsData, error: clientsError } = await supabase
-        .from("clients")
-        .select(
-          "id, company_name, contact_person_name1, sales_person, terms, last_activity_at, created_at"
-        )
-        .in("id", clientIds);
+      const { data: clientsData, error: clientsError } = await selectInBatches(
+        clientIds,
+        (batch) =>
+          supabase
+            .from("clients")
+            .select(
+              "id, company_name, contact_person_name1, sales_person, terms, last_activity_at, created_at"
+            )
+            .in("id", batch)
+      );
 
       if (clientsError) {
         console.error("Error fetching clients:", clientsError);
@@ -80,12 +85,15 @@ router.post(
         });
       });
       // Fetch position details for start/end dates
-      const { data: positionsData, error: positionsError } = await supabase
-        .from("positions")
-        .select(
-          "id, title, position_code, position_number, position_category, start_date, end_date, notes"
-        )
-        .in("id", Array.from(positionIds));
+      const { data: positionsData, error: positionsError } =
+        await selectInBatches(positionIds, (batch) =>
+          supabase
+            .from("positions")
+            .select(
+              "id, title, position_code, position_number, position_category, start_date, end_date, notes"
+            )
+            .in("id", batch)
+        );
 
       if (positionsError) {
         console.error("Error fetching positions:", positionsError);
@@ -112,10 +120,14 @@ router.post(
       });
       let salesJobseekerInfoMap: Record<string, any> = {};
       if (salesJobseekerIds.size > 0) {
-        const { data: jsData } = await supabase
-          .from("jobseeker_profiles")
-          .select("id, last_activity_at, created_at")
-          .in("id", Array.from(salesJobseekerIds));
+        const { data: jsData } = await selectInBatches(
+          salesJobseekerIds,
+          (batch) =>
+            supabase
+              .from("jobseeker_profiles")
+              .select("id, last_activity_at, created_at")
+              .in("id", batch)
+        );
         if (jsData) {
           jsData.forEach((js: any) => {
             salesJobseekerInfoMap[js.id] = js;

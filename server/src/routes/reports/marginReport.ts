@@ -1,6 +1,7 @@
 import { Router, Request, Response } from "express";
 import { authenticateToken, authorizeRoles } from "../../middleware/auth.js";
 import { supabase } from "./supabase.js";
+import { selectInBatches } from "./idBatches.js";
 
 const router = Router();
 
@@ -60,10 +61,14 @@ router.post(
       // Batch-fetch payment methods for all jobseeker profiles
       const paymentMethodMap: Record<string, string> = {};
       if (allProfileIds.size > 0) {
-        const { data: profiles } = await supabase
-          .from("jobseeker_profiles")
-          .select("id, payment_method")
-          .in("id", Array.from(allProfileIds));
+        const { data: profiles } = await selectInBatches(
+          allProfileIds,
+          (batch) =>
+            supabase
+              .from("jobseeker_profiles")
+              .select("id, payment_method")
+              .in("id", batch)
+        );
         (profiles || []).forEach((p: any) => {
           paymentMethodMap[p.id] = p.payment_method || "";
         });

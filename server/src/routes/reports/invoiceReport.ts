@@ -1,6 +1,7 @@
 import { Router, Request, Response } from "express";
 import { authenticateToken, authorizeRoles } from "../../middleware/auth.js";
 import { supabase } from "./supabase.js";
+import { selectInBatches } from "./idBatches.js";
 import { checkClientInactive } from "./clientActivity.js";
 
 const router = Router();
@@ -65,12 +66,15 @@ router.post(
       let clientInfoMap: Record<string, any> = {};
 
       if (clientIdsSet.size > 0) {
-        const { data: clientsData, error: clientsError } = await supabase
-          .from("clients")
-          .select(
-            "id, company_name, contact_person_name1, terms, last_activity_at, created_at"
-          )
-          .in("id", Array.from(clientIdsSet));
+        const { data: clientsData, error: clientsError } =
+          await selectInBatches(clientIdsSet, (batch) =>
+            supabase
+              .from("clients")
+              .select(
+                "id, company_name, contact_person_name1, terms, last_activity_at, created_at"
+              )
+              .in("id", batch)
+          );
 
         if (!clientsError && clientsData) {
           clientsData.forEach((client: any) => {
