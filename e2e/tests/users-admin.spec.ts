@@ -265,15 +265,23 @@ for (const language of ["en", "fr"] as const) {
     base(
       "an invited recruiter shows 'Invited' and can be invited again",
       async ({ page }) => {
+        // an account of its own: the invitation changes the account, and the seeded invited recruiter stays as it is
+        const made = await makeAccount({
+          tag: "invited",
+          type: "recruiter",
+          name: "Invited Journey",
+          confirmed: false,
+          userMetadata: { onboarding_complete: false },
+        });
         const calls = watchCalls(page);
-        await page.goto(`${LIST}?email=recruiter.invited`);
+        await page.goto(`${LIST}?email=${made.email}`);
         await listRows(page, 1);
         await expect(page.locator(".onboarding-badge.invited")).toBeVisible();
         await page.getByRole("button", { name: W.inviteAgain }).click();
         await expect(page.locator(".toast").first()).toBeVisible();
         const sent = calls.of("POST", /resend-invitation$/);
         expect(sent).toHaveLength(1);
-        expect(bodyOf(sent[0])).toEqual({ userId: AUTH_EXTRA.invited.id });
+        expect(bodyOf(sent[0])).toEqual({ userId: made.id });
         const answer = await (await sent[0].response())!.json();
         expect(answer.success).toBe(true);
       }

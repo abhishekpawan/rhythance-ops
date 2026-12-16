@@ -20,63 +20,6 @@
     },
     "mails": []
   },
-  "a seeded invited recruiter (not confirmed)": {
-    "status": 200,
-    "answer": {
-      "success": true,
-      "message": "Invitation resent successfully to recruiter.invited@example.test",
-      "user": {
-        "id": "00000000-0000-4000-8000-000000000064",
-        "aud": "authenticated",
-        "role": "authenticated",
-        "email": "recruiter.invited@example.test",
-        "invited_at": "<timestamp>",
-        "phone": "",
-        "confirmation_sent_at": "<timestamp>",
-        "app_metadata": {
-          "provider": "email",
-          "providers": [
-            "email"
-          ],
-          "user_role": [
-            "recruiter"
-          ],
-          "user_type": "recruiter"
-        },
-        "user_metadata": {
-          "name": "Ivy Invited",
-          "onboarding_complete": false,
-          "phone_verified": false,
-          "user_role": [
-            "recruiter"
-          ],
-          "user_type": "recruiter"
-        },
-        "identities": [
-          {
-            "identity_id": "<uuid>",
-            "id": "00000000-0000-4000-8000-000000000064",
-            "user_id": "00000000-0000-4000-8000-000000000064",
-            "identity_data": {
-              "email": "recruiter.invited@example.test",
-              "email_verified": false,
-              "phone_verified": false,
-              "sub": "00000000-0000-4000-8000-000000000064"
-            },
-            "provider": "email",
-            "last_sign_in_at": "<timestamp>",
-            "created_at": "<timestamp>",
-            "updated_at": "<timestamp>",
-            "email": "recruiter.invited@example.test"
-          }
-        ],
-        "created_at": "<timestamp>",
-        "updated_at": "<timestamp>",
-        "is_anonymous": false
-      }
-    },
-    "mails": []
-  },
   "an unconfirmed account made here": {
     "status": 200,
     "answer": {

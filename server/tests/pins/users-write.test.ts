@@ -417,7 +417,7 @@ describe("POST /api/users/resend-invitation", () => {
     );
   });
 
-  it("the cases: no id, an id nobody has, onboarding done, no name, an unconfirmed account (the auth service sends)", async () => {
+  it("the cases: no id, an id nobody has, onboarding done, no name, an unconfirmed account (the auth service sends the invitation)", async () => {
     const done = await mk({
       label: "pin.resend.done",
       type: "recruiter",
@@ -455,9 +455,6 @@ describe("POST /api/users/resend-invitation", () => {
       userId: "00000000-0000-4000-8000-0000000000ff",
     });
     await go("onboarding already done", { userId: done.id });
-    await go("a seeded invited recruiter (not confirmed)", {
-      userId: "00000000-0000-4000-8000-000000000064",
-    });
     await go("an unconfirmed account made here", { userId: unconfirmed.id });
     await go("an account with no name", { userId: nameless.id });
     await pin(RESEND, 3, "cases", out);
