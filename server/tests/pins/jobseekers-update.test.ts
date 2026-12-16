@@ -7,6 +7,8 @@
 // may change their own profile but not the fields no screen gives them: the employee number, the pay and bill rates, the
 // payment method, the cash deduction, the HST/GST, the SIN hours cap and the overtime fields are ignored for them and
 // stored for staff (inbox 159). `verification_status`, `user_id`, the creator fields and `id` are not read from the body.
+// A rejected profile that is saved goes back to pending; so does a verified one when its own jobseeker saves it, in the
+// same update (inbox 167). A staff edit never changes the status.
 //
 // Writes only on profiles this file makes (e-mail "r9-"); the seeded profiles are asked about (403) and never written.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -368,6 +370,106 @@ describe("PUT /api/jobseekers/profile/:id/update: e-mail, status and documents",
         .verification_status,
     };
     await pin(DIR, 8, "rejected goes back to pending", out);
+  });
+
+  it("a verified profile that its own jobseeker saves goes back to pending in the same update (staff edits leave it verified); the form's later put-back to pending still works and logs its own line (inbox 167)", async () => {
+    const out: Record<string, unknown> = {};
+    const verify = async (tag: string) => {
+      const made = await makeProfile("admin", tag);
+      await patch("jobseeker_profiles", made.profile.id, {
+        verification_status: "verified",
+        employee_id: `R9-${tag}`,
+      });
+      return made;
+    };
+    const state = async (id: string) => {
+      const row = await profileRow(id);
+      return {
+        verification_status: row.verification_status,
+        rejection_reason: row.rejection_reason,
+        employee_id: row.employee_id,
+        city: row.city,
+        first_name: row.first_name,
+      };
+    };
+
+    // the owner changes identity fields of a verified profile: pending at once, the rest is stored as before
+    const own = await verify("own-ver");
+    const mine = await withToken(await own.token(), upd(own.profile.id), {
+      method: "PUT",
+      body: { firstName: "Renamed", dob: "1991-02-03", city: "Hamilton" },
+    });
+    expect(mine.status, mine.text).toBe(200);
+    out["the owner changes a verified profile"] = {
+      status: mine.status,
+      answerStatus: mine.json.profile.verification_status,
+      stored: await state(own.profile.id),
+    };
+
+    // any save counts, even one that changes nothing
+    const same = await verify("own-same");
+    const nothing = await withToken(await same.token(), upd(same.profile.id), {
+      method: "PUT",
+      body: {},
+    });
+    expect(nothing.status, nothing.text).toBe(200);
+    out["the owner saves with nothing changed"] = {
+      status: nothing.status,
+      stored: await state(same.profile.id),
+    };
+
+    // staff in the write roles: the status stays
+    const staffEdited = await verify("staff-ver");
+    const byStaff: Record<string, unknown> = {};
+    for (const role of SCREEN_WRITERS) {
+      const r = await put(role, staffEdited.profile.id, { city: `By ${role}` });
+      expect(r.status, `${role}: ${r.text}`).toBe(200);
+      byStaff[role] = (await state(staffEdited.profile.id)).verification_status;
+    }
+    out["staff edit a verified profile"] = byStaff;
+
+    // a pending profile stays pending when its owner saves it
+    const pending = await makeProfile("admin", "own-pend");
+    const p = await withToken(await pending.token(), upd(pending.profile.id), {
+      method: "PUT",
+      body: { city: "Barrie" },
+    });
+    expect(p.status, p.text).toBe(200);
+    out["the owner saves a pending profile"] = (
+      await state(pending.profile.id)
+    ).verification_status;
+
+    // the form then asks for "pending" through the status route: it still answers and writes its own activity line
+    const linesBefore = (await jobseekerActivity()).length;
+    const putBack = await withToken(
+      await own.token(),
+      `/api/jobseekers/profile/${own.profile.id}/status`,
+      {
+        method: "PUT",
+        body: { status: "pending" },
+      }
+    );
+    expect(putBack.status, putBack.text).toBe(200);
+    const putBackLines = (await jobseekerActivity()).slice(linesBefore);
+    expect(putBackLines.map((a) => a.action_type)).toEqual([
+      "pending_jobseeker",
+    ]);
+    out["the form's put-back to pending afterwards"] = {
+      status: putBack.status,
+      stored: await state(own.profile.id),
+      activity: putBackLines.map((a) => ({
+        action_type: a.action_type,
+        displayMessage: a.display_message,
+        oldStatus: a.metadata.oldStatus,
+        newStatus: a.metadata.newStatus,
+      })),
+    };
+    await pin(
+      DIR,
+      11,
+      "a verified profile goes back to pending when its owner saves it",
+      out
+    );
   });
 
   it("documents: a changed document gets a new id, an unchanged one keeps its id, the required ones are checked on what the profile would hold, and the AI check is called only when documents are sent", async () => {

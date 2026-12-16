@@ -492,7 +492,7 @@ Primary required: `streetAddress1`, `city1`, `province1`, `postalCode1`; seconda
 - Auto welcome email + storage-backed welcome packet attachments on profile submit.
 - Auto employment agreement consent record + email on submit (and onboarding consent endpoint if missing).
 - Auto employee ID (`GS######`) on verification.
-- Rejected profile update auto-returns to pending for re-review.
+- Rejected profile update auto-returns to pending for re-review; so does a verified profile that its own jobseeker edits.
 - Async AI document analysis on every submit/update (results when external service writes DB).
 - Expiry dashboard buckets with drill-down to SIN/work permit management.
 - Temp-resident rules: SIN starting with `9` cascades required work permit fields and document.

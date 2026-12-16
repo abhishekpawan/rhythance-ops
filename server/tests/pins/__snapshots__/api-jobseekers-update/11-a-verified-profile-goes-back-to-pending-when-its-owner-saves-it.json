@@ -1,0 +1,49 @@
+{
+  "the owner changes a verified profile": {
+    "status": 200,
+    "answerStatus": "pending",
+    "stored": {
+      "verification_status": "pending",
+      "rejection_reason": null,
+      "employee_id": "R9-own-ver",
+      "city": "Hamilton",
+      "first_name": "Renamed"
+    }
+  },
+  "the owner saves with nothing changed": {
+    "status": 200,
+    "stored": {
+      "verification_status": "pending",
+      "rejection_reason": null,
+      "employee_id": "R9-own-same",
+      "city": "Toronto",
+      "first_name": "R9"
+    }
+  },
+  "staff edit a verified profile": {
+    "admin": "verified",
+    "superadmin": "verified",
+    "recruiter": "verified",
+    "recruiter_manager": "verified",
+    "recruiter_director": "verified"
+  },
+  "the owner saves a pending profile": "pending",
+  "the form's put-back to pending afterwards": {
+    "status": 200,
+    "stored": {
+      "verification_status": "pending",
+      "rejection_reason": null,
+      "employee_id": "R9-own-ver",
+      "city": "Hamilton",
+      "first_name": "Renamed"
+    },
+    "activity": [
+      {
+        "action_type": "pending_jobseeker",
+        "displayMessage": "Set to pending jobseeker profile for Renamed Pin own-ver",
+        "oldStatus": "pending",
+        "newStatus": "pending"
+      }
+    ]
+  }
+}

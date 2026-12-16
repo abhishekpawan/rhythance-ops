@@ -15,6 +15,7 @@ import {
   authorizeJobseekerWriters,
   authorizeStaffOrOwner,
   isJobseekerWriter,
+  statusAfterUpdate,
 } from "./jobseekerAccess.js";
 import { withoutStaffOnlyFields } from "../utils/jobseekerStaffFields.js";
 // Do not import the ANON client here, we'll create a service client
@@ -1588,16 +1589,13 @@ router.put(
         updateData.documents = profileData.documents;
       }
 
-      // Check if this is a rejected profile being updated
-      // If so, automatically change status to pending for re-review
-      // IMPORTANT: We preserve the rejection_reason so recruiters can see why it was initially rejected
-      if (currentProfile?.verification_status === "rejected") {
-        updateData.verification_status = "pending";
-        console.log(
-          `Profile ${id} status changed from rejected to pending due to profile update. Rejection reason preserved.`
-        );
-        // Note: rejection_reason is NOT cleared - it remains in the database for recruiter reference
-      }
+      // A rejected profile (any caller) and a verified one (saved by its own jobseeker) go back to pending for a new
+      // review; the rejection_reason is kept so recruiters can see why it was rejected (inbox 167, `statusAfterUpdate`)
+      const nextStatus = statusAfterUpdate(
+        req.user,
+        currentProfile?.verification_status
+      );
+      if (nextStatus) updateData.verification_status = nextStatus;
 
       // Always update the updated_at timestamp
       updateData.updated_at = new Date().toISOString();

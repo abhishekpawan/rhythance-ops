@@ -21,6 +21,22 @@ export const authorizeJobseekerWriters = authorizeExactRoles(
 export const isJobseekerWriter = (user: Express.Request["user"]): boolean =>
   JOBSEEKER_WRITE_ROLES.some((role) => hasExactAccessRole(user, role));
 
+/**
+ * The verification status an update of a profile leaves (inbox 167), or undefined when it stays as it is. A rejected
+ * profile goes back to pending whoever saves it. A verified profile goes back to pending when its own jobseeker saves
+ * it (their name, birth date, SIN, permit, licence, address and documents are what staff verified, so staff look again);
+ * a staff edit never changes the status.
+ */
+export const statusAfterUpdate = (
+  user: Express.Request["user"],
+  currentStatus: string | null | undefined
+): "pending" | undefined => {
+  if (currentStatus === "rejected") return "pending";
+  if (currentStatus === "verified" && !isJobseekerWriter(user))
+    return "pending";
+  return undefined;
+};
+
 const isStaffAccount = (user: Express.Request["user"]): boolean =>
   hasAccessRole(user, "admin") || hasAccessRole(user, "recruiter");
 
