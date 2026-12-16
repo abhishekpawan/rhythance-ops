@@ -382,3 +382,58 @@ describe("POST /api/auth/send-sign-in-code", () => {
     }
   });
 });
+
+describe("the number a sign-in code goes to when the person can edit it", () => {
+  it("an account with no pinned number is texted at the number it edited itself; a pinned account is not", async () => {
+    const m = { twoFactor: true };
+    const out: Record<string, unknown> = {};
+    for (const [label, pinnedPhone] of [
+      ["no pinned number", undefined],
+      ["a pinned number", "+15555550373"],
+    ] as const) {
+      const acc = await make({
+        label: `pin.edit.phone.${pinnedPhone ? "pinned" : "bare"}`,
+        type: "recruiter",
+        profilePhone: "+15555550371",
+        pinnedPhone,
+      });
+      try {
+        // the person's own session edits their own profile (the auth service allows it for everyone)
+        const edit = await supabase("/auth/v1/user", {
+          token: await acc.token(),
+          method: "PUT",
+          body: { data: { phoneNumber: "+15555550372" } },
+        });
+        const from = recorded(log(m)).length;
+        const sent = await post(
+          "/api/auth/send-sign-in-code",
+          { email: acc.email, password: PASSWORD },
+          m
+        );
+        const done = await post(
+          "/api/auth/complete-2fa",
+          { email: acc.email, password: PASSWORD, code: GOOD },
+          m
+        );
+        const me = done.json?.session
+          ? await server("/api/auth/me", {
+              token: done.json.session.access_token,
+              twoFactor: true,
+            })
+          : undefined;
+        out[label] = {
+          edit: edit.status,
+          sendCode: sent.status,
+          outbound: recorded(log(m))
+            .slice(from)
+            .map((e) => ({ kind: e.kind, to: e.to })),
+          completeWithTheCode: done.status,
+          meWithThatSession: me?.status ?? null,
+        };
+      } finally {
+        await remove(acc);
+      }
+    }
+    await pin(CODE, 5, "number edited by the person", out);
+  });
+});

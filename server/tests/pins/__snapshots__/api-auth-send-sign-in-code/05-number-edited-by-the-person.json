@@ -1,0 +1,34 @@
+{
+  "no pinned number": {
+    "edit": 200,
+    "sendCode": 200,
+    "outbound": [
+      {
+        "kind": "sms",
+        "to": "+15555550372"
+      },
+      {
+        "kind": "sms-check",
+        "to": "+15555550372"
+      }
+    ],
+    "completeWithTheCode": 200,
+    "meWithThatSession": 200
+  },
+  "a pinned number": {
+    "edit": 200,
+    "sendCode": 200,
+    "outbound": [
+      {
+        "kind": "sms",
+        "to": "+15555550373"
+      },
+      {
+        "kind": "sms-check",
+        "to": "+15555550373"
+      }
+    ],
+    "completeWithTheCode": 200,
+    "meWithThatSession": 200
+  }
+}
