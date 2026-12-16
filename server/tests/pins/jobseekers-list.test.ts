@@ -1,7 +1,7 @@
 // API pins for GET /api/jobseekers, the All Jobseekers list (R-9, recorded on the code as it is, before the split).
 //
-// `isAdminOrRecruiter`: all eight staff accounts get the same answer, `sales` too (no screen gives it the page: inbox
-// 157); a jobseeker gets 403. The answer carries every profile's SIN number and billing e-mail. Read-only: the list is
+// JOBSEEKER_VIEW_ROLES (inbox 158, DEV-12): the six roles of the screen (and the super admin) get the same answer; sales
+// and a jobseeker get 403. The answer carries every profile's SIN number and billing e-mail. Read-only: the list is
 // asked of the server whose clock stands still (10:00 on 17 November 2026 in Toronto), because `isInactive` (60 days)
 // and the expiry-status filters count from today.
 //
@@ -9,7 +9,12 @@
 // filter string PostgREST reads, and a percent sign or an underscore is a wildcard; the pins store what each does today.
 import { describe, expect, it } from "vitest";
 import { matrix, noTokenAnswers, pin } from "./module-helpers";
-import { ALL_STAFF, call, profileCount } from "./jobseeker-helpers";
+import {
+  call,
+  NOT_VIEWERS,
+  profileCount,
+  SCREEN_READERS,
+} from "./jobseeker-helpers";
 
 const DIR = "api-jobseekers-list";
 const qs = (q: Record<string, string>) => new URLSearchParams(q).toString();
@@ -29,9 +34,11 @@ const brief = (r: { status: number; json: any; text: string }) =>
     : { status: r.status, answer: r.json ?? r.text };
 
 describe("GET /api/jobseekers", () => {
-  it("every staff account gets the same list (sales too), a jobseeker, no token and a bad token are refused", async () => {
+  it("the roles of the screen get the same list; sales, a jobseeker, no token and a bad token are refused", async () => {
     expect(await profileCount()).toBe(5);
-    const all = await matrix(path(), ALL_STAFF, { fixedClock: true });
+    const all = await matrix(path(), SCREEN_READERS, { fixedClock: true });
+    for (const role of [...NOT_VIEWERS, "jobseeker"])
+      expect(all.refused[role].status, role).toBe(403);
     await pin(DIR, 1, "the default list for every role", {
       ...all,
       ...(await noTokenAnswers(path(), { fixedClock: true })),

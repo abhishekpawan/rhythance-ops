@@ -1,6 +1,13 @@
 import { Router, Request, Response } from "express";
 import { sendDocumentsToAiCheck } from "../services/aiVerification.js";
 import { authenticateToken } from "../middleware/auth.js";
+import {
+  addressCaller,
+  generateSecurePassword,
+  isJobseekerAuthUser,
+  normalizeEmail,
+  ownSubmitBody,
+} from "./profileSubmitAccess.js";
 import { createClient } from "@supabase/supabase-js";
 import {
   apiRateLimiter,
@@ -211,7 +218,15 @@ router.post(
       }
 
       const userId = req.user.id;
-      const profileData = req.body;
+
+      // Staff who create profiles may use any address; a jobseeker only their own (inbox 158, 160)
+      const caller = addressCaller(req.user, req.body?.email);
+      if (!caller) {
+        return res.status(403).json({ error: "Access denied" });
+      }
+      // A jobseeker's own create ignores the staff-only fields (inbox 159)
+      const profileData =
+        caller === "owner" ? ownSubmitBody(req.body) : req.body;
 
       // Per-portal profile rules (feature flag)
       const lightRules = await isFeatureEnabled(
@@ -237,7 +252,7 @@ router.post(
 
       // Auth stores emails lowercase; RPC used to match exactly and missed mixed-case input,
       // causing duplicate sign-up attempts and FK failures on jobseeker_profiles.
-      const emailNormalized = String(profileData.email).trim().toLowerCase();
+      const emailNormalized = normalizeEmail(profileData.email);
 
       // Validate business logic - at least one ID must be present
       // (under the light rules the licence number is already required above)
@@ -321,49 +336,29 @@ router.post(
           // Get existing user metadata to merge with updates
           const { data: userData, error: userDataError } =
             await supabase.auth.admin.getUserById(profileUserId);
-          if (!userDataError && userData?.user) {
-            existingUserMetadata = userData.user.user_metadata || {};
+          // An address that belongs to a staff account is refused: nothing is stored (inbox 160)
+          if (userDataError || !userData?.user) {
+            return res.status(500).json({
+              error: "Failed to verify user account. Please try again.",
+            });
           }
+          if (!isJobseekerAuthUser(userData.user)) {
+            return res.status(409).json({
+              error: "An account with this email already exists",
+              field: "email",
+            });
+          }
+          if (caller === "owner" && profileUserId !== userId) {
+            return res.status(403).json({ error: "Access denied" });
+          }
+          existingUserMetadata = userData.user.user_metadata || {};
+        } else if (caller === "owner") {
+          return res.status(403).json({ error: "Access denied" });
         } else {
           console.log(
             "No existing user account found for the profile email, creating new account"
           );
 
-          // Generate a random password that meets password validation requirements
-          const generateSecurePassword = () => {
-            // Ensure we have at least one of each required character type
-            const uppercaseLetter = String.fromCharCode(
-              65 + Math.floor(Math.random() * 26)
-            ); // A-Z
-            const lowercaseLetter = String.fromCharCode(
-              97 + Math.floor(Math.random() * 26)
-            ); // a-z
-            const number = Math.floor(Math.random() * 10).toString(); // 0-9
-
-            // Generate 5 more random characters (can be any of uppercase, lowercase, or numbers)
-            const remainingLength = 5;
-            let remainingChars = "";
-            const characters =
-              "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-
-            for (let i = 0; i < remainingLength; i++) {
-              remainingChars += characters.charAt(
-                Math.floor(Math.random() * characters.length)
-              );
-            }
-
-            // Combine all parts and shuffle
-            const unshuffled =
-              uppercaseLetter + lowercaseLetter + number + remainingChars;
-            const shuffled = unshuffled
-              .split("")
-              .sort(() => 0.5 - Math.random())
-              .join("");
-
-            return shuffled;
-          };
-
-          // Replace the randomPassword generation with our new function
           const randomPassword = generateSecurePassword();
 
           // Server-side user creation (avoids signUp client/session quirks)
@@ -504,7 +499,6 @@ router.post(
         const mergedMetadata = {
           ...existingUserMetadata,
           hasProfile: true,
-          phoneNumber: profileData.mobile,
           welcome_email_sent: true, // Ensure flag is set even if existing account
         };
 
@@ -914,6 +908,11 @@ router.get(
       }
 
       const { email } = req.query;
+
+      // Staff who create profiles, or a jobseeker asking about their own address (inbox 161)
+      if (!addressCaller(req.user, email)) {
+        return res.status(403).json({ error: "Access denied" });
+      }
 
       if (!email || typeof email !== "string") {
         return res.status(400).json({ error: "Email parameter is required" });

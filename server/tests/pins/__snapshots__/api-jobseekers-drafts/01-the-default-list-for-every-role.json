@@ -4,10 +4,7 @@
       "admin",
       "superadmin",
       "recruiter",
-      "bookkeeper",
       "recruiter_manager",
-      "accountant_manager",
-      "sales",
       "recruiter_director"
     ],
     "status": 200,
@@ -104,11 +101,32 @@
     }
   },
   "refused": {
-    "jobseeker": {
+    "bookkeeper": {
       "status": 403,
       "answer": {
         "error": "Access denied",
-        "message": "Only admins and recruiters can access this resource"
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
+      }
+    },
+    "accountant_manager": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
+      }
+    },
+    "sales": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
+      }
+    },
+    "js:sin": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
       }
     }
   },

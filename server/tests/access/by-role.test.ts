@@ -19,15 +19,19 @@ const CASH_PROFILE = "00000000-0000-4000-8000-000000000042";
 
 describe("the server's staff endpoints", () => {
   const staffEndpoints = ["/api/jobseekers", "/api/clients", "/api/positions"];
+  // DEV-12 (inbox 158): the jobseeker list and any profile answer only the six roles whose screens open them (not sales)
+  const jobseekerReaders = (role: string) => role !== "sales";
   // DEV-3 (inbox 10): the staff user list and one user's record answer only the roles whose screens use them
   // (All users and Recruiter hierarchy: ALL_USERS_ROLES, RECRUITER_HIERARCHY_ROLES). Before, every staff role got them.
   const userListRoles = ["admin", "superadmin", "recruiter_director"];
 
   for (const role of staffRoles) {
-    it(`${role}: 200 on every staff endpoint`, async () => {
+    it(`${role}: 200 on every staff endpoint (the jobseeker list too, except sales)`, async () => {
       const token = await tokenFor(staffEmails[role]);
       for (const path of staffEndpoints)
-        expect((await server(path, { token })).status, path).toBe(200);
+        expect((await server(path, { token })).status, path).toBe(
+          path === "/api/jobseekers" && !jobseekerReaders(role) ? 403 : 200
+        );
     });
 
     it(`${role}: ${userListRoles.includes(role) ? "200" : "403"} on the staff user list and a user's record`, async () => {
@@ -125,7 +129,7 @@ describe("endpoints every signed-in user may call", () => {
 });
 
 describe("a jobseeker's profile through the server", () => {
-  it("is readable by its owner and by every staff role, and refused to another jobseeker", async () => {
+  it("is readable by its owner and by every staff role but sales, and refused to another jobseeker", async () => {
     expect(
       (
         await server(`/api/jobseekers/profile/${SIN_PROFILE}`, {
@@ -155,7 +159,7 @@ describe("a jobseeker's profile through the server", () => {
           })
         ).status,
         role
-      ).toBe(200);
+      ).toBe(role === "sales" ? 403 : 200);
     }
   });
 });

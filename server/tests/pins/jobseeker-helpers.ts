@@ -1,21 +1,23 @@
-// Helpers for the R-9 jobseeker pins (tests/pins/jobseekers-*.test.ts, profile-*.test.ts): the thirteen endpoints of
-// server/src/routes/jobseekers.ts (twelve here; `position-candidates` is pinned with the positions, R-8) and the five of
+// Helpers for the R-9 jobseeker pins (tests/pins/jobseekers-*.test.ts, profile-*.test.ts): the twelve endpoints of
+// server/src/routes/jobseekers.ts (eleven here; `position-candidates` is pinned with the positions, R-8) and the five of
 // server/src/routes/profile.ts, asked as the eight staff accounts, the jobseekers and nobody.
 //
-// Who may call what, worked out from the route files (every line is checked by a pin):
+// Who may call what, worked out from the route files (every line is checked by a pin). Inbox 158 to 161 (DEV-12) gave
+// the routes the role lists of server/src/config/jobseekerRoles.ts, the same as the screens:
 //   router.use(authenticateToken) on all of /api/jobseekers: no token 401, a bad token 403.
-//   GET /, GET /drafts, GET /drafts/:id, DELETE /drafts/:id, GET /position-candidates/:id: `isAdminOrRecruiter`, so all
-//     eight staff accounts (every internal role counts as "recruiter", `sales` too although no screen gives it the
-//     jobseeker pages); a jobseeker gets 403.
-//   PUT /profile/:id/activate: `isAdminOrRecruiter`.
+//   WRITE roles (admin, recruiter, recruiter manager, director; the super admin is an admin): POST /api/profile/submit (any
+//     address), POST /drafts, GET /drafts, GET /drafts/:id, DELETE /drafts/:id, GET /api/profile/check-email (any address);
+//     PUT /profile/:id/update and PUT /drafts/:id for staff. The bookkeeper, the accountant manager, sales and a jobseeker
+//     (for an address that is not their own, or a draft that is not theirs) get 403 and nothing is stored.
+//   VIEW roles (the same four plus bookkeeper and accountant manager, not sales): GET /, PUT /profile/:id/activate, and for
+//     staff GET /profile/:id and PUT /profile/:id/status.
+//   A jobseeker keeps their own profile: GET /profile/:id, PUT /profile/:id/update (without the staff-only pay fields),
+//     PUT /drafts/:id on their own draft, PUT /profile/:id/status to "pending" only, POST /api/profile/submit for their own
+//     e-mail address (no new account, no password) and GET /api/profile/check-email for it.
 //   DELETE /profile/:id: `authorizeExactRoles(["admin", "recruiter_manager", "recruiter_director"])` (the super admin is
 //     an admin): the other four staff accounts and a jobseeker get 403.
-//   GET /profile/:id, PUT /profile/:id/update, PUT /drafts/:id, PUT /profile/:id/status: no role check on the route; the
-//     handler lets in staff (all eight) or the profile's owner (`canAccessProfile`); the status route also lets a
-//     jobseeker put their own profile back to "pending", and nothing else.
-//   POST /drafts, GET /api/jobseekers/api/profile/check-email: any signed-in account.
-//   POST /api/profile/submit, GET /api/profile, PUT and GET /api/profile/draft, GET /api/profile/check-email: any
-//     signed-in account (the staff screens send a jobseeker's data through `submit` too).
+//   GET /position-candidates/:id: `isAdminOrRecruiter` (pinned with the positions, R-8).
+//   GET /api/profile, PUT and GET /api/profile/draft: any signed-in account (the jobseeker's own).
 //   The screens (the journeys in e2e/tests/jobseekers-list-view.spec.ts count them): All Jobseekers and the profile view,
 //     with Update Status and Mark Active, for admin, recruiter, bookkeeper, recruiter manager, accountant manager and
 //     director (not sales); Create, Edit, Drafts and SIN / Work permit management for admin, recruiter, recruiter manager
@@ -90,7 +92,7 @@ export const SCREEN_READERS = [
   "accountant_manager",
   "recruiter_director",
 ] as const;
-/** Who the screens offer Create, Edit, Drafts and SIN / Work permit management to. */
+/** Who the screens (and the server) offer Create, Edit, Drafts and SIN / Work permit management to. */
 export const SCREEN_WRITERS = [
   "admin",
   "superadmin",
@@ -98,12 +100,14 @@ export const SCREEN_WRITERS = [
   "recruiter_manager",
   "recruiter_director",
 ] as const;
-/** The staff accounts the screens do not offer Create, Edit and Drafts to, and whom the server lets write all the same (inbox 158). */
+/** The staff accounts the screens do not offer Create, Edit and Drafts to, and whom the server refuses on those routes (inbox 158). */
 export const BEYOND_SCREEN = [
   "bookkeeper",
   "accountant_manager",
   "sales",
 ] as const;
+/** The staff account that opens no jobseeker page, and whom the server refuses the list, a profile and the status buttons. */
+export const NOT_VIEWERS = ["sales"] as const;
 /** Who may delete a profile, by the route and by the screen. */
 export const DELETERS = [
   "admin",
@@ -416,7 +420,8 @@ export interface Account {
 export async function makeAccount(
   tag: string,
   kind: "jobseeker" | "recruiter" = "jobseeker",
-  roles: string[] = kind === "recruiter" ? ["recruiter"] : []
+  roles: string[] = kind === "recruiter" ? ["recruiter"] : [],
+  metadata: Body = {}
 ): Promise<Account> {
   const email = nextEmail(tag);
   const password = "Test-Passw0rd!";
@@ -429,7 +434,12 @@ export async function makeAccount(
       password,
       email_confirm: true,
       app_metadata: { user_type: kind, user_role: roles },
-      user_metadata: { name: `R9 ${tag}`, user_type: kind, user_role: roles },
+      user_metadata: {
+        name: `R9 ${tag}`,
+        user_type: kind,
+        user_role: roles,
+        ...metadata,
+      },
     },
   });
   expect(r.status, r.text).toBeLessThan(300);

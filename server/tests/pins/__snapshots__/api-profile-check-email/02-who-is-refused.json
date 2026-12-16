@@ -1,0 +1,120 @@
+{
+  "bookkeeper: a seeded profile's e-mail": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "bookkeeper: their own address": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "bookkeeper: no address": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "accountant_manager: a seeded profile's e-mail": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "accountant_manager: their own address": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "accountant_manager: no address": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "sales: a seeded profile's e-mail": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "sales: their own address": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "sales: no address": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "Sam: his own address": {
+    "status": 200,
+    "answer": {
+      "available": false,
+      "email": "jobseeker.sin@example.test",
+      "existingProfileId": "00000000-0000-4000-8000-000000000041"
+    }
+  },
+  "Sam: his own address with spaces and capitals (the match is exact)": {
+    "status": 200,
+    "answer": {
+      "available": true,
+      "email": "  JOBSEEKER.SIN@EXAMPLE.TEST "
+    }
+  },
+  "Sam: Casey's address": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "Sam: the e-mail of a seeded draft": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "Sam: a staff account's address": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "Sam: a free e-mail": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "Sam: no e-mail": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "Sam: an empty e-mail": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "the signed-up jobseeker: their own address (free)": {
+    "status": 200,
+    "answer": {
+      "available": true,
+      "email": "jobseeker.signup@example.test"
+    }
+  },
+  "the signed-up jobseeker: Sam's address": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  }
+}

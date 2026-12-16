@@ -1,17 +1,17 @@
 // API pins for PUT /api/jobseekers/profile/:id/update, the Edit Profile save (R-9, recorded on the code as it is, before
 // the split).
 //
-// No role check on the route. The handler reads the profile first (an id nobody has is a 404 for everybody), then lets in
-// staff (all eight accounts, the bookkeeper, the accountant manager and sales too: inbox 158) or the profile's owner. A
-// jobseeker may change their own profile and, with it, the fields no screen gives them: the employee number, the pay
-// and bill rates, the payment method, the cash deduction, the HST/GST, the SIN hours cap and the overtime rates are all
-// stored (inbox 159, security). `verification_status`, `user_id`, the creator fields and `id` are not read from the body.
+// JOBSEEKER_WRITE_ROLES (inbox 158, DEV-12): admin, recruiter, recruiter manager and director (the super admin is an admin)
+// change any profile; the bookkeeper, the accountant manager and sales are refused before the profile is looked up. The
+// handler reads the profile first for a jobseeker (an id nobody has is a 404), then lets in only the profile's owner. The owner
+// may change their own profile but not the fields no screen gives them: the employee number, the pay and bill rates, the
+// payment method, the cash deduction, the HST/GST, the SIN hours cap and the overtime fields are ignored for them and
+// stored for staff (inbox 159). `verification_status`, `user_id`, the creator fields and `id` are not read from the body.
 //
 // Writes only on profiles this file makes (e-mail "r9-"); the seeded profiles are asked about (403) and never written.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { noTokenAnswers, pin } from "./module-helpers";
 import {
-  ALL_STAFF,
   aiChecks,
   answerOf,
   answerOfRun,
@@ -60,9 +60,9 @@ afterAll(async () => {
 });
 
 describe("PUT /api/jobseekers/profile/:id/update: who may change a profile", () => {
-  it("every staff account changes a profile it did not make (the bookkeeper, the accountant manager and sales too); the answer is the same for each", async () => {
+  it("the four roles (and the super admin) change a profile they did not make, the answer is the same for each; the bookkeeper, the accountant manager and sales are refused and nothing changes", async () => {
     const out: Record<string, unknown> = {};
-    for (const role of ALL_STAFF) {
+    for (const role of SCREEN_WRITERS) {
       const made = await makeProfile("admin", "who");
       const r = await put(role, made.profile.id, {
         city: "Ottawa",
@@ -76,13 +76,18 @@ describe("PUT /api/jobseekers/profile/:id/update: who may change a profile", () 
       JSON.stringify((out[r] as any).answer.profile, (k, v) =>
         ["id", "user_id", "email", "last_name"].includes(k) ? "<x>" : v
       );
-    for (const role of ALL_STAFF)
+    for (const role of SCREEN_WRITERS)
       expect(same(role), role).toEqual(same("admin"));
+    const target = await makeProfile("admin", "refusedstaff");
+    const refused = await refusedWrites(
+      BEYOND_SCREEN,
+      (who) => put(who, target.profile.id, { city: "Ottawa" }),
+      async () => (await profileRow(target.profile.id)).city === "Toronto"
+    );
     await pin(DIR, 1, "changed by each staff account", {
-      beyondTheScreens: [...BEYOND_SCREEN],
-      onTheScreens: [...SCREEN_WRITERS],
+      roles: [...SCREEN_WRITERS],
       admin: out.admin,
-      sales: (out.sales as any).status,
+      refused,
     });
   });
 
@@ -128,7 +133,7 @@ describe("PUT /api/jobseekers/profile/:id/update: who may change a profile", () 
 
   it("an id nobody has is a 404 for everyone (before the owner check); something that is not an id is a 500", async () => {
     const out: Record<string, unknown> = {};
-    for (const who of ["admin", "js:sin"] as const) {
+    for (const who of ["admin", "bookkeeper", "js:sin"] as const) {
       out[`${who} unknown id`] = answerOf(
         await put(who, NO_SUCH_ID, { city: "x" })
       );
@@ -141,7 +146,7 @@ describe("PUT /api/jobseekers/profile/:id/update: who may change a profile", () 
 });
 
 describe("PUT /api/jobseekers/profile/:id/update: what a jobseeker can write on their own profile", () => {
-  it("pay, bill, employee number and the rest of the pay fields are stored when the owner sends them; the status, the owner and the creator are not read (inbox 159)", async () => {
+  it("pay, bill, employee number and the rest of the pay fields are ignored when the owner sends them and stored when staff send them; the status, the owner and the creator are not read (inbox 159)", async () => {
     const made = await makeProfile("admin", "greed", {
       employeeId: "R9-E-1",
       payRate: "20.00",
@@ -149,42 +154,59 @@ describe("PUT /api/jobseekers/profile/:id/update: what a jobseeker can write on 
     });
     const token = await made.token();
     const before1 = stored(await profileRow(made.profile.id));
+    const greedy = {
+      employeeId: "R9-E-2",
+      payRate: "99.99",
+      billRate: "1.01",
+      payrateType: "Monthly",
+      paymentMethod: "SIN and cash",
+      cashDeduction: "50",
+      hstGst: "13%",
+      sinPayrollHoursCap: "12.5",
+      overtimeEnabled: true,
+      overtimeHours: "8",
+      overtimeBillRate: "2",
+      overtimePayRate: "3",
+      verificationStatus: "verified",
+      verification_status: "verified",
+      userId: "00000000-0000-4000-8000-000000000001",
+      user_id: "00000000-0000-4000-8000-000000000001",
+      createdByUserId: "00000000-0000-4000-8000-000000000001",
+      created_by_user_id: "00000000-0000-4000-8000-000000000001",
+      id: "00000000-0000-4000-8000-0000000000aa",
+    };
+    const changedSince = async (was: unknown) =>
+      Object.fromEntries(
+        Object.entries(stored(await profileRow(made.profile.id))!).filter(
+          ([k, v]) =>
+            k !== "updated_at" &&
+            JSON.stringify(v) !== JSON.stringify((was as any)[k])
+        )
+      );
+    // the owner: the staff-only fields are ignored, nothing else was sent, so nothing is stored
     const r = await withToken(token, upd(made.profile.id), {
       method: "PUT",
-      body: {
-        employeeId: "R9-E-2",
-        payRate: "99.99",
-        billRate: "1.01",
-        payrateType: "Monthly",
-        paymentMethod: "SIN and cash",
-        cashDeduction: "50",
-        hstGst: "13%",
-        sinPayrollHoursCap: "12.5",
-        overtimeEnabled: true,
-        overtimeHours: "8",
-        overtimeBillRate: "2",
-        overtimePayRate: "3",
-        verificationStatus: "verified",
-        verification_status: "verified",
-        userId: "00000000-0000-4000-8000-000000000001",
-        user_id: "00000000-0000-4000-8000-000000000001",
-        createdByUserId: "00000000-0000-4000-8000-000000000001",
-        created_by_user_id: "00000000-0000-4000-8000-000000000001",
-        id: "00000000-0000-4000-8000-0000000000aa",
-      },
+      body: { ...greedy, city: "Hamilton" },
     });
     expect(r.status, r.text).toBe(200);
-    const row = stored(await profileRow(made.profile.id))!;
-    const changed = Object.fromEntries(
-      Object.entries(row).filter(
-        ([k, v]) =>
-          k !== "updated_at" &&
-          JSON.stringify(v) !== JSON.stringify((before1 as any)[k])
-      )
-    );
-    await pin(DIR, 4, "a jobseeker writes their own pay fields", {
-      answer: answerOfRun(r),
-      changedColumns: changed,
+    const ownerChanged = await changedSince(before1);
+    expect(Object.keys(ownerChanged)).toEqual(["city"]);
+    // the activity line names only the fields that were read
+    const ownerLine = (await jobseekerActivity())
+      .filter((a) => a.action_type === "update_jobseeker")
+      .slice(-1)[0];
+    expect(ownerLine.metadata.updatedFields).not.toContain("payRate");
+    expect(ownerLine.metadata.updatedFields).toContain("city");
+    // staff in the write roles: the same body is stored
+    const before2 = stored(await profileRow(made.profile.id));
+    const byStaff = await put("recruiter", made.profile.id, greedy);
+    expect(byStaff.status, byStaff.text).toBe(200);
+    await pin(DIR, 4, "a jobseeker cannot write their own pay fields", {
+      ownerAnswer: answerOfRun(r),
+      ownerChangedColumns: ownerChanged,
+      ownerActivityFields: ownerLine.metadata.updatedFields,
+      staffAnswer: answerOfRun(byStaff),
+      staffChangedColumns: await changedSince(before2),
     });
   });
 

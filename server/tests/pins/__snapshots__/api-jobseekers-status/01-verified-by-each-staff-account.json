@@ -1,7 +1,4 @@
 {
-  "beyondTheScreens": [
-    "sales"
-  ],
   "admin": {
     "employeeCode": "GS000001",
     "message": "Profile status updated successfully and employee code GS000001 has been assigned",
@@ -32,14 +29,18 @@
     "message": "Profile status updated successfully and employee code GS000006 has been assigned",
     "status": "verified"
   },
-  "sales": {
+  "recruiter_director": {
     "employeeCode": "GS000007",
     "message": "Profile status updated successfully and employee code GS000007 has been assigned",
     "status": "verified"
   },
-  "recruiter_director": {
-    "employeeCode": "GS000008",
-    "message": "Profile status updated successfully and employee code GS000008 has been assigned",
-    "status": "verified"
+  "refused": {
+    "sales": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter, bookkeeper, recruiter_manager, accountant_manager, recruiter_director"
+      }
+    }
   }
 }

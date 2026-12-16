@@ -1,13 +1,15 @@
-// API pins for the drafts of the Create Profile form that staff and jobseekers keep on the server (R-9, recorded on the
-// code as it is, before the split): the five routes of /api/jobseekers/drafts.
+// API pins for the drafts of the Create Profile form that staff and jobseekers keep on the server (R-9; roles since DEV-12,
+// inbox 158): the five routes of /api/jobseekers/drafts.
 //
-//   GET /drafts, GET /drafts/:id, DELETE /drafts/:id   `isAdminOrRecruiter`: all eight staff accounts, a jobseeker 403.
-//   POST /drafts, PUT /drafts/:id                      no role check on the route. POST saves the caller's one draft (an
-//     account has at most one: a second POST updates it); PUT lets in staff and the draft's owner or maker.
+//   GET /drafts, GET /drafts/:id, POST /drafts, DELETE /drafts/:id   JOBSEEKER_WRITE_ROLES (admin, recruiter, recruiter
+//     manager, director; the super admin is an admin): the bookkeeper, the accountant manager, sales and a jobseeker get
+//     403 and nothing changes. POST saves the caller's one draft (an account has at most one: a second POST updates it).
+//   PUT /drafts/:id   the same four roles for staff; a jobseeker may change a draft that is theirs (their own form saves
+//     its second and later drafts through it) and no other.
 //
 // The screens: the Drafts page and the staff Create Profile form are for admin, recruiter, recruiter manager and director;
-// a jobseeker's own Create Profile form saves through `PUT /api/profile/draft` (see profile-draft.test.ts). So the
-// bookkeeper, the accountant manager and sales can save and change drafts through the API (inbox 158).
+// a jobseeker's own Create Profile form saves its first draft through `PUT /api/profile/draft` (see
+// profile-draft-and-email.test.ts), which is also how these pins make a jobseeker's draft.
 // Inbox 43: the creator and updater filters of the list are applied after the page was cut, so a page can be short or empty
 // while the filtered total (a count of that page) is wrong; pinned as it is.
 //
@@ -16,7 +18,6 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { noTokenAnswers, pin } from "./module-helpers";
 import {
-  ALL_STAFF,
   answerOf,
   answerOfRun,
   BEYOND_SCREEN,
@@ -30,6 +31,8 @@ import {
   makeProfile,
   NO_SUCH_ID,
   profileRow,
+  refusedWrites,
+  SCREEN_WRITERS,
   seededSnapshot,
   seededState,
   STAFF_IDS,
@@ -43,6 +46,18 @@ const DIR = "api-jobseekers-drafts";
 const qs = (q: Record<string, string>) => new URLSearchParams(q).toString();
 const list = (q: Record<string, string> = {}) =>
   `/api/jobseekers/drafts${Object.keys(q).length ? `?${qs(q)}` : ""}`;
+/** A jobseeker's draft, made the way their own form makes the first one (PUT /api/profile/draft); returns its id. */
+const jobseekerDraft = async (
+  account: { id: string; token: () => Promise<string> },
+  email: string
+) => {
+  const r = await withToken(await account.token(), "/api/profile/draft", {
+    method: "PUT",
+    body: draftBody(email),
+  });
+  expect(r.status, r.text).toBe(200);
+  return (await draftOf(account.id))[0].id as string;
+};
 const draftBody = (email: string, over: Record<string, unknown> = {}) => ({
   firstName: "R9",
   lastName: "Draft",
@@ -82,22 +97,25 @@ const brief = (r: { status: number; json: any; text: string }) =>
     : { status: r.status, answer: r.json ?? r.text };
 
 describe("GET /api/jobseekers/drafts", () => {
-  it("every staff account gets the same list (sales too); a jobseeker, no token and a bad token are refused", async () => {
+  it("the four roles (and the super admin) get the same list; the bookkeeper, the accountant manager, sales and a jobseeker, no token and a bad token are refused", async () => {
     const first = await call("admin", list());
     expect(first.status).toBe(200);
-    for (const role of ALL_STAFF)
+    for (const role of SCREEN_WRITERS)
       expect(
         withoutAccountStamps(answerOf(await call(role, list()))),
         role
       ).toEqual(withoutAccountStamps(answerOf(first)));
-    const refused = answerOf(await call("js:sin", list()));
-    expect(refused.status).toBe(403);
+    const refused = await refusedWrites(
+      [...BEYOND_SCREEN, "js:sin"],
+      (who) => call(who, list()),
+      async () => true
+    );
     await pin(DIR, 1, "the default list for every role", {
       staff: {
-        roles: [...ALL_STAFF],
+        roles: [...SCREEN_WRITERS],
         ...withoutAccountStamps(answerOf(first)),
       },
-      refused: { jobseeker: refused },
+      refused,
       ...(await noTokenAnswers(list())),
     });
   });
@@ -161,18 +179,24 @@ describe("GET /api/jobseekers/drafts", () => {
 });
 
 describe("GET /api/jobseekers/drafts/:id", () => {
-  it("every staff account reads any draft; a jobseeker (the maker too) is refused", async () => {
+  it("the four roles (and the super admin) read any draft; the other staff accounts and a jobseeker (the maker too) are refused", async () => {
     const out: Record<string, unknown> = {};
     for (const [name, id] of Object.entries(JOBSEEKER_DRAFTS)) {
       const first = await call("admin", `/api/jobseekers/drafts/${id}`);
       expect(first.status, name).toBe(200);
-      for (const role of ALL_STAFF)
+      for (const role of SCREEN_WRITERS)
         expect(
           answerOf(await call(role, `/api/jobseekers/drafts/${id}`)),
           `${role} ${name}`
         ).toEqual(answerOf(first));
       out[name] = answerOf(first);
     }
+    out.refused = await refusedWrites(
+      BEYOND_SCREEN,
+      (who) =>
+        call(who, `/api/jobseekers/drafts/${JOBSEEKER_DRAFTS.recruiter}`),
+      async () => true
+    );
     out["Casey reads her own draft"] = answerOf(
       await call(
         "js:cash",
@@ -195,11 +219,11 @@ describe("GET /api/jobseekers/drafts/:id", () => {
 });
 
 describe("POST /api/jobseekers/drafts", () => {
-  it("every staff account and a jobseeker with no profile saves a draft of their own: a new one is a 201, a second save by the same account updates it (200)", async () => {
+  it("the four roles (and the super admin) save a draft of their own: a new one is a 201, a second save by the same account updates it (200); the bookkeeper, the accountant manager, sales and a jobseeker with no profile are refused", async () => {
     const out: Record<string, unknown> = {};
     const seededOwners = ["recruiter", "recruiter_manager"];
     let n = 0;
-    for (const who of [...ALL_STAFF, "js:signup"] as const) {
+    for (const who of SCREEN_WRITERS) {
       const email = `r9-draft-${++n}@example.test`;
       const r = await call(who, "/api/jobseekers/drafts", {
         method: "POST",
@@ -215,21 +239,32 @@ describe("POST /api/jobseekers/drafts", () => {
       expect(again.status, `${who} again`).toBe(200);
       out[who] = { first: answerOfRun(r), second: answerOfRun(again) };
     }
+    const drafts = await draftCount();
+    const refused = await refusedWrites(
+      [...BEYOND_SCREEN, "js:signup"],
+      (who) =>
+        call(who, "/api/jobseekers/drafts", {
+          method: "POST",
+          body: draftBody(`r9-draft-${++n}@example.test`),
+        }),
+      async () => (await draftCount()) === drafts
+    );
     await pin(DIR, 5, "saved by each account", {
-      beyondTheScreens: [...BEYOND_SCREEN],
       note: "recruiter and recruiter_manager own a seeded draft, so their first save is an update",
       ...out,
+      refused,
     });
     // the same account twice never makes two rows
-    expect(await draftOf(STAFF_IDS.sales)).toHaveLength(1);
+    expect(await draftOf(STAFF_IDS.admin)).toHaveLength(1);
+    expect(await draftOf(STAFF_IDS.sales)).toHaveLength(0);
   });
 
   it("an e-mail that a profile or another draft has is a 409, for a new draft and for an update; no e-mail is allowed; the whole body is kept as the form data", async () => {
     const out: Record<string, unknown> = {};
-    const owner = await makeAccount("draftowner");
-    const t = await owner.token();
-    const post = (body: unknown, token = t) =>
-      withToken(token, "/api/jobseekers/drafts", { method: "POST", body });
+    const post = (
+      body: unknown,
+      who: Parameters<typeof call>[0] = "recruiter_director"
+    ) => call(who, "/api/jobseekers/drafts", { method: "POST", body });
     out["an e-mail a seeded profile has"] = answerOf(
       await post(draftBody(JOBSEEKERS.sin.email))
     );
@@ -256,31 +291,19 @@ describe("POST /api/jobseekers/drafts", () => {
     out["an empty body"] = answerOfRun(await post({}));
     const profile = await makeProfile("admin", "draftmail");
     out["an e-mail a made profile has, as another account"] = answerOf(
-      await call("sales", "/api/jobseekers/drafts", {
-        method: "POST",
-        body: draftBody(profile.email),
-      })
+      await post(draftBody(profile.email), "superadmin")
     );
     await pin(DIR, 6, "e-mails and bodies", out);
   });
 });
 
 describe("PUT /api/jobseekers/drafts/:id", () => {
-  it("every staff account changes another account's draft (the bookkeeper, the accountant manager and sales too); a jobseeker changes their own and no other", async () => {
+  it("the four roles (and the super admin) change another account's draft; the bookkeeper, the accountant manager and sales are refused; a jobseeker changes their own and no other", async () => {
     const out: Record<string, unknown> = {};
     const maker = await makeAccount("maker");
-    const made = await withToken(
-      await maker.token(),
-      "/api/jobseekers/drafts",
-      {
-        method: "POST",
-        body: draftBody("r9-put-0@example.test"),
-      }
-    );
-    expect(made.status, made.text).toBe(201);
-    const id = made.json.draft.id;
+    const id = await jobseekerDraft(maker, "r9-put-0@example.test");
     let n = 0;
-    for (const role of ALL_STAFF) {
+    for (const role of SCREEN_WRITERS) {
       const r = await call(role, `/api/jobseekers/drafts/${id}`, {
         method: "PUT",
         body: draftBody("r9-put-0@example.test", {
@@ -295,10 +318,20 @@ describe("PUT /api/jobseekers/drafts/:id", () => {
       out[role] = answerOfRun(r);
       n++;
     }
-    out.staffAnswersEqual = ALL_STAFF.every(
+    out.staffAnswersEqual = SCREEN_WRITERS.every(
       (r) =>
         JSON.stringify((out[r] as any).answer.draft.id) ===
         JSON.stringify((out.admin as any).answer.draft.id)
+    );
+    out.refused = await refusedWrites(
+      BEYOND_SCREEN,
+      (who) =>
+        call(who, `/api/jobseekers/drafts/${id}`, {
+          method: "PUT",
+          body: draftBody("r9-put-0@example.test", { changedBy: who }),
+        }),
+      async () =>
+        (await draftRow(id)).form_data.changedBy === "recruiter_director"
     );
     // the maker changes their own
     out["the maker"] = answerOfRun(
@@ -336,9 +369,8 @@ describe("PUT /api/jobseekers/drafts/:id", () => {
         }
       )
     );
-    expect(n).toBe(8);
+    expect(n).toBe(SCREEN_WRITERS.length);
     await pin(DIR, 7, "changed by staff and by jobseekers", {
-      beyondTheScreens: [...BEYOND_SCREEN],
       ...out,
       ...(await noTokenAnswers(`/api/jobseekers/drafts/${id}`, {
         method: "PUT",
@@ -350,15 +382,7 @@ describe("PUT /api/jobseekers/drafts/:id", () => {
   it("the e-mail checks on a change, an id nobody has and something that is not an id", async () => {
     const out: Record<string, unknown> = {};
     const maker = await makeAccount("maker2");
-    const made = await withToken(
-      await maker.token(),
-      "/api/jobseekers/drafts",
-      {
-        method: "POST",
-        body: draftBody("r9-put-1@example.test"),
-      }
-    );
-    const id = made.json.draft.id;
+    const id = await jobseekerDraft(maker, "r9-put-1@example.test");
     const put = (body: unknown, who: Parameters<typeof call>[0] = "admin") =>
       call(who, `/api/jobseekers/drafts/${id}`, { method: "PUT", body });
     out["a seeded profile's e-mail"] = answerOf(
@@ -386,6 +410,14 @@ describe("PUT /api/jobseekers/drafts/:id", () => {
         body: draftBody("a@example.test"),
       })
     );
+    out[
+      "an id nobody has, as the bookkeeper (refused before the draft is looked up)"
+    ] = answerOf(
+      await call("bookkeeper", `/api/jobseekers/drafts/${NO_SUCH_ID}`, {
+        method: "PUT",
+        body: draftBody("a@example.test"),
+      })
+    );
     out["not an id"] = answerOf(
       await call("admin", "/api/jobseekers/drafts/not-an-id", {
         method: "PUT",
@@ -397,18 +429,13 @@ describe("PUT /api/jobseekers/drafts/:id", () => {
 });
 
 describe("DELETE /api/jobseekers/drafts/:id", () => {
-  it("every staff account deletes any draft (the maker's, a jobseeker's); a jobseeker, even the maker, is refused and nothing is deleted", async () => {
+  it("the four roles (and the super admin) delete any draft (the maker's, a jobseeker's); the other staff accounts and a jobseeker, even the maker, are refused and nothing is deleted", async () => {
     const out: Record<string, unknown> = {};
     const maker = await makeAccount("deleter");
-    const mk = async (email: string) => {
-      const r = await withToken(await maker.token(), "/api/jobseekers/drafts", {
-        method: "POST",
-        body: draftBody(email),
-      });
-      return r.json.draft.id as string;
-    };
+    // an account has one draft: the one it had is gone before the next is made
+    const mk = async (email: string) => jobseekerDraft(maker, email);
     let n = 0;
-    for (const role of ALL_STAFF) {
+    for (const role of SCREEN_WRITERS) {
       // an account has one draft: delete and make the next one
       const id = await mk(`r9-del-${++n}@example.test`);
       const r = await call(role, `/api/jobseekers/drafts/${id}`, {
@@ -424,7 +451,8 @@ describe("DELETE /api/jobseekers/drafts/:id", () => {
         },
       };
     }
-    for (const role of ALL_STAFF) expect(out[role], role).toEqual(out.admin);
+    for (const role of SCREEN_WRITERS)
+      expect(out[role], role).toEqual(out.admin);
     const keep = await mk("r9-del-keep@example.test");
     const asMaker = await withToken(
       await maker.token(),
@@ -437,7 +465,16 @@ describe("DELETE /api/jobseekers/drafts/:id", () => {
     expect(asMaker.status).toBe(403);
     expect(asOther.status).toBe(403);
     expect(await draftRow(keep)).not.toBeNull();
-    out.refused = { maker: answerOf(asMaker), another: answerOf(asOther) };
+    out.refused = {
+      ...(await refusedWrites(
+        BEYOND_SCREEN,
+        (who) =>
+          call(who, `/api/jobseekers/drafts/${keep}`, { method: "DELETE" }),
+        async () => (await draftRow(keep)) !== null
+      )),
+      maker: answerOf(asMaker),
+      another: answerOf(asOther),
+    };
     out["an id nobody has"] = answerOf(
       await call("admin", `/api/jobseekers/drafts/${NO_SUCH_ID}`, {
         method: "DELETE",
@@ -450,7 +487,6 @@ describe("DELETE /api/jobseekers/drafts/:id", () => {
     );
     const n0 = await draftCount();
     await pin(DIR, 9, "deleted by each staff account", {
-      beyondTheScreens: [...BEYOND_SCREEN],
       ...out,
       ...(await noTokenAnswers(`/api/jobseekers/drafts/${keep}`, {
         method: "DELETE",

@@ -11,6 +11,20 @@
       "error": "Failed to verify profile existence"
     }
   },
+  "bookkeeper unknown id": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
+    }
+  },
+  "bookkeeper not an id": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
+    }
+  },
   "js:sin unknown id": {
     "status": 404,
     "answer": {

@@ -1,0 +1,20 @@
+{
+  "bookkeeper": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "accountant_manager": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "sales": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  }
+}

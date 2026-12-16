@@ -73,6 +73,13 @@
       "error": "Draft not found"
     }
   },
+  "an id nobody has, as the bookkeeper (refused before the draft is looked up)": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
+    }
+  },
   "not an id": {
     "status": 500,
     "answer": {

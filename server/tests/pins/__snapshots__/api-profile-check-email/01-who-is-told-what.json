@@ -7,7 +7,7 @@
       "existingProfileId": "00000000-0000-4000-8000-000000000042"
     }
   },
-  "sales: a seeded profile's e-mail": {
+  "superadmin: a seeded profile's e-mail": {
     "status": 200,
     "answer": {
       "available": false,
@@ -15,7 +15,7 @@
       "existingProfileId": "00000000-0000-4000-8000-000000000042"
     }
   },
-  "js:sin: a seeded profile's e-mail": {
+  "recruiter: a seeded profile's e-mail": {
     "status": 200,
     "answer": {
       "available": false,
@@ -23,7 +23,15 @@
       "existingProfileId": "00000000-0000-4000-8000-000000000042"
     }
   },
-  "js:signup: a seeded profile's e-mail": {
+  "recruiter_manager: a seeded profile's e-mail": {
+    "status": 200,
+    "answer": {
+      "available": false,
+      "email": "jobseeker.cash@example.test",
+      "existingProfileId": "00000000-0000-4000-8000-000000000042"
+    }
+  },
+  "recruiter_director: a seeded profile's e-mail": {
     "status": 200,
     "answer": {
       "available": false,

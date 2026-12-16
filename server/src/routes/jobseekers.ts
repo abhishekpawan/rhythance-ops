@@ -6,6 +6,17 @@ import {
   hasAccessRole,
 } from "../middleware/auth.js";
 import { activityLogger } from "../middleware/activityLogger.js";
+import {
+  JOBSEEKER_VIEW_ROLES,
+  JOBSEEKER_WRITE_ROLES,
+} from "../config/jobseekerRoles.js";
+import {
+  authorizeJobseekerViewers,
+  authorizeJobseekerWriters,
+  authorizeStaffOrOwner,
+  isJobseekerWriter,
+} from "./jobseekerAccess.js";
+import { withoutStaffOnlyFields } from "../utils/jobseekerStaffFields.js";
 // Do not import the ANON client here, we'll create a service client
 // import { supabase } from '../utils/supabaseClient.js';
 import { createClient } from "@supabase/supabase-js";
@@ -332,7 +343,7 @@ function extractLocation(
  * @desc Get all jobseeker profiles (simplified view) with server-side pagination and filtering
  * @access Private (Admin, Recruiter)
  */
-router.get("/", isAdminOrRecruiter, async (req, res) => {
+router.get("/", authorizeJobseekerViewers, async (req, res) => {
   try {
     // Extract pagination and filter parameters from query
     const {
@@ -771,7 +782,10 @@ function applyFilters(
  * @desc Get a specific jobseeker profile (detailed view)
  * @access Public (Owner, Admin, Recruiter)
  */
-router.get("/profile/:id", async (req, res) => {
+router.get(
+  "/profile/:id",
+  authorizeStaffOrOwner(JOBSEEKER_VIEW_ROLES),
+  async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -954,7 +968,7 @@ router.get("/profile/:id", async (req, res) => {
  */
 router.put(
   "/profile/:id/activate",
-  isAdminOrRecruiter,
+  authorizeJobseekerViewers,
   activityLogger({
     onSuccess: (req, res) => {
       const currentProfile = res.locals.currentProfile || {};
@@ -1031,6 +1045,7 @@ router.put(
  */
 router.put(
   "/profile/:id/status",
+  authorizeStaffOrOwner(JOBSEEKER_VIEW_ROLES),
   activityLogger({
     onSuccess: (req, res) => {
       const currentProfile = res.locals.currentProfile || {};
@@ -1294,6 +1309,7 @@ router.put(
  */
 router.put(
   "/profile/:id/update",
+  authorizeStaffOrOwner(JOBSEEKER_WRITE_ROLES),
   activityLogger({
     onSuccess: (req, res) => {
       // Get the updated profile data from the response
@@ -1337,7 +1353,7 @@ router.put(
   async (req, res) => {
     try {
       const { id } = req.params;
-      const profileData = req.body;
+      let profileData = req.body;
 
       // First check if the profile exists
       const { data: existingProfile, error: fetchError } = await supabaseAdmin
@@ -1362,6 +1378,12 @@ router.put(
 
       if (!existingProfile) {
         return res.status(404).json({ error: "Profile not found" });
+      }
+
+      // The profile's owner ignores the staff-only fields (employee number, pay and payment, overtime): inbox 159
+      if (!isJobseekerWriter(req.user)) {
+        profileData = withoutStaffOnlyFields(profileData);
+        req.body = profileData;
       }
 
       // Check if updated email already exists in another profile
@@ -1775,7 +1797,7 @@ router.delete(
  * @desc Get all jobseeker profile drafts with pagination and filtering
  * @access Private (Admin, Recruiter)
  */
-router.get("/drafts", isAdminOrRecruiter, async (req, res) => {
+router.get("/drafts", authorizeJobseekerWriters, async (req, res) => {
   try {
     // Extract pagination and filter parameters from query
     const page = parseInt(req.query.page as string) || 1;
@@ -2026,7 +2048,7 @@ router.get("/drafts", isAdminOrRecruiter, async (req, res) => {
  * @desc Get a specific jobseeker profile draft
  * @access Private (Admin, Recruiter)
  */
-router.get("/drafts/:id", isAdminOrRecruiter, async (req, res) => {
+router.get("/drafts/:id", authorizeJobseekerWriters, async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -2063,7 +2085,7 @@ router.get("/drafts/:id", isAdminOrRecruiter, async (req, res) => {
  * @desc Create a new jobseeker profile draft
  * @access Public (Owner, Admin, Recruiter)
  */
-router.post("/drafts", async (req, res) => {
+router.post("/drafts", authorizeJobseekerWriters, async (req, res) => {
   try {
     const userId = req.user?.id;
     const draftData = req.body;
@@ -2268,7 +2290,10 @@ router.post("/drafts", async (req, res) => {
  * @desc Update a jobseeker profile draft
  * @access Private (Admin, Recruiter)
  */
-router.put("/drafts/:id", async (req, res) => {
+router.put(
+  "/drafts/:id",
+  authorizeStaffOrOwner(JOBSEEKER_WRITE_ROLES),
+  async (req, res) => {
   try {
     const userId = req.user?.id;
     const { id } = req.params;
@@ -2397,7 +2422,7 @@ router.put("/drafts/:id", async (req, res) => {
  * @desc Delete a jobseeker profile draft
  * @access Private (Admin, Recruiter)
  */
-router.delete("/drafts/:id", isAdminOrRecruiter, async (req, res) => {
+router.delete("/drafts/:id", authorizeJobseekerWriters, async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -2698,69 +2723,5 @@ router.get(
     }
   }
 );
-
-// Check email availability (enhanced to check both profiles and drafts)
-router.get("/api/profile/check-email", async (req, res) => {
-  try {
-    const { email } = req.query;
-
-    if (!email || typeof email !== "string") {
-      return res.status(400).json({ error: "Email parameter is required" });
-    }
-
-    // First check if the email exists in the jobseeker_profiles table
-    const { data: profileData, error: profileError } = await supabaseAdmin
-      .from("jobseeker_profiles")
-      .select("id")
-      .eq("email", email)
-      .limit(1);
-
-    if (profileError) {
-      console.error("Error checking email in profiles:", profileError);
-      throw new Error("Database error checking email availability");
-    }
-
-    // If email exists in a profile, return not available with the profile ID
-    if (profileData && profileData.length > 0) {
-      return res.json({
-        available: false,
-        email,
-        existingProfileId: profileData[0].id,
-      });
-    }
-
-    // If not found in profiles, check in drafts
-    const { data: draftData, error: draftError } = await supabaseAdmin
-      .from("jobseeker_profile_drafts")
-      .select("id")
-      .eq("email", email)
-      .limit(1);
-
-    if (draftError) {
-      console.error("Error checking email in drafts:", draftError);
-      throw new Error("Database error checking email availability in drafts");
-    }
-
-    // If email exists in a draft, return not available with the draft ID
-    if (draftData && draftData.length > 0) {
-      return res.json({
-        available: false,
-        email,
-        existingDraftId: draftData[0].id,
-      });
-    }
-
-    // If email doesn't exist in either profiles or drafts, it's available
-    return res.json({ available: true, email });
-  } catch (error) {
-    console.error("Error checking email availability:", error);
-    return res.status(500).json({
-      error:
-        error instanceof Error
-          ? error.message
-          : "Internal server error checking email",
-    });
-  }
-});
 
 export default router;

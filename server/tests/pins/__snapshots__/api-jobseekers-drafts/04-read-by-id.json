@@ -42,11 +42,34 @@
       "email": "draft.three@example.test"
     }
   },
+  "refused": {
+    "bookkeeper": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
+      }
+    },
+    "accountant_manager": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
+      }
+    },
+    "sales": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
+      }
+    }
+  },
   "Casey reads her own draft": {
     "status": 403,
     "answer": {
       "error": "Access denied",
-      "message": "Only admins and recruiters can access this resource"
+      "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
     }
   },
   "an id nobody has": {

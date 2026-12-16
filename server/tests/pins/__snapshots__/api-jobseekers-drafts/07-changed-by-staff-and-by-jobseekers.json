@@ -1,9 +1,4 @@
 {
-  "beyondTheScreens": [
-    "bookkeeper",
-    "accountant_manager",
-    "sales"
-  ],
   "admin": {
     "status": 200,
     "answer": {
@@ -52,22 +47,6 @@
       }
     }
   },
-  "bookkeeper": {
-    "status": 200,
-    "answer": {
-      "message": "Draft updated successfully",
-      "draft": {
-        "id": "<uuid>",
-        "lastUpdated": "<timestamp>",
-        "currentStep": 3,
-        "email": "r9-put-0@example.test",
-        "createdAt": "<timestamp>",
-        "createdByUserId": "<uuid>",
-        "updatedAt": "<timestamp>",
-        "updatedByUserId": "00000000-0000-4000-8000-000000000004"
-      }
-    }
-  },
   "recruiter_manager": {
     "status": 200,
     "answer": {
@@ -81,38 +60,6 @@
         "createdByUserId": "<uuid>",
         "updatedAt": "<timestamp>",
         "updatedByUserId": "00000000-0000-4000-8000-000000000005"
-      }
-    }
-  },
-  "accountant_manager": {
-    "status": 200,
-    "answer": {
-      "message": "Draft updated successfully",
-      "draft": {
-        "id": "<uuid>",
-        "lastUpdated": "<timestamp>",
-        "currentStep": 3,
-        "email": "r9-put-0@example.test",
-        "createdAt": "<timestamp>",
-        "createdByUserId": "<uuid>",
-        "updatedAt": "<timestamp>",
-        "updatedByUserId": "00000000-0000-4000-8000-000000000006"
-      }
-    }
-  },
-  "sales": {
-    "status": 200,
-    "answer": {
-      "message": "Draft updated successfully",
-      "draft": {
-        "id": "<uuid>",
-        "lastUpdated": "<timestamp>",
-        "currentStep": 3,
-        "email": "r9-put-0@example.test",
-        "createdAt": "<timestamp>",
-        "createdByUserId": "<uuid>",
-        "updatedAt": "<timestamp>",
-        "updatedByUserId": "00000000-0000-4000-8000-000000000007"
       }
     }
   },
@@ -133,6 +80,29 @@
     }
   },
   "staffAnswersEqual": true,
+  "refused": {
+    "bookkeeper": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
+      }
+    },
+    "accountant_manager": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
+      }
+    },
+    "sales": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
+      }
+    }
+  },
   "the maker": {
     "status": 200,
     "answer": {

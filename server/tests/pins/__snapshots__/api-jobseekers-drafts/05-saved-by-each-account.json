@@ -1,9 +1,4 @@
 {
-  "beyondTheScreens": [
-    "bookkeeper",
-    "accountant_manager",
-    "sales"
-  ],
   "note": "recruiter and recruiter_manager own a seeded draft, so their first save is an update",
   "admin": {
     "first": {
@@ -107,40 +102,6 @@
       }
     }
   },
-  "bookkeeper": {
-    "first": {
-      "status": 201,
-      "answer": {
-        "message": "Draft created successfully",
-        "draft": {
-          "id": "<uuid>",
-          "lastUpdated": "<timestamp>",
-          "currentStep": 2,
-          "email": "r9-draft-4@example.test",
-          "createdAt": "<timestamp>",
-          "createdByUserId": "00000000-0000-4000-8000-000000000004",
-          "updatedAt": "<timestamp>",
-          "updatedByUserId": "00000000-0000-4000-8000-000000000004"
-        }
-      }
-    },
-    "second": {
-      "status": 200,
-      "answer": {
-        "message": "Draft updated successfully",
-        "draft": {
-          "id": "<uuid>",
-          "lastUpdated": "<timestamp>",
-          "currentStep": 4,
-          "email": "r9-draft-4@example.test",
-          "createdAt": "<timestamp>",
-          "createdByUserId": "00000000-0000-4000-8000-000000000004",
-          "updatedAt": "<timestamp>",
-          "updatedByUserId": "00000000-0000-4000-8000-000000000004"
-        }
-      }
-    }
-  },
   "recruiter_manager": {
     "first": {
       "status": 200,
@@ -150,7 +111,7 @@
           "id": "00000000-0000-4000-8000-000000004002",
           "lastUpdated": "<timestamp>",
           "currentStep": 2,
-          "email": "r9-draft-5@example.test",
+          "email": "r9-draft-4@example.test",
           "createdAt": "2026-11-14T09:00:00+00:00",
           "createdByUserId": "00000000-0000-4000-8000-000000000005",
           "updatedAt": "<timestamp>",
@@ -166,79 +127,11 @@
           "id": "00000000-0000-4000-8000-000000004002",
           "lastUpdated": "<timestamp>",
           "currentStep": 4,
-          "email": "r9-draft-5@example.test",
+          "email": "r9-draft-4@example.test",
           "createdAt": "2026-11-14T09:00:00+00:00",
           "createdByUserId": "00000000-0000-4000-8000-000000000005",
           "updatedAt": "<timestamp>",
           "updatedByUserId": "00000000-0000-4000-8000-000000000005"
-        }
-      }
-    }
-  },
-  "accountant_manager": {
-    "first": {
-      "status": 201,
-      "answer": {
-        "message": "Draft created successfully",
-        "draft": {
-          "id": "<uuid>",
-          "lastUpdated": "<timestamp>",
-          "currentStep": 2,
-          "email": "r9-draft-6@example.test",
-          "createdAt": "<timestamp>",
-          "createdByUserId": "00000000-0000-4000-8000-000000000006",
-          "updatedAt": "<timestamp>",
-          "updatedByUserId": "00000000-0000-4000-8000-000000000006"
-        }
-      }
-    },
-    "second": {
-      "status": 200,
-      "answer": {
-        "message": "Draft updated successfully",
-        "draft": {
-          "id": "<uuid>",
-          "lastUpdated": "<timestamp>",
-          "currentStep": 4,
-          "email": "r9-draft-6@example.test",
-          "createdAt": "<timestamp>",
-          "createdByUserId": "00000000-0000-4000-8000-000000000006",
-          "updatedAt": "<timestamp>",
-          "updatedByUserId": "00000000-0000-4000-8000-000000000006"
-        }
-      }
-    }
-  },
-  "sales": {
-    "first": {
-      "status": 201,
-      "answer": {
-        "message": "Draft created successfully",
-        "draft": {
-          "id": "<uuid>",
-          "lastUpdated": "<timestamp>",
-          "currentStep": 2,
-          "email": "r9-draft-7@example.test",
-          "createdAt": "<timestamp>",
-          "createdByUserId": "00000000-0000-4000-8000-000000000007",
-          "updatedAt": "<timestamp>",
-          "updatedByUserId": "00000000-0000-4000-8000-000000000007"
-        }
-      }
-    },
-    "second": {
-      "status": 200,
-      "answer": {
-        "message": "Draft updated successfully",
-        "draft": {
-          "id": "<uuid>",
-          "lastUpdated": "<timestamp>",
-          "currentStep": 4,
-          "email": "r9-draft-7@example.test",
-          "createdAt": "<timestamp>",
-          "createdByUserId": "00000000-0000-4000-8000-000000000007",
-          "updatedAt": "<timestamp>",
-          "updatedByUserId": "00000000-0000-4000-8000-000000000007"
         }
       }
     }
@@ -252,7 +145,7 @@
           "id": "<uuid>",
           "lastUpdated": "<timestamp>",
           "currentStep": 2,
-          "email": "r9-draft-8@example.test",
+          "email": "r9-draft-5@example.test",
           "createdAt": "<timestamp>",
           "createdByUserId": "00000000-0000-4000-8000-000000000008",
           "updatedAt": "<timestamp>",
@@ -268,7 +161,7 @@
           "id": "<uuid>",
           "lastUpdated": "<timestamp>",
           "currentStep": 4,
-          "email": "r9-draft-8@example.test",
+          "email": "r9-draft-5@example.test",
           "createdAt": "<timestamp>",
           "createdByUserId": "00000000-0000-4000-8000-000000000008",
           "updatedAt": "<timestamp>",
@@ -277,37 +170,33 @@
       }
     }
   },
-  "js:signup": {
-    "first": {
-      "status": 201,
+  "refused": {
+    "bookkeeper": {
+      "status": 403,
       "answer": {
-        "message": "Draft created successfully",
-        "draft": {
-          "id": "<uuid>",
-          "lastUpdated": "<timestamp>",
-          "currentStep": 2,
-          "email": "r9-draft-9@example.test",
-          "createdAt": "<timestamp>",
-          "createdByUserId": "<uuid>",
-          "updatedAt": "<timestamp>",
-          "updatedByUserId": "<uuid>"
-        }
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
       }
     },
-    "second": {
-      "status": 200,
+    "accountant_manager": {
+      "status": 403,
       "answer": {
-        "message": "Draft updated successfully",
-        "draft": {
-          "id": "<uuid>",
-          "lastUpdated": "<timestamp>",
-          "currentStep": 4,
-          "email": "r9-draft-9@example.test",
-          "createdAt": "<timestamp>",
-          "createdByUserId": "<uuid>",
-          "updatedAt": "<timestamp>",
-          "updatedByUserId": "<uuid>"
-        }
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
+      }
+    },
+    "sales": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
+      }
+    },
+    "js:signup": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
       }
     }
   }

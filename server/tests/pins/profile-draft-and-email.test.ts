@@ -1,16 +1,16 @@
-// API pins for the rest of /api/profile and for the e-mail check (R-9, recorded on the code as it is, before the split):
+// API pins for the rest of /api/profile and for the e-mail check (R-9; the e-mail check since DEV-12, inbox 161):
 //   PUT /api/profile/draft              the Create Profile form's autosave: the caller's one draft, made or updated
 //   GET /api/profile/draft              the caller's own draft (or none)
-//   GET /api/profile/check-email        "is this e-mail free?" - the one the screens use (PersonalInfoForm)
-//   GET /api/jobseekers/api/profile/check-email   a second copy registered inside the jobseekers router, so it answers at
-//                                       this odd path; no screen calls it (nothing in client/src does)
+//   GET /api/profile/check-email        "is this e-mail free?" for the Create Profile form (PersonalInfoForm)
 //
-// All four need a sign-in and nothing more: a jobseeker can ask about any address and is told whether a profile or a draft
-// has it, with that profile's or draft's own id (inbox 161, security: it lets a signed-in person list who is on the books).
-// The two copies answer the same, except where noted by the pins. A seeded draft belongs to its owner (an account has one
-// draft): the sweep puts the three back.
+// The drafts need a sign-in and nothing more (the caller's own). The e-mail check is for JOBSEEKER_WRITE_ROLES (admin,
+// recruiter, recruiter manager, director; the super admin is an admin) for any address, and for a jobseeker only for their
+// own address (compared trimmed, in lower case); everyone else gets 403 and no answer about who is on the books. The copy
+// that was registered inside the jobseekers router (GET /api/jobseekers/api/profile/check-email, which nothing called) is
+// gone. A seeded draft belongs to its owner (an account has one draft): the sweep puts the three back.
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { noTokenAnswers, pin } from "./module-helpers";
+import { signupEmail, STAFF } from "../support/api";
 import {
   ALL_STAFF,
   answerOf,
@@ -18,9 +18,11 @@ import {
   call,
   draftOf,
   JOBSEEKER_DRAFTS,
+  BEYOND_SCREEN,
   JOBSEEKERS,
   makeAccount,
   makeProfile,
+  SCREEN_WRITERS,
   seededSnapshot,
   seededState,
   STAFF_IDS,
@@ -31,7 +33,6 @@ import {
 
 const DIR = "api-profile-draft";
 const MAIL = "api-profile-check-email";
-const MAIL2 = "api-jobseekers-check-email";
 const draft = (over: Record<string, unknown> = {}) => ({
   firstName: "R9",
   lastName: "Autosave",
@@ -127,53 +128,101 @@ describe("PUT and GET /api/profile/draft", () => {
   });
 });
 
-describe("GET /api/profile/check-email and its copy under /api/jobseekers", () => {
-  const ask = (path: string, who: Parameters<typeof call>[0], email?: string) =>
+describe("GET /api/profile/check-email", () => {
+  const path = "/api/profile/check-email";
+  const ask = (who: Parameters<typeof call>[0], email?: string) =>
     call(
       who,
       email === undefined ? path : `${path}?email=${encodeURIComponent(email)}`
     );
 
-  for (const [DIR2, path, n] of [
-    [MAIL, "/api/profile/check-email", 1],
-    [MAIL2, "/api/jobseekers/api/profile/check-email", 2],
-  ] as const) {
-    it(`${path}: any signed-in account is told whether a profile or a draft has an address, with that row's id`, async () => {
-      const out: Record<string, unknown> = {};
-      const made = await makeProfile("admin", `mail${n}`);
-      for (const who of ["admin", "sales", "js:sin", "js:signup"] as const) {
-        out[`${who}: a seeded profile's e-mail`] = answerOf(
-          await ask(path, who, JOBSEEKERS.cash.email)
-        );
-      }
-      out["a made profile's e-mail"] = answerOfRun(
-        await ask(path, "recruiter", made.email)
+  it("the four roles (and the super admin) are told whether a profile or a draft has any address, with that row's id", async () => {
+    const out: Record<string, unknown> = {};
+    const made = await makeProfile("admin", "mail1");
+    for (const who of SCREEN_WRITERS) {
+      out[`${who}: a seeded profile's e-mail`] = answerOf(
+        await ask(who, JOBSEEKERS.cash.email)
       );
-      out["the e-mail of a seeded draft"] = answerOf(
-        await ask(path, "js:sin", "draft.one@example.test")
-      );
-      out["a free e-mail"] = answerOf(
-        await ask(path, "js:sin", "r9-free@example.test")
-      );
-      out["the same in capitals (the match is exact)"] = answerOf(
-        await ask(path, "js:sin", JOBSEEKERS.cash.email.toUpperCase())
-      );
-      out["with spaces around"] = answerOf(
-        await ask(path, "js:sin", ` ${JOBSEEKERS.cash.email} `)
-      );
-      out["a staff account's address (no profile)"] = answerOf(
-        await ask(path, "js:sin", "recruiter@example.test")
-      );
-      out["no e-mail"] = answerOf(await ask(path, "admin"));
-      out["an empty e-mail"] = answerOf(await ask(path, "admin", ""));
-      out["the e-mail sent twice"] = answerOf(
-        await call("admin", `${path}?email=a@example.test&email=b@example.test`)
-      );
-      out["a pattern character"] = answerOf(await ask(path, "admin", "%"));
-      await pin(DIR2, 1, "who is told what", {
-        ...out,
-        ...(await noTokenAnswers(`${path}?email=a@example.test`)),
-      });
+    }
+    out["a made profile's e-mail"] = answerOfRun(
+      await ask("recruiter", made.email)
+    );
+    out["the e-mail of a seeded draft"] = answerOf(
+      await ask("admin", "draft.one@example.test")
+    );
+    out["a free e-mail"] = answerOf(await ask("admin", "r9-free@example.test"));
+    out["the same in capitals (the match is exact)"] = answerOf(
+      await ask("admin", JOBSEEKERS.cash.email.toUpperCase())
+    );
+    out["with spaces around"] = answerOf(
+      await ask("admin", ` ${JOBSEEKERS.cash.email} `)
+    );
+    out["a staff account's address (no profile)"] = answerOf(
+      await ask("admin", "recruiter@example.test")
+    );
+    out["no e-mail"] = answerOf(await ask("admin"));
+    out["an empty e-mail"] = answerOf(await ask("admin", ""));
+    out["the e-mail sent twice"] = answerOf(
+      await call("admin", `${path}?email=a@example.test&email=b@example.test`)
+    );
+    out["a pattern character"] = answerOf(await ask("admin", "%"));
+    await pin(MAIL, 1, "who is told what", {
+      ...out,
+      ...(await noTokenAnswers(`${path}?email=a@example.test`)),
     });
-  }
+  });
+
+  it("the bookkeeper, the accountant manager and sales get 403 for any address, their own too; a jobseeker is told only about their own address and gets 403 for any other, or for none", async () => {
+    const out: Record<string, unknown> = {};
+    for (const who of BEYOND_SCREEN) {
+      out[`${who}: a seeded profile's e-mail`] = answerOf(
+        await ask(who, JOBSEEKERS.cash.email)
+      );
+      out[`${who}: their own address`] = answerOf(
+        await ask(who, STAFF[who].email)
+      );
+      out[`${who}: no address`] = answerOf(await ask(who));
+      for (const key of Object.keys(out).filter((k) => k.startsWith(who)))
+        expect((out[key] as any).status, key).toBe(403);
+    }
+    // a jobseeker: their own address (which a profile has, so it is not free), another's, a draft's, none
+    out["Sam: his own address"] = answerOf(
+      await ask("js:sin", JOBSEEKERS.sin.email)
+    );
+    out["Sam: his own address with spaces and capitals (the match is exact)"] =
+      answerOf(await ask("js:sin", `  ${JOBSEEKERS.sin.email.toUpperCase()} `));
+    out["Sam: Casey's address"] = answerOf(
+      await ask("js:sin", JOBSEEKERS.cash.email)
+    );
+    out["Sam: the e-mail of a seeded draft"] = answerOf(
+      await ask("js:sin", "draft.one@example.test")
+    );
+    out["Sam: a staff account's address"] = answerOf(
+      await ask("js:sin", "recruiter@example.test")
+    );
+    out["Sam: a free e-mail"] = answerOf(
+      await ask("js:sin", "r9-free@example.test")
+    );
+    out["Sam: no e-mail"] = answerOf(await ask("js:sin"));
+    out["Sam: an empty e-mail"] = answerOf(await ask("js:sin", ""));
+    out["the signed-up jobseeker: their own address (free)"] = answerOf(
+      await ask("js:signup", signupEmail)
+    );
+    out["the signed-up jobseeker: Sam's address"] = answerOf(
+      await ask("js:signup", JOBSEEKERS.sin.email)
+    );
+    for (const [key, status] of [
+      ["Sam: his own address", 200],
+      ["Sam: Casey's address", 403],
+      ["Sam: the e-mail of a seeded draft", 403],
+      ["Sam: a staff account's address", 403],
+      ["Sam: a free e-mail", 403],
+      ["Sam: no e-mail", 403],
+      ["Sam: an empty e-mail", 403],
+      ["the signed-up jobseeker: their own address (free)", 200],
+      ["the signed-up jobseeker: Sam's address", 403],
+    ] as const)
+      expect((out[key] as any).status, key).toBe(status);
+    await pin(MAIL, 2, "who is refused", out);
+  });
 });

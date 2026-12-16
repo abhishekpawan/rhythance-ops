@@ -23,9 +23,9 @@
         "currentStep": 2,
         "email": "r9-draft-ok@example.test",
         "createdAt": "<timestamp>",
-        "createdByUserId": "<uuid>",
+        "createdByUserId": "00000000-0000-4000-8000-000000000008",
         "updatedAt": "<timestamp>",
-        "updatedByUserId": "<uuid>"
+        "updatedByUserId": "00000000-0000-4000-8000-000000000008"
       }
     }
   },
@@ -60,9 +60,9 @@
         "currentStep": 1,
         "email": null,
         "createdAt": "<timestamp>",
-        "createdByUserId": "<uuid>",
+        "createdByUserId": "00000000-0000-4000-8000-000000000008",
         "updatedAt": "<timestamp>",
-        "updatedByUserId": "<uuid>"
+        "updatedByUserId": "00000000-0000-4000-8000-000000000008"
       }
     }
   },
@@ -76,9 +76,9 @@
         "currentStep": 1,
         "email": "r9-draft-inner@example.test",
         "createdAt": "<timestamp>",
-        "createdByUserId": "<uuid>",
+        "createdByUserId": "00000000-0000-4000-8000-000000000008",
         "updatedAt": "<timestamp>",
-        "updatedByUserId": "<uuid>"
+        "updatedByUserId": "00000000-0000-4000-8000-000000000008"
       }
     }
   },
@@ -92,9 +92,9 @@
         "currentStep": 1,
         "email": null,
         "createdAt": "<timestamp>",
-        "createdByUserId": "<uuid>",
+        "createdByUserId": "00000000-0000-4000-8000-000000000008",
         "updatedAt": "<timestamp>",
-        "updatedByUserId": "<uuid>"
+        "updatedByUserId": "00000000-0000-4000-8000-000000000008"
       }
     }
   },

@@ -19,7 +19,9 @@ import {
   JOBSEEKERS,
   makeProfile,
   NO_SUCH_ID,
+  NOT_VIEWERS,
   PROFILES,
+  SCREEN_READERS,
   seededSnapshot,
   seededState,
   sweepJobseekers,
@@ -44,15 +46,24 @@ afterAll(async () => {
 });
 
 describe("GET /api/jobseekers/profile/:id", () => {
-  it("every staff account reads any profile and gets the same answer; no token 401, a bad token 403", async () => {
+  it("the roles of the screen read any profile and get the same answer; sales is refused; no token 401, a bad token 403", async () => {
     const out: Record<string, unknown> = {};
     const first = await call("admin", view(PROFILES.sin), { fixedClock: true });
     expect(first.status).toBe(200);
-    for (const role of ALL_STAFF) {
+    for (const role of SCREEN_READERS) {
       const r = await call(role, view(PROFILES.sin), { fixedClock: true });
       expect(answerOf(r), role).toEqual(answerOf(first));
     }
-    out.staff = { roles: [...ALL_STAFF], ...answerOf(first) };
+    out.staff = { roles: [...SCREEN_READERS], ...answerOf(first) };
+    // sales is refused before the profile is looked up: a profile that is not there is a 403 too
+    out.refused = {};
+    for (const role of NOT_VIEWERS) {
+      const r = await call(role, view(PROFILES.sin), { fixedClock: true });
+      expect(r.status, role).toBe(403);
+      const gone = await call(role, view(NO_SUCH_ID), { fixedClock: true });
+      expect(gone.status, role).toBe(403);
+      (out.refused as Record<string, unknown>)[role] = answerOf(r);
+    }
     out.cash = answerOf(
       await call("admin", view(PROFILES.cash), { fixedClock: true })
     );

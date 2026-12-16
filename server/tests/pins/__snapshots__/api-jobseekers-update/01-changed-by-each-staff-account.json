@@ -1,10 +1,5 @@
 {
-  "beyondTheScreens": [
-    "bookkeeper",
-    "accountant_manager",
-    "sales"
-  ],
-  "onTheScreens": [
+  "roles": [
     "admin",
     "superadmin",
     "recruiter",
@@ -84,5 +79,27 @@
       }
     }
   },
-  "sales": 200
+  "refused": {
+    "bookkeeper": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
+      }
+    },
+    "accountant_manager": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
+      }
+    },
+    "sales": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
+      }
+    }
+  }
 }

@@ -3,12 +3,10 @@
 //   PUT /api/jobseekers/profile/:id/status     pending, verified or rejected (a reason is required to reject)
 //   PUT /api/jobseekers/profile/:id/activate   "marked as active": moves the last-activity date
 //
-// `status` has no role check on the route; the handler lets in every staff account (`hasAccessRole` admin or recruiter,
-// which all eight pass) and, for a jobseeker, only their own profile put back to "pending". `activate` is
-// `isAdminOrRecruiter`: the same eight, a jobseeker 403. The screens offer Update Status (and Mark Active) on the profile
-// view, which admin, recruiter, bookkeeper, recruiter manager, accountant manager and director open (the journeys count the
-// buttons): so the API gives the same as the screens to those six, and to the one account whose screens have no jobseeker
-// page at all, **sales, it also gives verify, reject and activate** (inbox 158, security, the pattern of inbox 93).
+// Both are for JOBSEEKER_VIEW_ROLES (inbox 158, DEV-12): admin, recruiter, bookkeeper, recruiter manager, accountant
+// manager and director (the super admin is an admin), the same six the screens offer Update Status and Mark Active to
+// (the journeys count the buttons). Sales and a jobseeker get 403 on `activate`; on `status` sales gets 403 before the
+// profile is looked up, and a jobseeker may only put their own profile back to "pending" (the form does after an edit).
 //
 // Verifying a profile that has no employee number gives it the next "GS000001"-style code (the highest "GS..." code in the
 // table plus one); the seed's numbers start with "E-", so the first code of the run is GS000001, then 2, 3 ... in the order
@@ -16,16 +14,17 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { noTokenAnswers, pin } from "./module-helpers";
 import {
-  ALL_STAFF,
   answerOf,
   answerOfRun,
   call,
   jobseekerActivity,
   makeProfile,
   NO_SUCH_ID,
+  NOT_VIEWERS,
   patch,
   profileRow,
   PROFILES,
+  SCREEN_READERS,
   seededSnapshot,
   seededState,
   sweepJobseekers,
@@ -57,9 +56,9 @@ afterAll(async () => {
 const codeOf = async (id: string) => (await profileRow(id)).employee_id;
 
 describe("PUT /api/jobseekers/profile/:id/status", () => {
-  it("every staff account verifies a profile, the bookkeeper, the accountant manager and sales too; each verified profile gets the next employee code", async () => {
+  it("the roles of the screen verify a profile, the bookkeeper and the accountant manager too; each verified profile gets the next employee code; sales is refused and nothing changes", async () => {
     const out: Record<string, unknown> = {};
-    for (const role of ALL_STAFF) {
+    for (const role of SCREEN_READERS) {
       const made = await makeProfile("admin", "ver");
       const r = await setStatus(role, made.profile.id, { status: "verified" });
       expect(r.status, `${role}: ${r.text}`).toBe(200);
@@ -71,9 +70,24 @@ describe("PUT /api/jobseekers/profile/:id/status", () => {
         status: r.json.profile.status,
       };
     }
+    const target = await makeProfile("admin", "salesver");
+    const refused: Record<string, unknown> = {};
+    for (const role of NOT_VIEWERS) {
+      const r = await setStatus(role, target.profile.id, {
+        status: "verified",
+      });
+      expect(r.status, role).toBe(403);
+      const row = await profileRow(target.profile.id);
+      expect(row.verification_status).toBe("pending");
+      expect(row.employee_id).toBeNull();
+      // refused before the profile is looked up
+      const gone = await setStatus(role, NO_SUCH_ID, { status: "verified" });
+      expect(gone.status, role).toBe(403);
+      refused[role] = answerOf(r);
+    }
     await pin(DIR, 1, "verified by each staff account", {
-      beyondTheScreens: ["sales"],
       ...out,
+      refused,
     });
   });
 
@@ -149,6 +163,7 @@ describe("PUT /api/jobseekers/profile/:id/status", () => {
       status: "rejected",
       rejectionReason: "R9 changed my mind",
     });
+    expect(again.status).toBe(403);
     out["a verified one rejected by sales"] = {
       status: again.status,
       verification_status: (await profileRow(made.profile.id))
@@ -265,9 +280,9 @@ describe("PUT /api/jobseekers/profile/:id/activate", () => {
     made = await makeProfile("admin", "active");
   });
 
-  it("every staff account marks a profile active and the last-activity date moves; a jobseeker, no token and a bad token are refused", async () => {
+  it("the roles of the screen mark a profile active and the last-activity date moves; sales, a jobseeker, no token and a bad token are refused", async () => {
     const out: Record<string, unknown> = {};
-    for (const role of ALL_STAFF) {
+    for (const role of SCREEN_READERS) {
       const was = (await profileRow(made.profile.id)).last_activity_at;
       await new Promise((r) => setTimeout(r, 20));
       const r = await call(role, activate(made.profile.id), { method: "PUT" });
@@ -278,9 +293,9 @@ describe("PUT /api/jobseekers/profile/:id/activate", () => {
       );
       out[role] = answerOf(r);
     }
-    for (const role of ALL_STAFF) expect(out[role]).toEqual(out.admin);
+    for (const role of SCREEN_READERS) expect(out[role]).toEqual(out.admin);
     const refused: Record<string, unknown> = {};
-    for (const who of ["js:sin", "js:signup"] as const) {
+    for (const who of [...NOT_VIEWERS, "js:sin", "js:signup"] as const) {
       const was = (await profileRow(made.profile.id)).last_activity_at;
       const r = await call(who, activate(made.profile.id), { method: "PUT" });
       expect(r.status).toBe(403);
@@ -294,7 +309,7 @@ describe("PUT /api/jobseekers/profile/:id/activate", () => {
     refused["the profile's owner"] = answerOf(own);
     expect(own.status).toBe(403);
     await pin(ACT, 1, "marked active by each staff account", {
-      staff: { roles: [...ALL_STAFF], ...(out.admin as object) },
+      staff: { roles: [...SCREEN_READERS], ...(out.admin as object) },
       refused,
       ...(await noTokenAnswers(activate(made.profile.id), { method: "PUT" })),
     });

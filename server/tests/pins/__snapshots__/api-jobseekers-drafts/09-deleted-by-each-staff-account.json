@@ -1,9 +1,4 @@
 {
-  "beyondTheScreens": [
-    "bookkeeper",
-    "accountant_manager",
-    "sales"
-  ],
   "admin": {
     "status": 200,
     "answer": {
@@ -25,28 +20,7 @@
       "deletedId": "<the id>"
     }
   },
-  "bookkeeper": {
-    "status": 200,
-    "answer": {
-      "message": "Draft deleted successfully",
-      "deletedId": "<the id>"
-    }
-  },
   "recruiter_manager": {
-    "status": 200,
-    "answer": {
-      "message": "Draft deleted successfully",
-      "deletedId": "<the id>"
-    }
-  },
-  "accountant_manager": {
-    "status": 200,
-    "answer": {
-      "message": "Draft deleted successfully",
-      "deletedId": "<the id>"
-    }
-  },
-  "sales": {
     "status": 200,
     "answer": {
       "message": "Draft deleted successfully",
@@ -61,18 +35,39 @@
     }
   },
   "refused": {
+    "bookkeeper": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
+      }
+    },
+    "accountant_manager": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
+      }
+    },
+    "sales": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
+      }
+    },
     "maker": {
       "status": 403,
       "answer": {
         "error": "Access denied",
-        "message": "Only admins and recruiters can access this resource"
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
       }
     },
     "another": {
       "status": 403,
       "answer": {
         "error": "Access denied",
-        "message": "Only admins and recruiters can access this resource"
+        "message": "This resource is only accessible to: admin, recruiter, recruiter_manager, recruiter_director"
       }
     }
   },

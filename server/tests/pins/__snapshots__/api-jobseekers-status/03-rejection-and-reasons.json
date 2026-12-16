@@ -99,7 +99,7 @@
     "verification_status": "verified"
   },
   "a verified one rejected by sales": {
-    "status": 200,
-    "verification_status": "rejected"
+    "status": 403,
+    "verification_status": "verified"
   }
 }

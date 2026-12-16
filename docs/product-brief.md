@@ -363,9 +363,6 @@ There is **no subscription, usage-based pricing, or freemium model** visible in 
 
 - **Training Modules:** Four training videos are present and four more cards show "Coming Soon". There is no completion tracking.
 
-- **Route Path Anomaly:** `server/src/routes/jobseekers.ts` registers a duplicate `/api/profile/check-email` route inside the `/api/jobseekers` router, so it ends up at a wrong path. The working route is the one in `profile.ts`; the duplicate is dead code.
-
-
 ### Scalability Constraints
 
 - Several list and report endpoints fetch a broad set of data from the database and then filter it in application code (rather than in the database query). This works fine at small scale but could become slow as the dataset grows.

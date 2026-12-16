@@ -2,7 +2,7 @@
   "verified": {
     "status": 200,
     "answer": {
-      "message": "Profile status updated successfully and employee code GS000009 has been assigned",
+      "message": "Profile status updated successfully and employee code GS000008 has been assigned",
       "profile": {
         "id": "<uuid>",
         "userId": "<uuid>",
@@ -42,7 +42,7 @@
   },
   "verifiedAgain": {
     "message": "Profile status updated successfully",
-    "code": "GS000009"
+    "code": "GS000008"
   },
   "hasOwnCode": {
     "message": "Profile status updated successfully",
