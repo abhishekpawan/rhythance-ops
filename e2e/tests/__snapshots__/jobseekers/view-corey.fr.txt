@@ -3,9 +3,9 @@ Profil du demandeur d'emploi
 Statut : Verified
 Mettre à jour le statut
 Le NAS expire dans 32 jour(s)
-Expiration du NAS : 2026-12-19
+Expiration du NAS : 2026-12-20
 Le permis de travail/d'études expire dans 13 jour(s)
-Expiration du permis de travail/d'études : 2026-11-30
+Expiration du permis de travail/d'études : 2026-12-01
 Corey Corporate
 ID Employé:
 E-0014
@@ -22,7 +22,7 @@ Inscrit le:
 Dernière modification:
 2026-07-20, 10:00 a.m.
 Date de naissance:
-1985-03-29
+1985-03-30
 Documents téléversés
 Aucun document téléversé.
 Informations personnelles
@@ -37,7 +37,7 @@ N/A
 Téléphone:
 +15555550114
 Date de naissance:
-1985-03-29
+1985-03-30
 Identification
 Numéro de permis:
 N/A
@@ -46,11 +46,11 @@ N/A
 Numéro NAS:
 900000003
 Expiration du NAS : {{date}}:
-2026-12-19
+2026-12-20
 UCI du permis de travail/d'études:
 12345678
 Expiration du permis de travail/d'études:
-2026-11-30
+2026-12-01
 Numéro d'entreprise:
 N/A
 Nom/Numéro de société:
@@ -115,7 +115,7 @@ QL001
 ACTIF
 Quebec Test Logistics Client
 Montreal, QC
-2026-09-30 - 2027-02-27
+2026-10-01 - 2027-02-28
 Durée : 5 months
 Full-time
 Temporary

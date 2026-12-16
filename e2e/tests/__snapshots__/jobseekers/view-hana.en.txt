@@ -18,7 +18,7 @@ Joined:
 Last Updated:
 2026-07-15, 10:00 a.m.
 DOB:
-1992-09-08
+1992-09-09
 Uploaded Documents
 No documents uploaded.
 Personal Information
@@ -33,7 +33,7 @@ N/A
 Mobile:
 +15555550113
 Date of Birth:
-1992-09-08
+1992-09-09
 Identification
 License Number:
 N/A
@@ -115,7 +115,7 @@ NW001
 ACTIVE
 Northwind Test Staffing Client
 Toronto, ON
-2026-08-31 - 2027-03-30
+2026-09-01 - 2027-03-31
 Duration: 7 months
 Full-time
 Temporary

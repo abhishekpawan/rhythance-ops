@@ -4,7 +4,7 @@ Statut : Pending
 Marquer comme actif
 Mettre à jour le statut
 Le NAS a expiré il y a 17 jour(s)
-Expiration du NAS : 2026-10-31
+Expiration du NAS : 2026-11-01
 Ely EtransferInactive
 ID Employé:
 E-0015
@@ -21,7 +21,7 @@ Inscrit le:
 Dernière modification:
 2026-09-01, 10:00 a.m.
 Date de naissance:
-1995-11-30
+1995-12-01
 Documents téléversés
 Aucun document téléversé.
 Informations personnelles
@@ -36,7 +36,7 @@ N/A
 Téléphone:
 +15555550115
 Date de naissance:
-1995-11-30
+1995-12-01
 Identification
 Numéro de permis:
 N/A
@@ -45,11 +45,11 @@ N/A
 Numéro NAS:
 900000004
 Expiration du NAS : {{date}}:
-2026-10-31
+2026-11-01
 UCI du permis de travail/d'études:
 1234567890
 Expiration du permis de travail/d'études:
-2027-04-30
+2027-05-01
 Numéro d'entreprise:
 N/A
 Nom/Numéro de société:
@@ -118,7 +118,7 @@ PW001
 ACTIF
 Pacific Test Warehousing Client
 Vancouver, BC
-2026-09-30 -
+2026-10-01 -
 Durée : 1 month
 Part-time
 Temporary

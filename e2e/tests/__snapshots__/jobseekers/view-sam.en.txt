@@ -18,7 +18,7 @@ Joined:
 Last Updated:
 2026-07-10, 10:00 a.m.
 DOB:
-1990-01-14
+1990-01-15
 Uploaded Documents
 Unnamed Document
 Type: ID
@@ -42,7 +42,7 @@ N/A
 Mobile:
 +15555550111
 Date of Birth:
-1990-01-14
+1990-01-15
 Identification
 License Number:
 N/A
@@ -120,7 +120,7 @@ NW002
 ACTIVE
 Northwind Test Staffing Client
 Toronto, ON
-2026-09-14 -
+2026-09-15 -
 Duration: 2 months
 Full-time
 Temporary
@@ -131,7 +131,7 @@ NW001
 ACTIVE
 Northwind Test Staffing Client
 Toronto, ON
-2026-08-31 - 2027-03-30
+2026-09-01 - 2027-03-31
 Duration: 7 months
 Full-time
 Temporary
@@ -142,7 +142,7 @@ PF001
 COMPLETED
 Prairie Test Foods Client
 Calgary, AB
-2026-08-14 - 2026-10-30
+2026-08-15 - 2026-10-31
 Duration: 2 months
 Full-time
 Temporary

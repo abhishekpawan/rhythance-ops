@@ -4,7 +4,7 @@ Status: Pending
 Mark Active
 Update Status
 SIN has expired 17 day(s) ago
-SIN Expiry: 2026-10-31
+SIN Expiry: 2026-11-01
 Ely EtransferInactive
 Employee ID:
 E-0015
@@ -21,7 +21,7 @@ Joined:
 Last Updated:
 2026-09-01, 10:00 a.m.
 DOB:
-1995-11-30
+1995-12-01
 Uploaded Documents
 No documents uploaded.
 Personal Information
@@ -36,7 +36,7 @@ N/A
 Mobile:
 +15555550115
 Date of Birth:
-1995-11-30
+1995-12-01
 Identification
 License Number:
 N/A
@@ -45,11 +45,11 @@ N/A
 SIN Number:
 900000004
 SIN Expiry: {{date}}:
-2026-10-31
+2026-11-01
 Work/Study Permit UCI:
 1234567890
 Work/Study Permit Expiry:
-2027-04-30
+2027-05-01
 Business Number:
 N/A
 Corporation Name/Number:
@@ -118,7 +118,7 @@ PW001
 ACTIVE
 Pacific Test Warehousing Client
 Vancouver, BC
-2026-09-30 -
+2026-10-01 -
 Duration: 1 month
 Part-time
 Temporary

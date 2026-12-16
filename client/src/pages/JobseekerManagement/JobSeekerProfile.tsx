@@ -56,6 +56,7 @@ import {
   ConsentRecordWithDocument,
 } from "../../services/api/consent";
 import "../../styles/pages/JobSeekerPositions.css";
+import { formatProfileDate } from "./profileDates";
 
 // Define a local comprehensive type reflecting the backend response
 // TODO: Move this to shared types (e.g., client/src/types/jobseeker.ts) and update JobSeekerDetailedProfile
@@ -722,37 +723,7 @@ export function JobSeekerProfile() {
     }
   };
 
-  const formatDate = (dateString?: string | null, showTime: boolean = true) => {
-    if (!dateString) return "N/A";
-    try {
-      // Setup options based on whether to show time
-      const options: Intl.DateTimeFormatOptions = {
-        timeZone: "America/Toronto",
-        year: "numeric",
-        month: "numeric",
-        day: "numeric",
-        ...(showTime && {
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: true,
-        }),
-      };
-
-      let date = new Date(dateString);
-      if (!isNaN(date.getTime())) {
-        return date.toLocaleString("en-CA", options);
-      }
-
-      const datePart = dateString.split("T")[0];
-      date = new Date(datePart + "T00:00:00Z");
-      if (!isNaN(date.getTime())) {
-        return date.toLocaleString("en-CA", options);
-      }
-    } catch (e) {
-      console.warn(`Failed to parse date: ${dateString}`, e);
-    }
-    return dateString;
-  };
+  const formatDate = formatProfileDate;
 
   // Function to get signed URL for a document (for preview)
   const getSignedUrl = async (documentPath: string): Promise<string | null> => {

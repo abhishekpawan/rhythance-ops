@@ -3,9 +3,9 @@ Job Seeker Profile
 Status: Verified
 Update Status
 SIN expires in 32 day(s)
-SIN Expiry: 2026-12-19
+SIN Expiry: 2026-12-20
 Work/Study Permit expires in 13 day(s)
-Work/Study Permit Expiry: 2026-11-30
+Work/Study Permit Expiry: 2026-12-01
 Corey Corporate
 Employee ID:
 E-0014
@@ -22,7 +22,7 @@ Joined:
 Last Updated:
 2026-07-20, 10:00 a.m.
 DOB:
-1985-03-29
+1985-03-30
 Uploaded Documents
 No documents uploaded.
 Personal Information
@@ -37,7 +37,7 @@ N/A
 Mobile:
 +15555550114
 Date of Birth:
-1985-03-29
+1985-03-30
 Identification
 License Number:
 N/A
@@ -46,11 +46,11 @@ N/A
 SIN Number:
 900000003
 SIN Expiry: {{date}}:
-2026-12-19
+2026-12-20
 Work/Study Permit UCI:
 12345678
 Work/Study Permit Expiry:
-2026-11-30
+2026-12-01
 Business Number:
 N/A
 Corporation Name/Number:
@@ -115,7 +115,7 @@ QL001
 ACTIVE
 Quebec Test Logistics Client
 Montreal, QC
-2026-09-30 - 2027-02-27
+2026-10-01 - 2027-02-28
 Duration: 5 months
 Full-time
 Temporary
