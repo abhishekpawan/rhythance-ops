@@ -1,7 +1,7 @@
 // SEC-1: the role is decided from app_metadata, which only the server can write. user_metadata can be edited
 // by the user (PUT /auth/v1/user), so it decides nothing. Checked against the real server and directly
 // against the local Supabase, with each user's own token.
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 import {
   freshToken,
   jobseekerEmails,
@@ -21,6 +21,21 @@ const STAFF_ONLY_GET = [
   "/api/users",
   `/api/jobseekers/profile/${SIN_PROFILE}`,
 ];
+
+// The edits below change seeded accounts' own metadata; put it back so later files read the seed (the drafts pin
+// shows a draft maker's user_metadata.user_type).
+afterAll(async () => {
+  for (const [email, data] of [
+    [jobseekerEmails.cash, { user_type: "jobseeker", user_role: [] }],
+    [
+      staffEmails.bookkeeper,
+      { user_type: "recruiter", user_role: ["bookkeeper"] },
+    ],
+  ] as const) {
+    const r = await editOwnMetadata(await freshToken(email), { data });
+    expect(r.status, `${email}: ${r.text}`).toBe(200);
+  }
+});
 
 const rpc = async (name: string, token: string) =>
   (await supabase(`/rest/v1/rpc/${name}`, { token, method: "POST", body: {} }))
