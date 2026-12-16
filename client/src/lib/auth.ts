@@ -1,5 +1,5 @@
 import { supabase } from "./supabaseClient";
-import type { User, AuthError } from "@supabase/supabase-js";
+import type { User } from "@supabase/supabase-js";
 import { VerificationStatus } from "../contexts/AuthContext";
 import {
   complete2FAAPI,
@@ -8,8 +8,6 @@ import {
   updatePasswordAPI,
   validateCredentialsAPI,
 } from "../services/api/auth";
-import { getAuthUserByIdAPI } from "../services/api/user";
-import type { AllAuthUserListItem } from "../types/auth";
 
 // Core account types stored in user_metadata.user_type
 export type UserRole = "jobseeker" | "recruiter" | "admin";
@@ -100,11 +98,6 @@ export function getUserType(user: User | null): UserRole {
   return "jobseeker"; // Default
 }
 
-// Check if user has specific role
-export function hasRole(user: User | null, role: UserRole): boolean {
-  return getUserType(user) === role;
-}
-
 // Get metadata role array from user.user_metadata.user_role
 export function getUserRoles(user: User | null): string[] {
   if (!user) return [];
@@ -180,13 +173,6 @@ export function hasAccessRole(user: User | null, role: AccessRole): boolean {
   }
 
   return resolvedRoles.includes(role);
-}
-
-export function hasAnyAccessRole(
-  user: User | null,
-  roles: AccessRole[]
-): boolean {
-  return roles.some((role) => hasAccessRole(user, role));
 }
 
 export function hasExactAccessRole(
@@ -274,35 +260,6 @@ export function getUserRolesFromRaw(raw: unknown): string[] {
     .map((role) => normalizeAccessRole(role) ?? role);
 }
 
-// Helper: safely extract manager_id (uuid string) from raw user JSON
-export function getUsersManagerIdFromRaw(raw: unknown): string | null {
-  if (!raw || typeof raw !== "object") return null;
-  const root = raw as Record<string, unknown>;
-  const meta = root["user_metadata"];
-  if (!meta || typeof meta !== "object") return null;
-  const metaObj = meta as Record<string, unknown>;
-  const hierarchy = metaObj["hierarchy"];
-  if (!hierarchy || typeof hierarchy !== "object") return null;
-  const hierObj = hierarchy as Record<string, unknown>;
-  const managerId = hierObj["manager_id"];
-  return typeof managerId === "string" && managerId.length > 0
-    ? managerId
-    : null;
-}
-
-// New: Get a user's manager details by the user's id using the server API
-export async function getUsersManager(
-  userId: string
-): Promise<AllAuthUserListItem | null> {
-  if (!userId) return null;
-  const user = await getAuthUserByIdAPI(userId);
-  if (!user) return null;
-  const managerId = getUsersManagerIdFromRaw(user.raw);
-  if (!managerId) return null;
-  const manager = await getAuthUserByIdAPI(managerId);
-  return manager || null;
-}
-
 // Register a new user
 export const registerUser = async (
   email: string,
@@ -313,49 +270,6 @@ export const registerUser = async (
   // Use the API endpoint instead of direct Supabase call
   const response = await registerUserAPI(email, password, name, phoneNumber);
   return response;
-};
-
-// Login existing user
-export const loginUser = async (
-  email: string,
-  password: string,
-  rememberMe: boolean = false
-) => {
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email,
-    password,
-  });
-
-  if (error) {
-    // Check specifically for the email_not_confirmed error
-    if (
-      error.message === "Email not confirmed" ||
-      (error as AuthError).code === "email_not_confirmed"
-    ) {
-      // Return a special response indicating email is not verified
-      return {
-        user: null,
-        session: null,
-        emailVerified: false,
-        email, // Return the email so we can use it for the verification page
-      };
-    }
-    // Otherwise throw the error as usual
-    throw error;
-  }
-
-  if (rememberMe && data.session) {
-    // Configure persistent session (30 days)
-    await supabase.auth.setSession({
-      access_token: data.session.access_token || "",
-      refresh_token: data.session.refresh_token || "",
-    });
-  }
-
-  return {
-    ...data,
-    emailVerified: true,
-  };
 };
 
 // New function: Validate credentials for 2FA flow
@@ -397,13 +311,6 @@ export const complete2FA = async (
   }
 
   return result;
-};
-
-// Check if user email is verified
-export const isEmailVerified = async () => {
-  const { data } = await supabase.auth.getUser();
-  // email_confirmed_at will be null if the email isn't verified
-  return !!data.user?.email_confirmed_at;
 };
 
 // Logout user

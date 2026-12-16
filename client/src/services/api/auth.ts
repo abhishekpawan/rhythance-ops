@@ -1,5 +1,4 @@
 import axios from "axios";
-import { supabase } from "../../lib/supabaseClient";
 import {
   api,
   API_URL,
@@ -66,33 +65,6 @@ export const loginUserAPI = async (email: string, password: string) => {
     return response.data;
   } catch (error) {
     throw toAuthApiError(error, "Login failed");
-  }
-};
-
-export const logoutUserAPI = async () => {
-  try {
-    const response = await api.post("/api/auth/logout");
-    // Clear caches on logout
-    clearTokenCache();
-    clearRequestCache();
-    return response.data;
-  } catch (error) {
-    if (axios.isAxiosError(error) && error.response) {
-      throw new Error(error.response.data.error || "Logout failed");
-    }
-    throw error;
-  }
-};
-
-export const resetPasswordAPI = async (email: string) => {
-  try {
-    const response = await api.post("/api/auth/reset-password", { email });
-    return response.data;
-  } catch (error) {
-    if (axios.isAxiosError(error) && error.response) {
-      throw new Error(error.response.data.error || "Password reset failed");
-    }
-    throw error;
   }
 };
 
@@ -198,51 +170,6 @@ export const checkPhoneAvailability = async (
       );
     }
     throw error;
-  }
-};
-
-// Check API and auth health
-export const checkApiHealth = async () => {
-  try {
-    // First check if we can fetch the token
-    const token = await getAuthToken();
-    if (!token) {
-      return { status: "error", message: "No valid authentication token" };
-    }
-
-    // Check Supabase user validity
-    const { data, error } = await supabase.auth.getUser(token);
-    if (error || !data.user) {
-      return {
-        status: "error",
-        message:
-          "Invalid Supabase token: " + (error?.message || "User not found"),
-      };
-    }
-
-    // Check server API connection
-    const response = await fetch(`${API_URL}/health`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
-
-    if (!response.ok) {
-      return {
-        status: "error",
-        message: `API connection error: ${response.status}`,
-      };
-    }
-
-    return { status: "healthy", user: data.user.email };
-  } catch (error) {
-    return {
-      status: "error",
-      message:
-        error instanceof Error
-          ? error.message
-          : "Unknown error checking API health",
-    };
   }
 };
 
