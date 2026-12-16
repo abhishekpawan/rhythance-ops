@@ -1,0 +1,4 @@
+TABLE 1
+HEADER: Status All Statuses Pending Verified Rejected Needs Attention | Status | Name | Email | Phone Number | Location | Employee ID | Experience All Experience 0-6 Months 6-12 Months 1-2 Years 2-3 Years 3-4 Years 4-5 Years 5+ Years | Joined Date | Actions View • Edit
+ROW: Pending | Inactive | Ely Etransfer | jobseeker.hybrid.et@example.test | +15555550115 | Vancouver, BC | E-0015 | None | Sep 1, 2026, 10:00 a.m. | 
+ROW: Verified | Active | Hana Hybrid | jobseeker.hybrid@example.test | +15555550113 | Toronto, ON | E-0013 | 2 years | Jul 15, 2026, 10:00 a.m. | 

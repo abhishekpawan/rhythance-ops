@@ -1,0 +1,24 @@
+Compensation Details
+Please provide your compensation information. Fields marked with * are required.
+Payrate Type
+Hourly
+Daily
+Monthly
+Pay Rate ($)
+HST/GST (%)
+None
+5%
+13%
+15%
+Payment Method
+Select Payment Method
+Cash
+Corporation-Cheque
+Corporation-Direct Deposit
+e-Transfer
+SIN-Direct Deposit
+SIN and cash
+SIN and e-Transfer
+Cheque
+Overtime Settings
+Enable Overtime

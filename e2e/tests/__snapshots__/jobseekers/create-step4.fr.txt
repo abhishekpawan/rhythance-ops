@@ -1,0 +1,24 @@
+Détails de la rémunération
+Veuillez fournir vos informations de rémunération. Les champs marqués d'un * sont obligatoires.
+Type de taux de rémunération
+Hourly
+Daily
+Monthly
+Taux de rémunération ($)
+TVH/TPS (%)
+None
+5%
+13%
+15%
+Méthode de paiement
+Select Payment Method
+Cash
+Corporation-Cheque
+Corporation-Direct Deposit
+e-Transfer
+SIN-Direct Deposit
+SIN and cash
+SIN and e-Transfer
+Cheque
+Overtime Settings
+Activer les heures supplémentaires

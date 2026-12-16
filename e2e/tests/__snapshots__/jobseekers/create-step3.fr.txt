@@ -1,0 +1,36 @@
+Qualifications
+Veuillez fournir vos qualifications et préférences de travail. Les champs marqués d'un * sont obligatoires.
+Préférence de travail
+Biographie courte
+Minimum 100 caractères, maximum 500 caractères
+Type de permis
+Sélectionnez le type de permis
+None
+Forklifter
+G
+GZ
+DZ
+AZ
+Walk-in Operator
+Raymond Reach
+Crown Reach
+Auditor
+GL
+Clerk
+Expérience
+Sélectionnez le niveau d'expérience
+0-6 Months
+6-12 Months
+1-2 Years
+2-3 Years
+3-4 Years
+4-5 Years
+5+ Years
+Conduite manuelle ?
+NA
+Oui
+Non
+Disponibilité
+Full-Time
+Part-Time
+Disponible pour le travail de fin de semaine

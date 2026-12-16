@@ -1,0 +1,12 @@
+firstName: R9
+lastName: Journey edit
+dob: 1990-05-05
+email: r9-edit-010@example.test
+billingEmail: 
+mobile: +1 555 555 0600
+licenseNumber: R9-LIC-0001
+passportNumber: 
+sinNumber: 130692544
+sinExpiry: 
+businessNumber: 
+corporationName: 

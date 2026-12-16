@@ -1,0 +1,3 @@
+TABLE 1
+HEADER: Status All Statuses Pending Verified Rejected Needs Attention | Status | Name | Email | Phone Number | Location | Employee ID | Experience All Experience 0-6 Months 6-12 Months 1-2 Years 2-3 Years 3-4 Years 4-5 Years 5+ Years | Joined Date | Actions View • Edit
+ROW: Verified | Active | Sam Sinclair | jobseeker.sin@example.test | +15555550111 | Toronto, ON | E-0011 | 3 years | Jul 10, 2026, 10:00 a.m. | 

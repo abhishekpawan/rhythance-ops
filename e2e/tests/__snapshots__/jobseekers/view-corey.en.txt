@@ -1,0 +1,131 @@
+Back to Job Seeker Management
+Job Seeker Profile
+Status: Verified
+Update Status
+SIN expires in 32 day(s)
+SIN Expiry: 2026-12-19
+Work/Study Permit expires in 13 day(s)
+Work/Study Permit Expiry: 2026-11-30
+Corey Corporate
+Employee ID:
+E-0014
+Email:
+jobseeker.corp@example.test
+Billing Email:
+N/A
+Mobile:
++15555550114
+Location:
+Montreal, QC
+Joined:
+2026-07-20, 10:00 a.m.
+Last Updated:
+2026-07-20, 10:00 a.m.
+DOB:
+1985-03-29
+Uploaded Documents
+No documents uploaded.
+Personal Information
+First Name:
+Corey
+Last Name:
+Corporate
+Email:
+jobseeker.corp@example.test
+Billing Email:
+N/A
+Mobile:
++15555550114
+Date of Birth:
+1985-03-29
+Identification
+License Number:
+N/A
+Passport Number:
+N/A
+SIN Number:
+900000003
+SIN Expiry: {{date}}:
+2026-12-19
+Work/Study Permit UCI:
+12345678
+Work/Study Permit Expiry:
+2026-11-30
+Business Number:
+N/A
+Corporation Name/Number:
+N/A
+Address
+Street:
+14 Test Crescent
+City:
+Montreal
+Province:
+QC
+Postal Code:
+H2Y 1C1
+Qualifications
+Work Preference:
+Full-time
+Bio:
+Invoices through a corporation, HST added. Synthetic profile.
+License Type:
+N/A
+Experience:
+5 years
+Manual Driving:
+N/A
+Availability:
+Any
+Weekend Availability:
+No
+Compensation
+Payrate Type:
+Hourly
+Pay Rate:
+20
+Payment Method:
+Corporation-Direct Deposit
+HST/GST:
+13%
+Overtime Enabled:
+N/A
+Meta Information
+Created By
+Name:
+Test Recruiter
+Email:
+recruiter@example.test
+User Type:
+recruiter
+Account Created At:
+<date>
+Last Updated By
+Name:
+Test Recruiter
+Email:
+recruiter@example.test
+User Type:
+recruiter
+Last Updated At:
+2026-07-20, 10:00 a.m.
+Positions
+Driver Helper
+QL001
+ACTIVE
+Quebec Test Logistics Client
+Montreal, QC
+2026-09-30 - 2027-02-27
+Duration: 5 months
+Full-time
+Temporary
+Logistics
+None
+Digital Consent Records for Corey Corporate
+retired-consent.pdf
+Pending
+Sent: 2026-09-16, 10:00 a.m.
+Completed: N/A
+Consented Name: N/A
+Status: pending
+View Consent Record

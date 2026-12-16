@@ -1,0 +1,24 @@
+Téléversement de documents
+Téléversez les documents requis (format PDF ou image : JPG, PNG, max 2 Mo). Le NAS et une pièce d'identité gouvernementale sont obligatoires pour tous les demandeurs d'emploi. Le permis de travail est obligatoire uniquement pour les résidents temporaires.
+Le NAS et une pièce d'identité gouvernementale sont obligatoires pour tous les demandeurs d'emploi. Le permis de travail devient obligatoire lorsque le NAS commence par 9.
+Document NAS
+Le document NAS est requis pour la déclaration fiscale et l'emploi légal au Canada.
+Pièce d'identité gouvernementale
+Une pièce d'identité gouvernementale est requise pour tous les demandeurs d'emploi à des fins de vérification d'identité.
+Document obligatoire 1 - Document NAS
+Type(Obligatoire - document nas)
+Le document NAS est requis pour la déclaration fiscale et l'emploi légal au Canada.
+Titre
+Notes
+Téléverser un document
+Aucun fichier sélectionné
+Cliquez pour téléverser un document (PDF ou image)
+Document obligatoire 2 - Pièce d'identité gouvernementale
+Type(Obligatoire - pièce d'identité gouvernementale)
+Une pièce d'identité gouvernementale est requise pour tous les demandeurs d'emploi à des fins de vérification d'identité.
+Titre
+Notes
+Téléverser un document
+Aucun fichier sélectionné
+Cliquez pour téléverser un document (PDF ou image)
+Ajouter un autre document

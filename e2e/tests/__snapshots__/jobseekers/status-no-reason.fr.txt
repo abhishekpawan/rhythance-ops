@@ -1,0 +1,9 @@
+Mettre à jour le statut du profil
+Vérifié
+Rejeté
+En attente
+Raison du rejet *
+Veuillez fournir une raison du rejet
+Cette raison sera enregistrée avec le profil et pourra être affichée à l'utilisateur
+Annuler
+Mettre à jour le statut

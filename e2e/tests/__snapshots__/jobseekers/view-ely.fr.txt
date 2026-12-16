@@ -1,0 +1,134 @@
+Retour à la gestion des demandeurs d'emploi
+Profil du demandeur d'emploi
+Statut : Pending
+Marquer comme actif
+Mettre à jour le statut
+Le NAS a expiré il y a 17 jour(s)
+Expiration du NAS : 2026-10-31
+Ely EtransferInactive
+ID Employé:
+E-0015
+Email:
+jobseeker.hybrid.et@example.test
+Email de facturation:
+N/A
+Téléphone:
++15555550115
+Lieu:
+Vancouver, BC
+Inscrit le:
+2026-09-01, 10:00 a.m.
+Dernière modification:
+2026-09-01, 10:00 a.m.
+Date de naissance:
+1995-11-30
+Documents téléversés
+Aucun document téléversé.
+Informations personnelles
+Prénom:
+Ely
+Nom de famille:
+Etransfer
+Email:
+jobseeker.hybrid.et@example.test
+Email de facturation:
+N/A
+Téléphone:
++15555550115
+Date de naissance:
+1995-11-30
+Identification
+Numéro de permis:
+N/A
+Numéro de passeport:
+N/A
+Numéro NAS:
+900000004
+Expiration du NAS : {{date}}:
+2026-10-31
+UCI du permis de travail/d'études:
+1234567890
+Expiration du permis de travail/d'études:
+2027-04-30
+Numéro d'entreprise:
+N/A
+Nom/Numéro de société:
+N/A
+Adresse
+Rue:
+15 Test Crescent
+Ville:
+Vancouver
+Province:
+BC
+Code postal:
+V6B 1C1
+Qualifications
+Préférence de travail:
+Part-time
+Bio:
+Hybrid SIN and e-Transfer, not yet verified. Synthetic profile.
+Type de permis:
+N/A
+Expérience:
+None
+Conduite manuelle:
+N/A
+Disponibilité:
+Weekends
+Disponibilité le week-end:
+Oui
+Rémunération
+Type de taux de rémunération:
+Hourly
+Taux de rémunération:
+20
+Méthode de paiement:
+SIN and e-Transfer
+TVH/TPS:
+N/A
+Heures NAS:
+30
+Déduction en espèces:
+5
+Heures supplémentaires activées:
+N/A
+Informations méta
+Créé par
+Nom:
+Test Recruiter
+Email:
+recruiter@example.test
+Type d'utilisateur:
+recruiter
+Compte créé le:
+<date>
+Dernière modification par
+Nom:
+Test Recruiter
+Email:
+recruiter@example.test
+Type d'utilisateur:
+recruiter
+Dernière modification le:
+2026-09-01, 10:00 a.m.
+Postes
+Loader
+PW001
+ACTIF
+Pacific Test Warehousing Client
+Vancouver, BC
+2026-09-30 -
+Durée : 1 month
+Part-time
+Temporary
+Warehouse
+None
+Dossiers de consentement numérique pour Ely Etransfer
+autofill-agreement.pdf
+Completed
+Envoyé : 2026-10-11, 10:00 a.m.
+Complété : 2026-10-12, 12:00 p.m.
+Nom du consentement : Ely Etransfer
+Statut : completed
+Voir le dossier de consentement

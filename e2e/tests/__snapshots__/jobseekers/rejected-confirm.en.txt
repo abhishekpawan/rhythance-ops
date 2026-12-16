@@ -1,0 +1,4 @@
+Profile Status Change Notice
+Editing your profile will reset your verification status to 'pending'. While your profile is in pending status, it will not be visible to employers until our team reviews and approves the changes. Do you want to proceed to the edit page?
+Cancel
+Yes, Submit Changes

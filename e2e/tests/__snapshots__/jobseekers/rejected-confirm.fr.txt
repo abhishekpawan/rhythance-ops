@@ -1,0 +1,4 @@
+Avis de changement de statut du profil
+La modification de votre profil réinitialisera votre statut de vérification à 'en attente'. Tant que votre profil est en attente, il ne sera pas visible par les employeurs jusqu'à ce que notre équipe examine et approuve les modifications. Voulez-vous continuer vers la page d'édition ?
+Annuler
+Oui, soumettre les modifications

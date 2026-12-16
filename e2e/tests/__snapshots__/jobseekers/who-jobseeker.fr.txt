@@ -1,0 +1,7 @@
+list: /jobseeker-management -> /onboarding-consent
+view: /jobseekers/<id> -> /onboarding-consent
+create: /profile/create -> /onboarding-consent
+edit: /jobseekers/<id>/edit -> /onboarding-consent
+drafts: /jobseekers/drafts -> /onboarding-consent
+draft edit: /jobseekers/drafts/edit/<id> -> /onboarding-consent
+sin and permit: /sin-work-permit-management -> /onboarding-consent

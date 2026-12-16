@@ -1,0 +1,138 @@
+Back to Job Seeker Management
+Job Seeker Profile
+Status: Verified
+Update Status
+Casey Cashman
+Employee ID:
+E-0012
+Email:
+jobseeker.cash@example.test
+Billing Email:
+N/A
+Mobile:
++15555550112
+Location:
+Toronto, ON
+Joined:
+2026-07-12, 10:00 a.m.
+Last Updated:
+2026-07-12, 10:00 a.m.
+DOB:
+1988-05-19
+Uploaded Documents
+Unnamed Document
+Type: ID
+Preview Document
+Download
+AI Document Validation
+AI Validation in Progress
+Our AI is analyzing this document for authenticity and quality. This process typically takes a few minutes.
+Please check back later for the complete analysis results.
+Failed to load preview
+Failed to load PDF file.
+Personal Information
+First Name:
+Casey
+Last Name:
+Cashman
+Email:
+jobseeker.cash@example.test
+Billing Email:
+N/A
+Mobile:
++15555550112
+Date of Birth:
+1988-05-19
+Identification
+License Number:
+N/A
+Passport Number:
+N/A
+SIN Number:
+000000002
+SIN Expiry: {{date}}:
+N/A
+Work/Study Permit UCI:
+N/A
+Work/Study Permit Expiry:
+N/A
+Business Number:
+N/A
+Corporation Name/Number:
+N/A
+Address
+Street:
+12 Test Crescent
+City:
+Toronto
+Province:
+ON
+Postal Code:
+M4B 1B4
+Qualifications
+Work Preference:
+Full-time
+Bio:
+Pays by cash with a 10 percent deduction. Synthetic profile.
+License Type:
+N/A
+Experience:
+1 year
+Manual Driving:
+N/A
+Availability:
+Weekdays
+Weekend Availability:
+Yes
+Compensation
+Payrate Type:
+Hourly
+Pay Rate:
+20
+Payment Method:
+Cash
+HST/GST:
+N/A
+Cash Deduction:
+10
+Overtime Enabled:
+N/A
+Meta Information
+Created By
+Name:
+Test Recruiter
+Email:
+recruiter@example.test
+User Type:
+recruiter
+Account Created At:
+<date>
+Last Updated By
+Name:
+Test Recruiter
+Email:
+recruiter@example.test
+User Type:
+recruiter
+Last Updated At:
+2026-07-12, 10:00 a.m.
+Positions
+Warehouse Associate
+NW001
+ACTIVE
+Northwind Test Staffing Client
+Toronto, ON
+2026-08-31 - 2027-03-30
+Duration: 7 months
+Full-time
+Temporary
+Warehouse
+None
+Digital Consent Records for Casey Cashman
+test-consent.pdf
+Pending
+Sent: 2026-10-02, 10:00 a.m.
+Completed: N/A
+Consented Name: N/A
+Status: pending
+View Consent Record

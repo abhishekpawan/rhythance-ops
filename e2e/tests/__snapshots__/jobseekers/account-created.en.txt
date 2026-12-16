@@ -1,0 +1,14 @@
+Back to Dashboard
+Profile Created Successfully!
+A new account has been created for this jobseeker profile.
+CredentialsProfile Details
+Account Information
+Important: Please provide these credentials to the jobseeker. They will need them to log in to their account.
+Email:
+<email>
+Password:
+••••••••
+Copy Credentials
+The profile is currently pending verification. Once verified, the jobseeker will be able to access all platform features using these credentials.
+Return to Dashboard
+View All Jobseekers

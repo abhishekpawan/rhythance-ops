@@ -1,0 +1,7 @@
+TABLE 1
+HEADER: Statut Tous les statuts En attente Vérifié Rejeté Nécessite une attention | Statut | Nom | Email | Téléphone | Lieu | ID Employé | Expérience Toute expérience 0-6 Months 6-12 Months 1-2 Years 2-3 Years 3-4 Years 4-5 Years 5+ Years | Date d'inscription | Actions Voir • Modifier
+ROW: En attente | Inactive | Ely Etransfer | jobseeker.hybrid.et@example.test | +15555550115 | Vancouver, BC | E-0015 | None | Sep 1, 2026, 10:00 a.m. | 
+ROW: Vérifié | Active | Corey Corporate | jobseeker.corp@example.test | +15555550114 | Montreal, QC | E-0014 | 5 years | Jul 20, 2026, 10:00 a.m. | 
+ROW: Vérifié | Active | Hana Hybrid | jobseeker.hybrid@example.test | +15555550113 | Toronto, ON | E-0013 | 2 years | Jul 15, 2026, 10:00 a.m. | 
+ROW: Vérifié | Active | Casey Cashman | jobseeker.cash@example.test | +15555550112 | Toronto, ON | E-0012 | 1 year | Jul 12, 2026, 10:00 a.m. | 
+ROW: Vérifié | Active | Sam Sinclair | jobseeker.sin@example.test | +15555550111 | Toronto, ON | E-0011 | 3 years | Jul 10, 2026, 10:00 a.m. | 

@@ -1,0 +1,24 @@
+Document Upload
+Upload required documents (PDF or image format: JPG, PNG, max 2MB). SIN and Government ID are mandatory for all jobseekers. Work Permit is mandatory only for temporary residents.
+SIN and Government ID are mandatory for all jobseekers. Work Permit becomes mandatory when the SIN starts with 9.
+SIN Document
+SIN Document is required for tax reporting and legal employment in Canada.
+Government ID
+Government ID is required for all job seekers for identity verification purposes.
+Mandatory Document 1 - SIN Document
+Type(Mandatory - sin document)
+SIN Document is required for tax reporting and legal employment in Canada.
+Title
+Notes
+Upload Document
+No file selected
+Click to upload a document (PDF or image)
+Mandatory Document 2 - Government ID
+Type(Mandatory - government id)
+Government ID is required for all job seekers for identity verification purposes.
+Title
+Notes
+Upload Document
+No file selected
+Click to upload a document (PDF or image)
+Add Another Document

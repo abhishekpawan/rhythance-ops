@@ -1,0 +1,3 @@
+SIN Expiry is required for temporary residents (SIN starting with '9')
+L'UCI du permis de travail/d'études est requis pour les résidents temporaires
+La date d'expiration du permis de travail/d'études est requise pour les résidents temporaires

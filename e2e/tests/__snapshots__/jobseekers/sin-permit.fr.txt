@@ -1,0 +1,7 @@
+TABLE 1
+HEADER: Statut | Nom | Email | Numéro de téléphone | Numéro NAS | Expiration NAS | UCI Permis de Travail | Expiration Permis de Travail | Statut NAS Tous les statuts Expiré Expire dans 30 jours Expire dans 60 jours Expire dans 90 jours Expire après 90 jours | Statut Permis de Travail Tous les statuts Expiré Expire dans 30 jours Expire dans 60 jours Expire dans 90 jours Expire après 90 jours | Actions Voir le profil
+ROW: Inactive | Ely Etransfer | jobseeker.hybrid.et@example.test | +15555550115 | 900000004 | Nov 1, 2026 | 1234567890 | May 1, 2027 | Expiré il y a 16 jour(s) | 165 jour(s) restant(s) | 
+ROW: Active | Corey Corporate | jobseeker.corp@example.test | +15555550114 | 900000003 | Dec 20, 2026 | 12345678 | Dec 1, 2026 | 33 jour(s) restant(s) | 14 jour(s) restant(s) | 
+ROW: Active | Hana Hybrid | jobseeker.hybrid@example.test | +15555550113 | N/D | N/D | N/D | N/D | N/D | N/D | 
+ROW: Active | Casey Cashman | jobseeker.cash@example.test | +15555550112 | 000000002 | N/D | N/D | N/D | N/D | N/D | 
+ROW: Active | Sam Sinclair | jobseeker.sin@example.test | +15555550111 | 000000001 | N/D | N/D | N/D | N/D | N/D | 

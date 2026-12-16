@@ -1,0 +1,7 @@
+list: /jobseeker-management -> /dashboard
+view: /jobseekers/<id> -> /dashboard
+create: /profile/create -> /dashboard
+edit: /jobseekers/<id>/edit -> /dashboard
+drafts: /jobseekers/drafts -> /dashboard
+draft edit: /jobseekers/drafts/edit/<id> -> /dashboard
+sin and permit: /sin-work-permit-management -> /dashboard

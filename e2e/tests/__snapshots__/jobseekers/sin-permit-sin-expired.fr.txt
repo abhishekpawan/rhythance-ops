@@ -1,0 +1,3 @@
+TABLE 1
+HEADER: Statut | Nom | Email | Numéro de téléphone | Numéro NAS | Expiration NAS | UCI Permis de Travail | Expiration Permis de Travail | Statut NAS Tous les statuts Expiré Expire dans 30 jours Expire dans 60 jours Expire dans 90 jours Expire après 90 jours | Statut Permis de Travail Tous les statuts Expiré Expire dans 30 jours Expire dans 60 jours Expire dans 90 jours Expire après 90 jours | Actions Voir le profil
+ROW: Inactive | Ely Etransfer | jobseeker.hybrid.et@example.test | +15555550115 | 900000004 | Nov 1, 2026 | 1234567890 | May 1, 2027 | Expiré il y a 16 jour(s) | 165 jour(s) restant(s) | 

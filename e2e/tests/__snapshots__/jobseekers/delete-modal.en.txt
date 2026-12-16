@@ -1,0 +1,2 @@
+Delete Profile Are you sure you want to delete the profile for <name>? This action cannot be undone. Cancel Delete Profile
+Delete Profile Are you sure you want to delete the profile for <name>? This action cannot be undone. Error: Failed to delete jobseeker profile Cancel Delete Profile

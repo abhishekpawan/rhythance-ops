@@ -1,0 +1,6 @@
+Vérification du profil
+Vérification du profil en attente
+Merci d'avoir soumis votre profil ! Vos informations sont actuellement en cours d'examen.
+Ce processus prend généralement 1-2 jours ouvrables. Nous vous avertirons par email une fois votre profil vérifié.
+En attendant, vous pouvez vérifier le statut plus tard ou retourner à la page d'accueil.
+Actualiser le statut

@@ -1,0 +1,165 @@
+Back to Job Seeker Management
+Job Seeker Profile
+Status: Verified
+Update Status
+Sam Sinclair
+Employee ID:
+E-0011
+Email:
+jobseeker.sin@example.test
+Billing Email:
+N/A
+Mobile:
++15555550111
+Location:
+Toronto, ON
+Joined:
+2026-07-10, 10:00 a.m.
+Last Updated:
+2026-07-10, 10:00 a.m.
+DOB:
+1990-01-14
+Uploaded Documents
+Unnamed Document
+Type: ID
+Preview Document
+Download
+AI Document Validation
+AI Validation in Progress
+Our AI is analyzing this document for authenticity and quality. This process typically takes a few minutes.
+Please check back later for the complete analysis results.
+Failed to load preview
+Failed to load PDF file.
+Personal Information
+First Name:
+Sam
+Last Name:
+Sinclair
+Email:
+jobseeker.sin@example.test
+Billing Email:
+N/A
+Mobile:
++15555550111
+Date of Birth:
+1990-01-14
+Identification
+License Number:
+N/A
+Passport Number:
+N/A
+SIN Number:
+000000001
+SIN Expiry: {{date}}:
+N/A
+Work/Study Permit UCI:
+N/A
+Work/Study Permit Expiry:
+N/A
+Business Number:
+N/A
+Corporation Name/Number:
+N/A
+Address
+Street:
+11 Test Crescent
+City:
+Toronto
+Province:
+ON
+Postal Code:
+M4B 1B3
+Qualifications
+Work Preference:
+Full-time
+Bio:
+Warehouse experience. Synthetic profile.
+License Type:
+N/A
+Experience:
+3 years
+Manual Driving:
+N/A
+Availability:
+Weekdays
+Weekend Availability:
+No
+Compensation
+Payrate Type:
+Hourly
+Pay Rate:
+20
+Payment Method:
+SIN-Direct Deposit
+HST/GST:
+N/A
+Overtime Enabled:
+N/A
+Meta Information
+Created By
+Name:
+Test Recruiter
+Email:
+recruiter@example.test
+User Type:
+recruiter
+Account Created At:
+<date>
+Last Updated By
+Name:
+Test Recruiter
+Email:
+recruiter@example.test
+User Type:
+recruiter
+Last Updated At:
+2026-07-10, 10:00 a.m.
+Positions
+Forklift Operator
+NW002
+ACTIVE
+Northwind Test Staffing Client
+Toronto, ON
+2026-09-14 -
+Duration: 2 months
+Full-time
+Temporary
+Warehouse
+1 year
+Warehouse Associate
+NW001
+ACTIVE
+Northwind Test Staffing Client
+Toronto, ON
+2026-08-31 - 2027-03-30
+Duration: 7 months
+Full-time
+Temporary
+Warehouse
+None
+Line Cook Helper
+PF001
+COMPLETED
+Prairie Test Foods Client
+Calgary, AB
+2026-08-14 - 2026-10-30
+Duration: 2 months
+Full-time
+Temporary
+Food
+None
+Digital Consent Records for Sam Sinclair
+autofill-agreement.pdf
+Expired
+Sent: 2026-10-11, 10:10 a.m.
+Completed: N/A
+Consented Name: N/A
+Status: expired
+View Consent Record
+test-consent.pdf
+Completed
+Sent: 2026-10-02, 10:00 a.m.
+Completed: 2026-10-03, 11:30 a.m.
+Consented Name: Sam Sinclair
+Status: completed
+View Consent Record

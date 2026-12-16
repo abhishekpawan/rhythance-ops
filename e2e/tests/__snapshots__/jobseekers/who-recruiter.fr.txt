@@ -1,0 +1,7 @@
+list: /jobseeker-management -> /jobseeker-management (delete buttons: 0, edit buttons: 5)
+view: /jobseekers/<id> -> /jobseekers/<id> (update status: 1, edit: 1, delete: 0)
+create: /profile/create -> /profile/create
+edit: /jobseekers/<id>/edit -> /jobseekers/<id>/edit
+drafts: /jobseekers/drafts -> /jobseekers/drafts
+draft edit: /jobseekers/drafts/edit/<id> -> /jobseekers/drafts/edit/<id>
+sin and permit: /sin-work-permit-management -> /sin-work-permit-management

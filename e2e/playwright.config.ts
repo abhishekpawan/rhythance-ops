@@ -15,6 +15,7 @@ const ALL_PROJECTS: Project[] = [
       /clients-.*\.spec\.ts/,
       /consent-.*\.spec\.ts/,
       /positions-.*\.spec\.ts/,
+      /jobseekers-.*\.spec\.ts/,
       /jobseeker-pay-table\.spec\.ts/,
     ],
     dependencies: ["setup"],
@@ -83,13 +84,26 @@ const ALL_PROJECTS: Project[] = [
     testMatch: /consent-create\.spec\.ts/,
     dependencies: ["consent-staff"],
   },
+  // The Jobseekers journeys write profiles, drafts, sign-in accounts and files in the documents bucket (removed after each
+  // test, with the dates they move) and the list reads all of them: each file is a project that waits for the one before,
+  // the first for the Consent journeys.
+  {
+    name: "jobseekers-create",
+    testMatch: /jobseekers-create\.spec\.ts/,
+    dependencies: ["consent-create"],
+  },
+  {
+    name: "jobseekers-list-view",
+    testMatch: /jobseekers-list-view\.spec\.ts/,
+    dependencies: ["jobseekers-create"],
+  },
   // The Positions journeys write positions, drafts and assignments (removed after each test, with the dates and the
   // synthetic embeddings they set) and the list reads all of them: each file is a project that waits for the one
   // before, the first for the Consent journeys.
   {
     name: "positions-create",
     testMatch: /positions-create\.spec\.ts/,
-    dependencies: ["consent-create"],
+    dependencies: ["jobseekers-list-view"],
   },
   {
     name: "positions-list-view",
@@ -127,7 +141,13 @@ const PARTS: Record<string, string[]> = {
     "clients-create",
     "clients-list-view",
   ],
-  consent: ["consent-public", "consent-staff", "consent-create"],
+  consent: [
+    "consent-public",
+    "consent-staff",
+    "consent-create",
+    "jobseekers-create",
+    "jobseekers-list-view",
+  ],
   positions: [
     "positions-create",
     "positions-list-view",

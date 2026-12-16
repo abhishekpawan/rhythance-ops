@@ -1,0 +1,14 @@
+Retour au tableau de bord
+Profil créé avec succès !
+Un nouveau compte a été créé pour ce profil de demandeur d'emploi.
+IdentifiantsDétails du profil
+Informations du compte
+Important: Veuillez fournir ces identifiants au demandeur d'emploi. Il en aura besoin pour se connecter à son compte.
+Email:
+<email>
+Mot de passe:
+••••••••
+Copier les identifiants
+Le profil est actuellement en attente de vérification. Une fois vérifié, le demandeur d'emploi pourra accéder à toutes les fonctionnalités de la plateforme en utilisant ces identifiants.
+Retour au tableau de bord
+Voir tous les demandeurs d'emploi

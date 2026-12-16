@@ -1,0 +1,35 @@
+Demo Auto-Fill
+Step 1
+Enregistrer le brouillon
+Créer le profil du demandeur d'emploi
+1
+Informations personnelles
+2
+Adresse
+3
+Qualifications
+4
+Documents
+Informations personnelles
+Veuillez fournir vos informations personnelles de base. Les champs marqués d'un * sont obligatoires.
+Prénom
+Nom de famille
+Date de naissance
+Vous devez avoir au moins 18 ans et la date ne peut pas être dans le futur
+Email
+L'email ne peut pas être modifié car il sert d'identifiant unique pour ce profil.
+Email de facturation (Optionnel)
+Adresse email séparée pour la facturation et les factures. Si non fournie, les factures seront envoyées à l'email principal.
+Numéro de téléphone portable
+Le numéro de téléphone portable ne peut pas être modifié car il sert d'identifiant unique pour ce profil.
+Au moins une pièce d'identité requise
+Numéro de permis
+Numéro de passeport
+Informations supplémentaires
+Les champs suivants sont facultatifs mais peuvent être requis pour certains postes.
+NAS (Numéro d'assurance sociale)
+Entrez un NAS canadien valide à 9 chiffres en utilisant uniquement des chiffres (sans espaces ni tirets). Cette information est chiffrée et stockée en toute sécurité.
+Date d'expiration du NAS
+Numéro d'entreprise/TVH/TPS
+Nom/Numéro de société
+Suivant

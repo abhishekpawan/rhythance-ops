@@ -1,0 +1,134 @@
+Back to Job Seeker Management
+Job Seeker Profile
+Status: Pending
+Mark Active
+Update Status
+SIN has expired 17 day(s) ago
+SIN Expiry: 2026-10-31
+Ely EtransferInactive
+Employee ID:
+E-0015
+Email:
+jobseeker.hybrid.et@example.test
+Billing Email:
+N/A
+Mobile:
++15555550115
+Location:
+Vancouver, BC
+Joined:
+2026-09-01, 10:00 a.m.
+Last Updated:
+2026-09-01, 10:00 a.m.
+DOB:
+1995-11-30
+Uploaded Documents
+No documents uploaded.
+Personal Information
+First Name:
+Ely
+Last Name:
+Etransfer
+Email:
+jobseeker.hybrid.et@example.test
+Billing Email:
+N/A
+Mobile:
++15555550115
+Date of Birth:
+1995-11-30
+Identification
+License Number:
+N/A
+Passport Number:
+N/A
+SIN Number:
+900000004
+SIN Expiry: {{date}}:
+2026-10-31
+Work/Study Permit UCI:
+1234567890
+Work/Study Permit Expiry:
+2027-04-30
+Business Number:
+N/A
+Corporation Name/Number:
+N/A
+Address
+Street:
+15 Test Crescent
+City:
+Vancouver
+Province:
+BC
+Postal Code:
+V6B 1C1
+Qualifications
+Work Preference:
+Part-time
+Bio:
+Hybrid SIN and e-Transfer, not yet verified. Synthetic profile.
+License Type:
+N/A
+Experience:
+None
+Manual Driving:
+N/A
+Availability:
+Weekends
+Weekend Availability:
+Yes
+Compensation
+Payrate Type:
+Hourly
+Pay Rate:
+20
+Payment Method:
+SIN and e-Transfer
+HST/GST:
+N/A
+SIN Hours:
+30
+Cash Deduction:
+5
+Overtime Enabled:
+N/A
+Meta Information
+Created By
+Name:
+Test Recruiter
+Email:
+recruiter@example.test
+User Type:
+recruiter
+Account Created At:
+<date>
+Last Updated By
+Name:
+Test Recruiter
+Email:
+recruiter@example.test
+User Type:
+recruiter
+Last Updated At:
+2026-09-01, 10:00 a.m.
+Positions
+Loader
+PW001
+ACTIVE
+Pacific Test Warehousing Client
+Vancouver, BC
+2026-09-30 -
+Duration: 1 month
+Part-time
+Temporary
+Warehouse
+None
+Digital Consent Records for Ely Etransfer
+autofill-agreement.pdf
+Completed
+Sent: 2026-10-11, 10:00 a.m.
+Completed: 2026-10-12, 12:00 p.m.
+Consented Name: Ely Etransfer
+Status: completed
+View Consent Record

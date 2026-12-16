@@ -1,0 +1,9 @@
+Update Profile Status
+Verified
+Rejected
+Pending
+Rejection Reason *
+Please provide a reason for rejection
+This reason will be stored with the profile and may be shown to the user
+Cancel
+Update Status

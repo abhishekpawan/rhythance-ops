@@ -1,0 +1,3 @@
+SIN Expiry is required for temporary residents (SIN starting with '9')
+Work/Study Permit UCI is required for temporary residents
+Work/Study Permit expiry date is required for temporary residents

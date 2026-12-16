@@ -1,0 +1,6 @@
+Informations d'adresse
+Veuillez fournir votre adresse actuelle. Tous les champs sont obligatoires.
+Adresse de la rue
+Ville
+Province
+Code postal

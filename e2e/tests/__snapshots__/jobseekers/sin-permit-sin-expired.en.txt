@@ -1,0 +1,3 @@
+TABLE 1
+HEADER: Status | Name | Email | Phone Number | SIN Number | SIN Expiry | Work Permit UCI | Work Permit Expiry | SIN Status All Statuses Expired Expiring in 30 days Expiring in 60 days Expiring in 90 days Expires after 90 days | Work Permit Status All Statuses Expired Expiring in 30 days Expiring in 60 days Expiring in 90 days Expires after 90 days | Actions View Profile
+ROW: Inactive | Ely Etransfer | jobseeker.hybrid.et@example.test | +15555550115 | 900000004 | Nov 1, 2026 | 1234567890 | May 1, 2027 | Expired 16 day(s) ago | 165 day(s) remaining | 

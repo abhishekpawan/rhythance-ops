@@ -1,0 +1,7 @@
+TABLE 1
+HEADER: Status | Name | Email | Phone Number | SIN Number | SIN Expiry | Work Permit UCI | Work Permit Expiry | SIN Status All Statuses Expired Expiring in 30 days Expiring in 60 days Expiring in 90 days Expires after 90 days | Work Permit Status All Statuses Expired Expiring in 30 days Expiring in 60 days Expiring in 90 days Expires after 90 days | Actions View Profile
+ROW: Inactive | Ely Etransfer | jobseeker.hybrid.et@example.test | +15555550115 | 900000004 | Nov 1, 2026 | 1234567890 | May 1, 2027 | Expired 16 day(s) ago | 165 day(s) remaining | 
+ROW: Active | Corey Corporate | jobseeker.corp@example.test | +15555550114 | 900000003 | Dec 20, 2026 | 12345678 | Dec 1, 2026 | 33 day(s) remaining | 14 day(s) remaining | 
+ROW: Active | Hana Hybrid | jobseeker.hybrid@example.test | +15555550113 | N/A | N/A | N/A | N/A | N/A | N/A | 
+ROW: Active | Casey Cashman | jobseeker.cash@example.test | +15555550112 | 000000002 | N/A | N/A | N/A | N/A | N/A | 
+ROW: Active | Sam Sinclair | jobseeker.sin@example.test | +15555550111 | 000000001 | N/A | N/A | N/A | N/A | N/A | 

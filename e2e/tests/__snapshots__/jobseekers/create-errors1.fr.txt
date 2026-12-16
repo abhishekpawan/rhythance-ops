@@ -1,0 +1,6 @@
+Le prénom est obligatoire
+Le nom de famille est obligatoire
+La date de naissance est obligatoire
+Un email valide est requis
+Le numéro de téléphone portable est obligatoire
+String must contain at least 1 character(s)

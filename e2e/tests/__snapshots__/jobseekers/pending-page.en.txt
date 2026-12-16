@@ -1,0 +1,35 @@
+Demo Auto-Fill
+Step 1
+Save Draft
+Create Jobseeker Profile
+1
+Personal Info
+2
+Address
+3
+Qualifications
+4
+Documents
+Personal Information
+Please provide your basic personal information. Fields marked with * are required.
+First Name
+Last Name
+Date of Birth
+Must be at least 18 years old and cannot be in the future
+Email
+Email cannot be changed as it's used as a unique identifier for this profile.
+Billing Email (Optional)
+Separate email address for billing and invoice purposes. If not provided, invoices will be sent to the primary email.
+Mobile Number
+Mobile number cannot be changed as it's used as a unique identifier for this profile.
+At least one ID required
+License Number
+Passport Number
+Additional Information
+The following fields are optional but may be required for certain positions.
+SIN (Social Insurance Number)
+Enter a valid 9-digit Canadian SIN using numbers only (no spaces or dashes). This information is encrypted and securely stored.
+SIN Expiry Date
+Business/HST/GST Number
+Corporation Name/Number
+Next
