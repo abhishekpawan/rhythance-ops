@@ -19,7 +19,7 @@
 621 client/src/pages/JobseekerProfile/JobseekerDrafts.tsx
 712 client/src/pages/JobseekerProfile/PersonalInfoForm.tsx
 384 client/src/pages/JobseekerProfile/ProfileAccountCreated.tsx
-2065 client/src/pages/JobseekerProfile/ProfileCreate.tsx
+2045 client/src/pages/JobseekerProfile/ProfileCreate.tsx
 473 client/src/pages/JobseekerProfile/profileSchemas.ts
 310 client/src/pages/Legal/TermsOfService.tsx
 513 client/src/pages/RecruiterHierarchy.tsx

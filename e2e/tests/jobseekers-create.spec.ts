@@ -502,14 +502,11 @@ for (const language of ["en", "fr"] as const) {
         await nextButton(page).click();
         await expect(page.locator("#street")).toHaveValue("9 Journey Street");
         await fill(page, "street", "10 Changed Street");
-        // The form ignores Update Profile for about 1.5 seconds after the last Next (inbox 164: it treats the click as the
-        // page opening), so press it until the request is sent (a person is slower than that).
-        await expect(async () => {
-          await page.locator('.form-navigation button[type="submit"]').click();
-          await expect
-            .poll(() => calls.updates.length, { timeout: 2_500 })
-            .toBeGreaterThan(0);
-        }).toPass({ timeout: 30_000 });
+        // One press of Update Profile, right after the Next and the typing, is enough (inbox 164: the form used to ignore it
+        // for 1.5 seconds), and nothing was sent before it.
+        expect(calls.updates).toHaveLength(0);
+        await page.locator('.form-navigation button[type="submit"]').click();
+        await expect.poll(() => calls.updates.length).toBe(1);
         const update = await answered(calls.updates);
         expect(update.url()).toMatch(
           new RegExp(`/api/jobseekers/profile/${id}/update$`)

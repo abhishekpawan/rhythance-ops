@@ -453,10 +453,9 @@ export function ProfileCreate({
           // Reset form with fetched data
           methods.reset(formData);
 
-          // Reset the initialLoad flag after a delay to prevent auto-submission
-          setTimeout(() => {
-            isInitialLoad.current = false;
-          }, 1000); // Increased from 500ms to 1000ms for more reliability
+          // The stored data is in the form: from now on a press of Update Profile is a real one (until then it is ignored,
+          // so an empty form is never saved over the profile). No timer: a press is never dropped after the load.
+          isInitialLoad.current = false;
         } catch (err) {
           console.error("Error loading profile for editing:", err);
           setError(
@@ -518,10 +517,7 @@ export function ProfileCreate({
         } finally {
           setLoading("formLoading", false);
           // Reset the initialLoad flag after loading is complete
-          setTimeout(() => {
-            isInitialLoad.current = false;
-            console.log("Reset isInitialLoad flag after draft load");
-          }, 500);
+          isInitialLoad.current = false;
         }
       };
 
@@ -667,23 +663,7 @@ export function ProfileCreate({
     }
   }, [currentStep, userInteracted, methods, isEditMode, isDraftEditMode]);
 
-  // Track if the component just mounted
-  const justMounted = useRef(true);
   const isFormLoaded = useRef(false); // Add a new flag to track when form is actually loaded
-
-  useEffect(() => {
-    // Set justMounted to false after component mounts
-    const timer = setTimeout(() => {
-      justMounted.current = false;
-      console.log("justMounted set to false");
-    }, 1500); // Increased from 1000ms to 1500ms for better reliability
-
-    // Track when user has interacted with the form
-    return () => {
-      clearTimeout(timer);
-      previousUserInteraction.current = userInteracted;
-    };
-  }, [userInteracted]);
 
   // Add a specific effect to handle draft loading completion
   useEffect(() => {
@@ -1287,8 +1267,8 @@ export function ProfileCreate({
   const handleSubmit = async (data: JobseekerProfileFormData) => {
     // AGGRESSIVE protection against auto-submission in edit mode
     if (isEditMode) {
-      // If component just mounted or initial load
-      if (justMounted.current || isInitialLoad.current) {
+      // If the profile is not loaded into the form yet
+      if (isInitialLoad.current) {
         return;
       }
 
@@ -1926,8 +1906,8 @@ export function ProfileCreate({
               // Only prevent auto-submission if we're REALLY in initial load
               if (
                 (isEditMode || isDraftEditMode) &&
-                (justMounted.current ||
-                  (isInitialLoad.current && !isFormLoaded.current))
+                isInitialLoad.current &&
+                !isFormLoaded.current
               ) {
                 return;
               }
@@ -1986,7 +1966,7 @@ export function ProfileCreate({
                         setUserInteracted(true);
                       }}
                       disabled={
-                        (isLoading && justMounted.current) ||
+                        loadingStates.formLoading ||
                         recruiterEditRequiresGovernmentId
                       }
                       title={
@@ -2017,7 +1997,7 @@ export function ProfileCreate({
                     setUserInteracted(true);
                   }}
                   disabled={
-                    (isLoading && justMounted.current) ||
+                    loadingStates.formLoading ||
                     recruiterEditRequiresGovernmentId
                   }
                   title={

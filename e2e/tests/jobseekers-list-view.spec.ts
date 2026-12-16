@@ -576,13 +576,11 @@ for (const language of ["en", "fr"] as const) {
           .click();
         await expect(page.locator("#street")).toBeVisible();
         await page.locator("#street").fill("11 Resubmitted Street");
-        // the form ignores Update Profile for about 1.5 seconds after a Next (inbox 164)
-        await expect(async () => {
-          await page.locator('.form-navigation button[type="submit"]').click();
-          await expect(page.locator(".confirmation-modal")).toBeVisible({
-            timeout: 2_500,
-          });
-        }).toPass({ timeout: 30_000 });
+        // one press of Update Profile, right after the Next and the typing, opens the question (inbox 164: the form used to
+        // ignore it for 1.5 seconds)
+        expect(calls.updates).toHaveLength(0);
+        await page.locator('.form-navigation button[type="submit"]').click();
+        await expect(page.locator(".confirmation-modal")).toBeVisible();
         const note = lines(
           await page.locator(".confirmation-modal").innerText()
         );
