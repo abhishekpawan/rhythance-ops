@@ -74,7 +74,9 @@ describe("PUT /api/jobseekers/profile/:id/update: who may change a profile", () 
     }
     const same = (r: string) =>
       JSON.stringify((out[r] as any).answer.profile, (k, v) =>
-        ["id", "user_id", "email", "last_name"].includes(k) ? "<x>" : v
+        ["id", "user_id", "email", "last_name", "created_at"].includes(k)
+          ? "<x>"
+          : v
       );
     for (const role of SCREEN_WRITERS)
       expect(same(role), role).toEqual(same("admin"));
