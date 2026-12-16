@@ -1,0 +1,2 @@
+HEADER: NAME | EMAIL | PHONE | USER ROLES | EMAIL VERIFIED | MANAGER NAMES
+ROW: Test Recruiter Director | recruiter.director@example.test | +15555550100 | RECRUITER DIRECTOR | Verified | ASSIGN

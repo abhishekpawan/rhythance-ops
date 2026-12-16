@@ -1,0 +1,43 @@
+Test Super Admin
+superadmin@example.test
+Admin
+Test Admin
+admin@example.test
+Admin
+II
+Ivy Invited
+recruiter.invited@example.test
+Recruiter
+NN
+Nora Nophone
+recruiter.nophone@example.test
+Recruiter
+TR
+Test Recruiter Director
+recruiter.director@example.test
+Recruiter
+TS
+Test Sales
+sales@example.test
+Recruiter
+TA
+Test Accountant Manager
+accountant.manager@example.test
+Recruiter
+TR
+Test Recruiter Manager
+recruiter.manager@example.test
+Recruiter
+1
+PP
+Pia Pinned
+recruiter.pinned@example.test
+Recruiter
+TB
+Test Bookkeeper
+bookkeeper@example.test
+Recruiter
+TR
+Test Recruiter
+recruiter@example.test
+Recruiter

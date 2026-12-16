@@ -1,0 +1,2 @@
+HEADER: NAME | EMAIL | PHONE | USER ROLES | EMAIL VERIFIED | MANAGER NAMES
+ROW: Una Unconfirmed | jobseeker.unconfirmed@example.test | +15555550163 | JOB SEEKER | Not Verified | N/A

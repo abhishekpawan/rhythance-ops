@@ -1,0 +1,2 @@
+HEADER: NAME | EMAIL | PHONE | USER ROLES | EMAIL VERIFIED | MANAGER NAMES
+ROW: Nora Nophone | recruiter.nophone@example.test | N/A | RECRUITER | Verified | ASSIGN

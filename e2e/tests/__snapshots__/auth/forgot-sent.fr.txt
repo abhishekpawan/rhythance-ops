@@ -1,0 +1,5 @@
+Vérifiez votre email
+Nous avons envoyé un lien de réinitialisation de mot de passe à journey.forgot@example.test. Cliquez sur le lien pour réinitialiser votre mot de passe.
+Vous n'avez pas reçu d'email ? Vérifiez votre dossier spam ou demandez un nouveau lien de réinitialisation.
+Réessayer
+Retour à la connexion

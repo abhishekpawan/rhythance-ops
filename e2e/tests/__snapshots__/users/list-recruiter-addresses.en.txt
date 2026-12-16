@@ -1,0 +1,6 @@
+HEADER: NAME | EMAIL | PHONE | USER ROLES | EMAIL VERIFIED | MANAGER NAMES
+ROW: Ivy InvitedInvited | recruiter.invited@example.test | N/A | RECRUITER | Not Verified | ASSIGN
+ROW: Nora Nophone | recruiter.nophone@example.test | N/A | RECRUITER | Verified | ASSIGN
+ROW: Pia Pinned | recruiter.pinned@example.test | +15555550162 | RECRUITER | Verified | TEST RECRUITER MANAGER
+ROW: Test Recruiter Director | recruiter.director@example.test | +15555550100 | RECRUITER DIRECTOR | Verified | ASSIGN
+ROW: Test Recruiter Manager | recruiter.manager@example.test | +15555550100 | RECRUITER MANAGER | Verified | ASSIGN

@@ -1,0 +1,5 @@
+Check your email
+We've sent a password reset link to journey.forgot@example.test. Click the link to reset your password.
+Didn't receive an email? Check your spam folder or request another reset link.
+Try again
+Back to login

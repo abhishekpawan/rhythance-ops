@@ -1,0 +1,4 @@
+Account Completed Successfully!
+Account completed successfully! You can now access the application.
+Your account is ready. You can log in now.
+Go to Login

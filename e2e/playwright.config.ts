@@ -17,6 +17,8 @@ const ALL_PROJECTS: Project[] = [
       /positions-.*\.spec\.ts/,
       /jobseekers-.*\.spec\.ts/,
       /jobseeker-pay-table\.spec\.ts/,
+      /auth-sign-up\.spec\.ts/,
+      /users-admin\.spec\.ts/,
     ],
     dependencies: ["setup"],
   },
@@ -122,6 +124,19 @@ const ALL_PROJECTS: Project[] = [
     testMatch: /jobseeker-pay-table\.spec\.ts/,
     dependencies: ["positions-assign"],
   },
+  // The Auth and users journeys make and remove sign-in accounts (every address starts with "journey.") and the All Users
+  // list reads all of them: each file is a project that waits for the one before, the first for the pay table journey,
+  // so nothing else is running while one of them has an account of its own.
+  {
+    name: "auth-sign-up",
+    testMatch: /auth-sign-up\.spec\.ts/,
+    dependencies: ["jobseeker-pay-table"],
+  },
+  {
+    name: "users-admin",
+    testMatch: /users-admin\.spec\.ts/,
+    dependencies: ["auth-sign-up"],
+  },
 ];
 
 // Which journeys run. Unset (or "all"): every project above, as on one machine. CI runs the parts below in parallel,
@@ -153,6 +168,8 @@ const PARTS: Record<string, string[]> = {
     "positions-list-view",
     "positions-assign",
     "jobseeker-pay-table",
+    "auth-sign-up",
+    "users-admin",
   ],
 };
 

@@ -1,0 +1,9 @@
+Définir les rôles: Role Journey
+Recruteur
+Teneur de livres
+Gestionnaire du recrutement
+Gestionnaire comptable
+Ventes
+Directeur du recrutement
+Annuler
+Sauvegarder

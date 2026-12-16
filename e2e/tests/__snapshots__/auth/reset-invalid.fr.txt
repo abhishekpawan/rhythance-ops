@@ -1,0 +1,3 @@
+Lien de réinitialisation invalide
+Le lien de réinitialisation du mot de passe est invalide ou a expiré. Veuillez en demander un nouveau.
+Demander un nouveau lien de réinitialisation

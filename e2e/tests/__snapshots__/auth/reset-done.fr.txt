@@ -1,0 +1,3 @@
+Mot de passe réinitialisé avec succès
+Votre mot de passe a été réinitialisé avec succès. Vous serez redirigé vers la page de connexion sous peu.
+Aller à la connexion

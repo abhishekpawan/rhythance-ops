@@ -1,0 +1,20 @@
+Test Admin
+Administrateur
+Informations de contact
+ADRESSE EMAIL
+admin@example.test
+Vérifié
+NUMÉRO DE TÉLÉPHONE
++15555550100
+En attente
+Informations du compte
+RÔLE(S) UTILISATEUR ASSIGNÉ(S)
+Administrateur
+COMPTE CRÉÉ
+<date>
+EMAIL CONFIRMÉ
+<date>
+DERNIÈRE CONNEXION
+<date>
+Actions du compte
+Réinitialiser le mot de passe

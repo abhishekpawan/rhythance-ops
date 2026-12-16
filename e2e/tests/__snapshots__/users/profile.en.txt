@@ -1,0 +1,20 @@
+Test Admin
+Administrator
+Contact Information
+EMAIL ADDRESS
+admin@example.test
+Verified
+PHONE NUMBER
++15555550100
+Pending
+Account Information
+ASSIGNED USER ROLE(S)
+Administrator
+ACCOUNT CREATED
+<date>
+EMAIL CONFIRMED
+<date>
+LAST SIGN IN
+<date>
+Account Actions
+Reset Password

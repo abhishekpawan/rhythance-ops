@@ -1,0 +1,3 @@
+Invalid Access
+This page can only be accessed through a valid invitation link. Your invitation link may have expired, been used already, or is invalid.
+Please contact your administrator to send a new invitation link to complete your signup process.

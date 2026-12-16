@@ -1,0 +1,2 @@
+HEADER: NOM | EMAIL | TÉLÉPHONE | RÔLES UTILISATEUR | EMAIL VÉRIFIÉ | NOMS DES GESTIONNAIRES
+ROW: Nora Nophone | recruiter.nophone@example.test | N/A | RECRUTEUR | Vérifié | ATTRIBUER

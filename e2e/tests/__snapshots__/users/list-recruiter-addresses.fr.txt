@@ -1,0 +1,6 @@
+HEADER: NOM | EMAIL | TÉLÉPHONE | RÔLES UTILISATEUR | EMAIL VÉRIFIÉ | NOMS DES GESTIONNAIRES
+ROW: Ivy InvitedInvité | recruiter.invited@example.test | N/A | RECRUTEUR | Non Vérifié | ATTRIBUER
+ROW: Nora Nophone | recruiter.nophone@example.test | N/A | RECRUTEUR | Vérifié | ATTRIBUER
+ROW: Pia Pinned | recruiter.pinned@example.test | +15555550162 | RECRUTEUR | Vérifié | TEST RECRUITER MANAGER
+ROW: Test Recruiter Director | recruiter.director@example.test | +15555550100 | DIRECTEUR DU RECRUTEMENT | Vérifié | ATTRIBUER
+ROW: Test Recruiter Manager | recruiter.manager@example.test | +15555550100 | GESTIONNAIRE DU RECRUTEMENT | Vérifié | ATTRIBUER

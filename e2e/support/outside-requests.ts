@@ -12,11 +12,14 @@ export const OUTSIDE_LOG = path.resolve(
 );
 
 /**
- * What the app tries to reach on purpose. Nothing: since SPEED-1 the Inter font is served by the app itself
- * (client/src/fonts/). The one entry is a made-up host that only the guard journey (tests/guard.spec.ts) asks for,
- * to prove that a known host is aborted and counted; no page of the app uses it.
+ * What the app tries to reach on purpose. Since SPEED-1 the Inter font is served by the app itself
+ * (client/src/fonts/). One entry is a made-up host that only the guard journey (tests/guard.spec.ts) asks for, to prove
+ * that a known host is aborted and counted. The other is the phone number box of the sign-up and complete sign-up
+ * pages (react-phone-number-input), which loads the flag of the chosen country from a public host (R-10, inbox row).
  */
 export const KNOWN_OUTSIDE_HOSTS: Record<string, string> = {
+  "purecatamphetamine.github.io":
+    "country flag pictures of the phone number box (sign-up, complete sign-up)",
   "guard-probe.example.invalid":
     "asked only by tests/guard.spec.ts, on purpose",
 };

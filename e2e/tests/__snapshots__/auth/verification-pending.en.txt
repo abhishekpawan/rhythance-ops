@@ -1,0 +1,5 @@
+Check your email
+We've sent a verification email to journey.signup@example.test. Click the link in the email to verify your account.
+Didn't receive an email? Check your spam folder or request a new verification link.
+Resend verification email
+Back to login

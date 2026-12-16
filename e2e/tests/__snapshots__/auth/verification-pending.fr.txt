@@ -1,0 +1,5 @@
+Vérifiez votre email
+Nous avons envoyé un email de vérification à journey.signup@example.test. Cliquez sur le lien dans l'email pour vérifier votre compte.
+Vous n'avez pas reçu d'email ? Vérifiez votre dossier spam ou demandez un nouveau lien de vérification.
+Renvoyer l'email de vérification
+Retour à la connexion

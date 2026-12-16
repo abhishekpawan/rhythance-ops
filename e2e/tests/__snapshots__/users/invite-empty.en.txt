@@ -1,0 +1,4 @@
+Email and name are required
+Name
+Email
+Send Invite
