@@ -177,7 +177,7 @@ export interface JobseekerDraftResponse {
   updatedByUserId?: string;
 }
 
-export interface JobseekerDraft {
+interface JobseekerDraft {
   id: string;
   user_id: string;
   data: Record<string, unknown>;

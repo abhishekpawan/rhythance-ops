@@ -1,8 +1,8 @@
 import { CheckCircle2, Loader2 } from "lucide-react";
 
-export type SubmissionOverlayStepStatus = "pending" | "active" | "complete";
+type SubmissionOverlayStepStatus = "pending" | "active" | "complete";
 
-export interface SubmissionOverlayStep {
+interface SubmissionOverlayStep {
   key: string;
   label: string;
   description: string;

@@ -59,10 +59,6 @@ export interface ProfileData {
 }
 
 // Define response types
-export interface ProfileResponse {
-  profile: ProfileData;
-}
-
 export interface DraftResponse {
   draft: ProfileData | null;
   currentStep: number;
@@ -127,17 +123,6 @@ export const updateProfile = async (id: string, profileData: ProfileData) => {
       const errorMessage =
         error.response.data.error || "Failed to update profile";
       throw new Error(errorMessage);
-    }
-    throw error;
-  }
-};
-export const getProfile = async (): Promise<ProfileResponse> => {
-  try {
-    const response = await api.get("/api/profile");
-    return response.data;
-  } catch (error) {
-    if (axios.isAxiosError(error) && error.response) {
-      throw new Error(error.response.data.error || "Failed to fetch profile");
     }
     throw error;
   }
