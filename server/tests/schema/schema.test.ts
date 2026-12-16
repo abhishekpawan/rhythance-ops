@@ -135,7 +135,7 @@ describe("schema comparison", () => {
   });
 });
 
-describe("migrations 032 to 035 and 037 to 042 run twice", () => {
+describe("migrations 032 to 035 and 037 to 043 run twice", () => {
   it("change nothing the second time, and nothing fails", async () => {
     const before = (await listLocal()).sort();
     for (const file of [
@@ -152,6 +152,7 @@ describe("migrations 032 to 035 and 037 to 042 run twice", () => {
       "040_drop_dead_staff_policies.sql",
       // 032 also grants the activity table's write privileges again; 042 takes them away
       "042_activity_log_tamper_proof.sql",
+      "043_jobseeker_profile_triggers_as_production.sql",
     ]) {
       const r = psql(stack().dbUrl, { file: path.join(MIGRATIONS_DIR, file) });
       expect(

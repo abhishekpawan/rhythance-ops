@@ -939,7 +939,7 @@ export function JobSeekerProfile() {
       setIsDeleting(true);
       await deleteJobseeker(id);
       setIsDeleteConfirmationOpen(false);
-      navigate("/jobseekers", {
+      navigate("/jobseeker-management", {
         state: { message: t("jobSeekerProfile.profileDeleted") },
       });
     } catch (err) {
@@ -1377,7 +1377,7 @@ export function JobSeekerProfile() {
             {error || t("jobSeekerProfile.failedToLoadProfile")}
           </p>
           <div className="error-actions">
-            <button className="button " onClick={() => navigate("/jobseekers")}>
+            <button className="button " onClick={() => navigate("/jobseeker-management")}>
               {t("buttons.back")}
             </button>
             <button

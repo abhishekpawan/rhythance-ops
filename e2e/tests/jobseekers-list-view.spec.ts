@@ -153,7 +153,7 @@ for (const language of ["en", "fr"] as const) {
     );
 
     base(
-      "delete from the list: the button asks first, cancel keeps the profile, confirm fails and says why (inbox 162)",
+      "delete from the list: the button asks first, cancel keeps the profile, confirm deletes it and says so (inbox 162)",
       async ({ page }) => {
         const calls = watchJobseekerCalls(page);
         const made = await createProfileThroughServer("delete");
@@ -177,21 +177,22 @@ for (const language of ["en", "fr"] as const) {
         await modal.locator(".modal-actions button").nth(1).click();
         await expect(async () => {
           expect(calls.deletes.length).toBeGreaterThan(0);
-          expect((await calls.deletes[0].response())?.status()).toBe(500);
+          expect((await calls.deletes[0].response())?.status()).toBe(200);
         }).toPass();
-        await expect(modal).toContainText(/.{5,}/);
-        await expect(async () =>
-          expect(clean(await modal.innerText())).not.toEqual(asked)
-        ).toPass();
-        const failed = clean(await modal.innerText()).replace(
-          /R9 Journey delete/,
-          "<name>"
-        );
-        expect(`${asked}\n${failed}\n`).toMatchSnapshot([
+        await expect(modal).toBeHidden();
+        const said = page
+          .getByText(/Profile deleted successfully|Profil supprimé avec succès/)
+          .first();
+        await expect(said).toBeVisible();
+        const message = clean(await said.innerText());
+        // the list asked for this address now holds the "no profile" row
+        const rest = await listRows(page, 1);
+        expect(rest).not.toContain(made.email);
+        expect(`${asked}\n${message}\n${rest}`).toMatchSnapshot([
           "jobseekers",
           `delete-modal.${language}.txt`,
         ]);
-        expect(await profileRow(made.profile.id)).not.toBeNull();
+        expect(await profileRow(made.profile.id)).toBeNull();
       }
     );
   });
@@ -251,6 +252,36 @@ for (const language of ["en", "fr"] as const) {
         lines(await page.locator("body").innerText()).slice(0, 500)
       ).toMatchSnapshot(["jobseekers", `view-unknown.${language}.txt`]);
     });
+
+    base(
+      "delete from the view: confirm deletes the profile and lands on the list with the message (inbox 162)",
+      async ({ page }) => {
+        const calls = watchJobseekerCalls(page);
+        const made = await createProfileThroughServer("viewdelete");
+        const id = made.profile.id as string;
+        await page.goto(`/jobseekers/${id}`);
+        await expect(page.locator(".profile-details")).toBeVisible();
+        await page.locator(".delete-btn").click();
+        const modal = page.locator(".confirmation-modal");
+        await expect(modal).toBeVisible();
+        await modal.locator(".modal-actions button").nth(1).click();
+        await expect(async () => {
+          expect(calls.deletes.length).toBeGreaterThan(0);
+          expect((await calls.deletes[0].response())?.status()).toBe(200);
+        }).toPass();
+        // the list page of Job Seeker Management, with the deleted message (the view used to send the user to a path
+        // with no page)
+        await page.waitForURL("**/jobseeker-management");
+        await expect(
+          page
+            .getByText(
+              /Profile deleted successfully|Profil supprimé avec succès/
+            )
+            .first()
+        ).toBeVisible();
+        expect(await profileRow(id)).toBeNull();
+      }
+    );
 
     base(
       "verify, reject without a reason, reject with one, back to pending: each is one request and one stored change",

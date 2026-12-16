@@ -1,2 +1,3 @@
 Supprimer le profil Êtes-vous sûr de vouloir supprimer le profil de <name> ? Cette action est irréversible. Annuler Supprimer le profil
-Supprimer le profil Êtes-vous sûr de vouloir supprimer le profil de <name> ? Cette action est irréversible. Erreur : Failed to delete jobseeker profile Annuler Supprimer le profil
+Profil supprimé avec succès
+Aucun profil ne correspond à vos critères de recherche.

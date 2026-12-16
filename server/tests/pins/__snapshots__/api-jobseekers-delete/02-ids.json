@@ -25,10 +25,17 @@
       "message": "This resource is only accessible to: admin, recruiter_manager, recruiter_director"
     }
   },
-  "a seeded profile as the admin (the delete fails, nothing goes)": {
-    "status": 500,
+  "a profile as the admin": {
+    "status": 200,
     "answer": {
-      "error": "Failed to delete jobseeker profile"
+      "message": "Profile deleted successfully",
+      "deletedId": "<uuid>"
+    }
+  },
+  "the same profile a second time": {
+    "status": 404,
+    "answer": {
+      "error": "Jobseeker profile not found"
     }
   },
   "the account id instead of the profile id": {

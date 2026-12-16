@@ -170,12 +170,9 @@ const SEEDED_JOBSEEKER_DRAFTS = [4001, 4002, 4003].map(
  * themselves (`sweepJobseekers`).
  */
 export function putBackJobseekerWrites(dbUrl) {
-  // the delete trigger of jobseeker_profiles fails on every delete (inbox 162: its `user_id` is ambiguous), so the rows
-  // are removed with triggers off; nothing in the seed points at a profile this module makes
+  // nothing in the seed points at a profile this module makes
   const sql = `
-    SET session_replication_role = replica;
     DELETE FROM public.jobseeker_profiles WHERE id NOT IN (${quoted(SEEDED_PROFILES)});
-    SET session_replication_role = origin;
     DELETE FROM public.jobseeker_profile_drafts WHERE id NOT IN (${quoted(SEEDED_JOBSEEKER_DRAFTS)});
     DELETE FROM public.consent_records
       WHERE consentable_id IN (SELECT id FROM auth.users WHERE email LIKE 'r9-%@example.test');

@@ -6,12 +6,16 @@
     "recruiter_director"
   ],
   "reached": {
-    "status": 500,
+    "status": 200,
     "answer": {
-      "error": "Failed to delete jobseeker profile"
+      "message": "Profile deleted successfully",
+      "deletedId": "<the profile's id>"
     }
   },
-  "accountAfter": {
+  "accountAfterTheDelete": {
+    "hasProfile": false
+  },
+  "accountAfterARefusedDelete": {
     "hasProfile": true
   },
   "refused": {
