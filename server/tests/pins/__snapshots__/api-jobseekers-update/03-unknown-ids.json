@@ -1,0 +1,26 @@
+{
+  "admin unknown id": {
+    "status": 404,
+    "answer": {
+      "error": "Profile not found"
+    }
+  },
+  "admin not an id": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to verify profile existence"
+    }
+  },
+  "js:sin unknown id": {
+    "status": 404,
+    "answer": {
+      "error": "Profile not found"
+    }
+  },
+  "js:sin not an id": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to verify profile existence"
+    }
+  }
+}

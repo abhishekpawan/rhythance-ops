@@ -1,0 +1,412 @@
+// API pins for PUT /api/jobseekers/profile/:id/update, the Edit Profile save (R-9, recorded on the code as it is, before
+// the split).
+//
+// No role check on the route. The handler reads the profile first (an id nobody has is a 404 for everybody), then lets in
+// staff (all eight accounts, the bookkeeper, the accountant manager and sales too: inbox 158) or the profile's owner. A
+// jobseeker may change their own profile and, with it, the fields no screen gives them: the employee number, the pay
+// and bill rates, the payment method, the cash deduction, the HST/GST, the SIN hours cap and the overtime rates are all
+// stored (inbox 159, security). `verification_status`, `user_id`, the creator fields and `id` are not read from the body.
+//
+// Writes only on profiles this file makes (e-mail "r9-"); the seeded profiles are asked about (403) and never written.
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { noTokenAnswers, pin } from "./module-helpers";
+import {
+  ALL_STAFF,
+  aiChecks,
+  answerOf,
+  answerOfRun,
+  BEYOND_SCREEN,
+  call,
+  documentsFor,
+  jobseekerActivity,
+  JOBSEEKERS,
+  makeProfile,
+  newAiChecks,
+  NO_SUCH_ID,
+  nextEmail,
+  patch,
+  profileRow,
+  PROFILES,
+  refusedWrites,
+  SCREEN_WRITERS,
+  seededSnapshot,
+  seededState,
+  sweepJobseekers,
+  withToken,
+  type Body,
+  type Seeded,
+} from "./jobseeker-helpers";
+
+const DIR = "api-jobseekers-update";
+const upd = (id: string) => `/api/jobseekers/profile/${id}/update`;
+const put = (who: Parameters<typeof call>[0], id: string, body: unknown) =>
+  call(who, upd(id), { method: "PUT", body });
+
+/** The stored row without what differs between runs. */
+const stored = (row: Record<string, any> | null) => {
+  if (!row) return row;
+  const { id, user_id, last_activity_at, ...rest } = row;
+  return rest;
+};
+
+let before: Seeded;
+beforeAll(async () => {
+  await sweepJobseekers();
+  before = await seededSnapshot();
+});
+afterAll(async () => {
+  await sweepJobseekers(before);
+  await seededState(before, true);
+});
+
+describe("PUT /api/jobseekers/profile/:id/update: who may change a profile", () => {
+  it("every staff account changes a profile it did not make (the bookkeeper, the accountant manager and sales too); the answer is the same for each", async () => {
+    const out: Record<string, unknown> = {};
+    for (const role of ALL_STAFF) {
+      const made = await makeProfile("admin", "who");
+      const r = await put(role, made.profile.id, {
+        city: "Ottawa",
+        province: "ON",
+      });
+      expect(r.status, `${role}: ${r.text}`).toBe(200);
+      expect((await profileRow(made.profile.id)).city).toBe("Ottawa");
+      out[role] = answerOfRun(r);
+    }
+    const same = (r: string) =>
+      JSON.stringify((out[r] as any).answer.profile, (k, v) =>
+        ["id", "user_id", "email", "last_name"].includes(k) ? "<x>" : v
+      );
+    for (const role of ALL_STAFF)
+      expect(same(role), role).toEqual(same("admin"));
+    await pin(DIR, 1, "changed by each staff account", {
+      beyondTheScreens: [...BEYOND_SCREEN],
+      onTheScreens: [...SCREEN_WRITERS],
+      admin: out.admin,
+      sales: (out.sales as any).status,
+    });
+  });
+
+  it("a jobseeker changes their own profile and is refused on another's: seeded profiles are not written, nothing changes", async () => {
+    const mine = await makeProfile("admin", "own");
+    const other = await makeProfile("admin", "other");
+    const own = await withToken(await mine.token(), upd(mine.profile.id), {
+      method: "PUT",
+      body: { city: "Hamilton" },
+    });
+    expect(own.status, own.text).toBe(200);
+    expect((await profileRow(mine.profile.id)).city).toBe("Hamilton");
+    const out: Record<string, unknown> = { own: answerOfRun(own) };
+    const refused = await withToken(await mine.token(), upd(other.profile.id), {
+      method: "PUT",
+      body: { city: "Elsewhere" },
+    });
+    expect(refused.status).toBe(403);
+    expect((await profileRow(other.profile.id)).city).toBe("Toronto");
+    out["another made profile"] = answerOf(refused);
+    // the seeded ones: refused before anything is written
+    out["Sam on Casey's"] = answerOf(
+      await put("js:sin", PROFILES.cash, { city: "Elsewhere" })
+    );
+    out["signed-up jobseeker with no profile on Sam's"] = answerOf(
+      await put("js:signup", PROFILES.sin, { city: "Elsewhere" })
+    );
+    expect((out["Sam on Casey's"] as any).status).toBe(403);
+    await seededState(before);
+    out.refusedStaff = await refusedWrites(
+      ["js:cash", "js:hybrid"],
+      (who) => put(who, mine.profile.id, { city: "Elsewhere" }),
+      async () => (await profileRow(mine.profile.id)).city === "Hamilton"
+    );
+    await pin(DIR, 2, "a jobseeker's own and another's", {
+      ...out,
+      ...(await noTokenAnswers(upd(mine.profile.id), {
+        method: "PUT",
+        body: { city: "x" },
+      })),
+    });
+  });
+
+  it("an id nobody has is a 404 for everyone (before the owner check); something that is not an id is a 500", async () => {
+    const out: Record<string, unknown> = {};
+    for (const who of ["admin", "js:sin"] as const) {
+      out[`${who} unknown id`] = answerOf(
+        await put(who, NO_SUCH_ID, { city: "x" })
+      );
+      out[`${who} not an id`] = answerOf(
+        await put(who, "not-an-id", { city: "x" })
+      );
+    }
+    await pin(DIR, 3, "unknown ids", out);
+  });
+});
+
+describe("PUT /api/jobseekers/profile/:id/update: what a jobseeker can write on their own profile", () => {
+  it("pay, bill, employee number and the rest of the pay fields are stored when the owner sends them; the status, the owner and the creator are not read (inbox 159)", async () => {
+    const made = await makeProfile("admin", "greed", {
+      employeeId: "R9-E-1",
+      payRate: "20.00",
+      billRate: "35.00",
+    });
+    const token = await made.token();
+    const before1 = stored(await profileRow(made.profile.id));
+    const r = await withToken(token, upd(made.profile.id), {
+      method: "PUT",
+      body: {
+        employeeId: "R9-E-2",
+        payRate: "99.99",
+        billRate: "1.01",
+        payrateType: "Monthly",
+        paymentMethod: "SIN and cash",
+        cashDeduction: "50",
+        hstGst: "13%",
+        sinPayrollHoursCap: "12.5",
+        overtimeEnabled: true,
+        overtimeHours: "8",
+        overtimeBillRate: "2",
+        overtimePayRate: "3",
+        verificationStatus: "verified",
+        verification_status: "verified",
+        userId: "00000000-0000-4000-8000-000000000001",
+        user_id: "00000000-0000-4000-8000-000000000001",
+        createdByUserId: "00000000-0000-4000-8000-000000000001",
+        created_by_user_id: "00000000-0000-4000-8000-000000000001",
+        id: "00000000-0000-4000-8000-0000000000aa",
+      },
+    });
+    expect(r.status, r.text).toBe(200);
+    const row = stored(await profileRow(made.profile.id))!;
+    const changed = Object.fromEntries(
+      Object.entries(row).filter(
+        ([k, v]) =>
+          k !== "updated_at" &&
+          JSON.stringify(v) !== JSON.stringify((before1 as any)[k])
+      )
+    );
+    await pin(DIR, 4, "a jobseeker writes their own pay fields", {
+      answer: answerOfRun(r),
+      changedColumns: changed,
+    });
+  });
+
+  it("a payment method that does not use the cash deduction sets it to 0 and clears the hours cap; a hybrid one keeps the cap; the cap alone is read as a number", async () => {
+    const out: Record<string, unknown> = {};
+    const made = await makeProfile("admin", "method");
+    const asked: Array<[string, Body]> = [
+      ["Cash with 10", { paymentMethod: "Cash", cashDeduction: "10" }],
+      [
+        "e-Transfer with 4.5",
+        { paymentMethod: "e-Transfer", cashDeduction: "4.5" },
+      ],
+      [
+        "SIN and cash, cap 20",
+        {
+          paymentMethod: "SIN and cash",
+          cashDeduction: "10",
+          sinPayrollHoursCap: "20",
+        },
+      ],
+      ["SIN and cash, no cap sent", { paymentMethod: "SIN and cash" }],
+      [
+        "SIN and e-Transfer, cap 30.25",
+        { paymentMethod: "SIN and e-Transfer", sinPayrollHoursCap: "30.25" },
+      ],
+      [
+        "SIN-Direct Deposit",
+        {
+          paymentMethod: "SIN-Direct Deposit",
+          cashDeduction: "10",
+          sinPayrollHoursCap: "20",
+        },
+      ],
+      [
+        "Corporation, HST",
+        { paymentMethod: "Corporation-Direct Deposit", hstGst: "13%" },
+      ],
+      ["only a cap, 8", { sinPayrollHoursCap: "8" }],
+      ["only a cap, empty", { sinPayrollHoursCap: "" }],
+      ["only a cap, null", { sinPayrollHoursCap: null }],
+      ["only a cap, text", { sinPayrollHoursCap: "many" }],
+    ];
+    let i = 0;
+    for (const [name, body] of asked) {
+      const r = await put("admin", made.profile.id, body);
+      const row = await profileRow(made.profile.id);
+      out[`${++i}. ${name}`] = {
+        status: r.status,
+        stored: {
+          payment_method: row.payment_method,
+          cash_deduction: row.cash_deduction,
+          sin_payroll_hours_cap: row.sin_payroll_hours_cap,
+          hst_gst: row.hst_gst,
+        },
+        ...(r.status === 200 ? {} : { answer: r.json }),
+      };
+    }
+    await pin(DIR, 5, "the payment method rules", out);
+  });
+
+  it("what an empty value does: a text left empty is not written, so a field cannot be cleared except the billing e-mail, which becomes null", async () => {
+    const made = await makeProfile("admin", "empty", {
+      billingEmail: "billing@example.test",
+    });
+    const r = await put("admin", made.profile.id, {
+      city: "",
+      street: "",
+      bio: "",
+      firstName: "",
+      billingEmail: "",
+      weekendAvailability: false,
+      overtimeEnabled: false,
+    });
+    expect(r.status, r.text).toBe(200);
+    const row = await profileRow(made.profile.id);
+    await pin(DIR, 6, "empty values", {
+      answer: answerOfRun(r),
+      kept: {
+        city: row.city,
+        street: row.street,
+        first_name: row.first_name,
+        billing_email: row.billing_email,
+        weekend_availability: row.weekend_availability,
+      },
+    });
+  });
+});
+
+describe("PUT /api/jobseekers/profile/:id/update: e-mail, status and documents", () => {
+  it("an e-mail that another profile has is a 409; a new e-mail is stored on the profile and not on the sign-in account", async () => {
+    const a = await makeProfile("admin", "mail-a");
+    const b = await makeProfile("admin", "mail-b");
+    const out: Record<string, unknown> = {};
+    out["another profile's e-mail"] = answerOf(
+      await put("admin", a.profile.id, { email: b.email })
+    );
+    out["a seeded e-mail"] = answerOf(
+      await put("admin", a.profile.id, { email: JOBSEEKERS.sin.email })
+    );
+    const fresh = nextEmail("mail-new");
+    const ok = await put("admin", a.profile.id, { email: fresh });
+    expect(ok.status, ok.text).toBe(200);
+    out["a new e-mail"] = {
+      status: ok.status,
+      storedEmail: (await profileRow(a.profile.id)).email === fresh,
+    };
+    out["the same e-mail"] = answerOfRun(
+      await put("admin", a.profile.id, { email: fresh })
+    );
+    await pin(DIR, 7, "the e-mail", out);
+  });
+
+  it("a rejected profile that is changed goes back to pending and keeps its reason; a verified one stays verified", async () => {
+    const out: Record<string, unknown> = {};
+    const rejected = await makeProfile("admin", "rej");
+    await patch("jobseeker_profiles", rejected.profile.id, {
+      verification_status: "rejected",
+      rejection_reason: "R9 blurry",
+    });
+    const r = await put("recruiter", rejected.profile.id, { city: "Oshawa" });
+    expect(r.status, r.text).toBe(200);
+    const row = await profileRow(rejected.profile.id);
+    out.rejected = {
+      status: r.status,
+      verification_status: row.verification_status,
+      rejection_reason: row.rejection_reason,
+    };
+    const verified = await makeProfile("admin", "ver");
+    await patch("jobseeker_profiles", verified.profile.id, {
+      verification_status: "verified",
+      employee_id: "R9-V-1",
+    });
+    await put("recruiter", verified.profile.id, { city: "Oshawa" });
+    const v = await profileRow(verified.profile.id);
+    out.verified = {
+      verification_status: v.verification_status,
+      employee_id: v.employee_id,
+    };
+    const own = await makeProfile("admin", "rej-own");
+    await patch("jobseeker_profiles", own.profile.id, {
+      verification_status: "rejected",
+      rejection_reason: "R9 expired",
+    });
+    const mine = await withToken(await own.token(), upd(own.profile.id), {
+      method: "PUT",
+      body: { bio: "R9 changed by the owner" },
+    });
+    out["the owner resubmits"] = {
+      status: mine.status,
+      verification_status: (await profileRow(own.profile.id))
+        .verification_status,
+    };
+    await pin(DIR, 8, "rejected goes back to pending", out);
+  });
+
+  it("documents: a changed document gets a new id, an unchanged one keeps its id, the required ones are checked on what the profile would hold, and the AI check is called only when documents are sent", async () => {
+    const out: Record<string, unknown> = {};
+    const docs = documentsFor(7);
+    const made = await makeProfile("admin", "docs", { documents: docs });
+    const ids = (row: any) => row.documents.map((d: any) => d.id);
+    const idsBefore = ids(await profileRow(made.profile.id));
+    const calls0 = aiChecks().length;
+    // same documents, one title changed
+    const r1 = await put("admin", made.profile.id, {
+      documents: [{ ...docs[0], documentTitle: "R9 renamed" }, docs[1]],
+    });
+    expect(r1.status, r1.text).toBe(200);
+    const after = await profileRow(made.profile.id);
+    out["a title changed"] = {
+      status: r1.status,
+      firstIdChanged: ids(after)[0] !== idsBefore[0],
+      secondIdKept: ids(after)[1] === idsBefore[1],
+      aiChecks: (await newAiChecks(calls0, 1)).map((c) => c.path),
+    };
+    const calls1 = aiChecks().length;
+    const r2 = await put("admin", made.profile.id, { city: "Barrie" });
+    out["no documents sent"] = {
+      status: r2.status,
+      aiChecks: (await newAiChecks(calls1, 0)).length,
+    };
+    out["documents without the SIN one"] = answerOf(
+      await put("admin", made.profile.id, { documents: [docs[1]] })
+    );
+    out["documents without the id one"] = answerOf(
+      await put("admin", made.profile.id, { documents: [docs[0]] })
+    );
+    out["an empty list"] = answerOf(
+      await put("admin", made.profile.id, { documents: [] })
+    );
+    out["a SIN that starts with 9 and no work permit document"] = answerOf(
+      await put("admin", made.profile.id, { sinNumber: "900000020" })
+    );
+    out["a SIN that starts with 9 and a work permit document"] = {
+      status: (
+        await put("admin", made.profile.id, {
+          sinNumber: "900000020",
+          documents: [
+            ...docs,
+            {
+              documentType: "work_permit",
+              documentPath: "r9-nobody/wp.pdf",
+              documentFileName: "wp.pdf",
+            },
+          ],
+        })
+      ).status,
+    };
+    out["the stored SIN after those"] = (
+      await profileRow(made.profile.id)
+    ).sin_number;
+    await pin(DIR, 9, "documents", out);
+  });
+
+  it("the activity line: who, what, the names of the fields sent (not the documents) and whether documents came with it", async () => {
+    const made = await makeProfile("admin", "act");
+    await put("recruiter_manager", made.profile.id, {
+      city: "Sarnia",
+      payRate: "21.00",
+    });
+    const lines = (await jobseekerActivity()).filter(
+      (a) => a.action_type === "update_jobseeker"
+    );
+    await pin(DIR, 10, "the activity line", lines.slice(-1));
+  });
+});

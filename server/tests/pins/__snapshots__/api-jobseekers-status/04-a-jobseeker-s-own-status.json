@@ -1,0 +1,95 @@
+{
+  "own to verified": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "own to rejected": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "own back to pending": {
+    "status": 200,
+    "answer": {
+      "message": "Profile status updated successfully",
+      "profile": {
+        "id": "<uuid>",
+        "userId": "<uuid>",
+        "name": "R9 Pin mine",
+        "email": "r9-mine-012@example.test",
+        "phoneNumber": "+1 555 555 0400",
+        "phone": "+1 555 555 0400",
+        "status": "pending",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>",
+        "location": "Toronto, ON",
+        "bio": "G",
+        "experience": "3 years",
+        "documents": [
+          {
+            "id": "00000000-0000-4000-8000-000000009001",
+            "documentPath": "r9-nobody/sin/1-sin.pdf",
+            "documentType": "sin",
+            "documentNotes": "",
+            "documentTitle": "R9 sin",
+            "documentFileName": "sin.pdf"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000009001",
+            "documentPath": "r9-nobody/government_id/1-id.pdf",
+            "documentType": "government_id",
+            "documentNotes": "",
+            "documentTitle": "R9 government_id",
+            "documentFileName": "id.pdf"
+          }
+        ],
+        "education": [],
+        "experienceList": [],
+        "rejectionReason": "R9 expired permit"
+      }
+    },
+    "stored": {
+      "verification_status": "pending",
+      "rejection_reason": "R9 expired permit"
+    }
+  },
+  "another made profile to pending": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "a seeded profile to pending (Sam's)": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "an invalid status is a 400 before the owner is looked at": {
+    "status": 400,
+    "answer": {
+      "error": "Invalid status value"
+    }
+  },
+  "rejecting with no reason is a 400 before the owner is looked at": {
+    "status": 400,
+    "answer": {
+      "error": "Rejection reason is required when setting status to rejected"
+    }
+  },
+  "an unknown id is a 404 before the owner is looked at": {
+    "status": 404,
+    "answer": {
+      "error": "Profile not found"
+    }
+  },
+  "a jobseeker with no profile": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  }
+}

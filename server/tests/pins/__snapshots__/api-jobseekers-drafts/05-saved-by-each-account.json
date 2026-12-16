@@ -1,0 +1,314 @@
+{
+  "beyondTheScreens": [
+    "bookkeeper",
+    "accountant_manager",
+    "sales"
+  ],
+  "note": "recruiter and recruiter_manager own a seeded draft, so their first save is an update",
+  "admin": {
+    "first": {
+      "status": 201,
+      "answer": {
+        "message": "Draft created successfully",
+        "draft": {
+          "id": "<uuid>",
+          "lastUpdated": "<timestamp>",
+          "currentStep": 2,
+          "email": "r9-draft-1@example.test",
+          "createdAt": "<timestamp>",
+          "createdByUserId": "00000000-0000-4000-8000-000000000001",
+          "updatedAt": "<timestamp>",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000001"
+        }
+      }
+    },
+    "second": {
+      "status": 200,
+      "answer": {
+        "message": "Draft updated successfully",
+        "draft": {
+          "id": "<uuid>",
+          "lastUpdated": "<timestamp>",
+          "currentStep": 4,
+          "email": "r9-draft-1@example.test",
+          "createdAt": "<timestamp>",
+          "createdByUserId": "00000000-0000-4000-8000-000000000001",
+          "updatedAt": "<timestamp>",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000001"
+        }
+      }
+    }
+  },
+  "superadmin": {
+    "first": {
+      "status": 201,
+      "answer": {
+        "message": "Draft created successfully",
+        "draft": {
+          "id": "<uuid>",
+          "lastUpdated": "<timestamp>",
+          "currentStep": 2,
+          "email": "r9-draft-2@example.test",
+          "createdAt": "<timestamp>",
+          "createdByUserId": "00000000-0000-4000-8000-000000000002",
+          "updatedAt": "<timestamp>",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000002"
+        }
+      }
+    },
+    "second": {
+      "status": 200,
+      "answer": {
+        "message": "Draft updated successfully",
+        "draft": {
+          "id": "<uuid>",
+          "lastUpdated": "<timestamp>",
+          "currentStep": 4,
+          "email": "r9-draft-2@example.test",
+          "createdAt": "<timestamp>",
+          "createdByUserId": "00000000-0000-4000-8000-000000000002",
+          "updatedAt": "<timestamp>",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000002"
+        }
+      }
+    }
+  },
+  "recruiter": {
+    "first": {
+      "status": 200,
+      "answer": {
+        "message": "Draft updated successfully",
+        "draft": {
+          "id": "00000000-0000-4000-8000-000000004001",
+          "lastUpdated": "<timestamp>",
+          "currentStep": 2,
+          "email": "r9-draft-3@example.test",
+          "createdAt": "2026-11-10T14:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000003",
+          "updatedAt": "<timestamp>",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000003"
+        }
+      }
+    },
+    "second": {
+      "status": 200,
+      "answer": {
+        "message": "Draft updated successfully",
+        "draft": {
+          "id": "00000000-0000-4000-8000-000000004001",
+          "lastUpdated": "<timestamp>",
+          "currentStep": 4,
+          "email": "r9-draft-3@example.test",
+          "createdAt": "2026-11-10T14:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000003",
+          "updatedAt": "<timestamp>",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000003"
+        }
+      }
+    }
+  },
+  "bookkeeper": {
+    "first": {
+      "status": 201,
+      "answer": {
+        "message": "Draft created successfully",
+        "draft": {
+          "id": "<uuid>",
+          "lastUpdated": "<timestamp>",
+          "currentStep": 2,
+          "email": "r9-draft-4@example.test",
+          "createdAt": "<timestamp>",
+          "createdByUserId": "00000000-0000-4000-8000-000000000004",
+          "updatedAt": "<timestamp>",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000004"
+        }
+      }
+    },
+    "second": {
+      "status": 200,
+      "answer": {
+        "message": "Draft updated successfully",
+        "draft": {
+          "id": "<uuid>",
+          "lastUpdated": "<timestamp>",
+          "currentStep": 4,
+          "email": "r9-draft-4@example.test",
+          "createdAt": "<timestamp>",
+          "createdByUserId": "00000000-0000-4000-8000-000000000004",
+          "updatedAt": "<timestamp>",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000004"
+        }
+      }
+    }
+  },
+  "recruiter_manager": {
+    "first": {
+      "status": 200,
+      "answer": {
+        "message": "Draft updated successfully",
+        "draft": {
+          "id": "00000000-0000-4000-8000-000000004002",
+          "lastUpdated": "<timestamp>",
+          "currentStep": 2,
+          "email": "r9-draft-5@example.test",
+          "createdAt": "2026-11-14T09:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000005",
+          "updatedAt": "<timestamp>",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000005"
+        }
+      }
+    },
+    "second": {
+      "status": 200,
+      "answer": {
+        "message": "Draft updated successfully",
+        "draft": {
+          "id": "00000000-0000-4000-8000-000000004002",
+          "lastUpdated": "<timestamp>",
+          "currentStep": 4,
+          "email": "r9-draft-5@example.test",
+          "createdAt": "2026-11-14T09:00:00+00:00",
+          "createdByUserId": "00000000-0000-4000-8000-000000000005",
+          "updatedAt": "<timestamp>",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000005"
+        }
+      }
+    }
+  },
+  "accountant_manager": {
+    "first": {
+      "status": 201,
+      "answer": {
+        "message": "Draft created successfully",
+        "draft": {
+          "id": "<uuid>",
+          "lastUpdated": "<timestamp>",
+          "currentStep": 2,
+          "email": "r9-draft-6@example.test",
+          "createdAt": "<timestamp>",
+          "createdByUserId": "00000000-0000-4000-8000-000000000006",
+          "updatedAt": "<timestamp>",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000006"
+        }
+      }
+    },
+    "second": {
+      "status": 200,
+      "answer": {
+        "message": "Draft updated successfully",
+        "draft": {
+          "id": "<uuid>",
+          "lastUpdated": "<timestamp>",
+          "currentStep": 4,
+          "email": "r9-draft-6@example.test",
+          "createdAt": "<timestamp>",
+          "createdByUserId": "00000000-0000-4000-8000-000000000006",
+          "updatedAt": "<timestamp>",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000006"
+        }
+      }
+    }
+  },
+  "sales": {
+    "first": {
+      "status": 201,
+      "answer": {
+        "message": "Draft created successfully",
+        "draft": {
+          "id": "<uuid>",
+          "lastUpdated": "<timestamp>",
+          "currentStep": 2,
+          "email": "r9-draft-7@example.test",
+          "createdAt": "<timestamp>",
+          "createdByUserId": "00000000-0000-4000-8000-000000000007",
+          "updatedAt": "<timestamp>",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000007"
+        }
+      }
+    },
+    "second": {
+      "status": 200,
+      "answer": {
+        "message": "Draft updated successfully",
+        "draft": {
+          "id": "<uuid>",
+          "lastUpdated": "<timestamp>",
+          "currentStep": 4,
+          "email": "r9-draft-7@example.test",
+          "createdAt": "<timestamp>",
+          "createdByUserId": "00000000-0000-4000-8000-000000000007",
+          "updatedAt": "<timestamp>",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000007"
+        }
+      }
+    }
+  },
+  "recruiter_director": {
+    "first": {
+      "status": 201,
+      "answer": {
+        "message": "Draft created successfully",
+        "draft": {
+          "id": "<uuid>",
+          "lastUpdated": "<timestamp>",
+          "currentStep": 2,
+          "email": "r9-draft-8@example.test",
+          "createdAt": "<timestamp>",
+          "createdByUserId": "00000000-0000-4000-8000-000000000008",
+          "updatedAt": "<timestamp>",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000008"
+        }
+      }
+    },
+    "second": {
+      "status": 200,
+      "answer": {
+        "message": "Draft updated successfully",
+        "draft": {
+          "id": "<uuid>",
+          "lastUpdated": "<timestamp>",
+          "currentStep": 4,
+          "email": "r9-draft-8@example.test",
+          "createdAt": "<timestamp>",
+          "createdByUserId": "00000000-0000-4000-8000-000000000008",
+          "updatedAt": "<timestamp>",
+          "updatedByUserId": "00000000-0000-4000-8000-000000000008"
+        }
+      }
+    }
+  },
+  "js:signup": {
+    "first": {
+      "status": 201,
+      "answer": {
+        "message": "Draft created successfully",
+        "draft": {
+          "id": "<uuid>",
+          "lastUpdated": "<timestamp>",
+          "currentStep": 2,
+          "email": "r9-draft-9@example.test",
+          "createdAt": "<timestamp>",
+          "createdByUserId": "<uuid>",
+          "updatedAt": "<timestamp>",
+          "updatedByUserId": "<uuid>"
+        }
+      }
+    },
+    "second": {
+      "status": 200,
+      "answer": {
+        "message": "Draft updated successfully",
+        "draft": {
+          "id": "<uuid>",
+          "lastUpdated": "<timestamp>",
+          "currentStep": 4,
+          "email": "r9-draft-9@example.test",
+          "createdAt": "<timestamp>",
+          "createdByUserId": "<uuid>",
+          "updatedAt": "<timestamp>",
+          "updatedByUserId": "<uuid>"
+        }
+      }
+    }
+  }
+}

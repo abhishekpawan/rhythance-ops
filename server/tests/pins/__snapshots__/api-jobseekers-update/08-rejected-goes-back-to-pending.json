@@ -1,0 +1,15 @@
+{
+  "rejected": {
+    "status": 200,
+    "verification_status": "pending",
+    "rejection_reason": "R9 blurry"
+  },
+  "verified": {
+    "verification_status": "verified",
+    "employee_id": "R9-V-1"
+  },
+  "the owner resubmits": {
+    "status": 200,
+    "verification_status": "pending"
+  }
+}

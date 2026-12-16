@@ -1,0 +1,115 @@
+{
+  "admin: a seeded profile's e-mail": {
+    "status": 200,
+    "answer": {
+      "available": false,
+      "email": "jobseeker.cash@example.test",
+      "existingProfileId": "00000000-0000-4000-8000-000000000042"
+    }
+  },
+  "sales: a seeded profile's e-mail": {
+    "status": 200,
+    "answer": {
+      "available": false,
+      "email": "jobseeker.cash@example.test",
+      "existingProfileId": "00000000-0000-4000-8000-000000000042"
+    }
+  },
+  "js:sin: a seeded profile's e-mail": {
+    "status": 200,
+    "answer": {
+      "available": false,
+      "email": "jobseeker.cash@example.test",
+      "existingProfileId": "00000000-0000-4000-8000-000000000042"
+    }
+  },
+  "js:signup: a seeded profile's e-mail": {
+    "status": 200,
+    "answer": {
+      "available": false,
+      "email": "jobseeker.cash@example.test",
+      "existingProfileId": "00000000-0000-4000-8000-000000000042"
+    }
+  },
+  "a made profile's e-mail": {
+    "status": 200,
+    "answer": {
+      "available": false,
+      "email": "r9-mail1-002@example.test",
+      "existingProfileId": "<uuid>"
+    }
+  },
+  "the e-mail of a seeded draft": {
+    "status": 200,
+    "answer": {
+      "available": false,
+      "email": "draft.one@example.test",
+      "existingDraftId": "00000000-0000-4000-8000-000000004001"
+    }
+  },
+  "a free e-mail": {
+    "status": 200,
+    "answer": {
+      "available": true,
+      "email": "r9-free@example.test"
+    }
+  },
+  "the same in capitals (the match is exact)": {
+    "status": 200,
+    "answer": {
+      "available": true,
+      "email": "JOBSEEKER.CASH@EXAMPLE.TEST"
+    }
+  },
+  "with spaces around": {
+    "status": 200,
+    "answer": {
+      "available": true,
+      "email": " jobseeker.cash@example.test "
+    }
+  },
+  "a staff account's address (no profile)": {
+    "status": 200,
+    "answer": {
+      "available": true,
+      "email": "recruiter@example.test"
+    }
+  },
+  "no e-mail": {
+    "status": 400,
+    "answer": {
+      "error": "Email parameter is required"
+    }
+  },
+  "an empty e-mail": {
+    "status": 400,
+    "answer": {
+      "error": "Email parameter is required"
+    }
+  },
+  "the e-mail sent twice": {
+    "status": 400,
+    "answer": {
+      "error": "Email parameter is required"
+    }
+  },
+  "a pattern character": {
+    "status": 200,
+    "answer": {
+      "available": true,
+      "email": "%"
+    }
+  },
+  "noToken": {
+    "status": 401,
+    "answer": {
+      "error": "Missing authentication token"
+    }
+  },
+  "badToken": {
+    "status": 403,
+    "answer": {
+      "error": "Invalid or expired token"
+    }
+  }
+}

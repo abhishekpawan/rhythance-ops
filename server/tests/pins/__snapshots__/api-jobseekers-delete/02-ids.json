@@ -1,0 +1,40 @@
+{
+  "unknown": {
+    "status": 404,
+    "answer": {
+      "error": "Jobseeker profile not found"
+    }
+  },
+  "notAnId": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to fetch jobseeker profile"
+    }
+  },
+  "unknown id as a refused role": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin, recruiter_manager, recruiter_director"
+    }
+  },
+  "a seeded profile as the recruiter": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin, recruiter_manager, recruiter_director"
+    }
+  },
+  "a seeded profile as the admin (the delete fails, nothing goes)": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to delete jobseeker profile"
+    }
+  },
+  "the account id instead of the profile id": {
+    "status": 404,
+    "answer": {
+      "error": "Jobseeker profile not found"
+    }
+  }
+}

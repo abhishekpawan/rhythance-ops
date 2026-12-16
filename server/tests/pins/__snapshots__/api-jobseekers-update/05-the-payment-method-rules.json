@@ -1,0 +1,101 @@
+{
+  "1. Cash with 10": {
+    "status": 200,
+    "stored": {
+      "payment_method": "Cash",
+      "cash_deduction": "10",
+      "sin_payroll_hours_cap": null,
+      "hst_gst": ""
+    }
+  },
+  "2. e-Transfer with 4.5": {
+    "status": 200,
+    "stored": {
+      "payment_method": "e-Transfer",
+      "cash_deduction": "4.5",
+      "sin_payroll_hours_cap": null,
+      "hst_gst": ""
+    }
+  },
+  "3. SIN and cash, cap 20": {
+    "status": 200,
+    "stored": {
+      "payment_method": "SIN and cash",
+      "cash_deduction": "10",
+      "sin_payroll_hours_cap": 20,
+      "hst_gst": ""
+    }
+  },
+  "4. SIN and cash, no cap sent": {
+    "status": 200,
+    "stored": {
+      "payment_method": "SIN and cash",
+      "cash_deduction": "10",
+      "sin_payroll_hours_cap": 20,
+      "hst_gst": ""
+    }
+  },
+  "5. SIN and e-Transfer, cap 30.25": {
+    "status": 200,
+    "stored": {
+      "payment_method": "SIN and e-Transfer",
+      "cash_deduction": "10",
+      "sin_payroll_hours_cap": 30.25,
+      "hst_gst": ""
+    }
+  },
+  "6. SIN-Direct Deposit": {
+    "status": 200,
+    "stored": {
+      "payment_method": "SIN-Direct Deposit",
+      "cash_deduction": "0",
+      "sin_payroll_hours_cap": null,
+      "hst_gst": ""
+    }
+  },
+  "7. Corporation, HST": {
+    "status": 200,
+    "stored": {
+      "payment_method": "Corporation-Direct Deposit",
+      "cash_deduction": "0",
+      "sin_payroll_hours_cap": null,
+      "hst_gst": "13%"
+    }
+  },
+  "8. only a cap, 8": {
+    "status": 200,
+    "stored": {
+      "payment_method": "Corporation-Direct Deposit",
+      "cash_deduction": "0",
+      "sin_payroll_hours_cap": 8,
+      "hst_gst": "13%"
+    }
+  },
+  "9. only a cap, empty": {
+    "status": 200,
+    "stored": {
+      "payment_method": "Corporation-Direct Deposit",
+      "cash_deduction": "0",
+      "sin_payroll_hours_cap": null,
+      "hst_gst": "13%"
+    }
+  },
+  "10. only a cap, null": {
+    "status": 200,
+    "stored": {
+      "payment_method": "Corporation-Direct Deposit",
+      "cash_deduction": "0",
+      "sin_payroll_hours_cap": null,
+      "hst_gst": "13%"
+    }
+  },
+  "11. only a cap, text": {
+    "status": 200,
+    "stored": {
+      "payment_method": "Corporation-Direct Deposit",
+      "cash_deduction": "0",
+      "sin_payroll_hours_cap": null,
+      "hst_gst": "13%"
+    }
+  }
+}

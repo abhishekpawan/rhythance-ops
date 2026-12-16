@@ -1,0 +1,25 @@
+{
+  "mails": [
+    {
+      "to": [
+        "r9-agree-043@example.test"
+      ],
+      "subject": "Action Required: Sign Your Employment Agreement",
+      "from": "Test Portal Ops Portal <no-reply@example.test>"
+    },
+    {
+      "to": [
+        "r9-agree-043@example.test"
+      ],
+      "subject": "Welcome to Test Portal! Your profile is now active.",
+      "from": "Test Portal Ops Portal <no-reply@example.test>"
+    }
+  ],
+  "consentRecords": [
+    {
+      "status": "pending",
+      "consentable_type": "user",
+      "is_jobseeker_onboarding": true
+    }
+  ]
+}

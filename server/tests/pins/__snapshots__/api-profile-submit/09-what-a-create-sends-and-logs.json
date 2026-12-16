@@ -1,0 +1,39 @@
+{
+  "welcome": [
+    {
+      "to": [
+        "r9-send-041@example.test"
+      ],
+      "subject": "Welcome to Test Portal! Your profile is now active.",
+      "hasHtml": true,
+      "hasText": true,
+      "from": "Test Portal Ops Portal <no-reply@example.test>",
+      "attachments": []
+    }
+  ],
+  "aiCheck": [],
+  "draftAfter": [],
+  "activity": [
+    {
+      "action_type": "create_jobseeker",
+      "action_verb": "created",
+      "display_message": "Created jobseeker profile for \"R9 Pin send\"",
+      "primary_entity_type": "jobseeker",
+      "primary_entity_id": "<id>",
+      "primary_entity_name": "R9 Pin send",
+      "category": "candidate_management",
+      "priority": "normal",
+      "status": "completed",
+      "metadata": {
+        "email": "r9-send-<n>@example.test",
+        "mobile": "+1 555 555 0400",
+        "licenseNumber": "R9-LIC-0001",
+        "accountCreated": true,
+        "passportNumber": "",
+        "workPreference": "Warehouse and driving work, days"
+      },
+      "actor_id": "<who>",
+      "actor_name": "Test Accountant Manager"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "beyondTheScreens": [
+    "bookkeeper",
+    "accountant_manager",
+    "sales"
+  ],
+  "admin": {
+    "status": 200,
+    "answer": {
+      "message": "Draft updated successfully",
+      "draft": {
+        "id": "<uuid>",
+        "lastUpdated": "<timestamp>",
+        "currentStep": 3,
+        "email": "r9-put-0@example.test",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "<uuid>",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000001"
+      }
+    }
+  },
+  "superadmin": {
+    "status": 200,
+    "answer": {
+      "message": "Draft updated successfully",
+      "draft": {
+        "id": "<uuid>",
+        "lastUpdated": "<timestamp>",
+        "currentStep": 3,
+        "email": "r9-put-0@example.test",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "<uuid>",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000002"
+      }
+    }
+  },
+  "recruiter": {
+    "status": 200,
+    "answer": {
+      "message": "Draft updated successfully",
+      "draft": {
+        "id": "<uuid>",
+        "lastUpdated": "<timestamp>",
+        "currentStep": 3,
+        "email": "r9-put-0@example.test",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "<uuid>",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000003"
+      }
+    }
+  },
+  "bookkeeper": {
+    "status": 200,
+    "answer": {
+      "message": "Draft updated successfully",
+      "draft": {
+        "id": "<uuid>",
+        "lastUpdated": "<timestamp>",
+        "currentStep": 3,
+        "email": "r9-put-0@example.test",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "<uuid>",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000004"
+      }
+    }
+  },
+  "recruiter_manager": {
+    "status": 200,
+    "answer": {
+      "message": "Draft updated successfully",
+      "draft": {
+        "id": "<uuid>",
+        "lastUpdated": "<timestamp>",
+        "currentStep": 3,
+        "email": "r9-put-0@example.test",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "<uuid>",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000005"
+      }
+    }
+  },
+  "accountant_manager": {
+    "status": 200,
+    "answer": {
+      "message": "Draft updated successfully",
+      "draft": {
+        "id": "<uuid>",
+        "lastUpdated": "<timestamp>",
+        "currentStep": 3,
+        "email": "r9-put-0@example.test",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "<uuid>",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000006"
+      }
+    }
+  },
+  "sales": {
+    "status": 200,
+    "answer": {
+      "message": "Draft updated successfully",
+      "draft": {
+        "id": "<uuid>",
+        "lastUpdated": "<timestamp>",
+        "currentStep": 3,
+        "email": "r9-put-0@example.test",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "<uuid>",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000007"
+      }
+    }
+  },
+  "recruiter_director": {
+    "status": 200,
+    "answer": {
+      "message": "Draft updated successfully",
+      "draft": {
+        "id": "<uuid>",
+        "lastUpdated": "<timestamp>",
+        "currentStep": 3,
+        "email": "r9-put-0@example.test",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "<uuid>",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000008"
+      }
+    }
+  },
+  "staffAnswersEqual": true,
+  "the maker": {
+    "status": 200,
+    "answer": {
+      "message": "Draft updated successfully",
+      "draft": {
+        "id": "<uuid>",
+        "lastUpdated": "<timestamp>",
+        "currentStep": 5,
+        "email": "r9-put-0@example.test",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "<uuid>",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "<uuid>"
+      }
+    }
+  },
+  "another jobseeker": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "Casey on her seeded draft": {
+    "status": 200,
+    "answer": {
+      "message": "Draft updated successfully",
+      "draft": {
+        "id": "00000000-0000-4000-8000-000000004003",
+        "lastUpdated": "<timestamp>",
+        "currentStep": 4,
+        "email": "draft.three@example.test",
+        "createdAt": "2026-11-13T09:00:00+00:00",
+        "createdByUserId": "00000000-0000-4000-8000-000000000012",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000012"
+      }
+    }
+  },
+  "Casey on the recruiter's seeded draft": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "noToken": {
+    "status": 401,
+    "answer": {
+      "error": "Missing authentication token"
+    }
+  },
+  "badToken": {
+    "status": 403,
+    "answer": {
+      "error": "Invalid or expired token"
+    }
+  }
+}

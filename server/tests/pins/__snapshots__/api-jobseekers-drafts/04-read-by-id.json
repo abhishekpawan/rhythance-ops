@@ -1,0 +1,76 @@
+{
+  "recruiter": {
+    "status": 200,
+    "answer": {
+      "draft": {
+        "dob": "1991-02-03",
+        "email": "draft.one@example.test",
+        "mobile": "+15555550301",
+        "lastName": "Draftson",
+        "firstName": "Drew",
+        "currentStep": 2
+      },
+      "currentStep": 2,
+      "lastUpdated": "2026-11-12T16:00:00+00:00",
+      "email": "draft.one@example.test"
+    }
+  },
+  "manager": {
+    "status": 200,
+    "answer": {
+      "draft": {
+        "firstName": "Dana",
+        "currentStep": 1
+      },
+      "currentStep": 1,
+      "lastUpdated": "2026-11-14T10:00:00+00:00",
+      "email": null
+    }
+  },
+  "jobseeker": {
+    "status": 200,
+    "answer": {
+      "draft": {
+        "email": "draft.three@example.test",
+        "mobile": "+15555550303",
+        "lastName": "Selfstart",
+        "firstName": "Dee",
+        "currentStep": 3
+      },
+      "currentStep": 3,
+      "lastUpdated": "2026-11-15T09:30:00+00:00",
+      "email": "draft.three@example.test"
+    }
+  },
+  "Casey reads her own draft": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "Only admins and recruiters can access this resource"
+    }
+  },
+  "an id nobody has": {
+    "status": 404,
+    "answer": {
+      "error": "Draft not found"
+    }
+  },
+  "not an id": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to fetch draft"
+    }
+  },
+  "noToken": {
+    "status": 401,
+    "answer": {
+      "error": "Missing authentication token"
+    }
+  },
+  "badToken": {
+    "status": 403,
+    "answer": {
+      "error": "Invalid or expired token"
+    }
+  }
+}

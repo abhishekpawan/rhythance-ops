@@ -1,0 +1,48 @@
+{
+  "cash reads Sam": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "hybrid reads Sam": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "corp reads Sam": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "hybridEt reads Sam": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "signup reads Sam": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "Sam reads Casey": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  },
+  "Sam by his account id": {
+    "status": 200,
+    "sameAsByProfileId": true
+  },
+  "Casey by Sam's account id": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied"
+    }
+  }
+}

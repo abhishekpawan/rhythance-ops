@@ -1,0 +1,108 @@
+{
+  "an e-mail a seeded profile has": {
+    "status": 409,
+    "answer": {
+      "error": "A jobseeker profile already exists with this email. Please use a different email.",
+      "existingProfileId": "00000000-0000-4000-8000-000000000041"
+    }
+  },
+  "an e-mail a seeded draft has": {
+    "status": 409,
+    "answer": {
+      "error": "A draft with this email already exists.",
+      "existingDraftId": "00000000-0000-4000-8000-000000004001"
+    }
+  },
+  "a new draft": {
+    "status": 201,
+    "answer": {
+      "message": "Draft created successfully",
+      "draft": {
+        "id": "<uuid>",
+        "lastUpdated": "<timestamp>",
+        "currentStep": 2,
+        "email": "r9-draft-ok@example.test",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "<uuid>",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "<uuid>"
+      }
+    }
+  },
+  "the form data kept": {
+    "id": "x",
+    "email": "r9-draft-ok@example.test",
+    "extra": {
+      "nested": [
+        1,
+        2
+      ]
+    },
+    "mobile": "+1 555 555 0500",
+    "lastName": "Draft",
+    "firstName": "R9",
+    "currentStep": 2
+  },
+  "the same draft to another taken e-mail": {
+    "status": 409,
+    "answer": {
+      "error": "A draft with this email already exists.",
+      "existingDraftId": "00000000-0000-4000-8000-000000004001"
+    }
+  },
+  "no e-mail at all": {
+    "status": 200,
+    "answer": {
+      "message": "Draft updated successfully",
+      "draft": {
+        "id": "<uuid>",
+        "lastUpdated": "<timestamp>",
+        "currentStep": 1,
+        "email": null,
+        "createdAt": "<timestamp>",
+        "createdByUserId": "<uuid>",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "<uuid>"
+      }
+    }
+  },
+  "the e-mail inside form_data is used when the top one is missing": {
+    "status": 200,
+    "answer": {
+      "message": "Draft updated successfully",
+      "draft": {
+        "id": "<uuid>",
+        "lastUpdated": "<timestamp>",
+        "currentStep": 1,
+        "email": "r9-draft-inner@example.test",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "<uuid>",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "<uuid>"
+      }
+    }
+  },
+  "an empty body": {
+    "status": 200,
+    "answer": {
+      "message": "Draft updated successfully",
+      "draft": {
+        "id": "<uuid>",
+        "lastUpdated": "<timestamp>",
+        "currentStep": 1,
+        "email": null,
+        "createdAt": "<timestamp>",
+        "createdByUserId": "<uuid>",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "<uuid>"
+      }
+    }
+  },
+  "an e-mail a made profile has, as another account": {
+    "status": 409,
+    "answer": {
+      "error": "A jobseeker profile already exists with this email. Please use a different email.",
+      "existingProfileId": "<uuid>"
+    }
+  }
+}

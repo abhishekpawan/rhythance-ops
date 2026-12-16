@@ -1,0 +1,251 @@
+{
+  "no firstName": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: firstName"
+    }
+  },
+  "no lastName": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: lastName"
+    }
+  },
+  "no dob": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: dob"
+    }
+  },
+  "no email": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: email"
+    }
+  },
+  "no mobile": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: mobile"
+    }
+  },
+  "empty firstName": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: firstName"
+    }
+  },
+  "no licence and no passport": {
+    "status": 400,
+    "answer": {
+      "error": "Either license number or passport number is required"
+    }
+  },
+  "a passport is enough": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "message": "Profile created successfully",
+      "accountCreated": true,
+      "email": "r9-pass-015@example.test",
+      "password": "<8 letters and digits>",
+      "profile": {
+        "id": "<uuid>",
+        "user_id": "<uuid>",
+        "first_name": "R9",
+        "last_name": "Pin pass",
+        "dob": "1990-05-05",
+        "email": "r9-pass-015@example.test",
+        "mobile": "+1 555 555 0400",
+        "license_number": "",
+        "passport_number": "R9PASS1",
+        "sin_number": "000000010",
+        "sin_expiry": "",
+        "business_number": "",
+        "corporation_name": "",
+        "street": "9 Pin Street",
+        "city": "Toronto",
+        "province": "ON",
+        "postal_code": "M5V 0A9",
+        "work_preference": "Warehouse and driving work, days",
+        "license_type": "G",
+        "experience": "3 years",
+        "manual_driving": "Yes",
+        "availability": "Full-Time",
+        "weekend_availability": false,
+        "payrate_type": "Hourly",
+        "bill_rate": "35.00",
+        "pay_rate": "20.00",
+        "payment_method": "SIN-Direct Deposit",
+        "hst_gst": "",
+        "cash_deduction": "0",
+        "overtime_enabled": false,
+        "overtime_hours": "",
+        "overtime_bill_rate": "",
+        "overtime_pay_rate": "",
+        "verification_status": "pending",
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "documents": [
+          {
+            "id": "00000000-0000-4000-8000-000000009001",
+            "documentPath": "r9-nobody/sin/1-sin.pdf",
+            "documentType": "sin",
+            "documentNotes": "",
+            "documentTitle": "R9 sin",
+            "documentFileName": "sin.pdf"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000009001",
+            "documentPath": "r9-nobody/government_id/1-id.pdf",
+            "documentType": "government_id",
+            "documentNotes": "",
+            "documentTitle": "R9 government_id",
+            "documentFileName": "id.pdf"
+          }
+        ],
+        "bio": "R9 pin profile. Synthetic. R9 pin profile. Synthetic. R9 pin profile. Synthetic. R9 pin profile. Synthetic.",
+        "created_by_user_id": "00000000-0000-4000-8000-000000000001",
+        "rejection_reason": null,
+        "updated_by_user_id": "00000000-0000-4000-8000-000000000001",
+        "employee_id": null,
+        "bio_embedding": null,
+        "last_activity_at": "<timestamp>",
+        "sin_payroll_hours_cap": null,
+        "billing_email": null,
+        "work_permit_expiry": "",
+        "work_permit_uci": ""
+      }
+    }
+  },
+  "no documents": {
+    "status": 400,
+    "answer": {
+      "error": "SIN document is required"
+    }
+  },
+  "documents missing": {
+    "status": 400,
+    "answer": {
+      "error": "SIN document is required"
+    }
+  },
+  "no SIN document": {
+    "status": 400,
+    "answer": {
+      "error": "SIN document is required"
+    }
+  },
+  "no government id": {
+    "status": 400,
+    "answer": {
+      "error": "Government ID document is required"
+    }
+  },
+  "a document with no path": {
+    "status": 400,
+    "answer": {
+      "error": "SIN document is required"
+    }
+  },
+  "SIN 9 without a work permit document": {
+    "status": 400,
+    "answer": {
+      "error": "Work permit document is required for temporary residents"
+    }
+  },
+  "SIN 9 with a work permit document": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "message": "Profile created successfully",
+      "accountCreated": true,
+      "email": "r9-wp-016@example.test",
+      "password": "<8 letters and digits>",
+      "profile": {
+        "id": "<uuid>",
+        "user_id": "<uuid>",
+        "first_name": "R9",
+        "last_name": "Pin wp",
+        "dob": "1990-05-05",
+        "email": "r9-wp-016@example.test",
+        "mobile": "+1 555 555 0400",
+        "license_number": "R9-LIC-0001",
+        "passport_number": "",
+        "sin_number": " 900000011",
+        "sin_expiry": "2027-06-30",
+        "business_number": "",
+        "corporation_name": "",
+        "street": "9 Pin Street",
+        "city": "Toronto",
+        "province": "ON",
+        "postal_code": "M5V 0A9",
+        "work_preference": "Warehouse and driving work, days",
+        "license_type": "G",
+        "experience": "3 years",
+        "manual_driving": "Yes",
+        "availability": "Full-Time",
+        "weekend_availability": false,
+        "payrate_type": "Hourly",
+        "bill_rate": "35.00",
+        "pay_rate": "20.00",
+        "payment_method": "SIN-Direct Deposit",
+        "hst_gst": "",
+        "cash_deduction": "0",
+        "overtime_enabled": false,
+        "overtime_hours": "",
+        "overtime_bill_rate": "",
+        "overtime_pay_rate": "",
+        "verification_status": "pending",
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "documents": [
+          {
+            "id": "00000000-0000-4000-8000-000000009001",
+            "documentPath": "r9-nobody/sin/1-sin.pdf",
+            "documentType": "sin",
+            "documentNotes": "",
+            "documentTitle": "R9 sin",
+            "documentFileName": "sin.pdf"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000009001",
+            "documentPath": "r9-nobody/government_id/1-id.pdf",
+            "documentType": "government_id",
+            "documentNotes": "",
+            "documentTitle": "R9 government_id",
+            "documentFileName": "id.pdf"
+          },
+          {
+            "documentPath": "r9-nobody/wp.pdf",
+            "documentType": "work_permit",
+            "documentFileName": "wp.pdf"
+          }
+        ],
+        "bio": "R9 pin profile. Synthetic. R9 pin profile. Synthetic. R9 pin profile. Synthetic. R9 pin profile. Synthetic.",
+        "created_by_user_id": "00000000-0000-4000-8000-000000000001",
+        "rejection_reason": null,
+        "updated_by_user_id": "00000000-0000-4000-8000-000000000001",
+        "employee_id": null,
+        "bio_embedding": null,
+        "last_activity_at": "<timestamp>",
+        "sin_payroll_hours_cap": null,
+        "billing_email": null,
+        "work_permit_expiry": "2027-06-30",
+        "work_permit_uci": "12345678"
+      }
+    }
+  },
+  "body that is not an object": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: firstName"
+    }
+  },
+  "an empty body": {
+    "status": 400,
+    "answer": {
+      "error": "Missing required field: firstName"
+    }
+  }
+}

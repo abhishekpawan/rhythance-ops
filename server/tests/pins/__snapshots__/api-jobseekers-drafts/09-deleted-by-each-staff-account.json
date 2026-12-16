@@ -1,0 +1,103 @@
+{
+  "beyondTheScreens": [
+    "bookkeeper",
+    "accountant_manager",
+    "sales"
+  ],
+  "admin": {
+    "status": 200,
+    "answer": {
+      "message": "Draft deleted successfully",
+      "deletedId": "<the id>"
+    }
+  },
+  "superadmin": {
+    "status": 200,
+    "answer": {
+      "message": "Draft deleted successfully",
+      "deletedId": "<the id>"
+    }
+  },
+  "recruiter": {
+    "status": 200,
+    "answer": {
+      "message": "Draft deleted successfully",
+      "deletedId": "<the id>"
+    }
+  },
+  "bookkeeper": {
+    "status": 200,
+    "answer": {
+      "message": "Draft deleted successfully",
+      "deletedId": "<the id>"
+    }
+  },
+  "recruiter_manager": {
+    "status": 200,
+    "answer": {
+      "message": "Draft deleted successfully",
+      "deletedId": "<the id>"
+    }
+  },
+  "accountant_manager": {
+    "status": 200,
+    "answer": {
+      "message": "Draft deleted successfully",
+      "deletedId": "<the id>"
+    }
+  },
+  "sales": {
+    "status": 200,
+    "answer": {
+      "message": "Draft deleted successfully",
+      "deletedId": "<the id>"
+    }
+  },
+  "recruiter_director": {
+    "status": 200,
+    "answer": {
+      "message": "Draft deleted successfully",
+      "deletedId": "<the id>"
+    }
+  },
+  "refused": {
+    "maker": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "Only admins and recruiters can access this resource"
+      }
+    },
+    "another": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "Only admins and recruiters can access this resource"
+      }
+    }
+  },
+  "an id nobody has": {
+    "status": 404,
+    "answer": {
+      "error": "Draft not found"
+    }
+  },
+  "not an id": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to verify draft"
+    }
+  },
+  "noToken": {
+    "status": 401,
+    "answer": {
+      "error": "Missing authentication token"
+    }
+  },
+  "badToken": {
+    "status": 403,
+    "answer": {
+      "error": "Invalid or expired token"
+    }
+  }
+}

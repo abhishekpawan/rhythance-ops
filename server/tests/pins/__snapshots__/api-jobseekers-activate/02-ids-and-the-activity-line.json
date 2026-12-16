@@ -1,0 +1,39 @@
+{
+  "unknown": {
+    "status": 404,
+    "answer": {
+      "error": "Profile not found"
+    }
+  },
+  "notAnId": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to fetch profile"
+    }
+  },
+  "byUserId": {
+    "status": 404,
+    "answer": {
+      "error": "Profile not found"
+    }
+  },
+  "activity": [
+    {
+      "action_type": "verify_jobseeker",
+      "action_verb": "marked as active",
+      "display_message": "Marked jobseeker profile for R9 Pin active as active",
+      "primary_entity_type": "jobseeker",
+      "primary_entity_id": "<id>",
+      "primary_entity_name": "R9 Pin active",
+      "category": "candidate_management",
+      "priority": "normal",
+      "status": "completed",
+      "metadata": {
+        "email": "r9-active-<n>@example.test",
+        "profileId": "<uuid>"
+      },
+      "actor_id": "<who>",
+      "actor_name": "Test Recruiter Director"
+    }
+  ]
+}

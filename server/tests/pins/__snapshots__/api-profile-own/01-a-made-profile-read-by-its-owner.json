@@ -1,0 +1,79 @@
+{
+  "status": 200,
+  "answer": {
+    "profile": {
+      "id": "<uuid>",
+      "userId": "<uuid>",
+      "firstName": "R9",
+      "lastName": "Pin ai",
+      "dob": "1990-05-05",
+      "email": "r9-ai-001@example.test",
+      "mobile": "+1 555 555 0400",
+      "licenseNumber": "R9-LIC-0001",
+      "passportNumber": "",
+      "sinNumber": "000000010",
+      "sinExpiry": "",
+      "businessNumber": "",
+      "corporationName": "",
+      "street": "9 Pin Street",
+      "city": "Toronto",
+      "province": "ON",
+      "postalCode": "M5V 0A9",
+      "workPreference": "Warehouse and driving work, days",
+      "licenseType": "G",
+      "experience": "3 years",
+      "manualDriving": "Yes",
+      "availability": "Full-Time",
+      "weekendAvailability": false,
+      "payrateType": "Hourly",
+      "billRate": "35.00",
+      "payRate": "20.00",
+      "paymentMethod": "SIN-Direct Deposit",
+      "hstGst": "",
+      "cashDeduction": "0",
+      "overtimeEnabled": false,
+      "overtimeHours": "",
+      "overtimeBillRate": "",
+      "overtimePayRate": "",
+      "verificationStatus": "pending",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "documents": [
+        {
+          "id": "<uuid>",
+          "documentPath": "r9-nobody/a.pdf",
+          "documentType": "sin",
+          "documentFileName": "a.pdf"
+        },
+        {
+          "id": "<uuid>",
+          "documentPath": "r9-nobody/b.pdf",
+          "documentType": "government_id",
+          "documentFileName": "b.pdf"
+        },
+        {
+          "id": "<uuid>",
+          "documentPath": "r9-nobody/c.pdf",
+          "documentType": "other",
+          "documentFileName": "c.pdf"
+        },
+        {
+          "documentPath": "r9-nobody/d.pdf",
+          "documentType": "other",
+          "documentFileName": "d.pdf"
+        }
+      ],
+      "bio": "R9 pin profile. Synthetic. R9 pin profile. Synthetic. R9 pin profile. Synthetic. R9 pin profile. Synthetic.",
+      "createdByUserId": "00000000-0000-4000-8000-000000000003",
+      "rejectionReason": null,
+      "updatedByUserId": "00000000-0000-4000-8000-000000000003",
+      "employeeId": null,
+      "bioEmbedding": null,
+      "lastActivityAt": "<timestamp>",
+      "sinPayrollHoursCap": null,
+      "billingEmail": null,
+      "workPermitExpiry": "",
+      "workPermitUci": ""
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "status": 500,
+  "answer": {
+    "error": "An unexpected error occurred while fetching jobseeker profiles"
+  }
+}

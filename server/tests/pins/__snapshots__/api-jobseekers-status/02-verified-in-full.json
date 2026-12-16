@@ -1,0 +1,51 @@
+{
+  "verified": {
+    "status": 200,
+    "answer": {
+      "message": "Profile status updated successfully and employee code GS000009 has been assigned",
+      "profile": {
+        "id": "<uuid>",
+        "userId": "<uuid>",
+        "name": "R9 Pin full",
+        "email": "r9-full-009@example.test",
+        "phoneNumber": "+1 555 555 0400",
+        "phone": "+1 555 555 0400",
+        "status": "verified",
+        "createdAt": "<timestamp>",
+        "updatedAt": "<timestamp>",
+        "location": "Toronto, ON",
+        "bio": "G",
+        "experience": "3 years",
+        "documents": [
+          {
+            "id": "00000000-0000-4000-8000-000000009001",
+            "documentPath": "r9-nobody/sin/1-sin.pdf",
+            "documentType": "sin",
+            "documentNotes": "",
+            "documentTitle": "R9 sin",
+            "documentFileName": "sin.pdf"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000009001",
+            "documentPath": "r9-nobody/government_id/1-id.pdf",
+            "documentType": "government_id",
+            "documentNotes": "",
+            "documentTitle": "R9 government_id",
+            "documentFileName": "id.pdf"
+          }
+        ],
+        "education": [],
+        "experienceList": [],
+        "rejectionReason": null
+      }
+    }
+  },
+  "verifiedAgain": {
+    "message": "Profile status updated successfully",
+    "code": "GS000009"
+  },
+  "hasOwnCode": {
+    "message": "Profile status updated successfully",
+    "code": "R9-OWN-1"
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "sinExpiryStatusFilter expired": {
+    "status": 200,
+    "names": [
+      "Ely Etransfer"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 1,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "sinExpiryStatusFilter expiring-30": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "sinExpiryStatusFilter expiring-60": {
+    "status": 200,
+    "names": [
+      "Corey Corporate"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 1,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "sinExpiryStatusFilter expiring-90": {
+    "status": 200,
+    "names": [
+      "Corey Corporate"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 1,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "sinExpiryStatusFilter expiring-after-90": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "sinExpiryStatusFilter all": {
+    "status": 200,
+    "names": [
+      "Ely Etransfer",
+      "Corey Corporate",
+      "Hana Hybrid",
+      "Casey Cashman",
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "sinExpiryStatusFilter soon": {
+    "status": 200,
+    "names": [
+      "Ely Etransfer",
+      "Corey Corporate",
+      "Hana Hybrid",
+      "Casey Cashman",
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "workPermitExpiryStatusFilter expired": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "workPermitExpiryStatusFilter expiring-30": {
+    "status": 200,
+    "names": [
+      "Corey Corporate"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 1,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "workPermitExpiryStatusFilter expiring-60": {
+    "status": 200,
+    "names": [
+      "Corey Corporate"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 1,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "workPermitExpiryStatusFilter expiring-90": {
+    "status": 200,
+    "names": [
+      "Corey Corporate"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 1,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "workPermitExpiryStatusFilter expiring-after-90": {
+    "status": 200,
+    "names": [
+      "Ely Etransfer"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 1,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "workPermitExpiryStatusFilter all": {
+    "status": 200,
+    "names": [
+      "Ely Etransfer",
+      "Corey Corporate",
+      "Hana Hybrid",
+      "Casey Cashman",
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "workPermitExpiryStatusFilter soon": {
+    "status": 200,
+    "names": [
+      "Ely Etransfer",
+      "Corey Corporate",
+      "Hana Hybrid",
+      "Casey Cashman",
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  }
+}

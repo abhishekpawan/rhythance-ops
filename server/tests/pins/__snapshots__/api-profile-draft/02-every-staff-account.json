@@ -1,0 +1,311 @@
+{
+  "admin": {
+    "put": {
+      "status": 200,
+      "answer": {
+        "success": true,
+        "message": "Draft saved successfully",
+        "lastUpdated": "<timestamp>",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "00000000-0000-4000-8000-000000000001",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000001",
+        "email": "r9-staffsave-1@example.test"
+      }
+    },
+    "get": {
+      "status": 200,
+      "answer": {
+        "draft": {
+          "email": "r9-staffsave-1@example.test",
+          "lastName": "Autosave",
+          "firstName": "R9",
+          "currentStep": 1,
+          "id": "<uuid>"
+        },
+        "currentStep": 1,
+        "lastUpdated": "<timestamp>",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "00000000-0000-4000-8000-000000000001",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000001"
+      }
+    }
+  },
+  "superadmin": {
+    "put": {
+      "status": 200,
+      "answer": {
+        "success": true,
+        "message": "Draft saved successfully",
+        "lastUpdated": "<timestamp>",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "00000000-0000-4000-8000-000000000002",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000002",
+        "email": "r9-staffsave-2@example.test"
+      }
+    },
+    "get": {
+      "status": 200,
+      "answer": {
+        "draft": {
+          "email": "r9-staffsave-2@example.test",
+          "lastName": "Autosave",
+          "firstName": "R9",
+          "currentStep": 2,
+          "id": "<uuid>"
+        },
+        "currentStep": 2,
+        "lastUpdated": "<timestamp>",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "00000000-0000-4000-8000-000000000002",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000002"
+      }
+    }
+  },
+  "recruiter": {
+    "put": {
+      "status": 200,
+      "answer": {
+        "success": true,
+        "message": "Draft updated successfully",
+        "lastUpdated": "<timestamp>",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000003",
+        "email": "r9-staffsave-3@example.test"
+      }
+    },
+    "get": {
+      "status": 200,
+      "answer": {
+        "draft": {
+          "email": "r9-staffsave-3@example.test",
+          "lastName": "Autosave",
+          "firstName": "R9",
+          "currentStep": 3,
+          "id": "00000000-0000-4000-8000-000000004001"
+        },
+        "currentStep": 3,
+        "lastUpdated": "<timestamp>",
+        "createdAt": "2026-11-10T14:00:00+00:00",
+        "createdByUserId": "00000000-0000-4000-8000-000000000003",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000003"
+      }
+    }
+  },
+  "bookkeeper": {
+    "put": {
+      "status": 200,
+      "answer": {
+        "success": true,
+        "message": "Draft saved successfully",
+        "lastUpdated": "<timestamp>",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "00000000-0000-4000-8000-000000000004",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000004",
+        "email": "r9-staffsave-4@example.test"
+      }
+    },
+    "get": {
+      "status": 200,
+      "answer": {
+        "draft": {
+          "email": "r9-staffsave-4@example.test",
+          "lastName": "Autosave",
+          "firstName": "R9",
+          "currentStep": 4,
+          "id": "<uuid>"
+        },
+        "currentStep": 4,
+        "lastUpdated": "<timestamp>",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "00000000-0000-4000-8000-000000000004",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000004"
+      }
+    }
+  },
+  "recruiter_manager": {
+    "put": {
+      "status": 200,
+      "answer": {
+        "success": true,
+        "message": "Draft updated successfully",
+        "lastUpdated": "<timestamp>",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000005",
+        "email": "r9-staffsave-5@example.test"
+      }
+    },
+    "get": {
+      "status": 200,
+      "answer": {
+        "draft": {
+          "email": "r9-staffsave-5@example.test",
+          "lastName": "Autosave",
+          "firstName": "R9",
+          "currentStep": 5,
+          "id": "00000000-0000-4000-8000-000000004002"
+        },
+        "currentStep": 5,
+        "lastUpdated": "<timestamp>",
+        "createdAt": "2026-11-14T09:00:00+00:00",
+        "createdByUserId": "00000000-0000-4000-8000-000000000005",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000005"
+      }
+    }
+  },
+  "accountant_manager": {
+    "put": {
+      "status": 200,
+      "answer": {
+        "success": true,
+        "message": "Draft saved successfully",
+        "lastUpdated": "<timestamp>",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "00000000-0000-4000-8000-000000000006",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000006",
+        "email": "r9-staffsave-6@example.test"
+      }
+    },
+    "get": {
+      "status": 200,
+      "answer": {
+        "draft": {
+          "email": "r9-staffsave-6@example.test",
+          "lastName": "Autosave",
+          "firstName": "R9",
+          "currentStep": 6,
+          "id": "<uuid>"
+        },
+        "currentStep": 6,
+        "lastUpdated": "<timestamp>",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "00000000-0000-4000-8000-000000000006",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000006"
+      }
+    }
+  },
+  "sales": {
+    "put": {
+      "status": 200,
+      "answer": {
+        "success": true,
+        "message": "Draft saved successfully",
+        "lastUpdated": "<timestamp>",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "00000000-0000-4000-8000-000000000007",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000007",
+        "email": "r9-staffsave-7@example.test"
+      }
+    },
+    "get": {
+      "status": 200,
+      "answer": {
+        "draft": {
+          "email": "r9-staffsave-7@example.test",
+          "lastName": "Autosave",
+          "firstName": "R9",
+          "currentStep": 7,
+          "id": "<uuid>"
+        },
+        "currentStep": 7,
+        "lastUpdated": "<timestamp>",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "00000000-0000-4000-8000-000000000007",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000007"
+      }
+    }
+  },
+  "recruiter_director": {
+    "put": {
+      "status": 200,
+      "answer": {
+        "success": true,
+        "message": "Draft saved successfully",
+        "lastUpdated": "<timestamp>",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "00000000-0000-4000-8000-000000000008",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000008",
+        "email": "r9-staffsave-8@example.test"
+      }
+    },
+    "get": {
+      "status": 200,
+      "answer": {
+        "draft": {
+          "email": "r9-staffsave-8@example.test",
+          "lastName": "Autosave",
+          "firstName": "R9",
+          "currentStep": 8,
+          "id": "<uuid>"
+        },
+        "currentStep": 8,
+        "lastUpdated": "<timestamp>",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "00000000-0000-4000-8000-000000000008",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000008"
+      }
+    }
+  },
+  "Casey (her seeded draft)": {
+    "status": 200,
+    "answer": {
+      "draft": {
+        "email": "draft.three@example.test",
+        "mobile": "+15555550303",
+        "lastName": "Selfstart",
+        "firstName": "Dee",
+        "currentStep": 3,
+        "id": "00000000-0000-4000-8000-000000004003"
+      },
+      "currentStep": 3,
+      "lastUpdated": "2026-11-15T09:30:00+00:00",
+      "createdAt": "2026-11-13T09:00:00+00:00",
+      "createdByUserId": "00000000-0000-4000-8000-000000000012",
+      "updatedAt": "2026-11-15T09:30:00+00:00",
+      "updatedByUserId": "00000000-0000-4000-8000-000000000012"
+    }
+  },
+  "Sam (no draft)": {
+    "status": 200,
+    "answer": {
+      "draft": null,
+      "currentStep": 1,
+      "lastUpdated": null,
+      "createdAt": null,
+      "createdByUserId": null,
+      "updatedAt": null,
+      "updatedByUserId": null
+    }
+  },
+  "noToken": {
+    "status": 401,
+    "answer": {
+      "error": "Missing authentication token"
+    }
+  },
+  "badToken": {
+    "status": 403,
+    "answer": {
+      "error": "Invalid or expired token"
+    }
+  },
+  "noTokenOnPut": {
+    "status": 401,
+    "answer": {
+      "error": "Missing authentication token"
+    }
+  }
+}

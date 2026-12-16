@@ -1,0 +1,309 @@
+{
+  "search by e-mail": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004001",
+        "email": "draft.one@example.test",
+        "creator": "Test Recruiter",
+        "updater": "Test Recruiter"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 3,
+      "totalFiltered": 1,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "search in capitals": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004001",
+        "email": "draft.one@example.test",
+        "creator": "Test Recruiter",
+        "updater": "Test Recruiter"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 3,
+      "totalFiltered": 1,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "search finds only the e-mail, not a name": {
+    "status": 200,
+    "drafts": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 3,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "e-mail filter": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004003",
+        "email": "draft.three@example.test",
+        "creator": "Casey Cashman",
+        "updater": "Casey Cashman"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000004001",
+        "email": "draft.one@example.test",
+        "creator": "Test Recruiter",
+        "updater": "Test Recruiter"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 3,
+      "totalFiltered": 2,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "a draft with no e-mail is not found by an e-mail text": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004003",
+        "email": "draft.three@example.test",
+        "creator": "Casey Cashman",
+        "updater": "Casey Cashman"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000004001",
+        "email": "draft.one@example.test",
+        "creator": "Test Recruiter",
+        "updater": "Test Recruiter"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 3,
+      "totalFiltered": 2,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "creator by name": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004002",
+        "email": "",
+        "creator": "Test Recruiter Manager",
+        "updater": "Test Recruiter Director"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000004001",
+        "email": "draft.one@example.test",
+        "creator": "Test Recruiter",
+        "updater": "Test Recruiter"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 3,
+      "totalFiltered": 2,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "updater by e-mail": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004002",
+        "email": "",
+        "creator": "Test Recruiter Manager",
+        "updater": "Test Recruiter Director"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 3,
+      "totalFiltered": 1,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "updated on a day": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004003",
+        "email": "draft.three@example.test",
+        "creator": "Casey Cashman",
+        "updater": "Casey Cashman"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 3,
+      "totalFiltered": 1,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "created on a day": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004001",
+        "email": "draft.one@example.test",
+        "creator": "Test Recruiter",
+        "updater": "Test Recruiter"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 3,
+      "totalFiltered": 1,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "a date that is not a date": {
+    "status": 500,
+    "answer": {
+      "error": "An unexpected error occurred while fetching drafts"
+    }
+  },
+  "a comma": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to get filtered count of drafts"
+    }
+  },
+  "a bracket": {
+    "status": 200,
+    "drafts": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 3,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "a quote": {
+    "status": 200,
+    "drafts": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 3,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "a percent sign": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004003",
+        "email": "draft.three@example.test",
+        "creator": "Casey Cashman",
+        "updater": "Casey Cashman"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000004001",
+        "email": "draft.one@example.test",
+        "creator": "Test Recruiter",
+        "updater": "Test Recruiter"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 3,
+      "totalFiltered": 2,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "an underscore": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004003",
+        "email": "draft.three@example.test",
+        "creator": "Casey Cashman",
+        "updater": "Casey Cashman"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000004001",
+        "email": "draft.one@example.test",
+        "creator": "Test Recruiter",
+        "updater": "Test Recruiter"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 3,
+      "totalFiltered": 2,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "a text sent twice": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004003",
+        "email": "draft.three@example.test",
+        "creator": "Casey Cashman",
+        "updater": "Casey Cashman"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000004001",
+        "email": "draft.one@example.test",
+        "creator": "Test Recruiter",
+        "updater": "Test Recruiter"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 3,
+      "totalFiltered": 2,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  }
+}

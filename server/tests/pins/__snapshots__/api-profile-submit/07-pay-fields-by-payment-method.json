@@ -1,0 +1,155 @@
+{
+  "1. SIN-Direct Deposit {\"cashDeduction\":\"10\",\"sinPayrollHoursCap\":\"20\"}": {
+    "status": 200,
+    "stored": {
+      "payment_method": "SIN-Direct Deposit",
+      "payrate_type": "Hourly",
+      "pay_rate": "20.505",
+      "bill_rate": "35.4",
+      "cash_deduction": "0",
+      "sin_payroll_hours_cap": null,
+      "hst_gst": "",
+      "overtime_enabled": true,
+      "overtime_hours": "40",
+      "overtime_pay_rate": "30.255",
+      "overtime_bill_rate": "52.5"
+    }
+  },
+  "2. Cash {\"cashDeduction\":\"10\",\"sinPayrollHoursCap\":\"20\"}": {
+    "status": 200,
+    "stored": {
+      "payment_method": "Cash",
+      "payrate_type": "Hourly",
+      "pay_rate": "20.505",
+      "bill_rate": "35.4",
+      "cash_deduction": "10",
+      "sin_payroll_hours_cap": null,
+      "hst_gst": "",
+      "overtime_enabled": true,
+      "overtime_hours": "40",
+      "overtime_pay_rate": "30.255",
+      "overtime_bill_rate": "52.5"
+    }
+  },
+  "3. e-Transfer {\"cashDeduction\":\"5.5\",\"sinPayrollHoursCap\":\"\"}": {
+    "status": 200,
+    "stored": {
+      "payment_method": "e-Transfer",
+      "payrate_type": "Hourly",
+      "pay_rate": "20.505",
+      "bill_rate": "35.4",
+      "cash_deduction": "5.5",
+      "sin_payroll_hours_cap": null,
+      "hst_gst": "",
+      "overtime_enabled": true,
+      "overtime_hours": "40",
+      "overtime_pay_rate": "30.255",
+      "overtime_bill_rate": "52.5"
+    }
+  },
+  "4. SIN and cash {\"cashDeduction\":\"10\",\"sinPayrollHoursCap\":\"20.5\"}": {
+    "status": 200,
+    "stored": {
+      "payment_method": "SIN and cash",
+      "payrate_type": "Hourly",
+      "pay_rate": "20.505",
+      "bill_rate": "35.4",
+      "cash_deduction": "10",
+      "sin_payroll_hours_cap": 20.5,
+      "hst_gst": "",
+      "overtime_enabled": true,
+      "overtime_hours": "40",
+      "overtime_pay_rate": "30.255",
+      "overtime_bill_rate": "52.5"
+    }
+  },
+  "5. SIN and cash {\"cashDeduction\":\"10\",\"sinPayrollHoursCap\":\"\"}": {
+    "status": 200,
+    "stored": {
+      "payment_method": "SIN and cash",
+      "payrate_type": "Hourly",
+      "pay_rate": "20.505",
+      "bill_rate": "35.4",
+      "cash_deduction": "10",
+      "sin_payroll_hours_cap": null,
+      "hst_gst": "",
+      "overtime_enabled": true,
+      "overtime_hours": "40",
+      "overtime_pay_rate": "30.255",
+      "overtime_bill_rate": "52.5"
+    }
+  },
+  "6. SIN and e-Transfer {\"cashDeduction\":\"\",\"sinPayrollHoursCap\":30}": {
+    "status": 200,
+    "stored": {
+      "payment_method": "SIN and e-Transfer",
+      "payrate_type": "Hourly",
+      "pay_rate": "20.505",
+      "bill_rate": "35.4",
+      "cash_deduction": "",
+      "sin_payroll_hours_cap": 30,
+      "hst_gst": "",
+      "overtime_enabled": true,
+      "overtime_hours": "40",
+      "overtime_pay_rate": "30.255",
+      "overtime_bill_rate": "52.5"
+    }
+  },
+  "7. Corporation-Direct Deposit {\"cashDeduction\":\"10\",\"hstGst\":\"13%\",\"businessNumber\":\"R9BN\",\"corporationName\":\"R9 Corp\"}": {
+    "status": 200,
+    "stored": {
+      "payment_method": "Corporation-Direct Deposit",
+      "payrate_type": "Hourly",
+      "pay_rate": "20.505",
+      "bill_rate": "35.4",
+      "cash_deduction": "0",
+      "sin_payroll_hours_cap": null,
+      "hst_gst": "13%",
+      "overtime_enabled": true,
+      "overtime_hours": "40",
+      "overtime_pay_rate": "30.255",
+      "overtime_bill_rate": "52.5"
+    }
+  },
+  "8. Cheque {\"cashDeduction\":\"10\",\"sinPayrollHoursCap\":\"20\"}": {
+    "status": 200,
+    "stored": {
+      "payment_method": "Cheque",
+      "payrate_type": "Hourly",
+      "pay_rate": "20.505",
+      "bill_rate": "35.4",
+      "cash_deduction": "0",
+      "sin_payroll_hours_cap": null,
+      "hst_gst": "",
+      "overtime_enabled": true,
+      "overtime_hours": "40",
+      "overtime_pay_rate": "30.255",
+      "overtime_bill_rate": "52.5"
+    }
+  },
+  "9. (none) {\"cashDeduction\":\"10\",\"sinPayrollHoursCap\":\"20\"}": {
+    "status": 200,
+    "stored": {
+      "payment_method": "",
+      "payrate_type": "Hourly",
+      "pay_rate": "20.505",
+      "bill_rate": "35.4",
+      "cash_deduction": "0",
+      "sin_payroll_hours_cap": null,
+      "hst_gst": "",
+      "overtime_enabled": true,
+      "overtime_hours": "40",
+      "overtime_pay_rate": "30.255",
+      "overtime_bill_rate": "52.5"
+    }
+  },
+  "noPayFieldsAtAll": {
+    "status": 200,
+    "stored": {
+      "payment_method": null,
+      "cash_deduction": "0",
+      "sin_payroll_hours_cap": null,
+      "pay_rate": null
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "a title changed": {
+    "status": 200,
+    "firstIdChanged": true,
+    "secondIdKept": true,
+    "aiChecks": []
+  },
+  "no documents sent": {
+    "status": 200,
+    "aiChecks": 0
+  },
+  "documents without the SIN one": {
+    "status": 400,
+    "answer": {
+      "error": "SIN document is required"
+    }
+  },
+  "documents without the id one": {
+    "status": 400,
+    "answer": {
+      "error": "Government ID document is required"
+    }
+  },
+  "an empty list": {
+    "status": 400,
+    "answer": {
+      "error": "SIN document is required"
+    }
+  },
+  "a SIN that starts with 9 and no work permit document": {
+    "status": 400,
+    "answer": {
+      "error": "Work permit document is required for temporary residents"
+    }
+  },
+  "a SIN that starts with 9 and a work permit document": {
+    "status": 200
+  },
+  "the stored SIN after those": "900000020"
+}

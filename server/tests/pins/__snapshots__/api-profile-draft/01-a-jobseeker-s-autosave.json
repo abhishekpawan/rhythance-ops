@@ -1,0 +1,75 @@
+{
+  "a get before any save": {
+    "status": 200,
+    "answer": {
+      "draft": null,
+      "currentStep": 1,
+      "lastUpdated": null,
+      "createdAt": null,
+      "createdByUserId": null,
+      "updatedAt": null,
+      "updatedByUserId": null
+    }
+  },
+  "first save": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "message": "Draft saved successfully",
+      "lastUpdated": "<timestamp>",
+      "createdAt": "<timestamp>",
+      "createdByUserId": "<uuid>",
+      "updatedAt": "<timestamp>",
+      "updatedByUserId": "<uuid>",
+      "email": "r9-autosave@example.test"
+    }
+  },
+  "second save": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "message": "Draft updated successfully",
+      "lastUpdated": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "updatedByUserId": "<uuid>",
+      "email": "r9-autosave@example.test"
+    }
+  },
+  "get after": {
+    "status": 200,
+    "answer": {
+      "draft": {
+        "city": "Toronto",
+        "email": "r9-autosave@example.test",
+        "lastName": "Autosave",
+        "firstName": "R9",
+        "currentStep": 3,
+        "id": "<uuid>"
+      },
+      "currentStep": 3,
+      "lastUpdated": "<timestamp>",
+      "createdAt": "<timestamp>",
+      "createdByUserId": "<uuid>",
+      "updatedAt": "<timestamp>",
+      "updatedByUserId": "<uuid>"
+    }
+  },
+  "a save with no body": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "message": "Draft updated successfully",
+      "lastUpdated": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "updatedByUserId": "<uuid>",
+      "email": null
+    }
+  },
+  "the row after that": {},
+  "a save with a step that is not a number": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to update draft"
+    }
+  }
+}

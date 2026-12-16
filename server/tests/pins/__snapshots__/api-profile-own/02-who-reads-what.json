@@ -1,0 +1,355 @@
+{
+  "sin": {
+    "status": 200,
+    "answer": {
+      "profile": {
+        "id": "00000000-0000-4000-8000-000000000041",
+        "userId": "00000000-0000-4000-8000-000000000011",
+        "firstName": "Sam",
+        "lastName": "Sinclair",
+        "dob": "1990-01-15",
+        "email": "jobseeker.sin@example.test",
+        "mobile": "+15555550111",
+        "licenseNumber": null,
+        "passportNumber": null,
+        "sinNumber": "000000001",
+        "sinExpiry": null,
+        "businessNumber": null,
+        "corporationName": null,
+        "street": "11 Test Crescent",
+        "city": "Toronto",
+        "province": "ON",
+        "postalCode": "M4B 1B3",
+        "workPreference": "Full-time",
+        "licenseType": null,
+        "experience": "3 years",
+        "manualDriving": null,
+        "availability": "Weekdays",
+        "weekendAvailability": false,
+        "payrateType": "Hourly",
+        "billRate": "35",
+        "payRate": "20",
+        "paymentMethod": "SIN-Direct Deposit",
+        "hstGst": null,
+        "cashDeduction": null,
+        "overtimeEnabled": null,
+        "overtimeHours": null,
+        "overtimeBillRate": null,
+        "overtimePayRate": null,
+        "verificationStatus": "verified",
+        "createdAt": "2026-07-10T14:00:00+00:00",
+        "updatedAt": "2026-07-10T14:00:00+00:00",
+        "documents": [
+          {
+            "fileName": "id-document.pdf",
+            "documentPath": "00000000-0000-4000-8000-000000000011/id-document.pdf",
+            "documentType": "ID"
+          }
+        ],
+        "bio": "Warehouse experience. Synthetic profile.",
+        "createdByUserId": "00000000-0000-4000-8000-000000000003",
+        "rejectionReason": null,
+        "updatedByUserId": "00000000-0000-4000-8000-000000000003",
+        "employeeId": "E-0011",
+        "bioEmbedding": null,
+        "lastActivityAt": "2026-11-08T14:00:00+00:00",
+        "sinPayrollHoursCap": null,
+        "billingEmail": null,
+        "workPermitExpiry": null,
+        "workPermitUci": null
+      }
+    }
+  },
+  "cash": {
+    "status": 200,
+    "answer": {
+      "profile": {
+        "id": "00000000-0000-4000-8000-000000000042",
+        "userId": "00000000-0000-4000-8000-000000000012",
+        "firstName": "Casey",
+        "lastName": "Cashman",
+        "dob": "1988-05-20",
+        "email": "jobseeker.cash@example.test",
+        "mobile": "+15555550112",
+        "licenseNumber": null,
+        "passportNumber": null,
+        "sinNumber": "000000002",
+        "sinExpiry": null,
+        "businessNumber": null,
+        "corporationName": null,
+        "street": "12 Test Crescent",
+        "city": "Toronto",
+        "province": "ON",
+        "postalCode": "M4B 1B4",
+        "workPreference": "Full-time",
+        "licenseType": null,
+        "experience": "1 year",
+        "manualDriving": null,
+        "availability": "Weekdays",
+        "weekendAvailability": true,
+        "payrateType": "Hourly",
+        "billRate": "35",
+        "payRate": "20",
+        "paymentMethod": "Cash",
+        "hstGst": null,
+        "cashDeduction": "10",
+        "overtimeEnabled": null,
+        "overtimeHours": null,
+        "overtimeBillRate": null,
+        "overtimePayRate": null,
+        "verificationStatus": "verified",
+        "createdAt": "2026-07-12T14:00:00+00:00",
+        "updatedAt": "2026-07-12T14:00:00+00:00",
+        "documents": [
+          {
+            "fileName": "id-document.pdf",
+            "documentPath": "00000000-0000-4000-8000-000000000012/id-document.pdf",
+            "documentType": "ID"
+          }
+        ],
+        "bio": "Pays by cash with a 10 percent deduction. Synthetic profile.",
+        "createdByUserId": "00000000-0000-4000-8000-000000000003",
+        "rejectionReason": null,
+        "updatedByUserId": "00000000-0000-4000-8000-000000000003",
+        "employeeId": "E-0012",
+        "bioEmbedding": null,
+        "lastActivityAt": "2026-11-08T14:00:00+00:00",
+        "sinPayrollHoursCap": null,
+        "billingEmail": null,
+        "workPermitExpiry": null,
+        "workPermitUci": null
+      }
+    }
+  },
+  "hybrid": {
+    "status": 200,
+    "answer": {
+      "profile": {
+        "id": "00000000-0000-4000-8000-000000000043",
+        "userId": "00000000-0000-4000-8000-000000000013",
+        "firstName": "Hana",
+        "lastName": "Hybrid",
+        "dob": "1992-09-09",
+        "email": "jobseeker.hybrid@example.test",
+        "mobile": "+15555550113",
+        "licenseNumber": null,
+        "passportNumber": null,
+        "sinNumber": null,
+        "sinExpiry": null,
+        "businessNumber": null,
+        "corporationName": null,
+        "street": "13 Test Crescent",
+        "city": "Toronto",
+        "province": "ON",
+        "postalCode": "M4B 1B5",
+        "workPreference": "Full-time",
+        "licenseType": null,
+        "experience": "2 years",
+        "manualDriving": null,
+        "availability": "Any",
+        "weekendAvailability": true,
+        "payrateType": "Hourly",
+        "billRate": "35",
+        "payRate": "20",
+        "paymentMethod": "SIN and cash",
+        "hstGst": null,
+        "cashDeduction": "10",
+        "overtimeEnabled": null,
+        "overtimeHours": null,
+        "overtimeBillRate": null,
+        "overtimePayRate": null,
+        "verificationStatus": "verified",
+        "createdAt": "2026-07-15T14:00:00+00:00",
+        "updatedAt": "2026-07-15T14:00:00+00:00",
+        "documents": [],
+        "bio": "First 20 regular hours by SIN, the rest in cash. Synthetic profile.",
+        "createdByUserId": "00000000-0000-4000-8000-000000000003",
+        "rejectionReason": null,
+        "updatedByUserId": "00000000-0000-4000-8000-000000000003",
+        "employeeId": "E-0013",
+        "bioEmbedding": null,
+        "lastActivityAt": "2026-11-08T14:00:00+00:00",
+        "sinPayrollHoursCap": 20,
+        "billingEmail": null,
+        "workPermitExpiry": null,
+        "workPermitUci": null
+      }
+    }
+  },
+  "corp": {
+    "status": 200,
+    "answer": {
+      "profile": {
+        "id": "00000000-0000-4000-8000-000000000044",
+        "userId": "00000000-0000-4000-8000-000000000014",
+        "firstName": "Corey",
+        "lastName": "Corporate",
+        "dob": "1985-03-30",
+        "email": "jobseeker.corp@example.test",
+        "mobile": "+15555550114",
+        "licenseNumber": null,
+        "passportNumber": null,
+        "sinNumber": "900000003",
+        "sinExpiry": "2026-12-20",
+        "businessNumber": null,
+        "corporationName": null,
+        "street": "14 Test Crescent",
+        "city": "Montreal",
+        "province": "QC",
+        "postalCode": "H2Y 1C1",
+        "workPreference": "Full-time",
+        "licenseType": null,
+        "experience": "5 years",
+        "manualDriving": null,
+        "availability": "Any",
+        "weekendAvailability": false,
+        "payrateType": "Hourly",
+        "billRate": "35",
+        "payRate": "20",
+        "paymentMethod": "Corporation-Direct Deposit",
+        "hstGst": "13%",
+        "cashDeduction": null,
+        "overtimeEnabled": null,
+        "overtimeHours": null,
+        "overtimeBillRate": null,
+        "overtimePayRate": null,
+        "verificationStatus": "verified",
+        "createdAt": "2026-07-20T14:00:00+00:00",
+        "updatedAt": "2026-07-20T14:00:00+00:00",
+        "documents": [],
+        "bio": "Invoices through a corporation, HST added. Synthetic profile.",
+        "createdByUserId": "00000000-0000-4000-8000-000000000003",
+        "rejectionReason": null,
+        "updatedByUserId": "00000000-0000-4000-8000-000000000003",
+        "employeeId": "E-0014",
+        "bioEmbedding": null,
+        "lastActivityAt": "2026-11-08T14:00:00+00:00",
+        "sinPayrollHoursCap": null,
+        "billingEmail": null,
+        "workPermitExpiry": "2026-12-01",
+        "workPermitUci": "12345678"
+      }
+    }
+  },
+  "hybridEt": {
+    "status": 200,
+    "answer": {
+      "profile": {
+        "id": "00000000-0000-4000-8000-000000000045",
+        "userId": "00000000-0000-4000-8000-000000000015",
+        "firstName": "Ely",
+        "lastName": "Etransfer",
+        "dob": "1995-12-01",
+        "email": "jobseeker.hybrid.et@example.test",
+        "mobile": "+15555550115",
+        "licenseNumber": null,
+        "passportNumber": null,
+        "sinNumber": "900000004",
+        "sinExpiry": "2026-11-01",
+        "businessNumber": null,
+        "corporationName": null,
+        "street": "15 Test Crescent",
+        "city": "Vancouver",
+        "province": "BC",
+        "postalCode": "V6B 1C1",
+        "workPreference": "Part-time",
+        "licenseType": null,
+        "experience": "None",
+        "manualDriving": null,
+        "availability": "Weekends",
+        "weekendAvailability": true,
+        "payrateType": "Hourly",
+        "billRate": "35",
+        "payRate": "20",
+        "paymentMethod": "SIN and e-Transfer",
+        "hstGst": null,
+        "cashDeduction": "5",
+        "overtimeEnabled": null,
+        "overtimeHours": null,
+        "overtimeBillRate": null,
+        "overtimePayRate": null,
+        "verificationStatus": "pending",
+        "createdAt": "2026-09-01T14:00:00+00:00",
+        "updatedAt": "2026-09-01T14:00:00+00:00",
+        "documents": [],
+        "bio": "Hybrid SIN and e-Transfer, not yet verified. Synthetic profile.",
+        "createdByUserId": "00000000-0000-4000-8000-000000000003",
+        "rejectionReason": null,
+        "updatedByUserId": "00000000-0000-4000-8000-000000000003",
+        "employeeId": "E-0015",
+        "bioEmbedding": null,
+        "lastActivityAt": "2026-08-15T14:00:00+00:00",
+        "sinPayrollHoursCap": 30,
+        "billingEmail": null,
+        "workPermitExpiry": "2027-05-01",
+        "workPermitUci": "1234567890"
+      }
+    }
+  },
+  "admin": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to fetch profile"
+    }
+  },
+  "superadmin": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to fetch profile"
+    }
+  },
+  "recruiter": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to fetch profile"
+    }
+  },
+  "bookkeeper": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to fetch profile"
+    }
+  },
+  "recruiter_manager": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to fetch profile"
+    }
+  },
+  "accountant_manager": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to fetch profile"
+    }
+  },
+  "sales": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to fetch profile"
+    }
+  },
+  "recruiter_director": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to fetch profile"
+    }
+  },
+  "js:signup": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to fetch profile"
+    }
+  },
+  "noToken": {
+    "status": 401,
+    "answer": {
+      "error": "Missing authentication token"
+    }
+  },
+  "badToken": {
+    "status": 403,
+    "answer": {
+      "error": "Invalid or expired token"
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "page 1 of 2 each": {
+    "status": 200,
+    "names": [
+      "Ely Etransfer",
+      "Corey Corporate"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 2,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 3,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "page 2": {
+    "status": 200,
+    "names": [
+      "Hana Hybrid",
+      "Casey Cashman"
+    ],
+    "pagination": {
+      "page": 2,
+      "limit": 2,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 3,
+      "hasNextPage": true,
+      "hasPrevPage": true
+    }
+  },
+  "page 3": {
+    "status": 200,
+    "names": [
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 3,
+      "limit": 2,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 3,
+      "hasNextPage": false,
+      "hasPrevPage": true
+    }
+  },
+  "past the end": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 9,
+      "limit": 2,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 3,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "page 0": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 0,
+      "limit": 2,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 3,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "page -1": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to fetch jobseeker profiles from database"
+    }
+  },
+  "page not a number": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": null,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "limit 0": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 0,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": null,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "limit -1": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to fetch jobseeker profiles from database"
+    }
+  },
+  "limit not a number": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": null,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": null,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "limit 2.5": {
+    "status": 200,
+    "names": [
+      "Ely Etransfer",
+      "Corey Corporate"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 2,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 3,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "limit 1000": {
+    "status": 200,
+    "names": [
+      "Ely Etransfer",
+      "Corey Corporate",
+      "Hana Hybrid",
+      "Casey Cashman",
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 1000,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "a filtered page": {
+    "status": 200,
+    "names": [
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 2,
+      "limit": 3,
+      "total": 5,
+      "totalFiltered": 4,
+      "totalPages": 2,
+      "hasNextPage": false,
+      "hasPrevPage": true
+    }
+  }
+}

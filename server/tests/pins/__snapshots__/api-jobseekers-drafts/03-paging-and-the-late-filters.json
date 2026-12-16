@@ -1,0 +1,269 @@
+{
+  "one to a page, page 1": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004003",
+        "email": "draft.three@example.test",
+        "creator": "Casey Cashman",
+        "updater": "Casey Cashman"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 1,
+      "total": 3,
+      "totalFiltered": 3,
+      "totalPages": 3,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "one to a page, page 2": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004002",
+        "email": "",
+        "creator": "Test Recruiter Manager",
+        "updater": "Test Recruiter Director"
+      }
+    ],
+    "pagination": {
+      "page": 2,
+      "limit": 1,
+      "total": 3,
+      "totalFiltered": 3,
+      "totalPages": 3,
+      "hasNextPage": true,
+      "hasPrevPage": true
+    }
+  },
+  "one to a page, page 3": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004001",
+        "email": "draft.one@example.test",
+        "creator": "Test Recruiter",
+        "updater": "Test Recruiter"
+      }
+    ],
+    "pagination": {
+      "page": 3,
+      "limit": 1,
+      "total": 3,
+      "totalFiltered": 3,
+      "totalPages": 3,
+      "hasNextPage": false,
+      "hasPrevPage": true
+    }
+  },
+  "past the end": {
+    "status": 200,
+    "drafts": [],
+    "pagination": {
+      "page": 9,
+      "limit": 1,
+      "total": 3,
+      "totalFiltered": 3,
+      "totalPages": 3,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "page 0 is page 1": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004003",
+        "email": "draft.three@example.test",
+        "creator": "Casey Cashman",
+        "updater": "Casey Cashman"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000004002",
+        "email": "",
+        "creator": "Test Recruiter Manager",
+        "updater": "Test Recruiter Director"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000004001",
+        "email": "draft.one@example.test",
+        "creator": "Test Recruiter",
+        "updater": "Test Recruiter"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 3,
+      "totalFiltered": 3,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "page -1 is -1": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to fetch drafts"
+    }
+  },
+  "limit 0 is 10": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004003",
+        "email": "draft.three@example.test",
+        "creator": "Casey Cashman",
+        "updater": "Casey Cashman"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000004002",
+        "email": "",
+        "creator": "Test Recruiter Manager",
+        "updater": "Test Recruiter Director"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000004001",
+        "email": "draft.one@example.test",
+        "creator": "Test Recruiter",
+        "updater": "Test Recruiter"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 3,
+      "totalFiltered": 3,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "not numbers": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004003",
+        "email": "draft.three@example.test",
+        "creator": "Casey Cashman",
+        "updater": "Casey Cashman"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000004002",
+        "email": "",
+        "creator": "Test Recruiter Manager",
+        "updater": "Test Recruiter Director"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000004001",
+        "email": "draft.one@example.test",
+        "creator": "Test Recruiter",
+        "updater": "Test Recruiter"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 3,
+      "totalFiltered": 3,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "a decimal": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004003",
+        "email": "draft.three@example.test",
+        "creator": "Casey Cashman",
+        "updater": "Casey Cashman"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000004002",
+        "email": "",
+        "creator": "Test Recruiter Manager",
+        "updater": "Test Recruiter Director"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 2,
+      "total": 3,
+      "totalFiltered": 3,
+      "totalPages": 2,
+      "hasNextPage": true,
+      "hasPrevPage": false
+    }
+  },
+  "a creator on page 1 of one": {
+    "status": 200,
+    "drafts": [],
+    "pagination": {
+      "page": 1,
+      "limit": 1,
+      "total": 3,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "the same creator on page 3, where the draft is": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004001",
+        "email": "draft.one@example.test",
+        "creator": "Test Recruiter",
+        "updater": "Test Recruiter"
+      }
+    ],
+    "pagination": {
+      "page": 3,
+      "limit": 1,
+      "total": 3,
+      "totalFiltered": 1,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": true
+    }
+  },
+  "a creator that matches nothing": {
+    "status": 200,
+    "drafts": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 3,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "an updater on page 2 of one": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004002",
+        "email": "",
+        "creator": "Test Recruiter Manager",
+        "updater": "Test Recruiter Director"
+      }
+    ],
+    "pagination": {
+      "page": 2,
+      "limit": 1,
+      "total": 3,
+      "totalFiltered": 1,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": true
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "unknown": {
+    "status": 404,
+    "answer": {
+      "error": "Profile not found"
+    }
+  },
+  "notAnId": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to fetch profile"
+    }
+  },
+  "noToken": {
+    "status": 401,
+    "answer": {
+      "error": "Missing authentication token"
+    }
+  },
+  "badToken": {
+    "status": 403,
+    "answer": {
+      "error": "Invalid or expired token"
+    }
+  }
+}

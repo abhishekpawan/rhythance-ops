@@ -1,0 +1,24 @@
+[
+  {
+    "action_type": "update_jobseeker",
+    "action_verb": "updated",
+    "display_message": "Updated jobseeker profile for R9 Pin act",
+    "primary_entity_type": "jobseeker",
+    "primary_entity_id": "<id>",
+    "primary_entity_name": "R9 Pin act",
+    "category": "candidate_management",
+    "priority": "normal",
+    "status": "completed",
+    "metadata": {
+      "email": "r9-act-<n>@example.test",
+      "profileId": "<uuid>",
+      "hasDocuments": false,
+      "updatedFields": [
+        "city",
+        "payRate"
+      ]
+    },
+    "actor_id": "<who>",
+    "actor_name": "Test Recruiter Manager"
+  }
+]

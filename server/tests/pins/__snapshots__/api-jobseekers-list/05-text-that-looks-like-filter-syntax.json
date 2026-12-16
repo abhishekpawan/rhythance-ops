@@ -1,0 +1,683 @@
+{
+  "search a,b": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to get filtered count of profiles"
+    }
+  },
+  "name a,b": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to get filtered count of profiles"
+    }
+  },
+  "location a,b": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to get filtered count of profiles"
+    }
+  },
+  "e-mail a,b": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "search (sam)": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "name (sam)": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "location (sam)": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "e-mail (sam)": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "search \"sam\"": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "name \"sam\"": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "location \"sam\"": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "e-mail \"sam\"": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "search 100%": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "name 100%": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "location 100%": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "e-mail 100%": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "search %": {
+    "status": 200,
+    "names": [
+      "Ely Etransfer",
+      "Corey Corporate",
+      "Hana Hybrid",
+      "Casey Cashman",
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "name %": {
+    "status": 200,
+    "names": [
+      "Ely Etransfer",
+      "Corey Corporate",
+      "Hana Hybrid",
+      "Casey Cashman",
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "location %": {
+    "status": 200,
+    "names": [
+      "Ely Etransfer",
+      "Corey Corporate",
+      "Hana Hybrid",
+      "Casey Cashman",
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "e-mail %": {
+    "status": 200,
+    "names": [
+      "Ely Etransfer",
+      "Corey Corporate",
+      "Hana Hybrid",
+      "Casey Cashman",
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "search _": {
+    "status": 200,
+    "names": [
+      "Ely Etransfer",
+      "Corey Corporate",
+      "Hana Hybrid",
+      "Casey Cashman",
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "name _": {
+    "status": 200,
+    "names": [
+      "Ely Etransfer",
+      "Corey Corporate",
+      "Hana Hybrid",
+      "Casey Cashman",
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "location _": {
+    "status": 200,
+    "names": [
+      "Ely Etransfer",
+      "Corey Corporate",
+      "Hana Hybrid",
+      "Casey Cashman",
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "e-mail _": {
+    "status": 200,
+    "names": [
+      "Ely Etransfer",
+      "Corey Corporate",
+      "Hana Hybrid",
+      "Casey Cashman",
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "search *": {
+    "status": 200,
+    "names": [
+      "Ely Etransfer",
+      "Corey Corporate",
+      "Hana Hybrid",
+      "Casey Cashman",
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "name *": {
+    "status": 200,
+    "names": [
+      "Ely Etransfer",
+      "Corey Corporate",
+      "Hana Hybrid",
+      "Casey Cashman",
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "location *": {
+    "status": 200,
+    "names": [
+      "Ely Etransfer",
+      "Corey Corporate",
+      "Hana Hybrid",
+      "Casey Cashman",
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "e-mail *": {
+    "status": 200,
+    "names": [
+      "Ely Etransfer",
+      "Corey Corporate",
+      "Hana Hybrid",
+      "Casey Cashman",
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 5,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "search sam,last_name.eq.Cashman": {
+    "status": 200,
+    "names": [
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 1,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "name sam,last_name.eq.Cashman": {
+    "status": 200,
+    "names": [
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 1,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "location sam,last_name.eq.Cashman": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "e-mail sam,last_name.eq.Cashman": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "search sam)": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "name sam)": {
+    "status": 200,
+    "names": [
+      "Sam Sinclair"
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 1,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "location sam)": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "e-mail sam)": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "search \\": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "name \\": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "location \\": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "e-mail \\": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "search '; drop table x; --": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "name '; drop table x; --": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "location '; drop table x; --": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "e-mail '; drop table x; --": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "search é": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "name é": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "location é": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "e-mail é": {
+    "status": 200,
+    "names": [],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "totalFiltered": 0,
+      "totalPages": 0,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  }
+}

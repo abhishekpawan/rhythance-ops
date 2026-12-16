@@ -1,0 +1,82 @@
+{
+  "a seeded profile's e-mail": {
+    "status": 409,
+    "answer": {
+      "error": "A jobseeker profile already exists with this email. Please use a different email.",
+      "existingProfileId": "00000000-0000-4000-8000-000000000042"
+    }
+  },
+  "another draft's e-mail": {
+    "status": 409,
+    "answer": {
+      "error": "A draft with this email already exists.",
+      "existingDraftId": "00000000-0000-4000-8000-000000004001"
+    }
+  },
+  "its own e-mail again": {
+    "status": 200,
+    "answer": {
+      "message": "Draft updated successfully",
+      "draft": {
+        "id": "<uuid>",
+        "lastUpdated": "<timestamp>",
+        "currentStep": 2,
+        "email": "r9-put-1@example.test",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "<uuid>",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000001"
+      }
+    }
+  },
+  "a new e-mail": {
+    "status": 200,
+    "answer": {
+      "message": "Draft updated successfully",
+      "draft": {
+        "id": "<uuid>",
+        "lastUpdated": "<timestamp>",
+        "currentStep": 2,
+        "email": "r9-put-2@example.test",
+        "createdAt": "<timestamp>",
+        "createdByUserId": "<uuid>",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000001"
+      }
+    }
+  },
+  "no e-mail clears it": {
+    "status": 200,
+    "answer": {
+      "message": "Draft updated successfully",
+      "draft": {
+        "id": "<uuid>",
+        "lastUpdated": "<timestamp>",
+        "currentStep": 1,
+        "email": null,
+        "createdAt": "<timestamp>",
+        "createdByUserId": "<uuid>",
+        "updatedAt": "<timestamp>",
+        "updatedByUserId": "00000000-0000-4000-8000-000000000001"
+      }
+    }
+  },
+  "an id nobody has": {
+    "status": 404,
+    "answer": {
+      "error": "Draft not found"
+    }
+  },
+  "an id nobody has, as a jobseeker": {
+    "status": 404,
+    "answer": {
+      "error": "Draft not found"
+    }
+  },
+  "not an id": {
+    "status": 500,
+    "answer": {
+      "error": "Failed to verify draft"
+    }
+  }
+}

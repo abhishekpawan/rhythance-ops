@@ -1,0 +1,65 @@
+[
+  {
+    "action_type": "reject_jobseeker",
+    "action_verb": "rejected",
+    "display_message": "Rejected jobseeker profile for R9 Pin act with reason: R9 reason",
+    "primary_entity_type": "jobseeker",
+    "primary_entity_id": "<id>",
+    "primary_entity_name": "R9 Pin act",
+    "category": "candidate_management",
+    "priority": "high",
+    "status": "completed",
+    "metadata": {
+      "email": "r9-act-<n>@example.test",
+      "newStatus": "rejected",
+      "oldStatus": "pending",
+      "profileId": "<uuid>",
+      "rejectionReason": "R9 reason",
+      "employeeCodeAssigned": null
+    },
+    "actor_id": "<who>",
+    "actor_name": "Test Admin"
+  },
+  {
+    "action_type": "pending_jobseeker",
+    "action_verb": "set to pending",
+    "display_message": "Set to pending jobseeker profile for R9 Pin act",
+    "primary_entity_type": "jobseeker",
+    "primary_entity_id": "<id>",
+    "primary_entity_name": "R9 Pin act",
+    "category": "candidate_management",
+    "priority": "normal",
+    "status": "completed",
+    "metadata": {
+      "email": "r9-act-<n>@example.test",
+      "newStatus": "pending",
+      "oldStatus": "rejected",
+      "profileId": "<uuid>",
+      "rejectionReason": null,
+      "employeeCodeAssigned": null
+    },
+    "actor_id": "<who>",
+    "actor_name": "Test Admin"
+  },
+  {
+    "action_type": "verify_jobseeker",
+    "action_verb": "verified",
+    "display_message": "Verified jobseeker profile for R9 Pin act and assigned employee code GS<code>",
+    "primary_entity_type": "jobseeker",
+    "primary_entity_id": "<id>",
+    "primary_entity_name": "R9 Pin act",
+    "category": "candidate_management",
+    "priority": "normal",
+    "status": "completed",
+    "metadata": {
+      "email": "r9-act-<n>@example.test",
+      "newStatus": "verified",
+      "oldStatus": "pending",
+      "profileId": "<uuid>",
+      "rejectionReason": null,
+      "employeeCodeAssigned": "GS<code>"
+    },
+    "actor_id": "<who>",
+    "actor_name": "Test Admin"
+  }
+]
