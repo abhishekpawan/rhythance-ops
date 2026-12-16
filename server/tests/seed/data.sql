@@ -76,30 +76,52 @@ VALUES
 INSERT INTO public.jobseeker_profiles (id, user_id, first_name, last_name, dob, email, mobile, employee_id,
   street, city, province, postal_code, work_preference, experience, availability, weekend_availability, payrate_type,
   pay_rate, bill_rate, payment_method, hst_gst, cash_deduction, sin_payroll_hours_cap, verification_status,
-  documents, bio, created_at, created_by_user_id, updated_at, updated_by_user_id, last_activity_at)
+  documents, bio, created_at, created_by_user_id, updated_at, updated_by_user_id, last_activity_at,
+  sin_number, sin_expiry, work_permit_uci, work_permit_expiry)
 VALUES
  ('00000000-0000-4000-8000-000000000041', '00000000-0000-4000-8000-000000000011', 'Sam', 'Sinclair', '1990-01-15', 'jobseeker.sin@example.test', '+15555550111', 'E-0011',
   '11 Test Crescent', 'Toronto', 'ON', 'M4B 1B3', 'Full-time', '3 years', 'Weekdays', false, 'Hourly',
   '20', '35', 'SIN-Direct Deposit', NULL, NULL, NULL, 'verified',
   '[{"documentType":"ID","documentPath":"00000000-0000-4000-8000-000000000011/id-document.pdf","fileName":"id-document.pdf"}]'::jsonb,
-  'Warehouse experience. Synthetic profile.', '2026-07-10T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-07-10T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-11-08T14:00:00Z'),
+  'Warehouse experience. Synthetic profile.', '2026-07-10T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-07-10T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-11-08T14:00:00Z', '000000001', NULL, NULL, NULL),
  ('00000000-0000-4000-8000-000000000042', '00000000-0000-4000-8000-000000000012', 'Casey', 'Cashman', '1988-05-20', 'jobseeker.cash@example.test', '+15555550112', 'E-0012',
   '12 Test Crescent', 'Toronto', 'ON', 'M4B 1B4', 'Full-time', '1 year', 'Weekdays', true, 'Hourly',
   '20', '35', 'Cash', NULL, '10', NULL, 'verified',
   '[{"documentType":"ID","documentPath":"00000000-0000-4000-8000-000000000012/id-document.pdf","fileName":"id-document.pdf"}]'::jsonb,
-  'Pays by cash with a 10 percent deduction. Synthetic profile.', '2026-07-12T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-07-12T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-11-08T14:00:00Z'),
+  'Pays by cash with a 10 percent deduction. Synthetic profile.', '2026-07-12T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-07-12T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-11-08T14:00:00Z', '000000002', NULL, NULL, NULL),
  ('00000000-0000-4000-8000-000000000043', '00000000-0000-4000-8000-000000000013', 'Hana', 'Hybrid', '1992-09-09', 'jobseeker.hybrid@example.test', '+15555550113', 'E-0013',
   '13 Test Crescent', 'Toronto', 'ON', 'M4B 1B5', 'Full-time', '2 years', 'Any', true, 'Hourly',
   '20', '35', 'SIN and cash', NULL, '10', 20, 'verified',
-  '[]'::jsonb, 'First 20 regular hours by SIN, the rest in cash. Synthetic profile.', '2026-07-15T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-07-15T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-11-08T14:00:00Z'),
+  '[]'::jsonb, 'First 20 regular hours by SIN, the rest in cash. Synthetic profile.', '2026-07-15T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-07-15T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-11-08T14:00:00Z', NULL, NULL, NULL, NULL),
  ('00000000-0000-4000-8000-000000000044', '00000000-0000-4000-8000-000000000014', 'Corey', 'Corporate', '1985-03-30', 'jobseeker.corp@example.test', '+15555550114', 'E-0014',
   '14 Test Crescent', 'Montreal', 'QC', 'H2Y 1C1', 'Full-time', '5 years', 'Any', false, 'Hourly',
   '20', '35', 'Corporation-Direct Deposit', '13%', NULL, NULL, 'verified',
-  '[]'::jsonb, 'Invoices through a corporation, HST added. Synthetic profile.', '2026-07-20T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-07-20T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-11-08T14:00:00Z'),
+  '[]'::jsonb, 'Invoices through a corporation, HST added. Synthetic profile.', '2026-07-20T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-07-20T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-11-08T14:00:00Z', '900000003', '2026-12-20', '12345678', '2026-12-01'),
  ('00000000-0000-4000-8000-000000000045', '00000000-0000-4000-8000-000000000015', 'Ely', 'Etransfer', '1995-12-01', 'jobseeker.hybrid.et@example.test', '+15555550115', 'E-0015',
   '15 Test Crescent', 'Vancouver', 'BC', 'V6B 1C1', 'Part-time', 'None', 'Weekends', true, 'Hourly',
   '20', '35', 'SIN and e-Transfer', NULL, '5', 30, 'pending',
-  '[]'::jsonb, 'Hybrid SIN and e-Transfer, not yet verified. Synthetic profile.', '2026-09-01T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-09-01T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-10-01T14:00:00Z');
+  '[]'::jsonb, 'Hybrid SIN and e-Transfer, not yet verified. Synthetic profile.', '2026-09-01T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-09-01T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-10-01T14:00:00Z', '900000004', '2026-11-01', '1234567890', '2027-05-01');
+
+-- Jobseeker profile drafts -----------------------------------------------------------------------------
+-- Three drafts of the create-profile form (ids in tests/seed/ids.mjs, JOBSEEKER_DRAFTS), one per situation: a staff
+-- draft with several steps filled in (the recruiter's), an almost empty staff draft (the recruiter manager's, last
+-- changed by the director) and a draft a jobseeker started on their own (Casey's). Every date is fixed. Drafts are
+-- found by their owner: an account has at most one.
+INSERT INTO public.jobseeker_profile_drafts (id, user_id, form_data, current_step, last_updated, email,
+  created_at, created_by_user_id, updated_at, updated_by_user_id)
+VALUES
+ ('00000000-0000-4000-8000-000000004001', '00000000-0000-4000-8000-000000000003',
+  '{"firstName":"Drew","lastName":"Draftson","email":"draft.one@example.test","mobile":"+15555550301","dob":"1991-02-03","currentStep":2}'::jsonb,
+  2, '2026-11-12T16:00:00Z', 'draft.one@example.test',
+  '2026-11-10T14:00:00Z', '00000000-0000-4000-8000-000000000003', '2026-11-12T16:00:00Z', '00000000-0000-4000-8000-000000000003'),
+ ('00000000-0000-4000-8000-000000004002', '00000000-0000-4000-8000-000000000005',
+  '{"firstName":"Dana","currentStep":1}'::jsonb,
+  1, '2026-11-14T10:00:00Z', NULL,
+  '2026-11-14T09:00:00Z', '00000000-0000-4000-8000-000000000005', '2026-11-14T10:00:00Z', '00000000-0000-4000-8000-000000000008'),
+ ('00000000-0000-4000-8000-000000004003', '00000000-0000-4000-8000-000000000012',
+  '{"firstName":"Dee","lastName":"Selfstart","email":"draft.three@example.test","mobile":"+15555550303","currentStep":3}'::jsonb,
+  3, '2026-11-15T09:30:00Z', 'draft.three@example.test',
+  '2026-11-13T09:00:00Z', '00000000-0000-4000-8000-000000000012', '2026-11-15T09:30:00Z', '00000000-0000-4000-8000-000000000012');
 
 -- Assignments ----------------------------------------------------------------------------------------
 

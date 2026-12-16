@@ -238,3 +238,15 @@ export const CONSENT_AUTOFILL_PDF = {
   bucket: "consent-documents",
   name: "originals/autofill-agreement.pdf",
 };
+
+/**
+ * The jobseeker profile drafts of the seed (tests/seed/data.sql, R-9): the recruiter's (steps filled in), the recruiter
+ * manager's (almost empty, last changed by the director) and Casey's (a jobseeker's own, started before any profile).
+ * An account has at most one draft, so a test that saves a draft as one of these three owners changes the seeded row:
+ * `sweepJobseekers` (tests/pins/jobseeker-helpers.ts) puts them back.
+ */
+export const JOBSEEKER_DRAFTS = {
+  recruiter: uid(4001),
+  manager: uid(4002),
+  jobseeker: uid(4003),
+};

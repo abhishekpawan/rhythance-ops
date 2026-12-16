@@ -152,3 +152,39 @@ export function putBackPositionWrites(dbUrl) {
   if (r.status !== 0)
     throw new Error(`could not put the test database back: ${r.stderr}`);
 }
+
+// the profiles and drafts tests/seed/data.sql makes for jobseekers
+const SEEDED_PROFILES = [41, 42, 43, 44, 45].map(
+  (n) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`
+);
+const SEEDED_JOBSEEKER_DRAFTS = [4001, 4002, 4003].map(
+  (n) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`
+);
+
+/**
+ * The same for jobseeker profiles (R-9): every profile that is not one the seed made, every draft that is not one of the
+ * seeded three, the sign-in accounts the tests made through the profile form (their e-mail starts with "r9-"; the profile
+ * and the draft of an account go with it), the consent records made for them, and what the server logged for jobseekers
+ * (the seed's own "assigned" line, id ...0091, stays). The seeded profiles are never written by a test (the files that
+ * write compare them with how they were); the seeded drafts are, when their owner saves a draft: the pins put them back
+ * themselves (`sweepJobseekers`).
+ */
+export function putBackJobseekerWrites(dbUrl) {
+  // the delete trigger of jobseeker_profiles fails on every delete (inbox 162: its `user_id` is ambiguous), so the rows
+  // are removed with triggers off; nothing in the seed points at a profile this module makes
+  const sql = `
+    SET session_replication_role = replica;
+    DELETE FROM public.jobseeker_profiles WHERE id NOT IN (${quoted(SEEDED_PROFILES)});
+    SET session_replication_role = origin;
+    DELETE FROM public.jobseeker_profile_drafts WHERE id NOT IN (${quoted(SEEDED_JOBSEEKER_DRAFTS)});
+    DELETE FROM public.consent_records
+      WHERE consentable_id IN (SELECT id FROM auth.users WHERE email LIKE 'r9-%@example.test');
+    DELETE FROM auth.users WHERE email LIKE 'r9-%@example.test';
+    DELETE FROM public.recent_activities
+      WHERE id <> '00000000-0000-4000-8000-000000000091'
+        AND action_type IN ('create_jobseeker', 'update_jobseeker', 'delete_jobseeker', 'verify_jobseeker',
+          'reject_jobseeker', 'pending_jobseeker');${putBackDates}`;
+  const r = psql(dbUrl, { sql, singleTransaction: false });
+  if (r.status !== 0)
+    throw new Error(`could not put the test database back: ${r.stderr}`);
+}
