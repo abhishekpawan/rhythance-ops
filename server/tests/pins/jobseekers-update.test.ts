@@ -74,9 +74,15 @@ describe("PUT /api/jobseekers/profile/:id/update: who may change a profile", () 
     }
     const same = (r: string) =>
       JSON.stringify((out[r] as any).answer.profile, (k, v) =>
-        ["id", "user_id", "email", "last_name", "created_at"].includes(k)
+        ["id", "user_id", "email", "last_name"].includes(k)
           ? "<x>"
-          : v
+          : // a stamp on a whole second has no fraction, which settle() does not mask
+            typeof v === "string" &&
+              /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?(Z|[+-]\d\d:\d\d)$/.test(
+                v
+              )
+            ? "<stamp>"
+            : v
       );
     for (const role of SCREEN_WRITERS)
       expect(same(role), role).toEqual(same("admin"));
