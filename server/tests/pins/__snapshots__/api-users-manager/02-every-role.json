@@ -1,0 +1,224 @@
+{
+  "admin": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.mgr.target@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "hierarchy": {
+            "manager_id": "<uuid>"
+          },
+          "name": "pin.mgr.target",
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.mgr.target@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.mgr.target@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "managerAfter": "set"
+  },
+  "superadmin": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.mgr.target@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "hierarchy": {
+            "manager_id": "<uuid>"
+          },
+          "name": "pin.mgr.target",
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.mgr.target@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.mgr.target@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "managerAfter": "set"
+  },
+  "recruiter": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin, recruiter_director"
+    },
+    "managerAfter": "unchanged"
+  },
+  "bookkeeper": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin, recruiter_director"
+    },
+    "managerAfter": "unchanged"
+  },
+  "recruiter_manager": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin, recruiter_director"
+    },
+    "managerAfter": "unchanged"
+  },
+  "accountant_manager": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin, recruiter_director"
+    },
+    "managerAfter": "unchanged"
+  },
+  "sales": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin, recruiter_director"
+    },
+    "managerAfter": "unchanged"
+  },
+  "recruiter_director": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.mgr.target@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "hierarchy": {
+            "manager_id": "<uuid>"
+          },
+          "name": "pin.mgr.target",
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.mgr.target@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.mgr.target@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "managerAfter": "set"
+  },
+  "jobseeker": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin, recruiter_director"
+    },
+    "managerAfter": "unchanged"
+  }
+}

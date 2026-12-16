@@ -1,0 +1,89 @@
+{
+  "admin": {
+    "wrong": {
+      "status": 400,
+      "answer": {
+        "error": "Invalid verification code",
+        "code": "INVALID_CODE",
+        "status": "pending",
+        "verified": false
+      }
+    },
+    "storedAfterWrong": {
+      "phone": "",
+      "phone_verified": false
+    },
+    "right": {
+      "status": 200,
+      "answer": {
+        "message": "Phone number verified successfully",
+        "status": "approved",
+        "verified": true
+      }
+    },
+    "stored": {
+      "phoneIsTheOneChecked": true,
+      "phone_verified": true,
+      "phoneNumberInProfile": null,
+      "twofa_phone": null
+    }
+  },
+  "recruiter": {
+    "wrong": {
+      "status": 400,
+      "answer": {
+        "error": "Invalid verification code",
+        "code": "INVALID_CODE",
+        "status": "pending",
+        "verified": false
+      }
+    },
+    "storedAfterWrong": {
+      "phone": "",
+      "phone_verified": false
+    },
+    "right": {
+      "status": 200,
+      "answer": {
+        "message": "Phone number verified successfully",
+        "status": "approved",
+        "verified": true
+      }
+    },
+    "stored": {
+      "phoneIsTheOneChecked": true,
+      "phone_verified": true,
+      "phoneNumberInProfile": null,
+      "twofa_phone": null
+    }
+  },
+  "jobseeker": {
+    "wrong": {
+      "status": 400,
+      "answer": {
+        "error": "Invalid verification code",
+        "code": "INVALID_CODE",
+        "status": "pending",
+        "verified": false
+      }
+    },
+    "storedAfterWrong": {
+      "phone": "",
+      "phone_verified": false
+    },
+    "right": {
+      "status": 200,
+      "answer": {
+        "message": "Phone number verified successfully",
+        "status": "approved",
+        "verified": true
+      }
+    },
+    "stored": {
+      "phoneIsTheOneChecked": true,
+      "phone_verified": true,
+      "phoneNumberInProfile": null,
+      "twofa_phone": null
+    }
+  }
+}

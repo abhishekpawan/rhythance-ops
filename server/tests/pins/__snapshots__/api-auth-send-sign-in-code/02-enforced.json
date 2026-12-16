@@ -1,0 +1,142 @@
+{
+  "admin": {
+    "status": 200,
+    "body": {
+      "message": "Verification code sent"
+    },
+    "outbound": [
+      {
+        "kind": "sms",
+        "to": "+15555550100"
+      }
+    ]
+  },
+  "superadmin": {
+    "status": 200,
+    "body": {
+      "message": "Verification code sent"
+    },
+    "outbound": [
+      {
+        "kind": "sms",
+        "to": "+15555550100"
+      }
+    ]
+  },
+  "recruiter": {
+    "status": 200,
+    "body": {
+      "message": "Verification code sent"
+    },
+    "outbound": [
+      {
+        "kind": "sms",
+        "to": "+15555550100"
+      }
+    ]
+  },
+  "bookkeeper": {
+    "status": 200,
+    "body": {
+      "message": "Verification code sent"
+    },
+    "outbound": [
+      {
+        "kind": "sms",
+        "to": "+15555550100"
+      }
+    ]
+  },
+  "recruiter_manager": {
+    "status": 200,
+    "body": {
+      "message": "Verification code sent"
+    },
+    "outbound": [
+      {
+        "kind": "sms",
+        "to": "+15555550100"
+      }
+    ]
+  },
+  "accountant_manager": {
+    "status": 200,
+    "body": {
+      "message": "Verification code sent"
+    },
+    "outbound": [
+      {
+        "kind": "sms",
+        "to": "+15555550100"
+      }
+    ]
+  },
+  "sales": {
+    "status": 200,
+    "body": {
+      "message": "Verification code sent"
+    },
+    "outbound": [
+      {
+        "kind": "sms",
+        "to": "+15555550100"
+      }
+    ]
+  },
+  "recruiter_director": {
+    "status": 200,
+    "body": {
+      "message": "Verification code sent"
+    },
+    "outbound": [
+      {
+        "kind": "sms",
+        "to": "+15555550100"
+      }
+    ]
+  },
+  "jobseeker": {
+    "status": 400,
+    "body": {
+      "error": "This account does not use a sign-in code",
+      "code": "TWO_FACTOR_NOT_REQUIRED"
+    },
+    "outbound": []
+  },
+  "pinned": {
+    "status": 200,
+    "body": {
+      "message": "Verification code sent"
+    },
+    "outbound": [
+      {
+        "kind": "sms",
+        "to": "+15555550161"
+      }
+    ]
+  },
+  "noPhone": {
+    "status": 400,
+    "body": {
+      "error": "No phone number on file for two-step login",
+      "code": "NO_2FA_PHONE"
+    },
+    "outbound": []
+  },
+  "unconfirmed": {
+    "status": 401,
+    "body": {
+      "error": "Email not confirmed",
+      "code": "SIGN_IN_FAILED"
+    },
+    "outbound": []
+  },
+  "invited": {
+    "status": 401,
+    "body": {
+      "error": "Email not confirmed",
+      "code": "SIGN_IN_FAILED"
+    },
+    "outbound": []
+  }
+}

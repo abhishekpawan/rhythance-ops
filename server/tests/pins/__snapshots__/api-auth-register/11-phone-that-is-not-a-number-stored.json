@@ -1,0 +1,30 @@
+{
+  "email": "pin.badphone@example.test",
+  "phone": "",
+  "email_confirmed": true,
+  "app_metadata": {
+    "provider": "email",
+    "providers": [
+      "email"
+    ],
+    "user_role": [],
+    "user_type": "jobseeker"
+  },
+  "user_metadata": {
+    "email": "pin.badphone@example.test",
+    "email_verified": true,
+    "hierarchy": {
+      "level": 0,
+      "manager_id": null,
+      "org_id": null,
+      "team_id": null
+    },
+    "name": "Pin Badphone",
+    "phoneNumber": "+abc",
+    "phone_verified": false,
+    "portal_name": "Test Portal",
+    "sub": "<uuid>",
+    "user_role": [],
+    "user_type": "jobseeker"
+  }
+}

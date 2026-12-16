@@ -1,0 +1,429 @@
+// API pins for the signed-in account endpoints of /api/auth (server/src/routes/auth.ts, R-10): `me`,
+// `update-password`, `complete-onboarding`, `send-confirmation-welcome` and `first-login-reminder`.
+//
+// Who may call what, worked out from the routes: `me`, `send-confirmation-welcome` and `first-login-reminder` any
+// signed-in account (the two mails only act for a jobseeker); `complete-onboarding` admin and the recruiter roles (a
+// jobseeker is refused 403); `update-password` takes any valid token and checks it itself (no middleware). Each test
+// makes its own accounts (fixed addresses) so the seeded ones are never changed.
+//
+// SendGrid is a recorder: the two mails are read from its file, never sent.
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { PASSWORD, server, supabase } from "../support/api";
+import { as, noTokenAnswers, ROLES, STAFF_ROLES } from "./module-helpers";
+import {
+  pin,
+  make,
+  newLines,
+  outboundLines,
+  pinReply,
+  readAccount,
+  remove,
+  scrub,
+  type Made,
+} from "./auth-helpers";
+
+const ME = "api-auth-me";
+const PW = "api-auth-update-password";
+const ONB = "api-auth-complete-onboarding";
+const MAILS = "api-auth-welcome-mails";
+
+const made: Made[] = [];
+const mk = async (...a: Parameters<typeof make>) => {
+  const m = await make(...a);
+  made.push(m);
+  return m;
+};
+afterAll(async () => {
+  await remove(...made);
+});
+
+const KIND: Record<string, "admin" | "recruiter"> = {
+  admin: "admin",
+  superadmin: "admin",
+};
+const ROLES_OF: Record<string, string[]> = {
+  superadmin: ["superadmin"],
+  recruiter: ["recruiter"],
+  bookkeeper: ["bookkeeper"],
+  recruiter_manager: ["recruiter_manager"],
+  accountant_manager: ["accountant_manager"],
+  sales: ["sales"],
+  recruiter_director: ["recruiter_director"],
+};
+
+describe("GET /api/auth/me", () => {
+  it("answers every signed-in account with its own user (role fields from app_metadata), 401 and 403 otherwise", async () => {
+    const out: Record<string, unknown> = {};
+    for (const role of ROLES) {
+      const r = await as(role, "/api/auth/me");
+      const u = r.json?.user;
+      out[role] = {
+        status: r.status,
+        user: u && {
+          email: u.email,
+          user_metadata: u.user_metadata,
+          app_metadata: u.app_metadata,
+        },
+      };
+    }
+    await pin(ME, 1, "every role", out);
+    await pin(
+      ME,
+      2,
+      "the whole user of the admin",
+      scrub((await as("admin", "/api/auth/me")).json)
+    );
+    await pin(
+      ME,
+      3,
+      "no token and a bad token",
+      await noTokenAnswers("/api/auth/me")
+    );
+  });
+
+  it("a jobseeker who edits their own user_metadata is still shown as a jobseeker", async () => {
+    const js = await mk({ label: "pin.me.liar", type: "jobseeker" });
+    const token = await js.token();
+    const edit = await supabase("/auth/v1/user", {
+      token,
+      method: "PUT",
+      body: { data: { user_type: "admin", user_role: ["admin"] } },
+    });
+    expect(edit.status, edit.text).toBe(200);
+    const me = await server("/api/auth/me", { token: await js.token() });
+    await pin(ME, 4, "edited metadata", {
+      status: me.status,
+      user_metadata: {
+        user_type: me.json.user.user_metadata.user_type,
+        user_role: me.json.user.user_metadata.user_role,
+      },
+    });
+  });
+});
+
+const updatePassword = (body: unknown, token?: string) =>
+  server("/api/auth/update-password", { method: "POST", body, token });
+
+describe("POST /api/auth/update-password", () => {
+  it("needs a password and a token; a valid token sets that account's own password", async () => {
+    const a = await mk({ label: "pin.pw.a", type: "jobseeker" });
+    const b = await mk({ label: "pin.pw.b", type: "jobseeker" });
+    const tokenA = await a.token();
+    await pinReply(PW, 1, "no password", await updatePassword({}, tokenA));
+    await pinReply(
+      PW,
+      2,
+      "no token",
+      await updatePassword({ password: "Another-Passw0rd!" })
+    );
+    await pinReply(
+      PW,
+      3,
+      "a bad token",
+      await updatePassword({ password: "Another-Passw0rd!" }, "not-a-token")
+    );
+    // a body that names another account changes nothing but the caller's own password
+    await pinReply(
+      PW,
+      4,
+      "own password, a body naming another account",
+      await updatePassword(
+        { password: "Another-Passw0rd!", userId: b.id, email: b.email },
+        tokenA
+      )
+    );
+    const signedInA = await supabase("/auth/v1/token?grant_type=password", {
+      method: "POST",
+      body: { email: a.email, password: "Another-Passw0rd!" },
+    });
+    const signedInB = await supabase("/auth/v1/token?grant_type=password", {
+      method: "POST",
+      body: { email: b.email, password: PASSWORD },
+    });
+    await pin(PW, 5, "who can sign in afterwards", {
+      callerWithNewPassword: signedInA.status,
+      otherAccountWithItsOldPassword: signedInB.status,
+    });
+  });
+
+  it("a staff session that has not entered the phone code can still set its password (the route has no middleware)", async () => {
+    const staff = await mk({
+      label: "pin.pw.staff",
+      type: "recruiter",
+      pinnedPhone: "+15555550321",
+    });
+    // this token came from the password alone: on the enforcing server every other staff call refuses it
+    const token = await staff.token();
+    const other = await server("/api/auth/me", { token, twoFactor: true });
+    const r = await server("/api/auth/update-password", {
+      method: "POST",
+      token,
+      body: { password: "Another-Passw0rd!" },
+      twoFactor: true,
+    });
+    await pin(PW, 6, "staff session without the phone code", {
+      me: { status: other.status, answer: other.json },
+      updatePassword: { status: r.status, answer: r.json },
+    });
+  });
+});
+
+describe("POST /api/auth/complete-onboarding", () => {
+  it("admin and every recruiter role may finish onboarding: password, number, flags", async () => {
+    const out: Record<string, unknown> = {};
+    for (const role of STAFF_ROLES) {
+      const roles = ROLES_OF[role] ?? [];
+      const acc = await mk({
+        label: `pin.onb.${role}`,
+        type: KIND[role] ?? "recruiter",
+        roles,
+        confirmed: true,
+        userMetadata: { onboarding_complete: false, phone_verified: false },
+      });
+      const r = await server("/api/auth/complete-onboarding", {
+        method: "POST",
+        token: await acc.token(),
+        body: {
+          password: "Onboarded-Passw0rd!",
+          phoneNumber: "+1 555 555 0331",
+        },
+      });
+      const after = await readAccount(acc.id);
+      out[role] = {
+        status: r.status,
+        answer: r.json,
+        stored: {
+          phone: after.phone,
+          onboarding_complete: after.user_metadata.onboarding_complete,
+          phone_verified: after.user_metadata.phone_verified,
+          phoneNumber: after.user_metadata.phoneNumber,
+          twofa_phone: after.app_metadata.twofa_phone ?? null,
+        },
+      };
+    }
+    await pin(ONB, 1, "every staff role", out);
+  });
+
+  it("the number already pinned is kept; a short password and no number are accepted quietly", async () => {
+    const pinned = await mk({
+      label: "pin.onb.pinned",
+      type: "recruiter",
+      pinnedPhone: "+15555550341",
+      profilePhone: "+15555550342",
+    });
+    const r1 = await server("/api/auth/complete-onboarding", {
+      method: "POST",
+      token: await pinned.token(),
+      body: { phoneNumber: "+15555550343" },
+    });
+    const a1 = await readAccount(pinned.id);
+    const bare = await mk({ label: "pin.onb.bare", type: "recruiter" });
+    const r2 = await server("/api/auth/complete-onboarding", {
+      method: "POST",
+      token: await bare.token(),
+      body: { password: "short" },
+    });
+    const a2 = await readAccount(bare.id);
+    const unlisted = await mk({ label: "pin.onb.nopin", type: "recruiter" });
+    const r3 = await server("/api/auth/complete-onboarding", {
+      method: "POST",
+      token: await unlisted.token(),
+      body: { phoneNumber: "not a number" },
+    });
+    const a3 = await readAccount(unlisted.id);
+    const pick = (a: any) => ({
+      phone: a.phone,
+      onboarding_complete: a.user_metadata.onboarding_complete ?? null,
+      phone_verified: a.user_metadata.phone_verified ?? null,
+      phoneNumber: a.user_metadata.phoneNumber ?? null,
+      twofa_phone: a.app_metadata.twofa_phone ?? null,
+    });
+    await pin(ONB, 2, "pinned number kept and edge bodies", {
+      pinnedAccountSendsAnotherNumber: {
+        status: r1.status,
+        answer: r1.json,
+        stored: pick(a1),
+      },
+      shortPasswordNoNumber: {
+        status: r2.status,
+        answer: r2.json,
+        stored: pick(a2),
+      },
+      numberThatIsNotANumber: {
+        status: r3.status,
+        answer: r3.json,
+        stored: pick(a3),
+      },
+    });
+    // the short password was not set: the old one still signs in
+    const old = await supabase("/auth/v1/token?grant_type=password", {
+      method: "POST",
+      body: { email: bare.email, password: PASSWORD },
+    });
+    expect(old.status).toBe(200);
+  });
+
+  it("on a server that enforces the phone code, a staff session from the password alone is accepted once it has pinned a number of its own (accounts with no number on file)", async () => {
+    // The gate lets `complete-onboarding` through for a staff account with no pinned number (the invited staff member
+    // opening the link), and the route then pins whatever number the body holds and records that session as verified.
+    const bare = await mk({ label: "pin.onb.bypass", type: "recruiter" });
+    const token = await bare.token();
+    const asked = (path: string, body?: unknown, t = token) =>
+      server(path, {
+        method: body ? "POST" : "GET",
+        token: t,
+        body,
+        twoFactor: true,
+      });
+    const before = await asked("/api/auth/me");
+    const onboard = await asked("/api/auth/complete-onboarding", {
+      phoneNumber: "+15555550399",
+    });
+    const after = await asked("/api/auth/me");
+    const sibling = await asked("/api/auth/me", undefined, await bare.token());
+    const stored = await readAccount(bare.id);
+    // an account that already has a pinned number does not get the exception
+    const pinned = await mk({
+      label: "pin.onb.bypass.pinned",
+      type: "recruiter",
+      pinnedPhone: "+15555550398",
+    });
+    const pinnedTry = await server("/api/auth/complete-onboarding", {
+      method: "POST",
+      token: await pinned.token(),
+      twoFactor: true,
+      body: { phoneNumber: "+15555550397" },
+    });
+    await pin(ONB, 4, "password-only session on the enforcing server", {
+      meBefore: { status: before.status, answer: before.json },
+      completeOnboarding: { status: onboard.status, answer: onboard.json },
+      meAfterOnTheSameToken: after.status,
+      meOnAnotherPasswordOnlySessionOfTheSamePerson: {
+        status: sibling.status,
+        answer: sibling.json,
+      },
+      pinnedNumberNow: stored.app_metadata.twofa_phone ?? null,
+      accountWithAPinnedNumber: {
+        status: pinnedTry.status,
+        answer: pinnedTry.json,
+      },
+    });
+  });
+
+  it("a jobseeker is refused (403), no token 401, a bad token 403", async () => {
+    const out: Record<string, unknown> = {};
+    const js = await as("jobseeker", "/api/auth/complete-onboarding", {
+      method: "POST",
+      body: { password: "Onboarded-Passw0rd!" },
+    });
+    out.jobseeker = { status: js.status, answer: js.json };
+    Object.assign(
+      out,
+      await noTokenAnswers("/api/auth/complete-onboarding", { method: "POST" })
+    );
+    await pin(ONB, 3, "refusals", out);
+  });
+});
+
+const sentSince = (from: number) =>
+  newLines(from).map((l) => ({
+    kind: l.kind,
+    to: l.to,
+    from: l.from,
+    subject: l.subject,
+    attachments: l.attachments,
+  }));
+
+describe("POST /api/auth/send-confirmation-welcome and first-login-reminder", () => {
+  it("staff get 'not a jobseeker' and nothing is sent", async () => {
+    const before = outboundLines().length;
+    const out: Record<string, unknown> = {};
+    for (const role of STAFF_ROLES) {
+      for (const path of [
+        "send-confirmation-welcome",
+        "first-login-reminder",
+      ]) {
+        const r = await as(role, `/api/auth/${path}`, { method: "POST" });
+        out[`${role} ${path}`] = { status: r.status, answer: r.json };
+      }
+    }
+    await pin(MAILS, 1, "staff", out);
+    expect(outboundLines().length).toBe(before);
+  });
+
+  it("a jobseeker gets the welcome mail once (the flag is stored); no template means no agreement mail", async () => {
+    const js = await mk({
+      label: "pin.welcome",
+      type: "jobseeker",
+      userMetadata: { name: "Wanda Welcome" },
+    });
+    const token = await js.token();
+    const before = outboundLines().length;
+    const first = await server("/api/auth/send-confirmation-welcome", {
+      method: "POST",
+      token,
+    });
+    const sent = sentSince(before);
+    const again = await server("/api/auth/send-confirmation-welcome", {
+      method: "POST",
+      token,
+    });
+    const stored = (await readAccount(js.id)).user_metadata;
+    await pin(MAILS, 2, "welcome", {
+      first: { status: first.status, answer: first.json },
+      mailsAfterFirst: sent,
+      again: { status: again.status, answer: again.json },
+      mailsAfterSecond: sentSince(before),
+      storedFlag: stored.welcome_email_sent ?? null,
+    });
+  });
+
+  it("the setup reminder: skipped when the profile exists, sent once otherwise", async () => {
+    const withProfile = await mk({
+      label: "pin.reminder.profile",
+      type: "jobseeker",
+      userMetadata: { hasProfile: true },
+    });
+    const without = await mk({
+      label: "pin.reminder.none",
+      type: "jobseeker",
+      userMetadata: { name: "Rhea Reminder" },
+    });
+    const noEmailYet = outboundLines().length;
+    const a = await server("/api/auth/first-login-reminder", {
+      method: "POST",
+      token: await withProfile.token(),
+    });
+    const t = await without.token();
+    const b = await server("/api/auth/first-login-reminder", {
+      method: "POST",
+      token: t,
+    });
+    const mails = sentSince(noEmailYet);
+    const c = await server("/api/auth/first-login-reminder", {
+      method: "POST",
+      token: t,
+    });
+    await pin(MAILS, 3, "reminder", {
+      withProfile: { status: a.status, answer: a.json },
+      without: { status: b.status, answer: b.json },
+      mails,
+      withoutAgain: { status: c.status, answer: c.json },
+      mailsAfterAll: sentSince(noEmailYet),
+      storedFlag:
+        (await readAccount(without.id)).user_metadata.setup_reminder_sent ??
+        null,
+    });
+  });
+
+  it("no token is 401 and a bad token 403, on both", async () => {
+    await pin(MAILS, 4, "refusals", {
+      welcome: await noTokenAnswers("/api/auth/send-confirmation-welcome", {
+        method: "POST",
+      }),
+      reminder: await noTokenAnswers("/api/auth/first-login-reminder", {
+        method: "POST",
+      }),
+    });
+  });
+});

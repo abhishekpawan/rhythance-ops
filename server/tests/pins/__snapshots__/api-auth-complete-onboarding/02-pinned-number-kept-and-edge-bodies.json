@@ -1,0 +1,41 @@
+{
+  "pinnedAccountSendsAnotherNumber": {
+    "status": 200,
+    "answer": {
+      "success": true
+    },
+    "stored": {
+      "phone": "15555550343",
+      "onboarding_complete": true,
+      "phone_verified": true,
+      "phoneNumber": "+15555550343",
+      "twofa_phone": "+15555550341"
+    }
+  },
+  "shortPasswordNoNumber": {
+    "status": 200,
+    "answer": {
+      "success": true
+    },
+    "stored": {
+      "phone": "",
+      "onboarding_complete": true,
+      "phone_verified": false,
+      "phoneNumber": null,
+      "twofa_phone": null
+    }
+  },
+  "numberThatIsNotANumber": {
+    "status": 200,
+    "answer": {
+      "success": true
+    },
+    "stored": {
+      "phone": "",
+      "onboarding_complete": true,
+      "phone_verified": true,
+      "phoneNumber": "+notanumber",
+      "twofa_phone": "+notanumber"
+    }
+  }
+}

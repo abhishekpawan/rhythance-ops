@@ -1,0 +1,41 @@
+{
+  "answers": [
+    {
+      "status": 200,
+      "code": null
+    },
+    {
+      "status": 200,
+      "code": null
+    },
+    {
+      "status": 200,
+      "code": null
+    },
+    {
+      "status": 200,
+      "code": null
+    },
+    {
+      "status": 200,
+      "code": null
+    },
+    {
+      "status": 200,
+      "code": null
+    },
+    {
+      "status": 200,
+      "code": null
+    },
+    {
+      "status": 200,
+      "code": null
+    },
+    {
+      "status": 429,
+      "code": "RATE_LIMITED"
+    }
+  ],
+  "texts": 8
+}

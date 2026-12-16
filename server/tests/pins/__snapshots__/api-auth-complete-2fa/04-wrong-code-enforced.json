@@ -1,0 +1,184 @@
+{
+  "admin": {
+    "status": 400,
+    "body": {
+      "error": "Invalid verification code",
+      "code": "INVALID_2FA_CODE"
+    },
+    "outbound": [
+      {
+        "kind": "sms-check",
+        "to": "+15555550100"
+      }
+    ]
+  },
+  "superadmin": {
+    "status": 400,
+    "body": {
+      "error": "Invalid verification code",
+      "code": "INVALID_2FA_CODE"
+    },
+    "outbound": [
+      {
+        "kind": "sms-check",
+        "to": "+15555550100"
+      }
+    ]
+  },
+  "recruiter": {
+    "status": 400,
+    "body": {
+      "error": "Invalid verification code",
+      "code": "INVALID_2FA_CODE"
+    },
+    "outbound": [
+      {
+        "kind": "sms-check",
+        "to": "+15555550100"
+      }
+    ]
+  },
+  "bookkeeper": {
+    "status": 400,
+    "body": {
+      "error": "Invalid verification code",
+      "code": "INVALID_2FA_CODE"
+    },
+    "outbound": [
+      {
+        "kind": "sms-check",
+        "to": "+15555550100"
+      }
+    ]
+  },
+  "recruiter_manager": {
+    "status": 400,
+    "body": {
+      "error": "Invalid verification code",
+      "code": "INVALID_2FA_CODE"
+    },
+    "outbound": [
+      {
+        "kind": "sms-check",
+        "to": "+15555550100"
+      }
+    ]
+  },
+  "accountant_manager": {
+    "status": 400,
+    "body": {
+      "error": "Invalid verification code",
+      "code": "INVALID_2FA_CODE"
+    },
+    "outbound": [
+      {
+        "kind": "sms-check",
+        "to": "+15555550100"
+      }
+    ]
+  },
+  "sales": {
+    "status": 400,
+    "body": {
+      "error": "Invalid verification code",
+      "code": "INVALID_2FA_CODE"
+    },
+    "outbound": [
+      {
+        "kind": "sms-check",
+        "to": "+15555550100"
+      }
+    ]
+  },
+  "recruiter_director": {
+    "status": 400,
+    "body": {
+      "error": "Invalid verification code",
+      "code": "INVALID_2FA_CODE"
+    },
+    "outbound": [
+      {
+        "kind": "sms-check",
+        "to": "+15555550100"
+      }
+    ]
+  },
+  "jobseeker": {
+    "status": 200,
+    "body": {
+      "message": "2FA completed - Login successful",
+      "user": {
+        "email": "jobseeker.sin@example.test",
+        "email_confirmed": true,
+        "phone": "",
+        "user_metadata": {
+          "email_verified": true,
+          "hasProfile": true,
+          "name": "Sam Sinclair",
+          "phoneNumber": "+15555550111",
+          "user_role": [],
+          "user_type": "jobseeker"
+        },
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [],
+          "user_type": "jobseeker"
+        }
+      },
+      "session": {
+        "keys": [
+          "access_token",
+          "expires_at",
+          "expires_in",
+          "refresh_token",
+          "token_type",
+          "user",
+          "weak_password"
+        ],
+        "token_type": "bearer",
+        "expires_in": 3600
+      }
+    },
+    "outbound": []
+  },
+  "pinned": {
+    "status": 400,
+    "body": {
+      "error": "Invalid verification code",
+      "code": "INVALID_2FA_CODE"
+    },
+    "outbound": [
+      {
+        "kind": "sms-check",
+        "to": "+15555550161"
+      }
+    ]
+  },
+  "noPhone": {
+    "status": 400,
+    "body": {
+      "error": "No phone number on file for two-step login",
+      "code": "NO_2FA_PHONE"
+    },
+    "outbound": []
+  },
+  "unconfirmed": {
+    "status": 401,
+    "body": {
+      "error": "Email not confirmed",
+      "code": "SIGN_IN_FAILED"
+    },
+    "outbound": []
+  },
+  "invited": {
+    "status": 401,
+    "body": {
+      "error": "Email not confirmed",
+      "code": "SIGN_IN_FAILED"
+    },
+    "outbound": []
+  }
+}

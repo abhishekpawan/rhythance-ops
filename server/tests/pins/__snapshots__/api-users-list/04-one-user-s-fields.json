@@ -1,0 +1,29 @@
+{
+  "keys": [
+    "createdAt",
+    "email",
+    "emailVerified",
+    "id",
+    "lastSignInAt",
+    "name",
+    "phoneNumber",
+    "raw",
+    "resolvedRoles",
+    "roles",
+    "userType"
+  ],
+  "rawKeys": [
+    "created_at",
+    "email",
+    "email_confirmed_at",
+    "id",
+    "last_sign_in_at",
+    "user_metadata"
+  ],
+  "resolvedRoles": [
+    "recruiter"
+  ],
+  "roles": [
+    "recruiter"
+  ]
+}

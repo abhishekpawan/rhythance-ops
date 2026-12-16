@@ -1,0 +1,55 @@
+{
+  "allowed": [
+    "admin",
+    "superadmin",
+    "recruiter_director"
+  ],
+  "answerHasTheSameShape": [
+    "users",
+    "pagination"
+  ],
+  "refused": {
+    "recruiter": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter_director"
+      }
+    },
+    "bookkeeper": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter_director"
+      }
+    },
+    "recruiter_manager": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter_director"
+      }
+    },
+    "accountant_manager": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter_director"
+      }
+    },
+    "sales": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter_director"
+      }
+    },
+    "jobseeker": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter_director"
+      }
+    }
+  }
+}

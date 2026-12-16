@@ -1,0 +1,106 @@
+{
+  "admin": {
+    "status": 200,
+    "answer": {
+      "success": true
+    },
+    "stored": {
+      "phone": "15555550331",
+      "onboarding_complete": true,
+      "phone_verified": true,
+      "phoneNumber": "+15555550331",
+      "twofa_phone": "+15555550331"
+    }
+  },
+  "superadmin": {
+    "status": 200,
+    "answer": {
+      "success": true
+    },
+    "stored": {
+      "phone": "",
+      "onboarding_complete": true,
+      "phone_verified": true,
+      "phoneNumber": "+15555550331",
+      "twofa_phone": "+15555550331"
+    }
+  },
+  "recruiter": {
+    "status": 200,
+    "answer": {
+      "success": true
+    },
+    "stored": {
+      "phone": "",
+      "onboarding_complete": true,
+      "phone_verified": true,
+      "phoneNumber": "+15555550331",
+      "twofa_phone": "+15555550331"
+    }
+  },
+  "bookkeeper": {
+    "status": 200,
+    "answer": {
+      "success": true
+    },
+    "stored": {
+      "phone": "",
+      "onboarding_complete": true,
+      "phone_verified": true,
+      "phoneNumber": "+15555550331",
+      "twofa_phone": "+15555550331"
+    }
+  },
+  "recruiter_manager": {
+    "status": 200,
+    "answer": {
+      "success": true
+    },
+    "stored": {
+      "phone": "",
+      "onboarding_complete": true,
+      "phone_verified": true,
+      "phoneNumber": "+15555550331",
+      "twofa_phone": "+15555550331"
+    }
+  },
+  "accountant_manager": {
+    "status": 200,
+    "answer": {
+      "success": true
+    },
+    "stored": {
+      "phone": "",
+      "onboarding_complete": true,
+      "phone_verified": true,
+      "phoneNumber": "+15555550331",
+      "twofa_phone": "+15555550331"
+    }
+  },
+  "sales": {
+    "status": 200,
+    "answer": {
+      "success": true
+    },
+    "stored": {
+      "phone": "",
+      "onboarding_complete": true,
+      "phone_verified": true,
+      "phoneNumber": "+15555550331",
+      "twofa_phone": "+15555550331"
+    }
+  },
+  "recruiter_director": {
+    "status": 200,
+    "answer": {
+      "success": true
+    },
+    "stored": {
+      "phone": "",
+      "onboarding_complete": true,
+      "phone_verified": true,
+      "phoneNumber": "+15555550331",
+      "twofa_phone": "+15555550331"
+    }
+  }
+}

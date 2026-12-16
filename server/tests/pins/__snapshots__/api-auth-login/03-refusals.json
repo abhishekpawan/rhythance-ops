@@ -1,0 +1,80 @@
+{
+  "no body": {
+    "status": 400,
+    "body": {
+      "error": "Email and password are required",
+      "code": "EMAIL_AND_PASSWORD_REQUIRED"
+    }
+  },
+  "no password": {
+    "status": 400,
+    "body": {
+      "error": "Email and password are required",
+      "code": "EMAIL_AND_PASSWORD_REQUIRED"
+    }
+  },
+  "no email": {
+    "status": 400,
+    "body": {
+      "error": "Email and password are required",
+      "code": "EMAIL_AND_PASSWORD_REQUIRED"
+    }
+  },
+  "wrong password": {
+    "status": 401,
+    "body": {
+      "error": "Invalid login credentials",
+      "code": "INVALID_CREDENTIALS"
+    }
+  },
+  "no such account": {
+    "status": 401,
+    "body": {
+      "error": "Invalid login credentials",
+      "code": "INVALID_CREDENTIALS"
+    }
+  },
+  "address in capitals": {
+    "status": 200,
+    "body": {
+      "message": "Login successful",
+      "user": {
+        "email": "recruiter@example.test",
+        "email_confirmed": true,
+        "phone": "",
+        "user_metadata": {
+          "email_verified": true,
+          "name": "Test Recruiter",
+          "phoneNumber": "+15555550100",
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        }
+      },
+      "session": {
+        "keys": [
+          "access_token",
+          "expires_at",
+          "expires_in",
+          "refresh_token",
+          "token_type",
+          "user",
+          "weak_password"
+        ],
+        "token_type": "bearer",
+        "expires_in": 3600
+      }
+    }
+  }
+}

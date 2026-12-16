@@ -1,0 +1,38 @@
+{
+  "first": {
+    "status": 200,
+    "answer": {
+      "sent": true
+    }
+  },
+  "mailsAfterFirst": [
+    {
+      "kind": "email",
+      "to": [
+        "pin.welcome@example.test"
+      ],
+      "from": "Test Portal Ops Portal <no-reply@example.test>",
+      "subject": "Welcome to Test Portal",
+      "attachments": []
+    }
+  ],
+  "again": {
+    "status": 200,
+    "answer": {
+      "skipped": true,
+      "reason": "already_sent"
+    }
+  },
+  "mailsAfterSecond": [
+    {
+      "kind": "email",
+      "to": [
+        "pin.welcome@example.test"
+      ],
+      "from": "Test Portal Ops Portal <no-reply@example.test>",
+      "subject": "Welcome to Test Portal",
+      "attachments": []
+    }
+  ],
+  "storedFlag": true
+}

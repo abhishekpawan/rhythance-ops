@@ -1,0 +1,188 @@
+{
+  "admin": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "message": "Onboarding reminder sent successfully to pin.resend.t@example.test",
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.resend.t@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "name": "pin.resend.t",
+          "onboarding_complete": false,
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.resend.t@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.resend.t@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "mails": [
+      {
+        "kind": "email",
+        "to": [
+          "pin.resend.t@example.test"
+        ],
+        "subject": "Complete Your Account Setup - Action Required"
+      }
+    ]
+  },
+  "superadmin": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "message": "Onboarding reminder sent successfully to pin.resend.t@example.test",
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.resend.t@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "name": "pin.resend.t",
+          "onboarding_complete": false,
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.resend.t@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.resend.t@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "mails": [
+      {
+        "kind": "email",
+        "to": [
+          "pin.resend.t@example.test"
+        ],
+        "subject": "Complete Your Account Setup - Action Required"
+      }
+    ]
+  },
+  "recruiter": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin"
+    },
+    "mails": []
+  },
+  "bookkeeper": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin"
+    },
+    "mails": []
+  },
+  "recruiter_manager": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin"
+    },
+    "mails": []
+  },
+  "accountant_manager": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin"
+    },
+    "mails": []
+  },
+  "sales": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin"
+    },
+    "mails": []
+  },
+  "recruiter_director": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin"
+    },
+    "mails": []
+  },
+  "jobseeker": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "This resource is only accessible to: admin"
+    },
+    "mails": []
+  }
+}

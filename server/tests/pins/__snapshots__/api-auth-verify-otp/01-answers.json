@@ -1,0 +1,48 @@
+{
+  "no body": {
+    "status": 400,
+    "answer": {
+      "error": "Phone number and verification code are required",
+      "code": "PHONE_AND_CODE_REQUIRED"
+    }
+  },
+  "no code": {
+    "status": 400,
+    "answer": {
+      "error": "Phone number and verification code are required",
+      "code": "PHONE_AND_CODE_REQUIRED"
+    }
+  },
+  "no number": {
+    "status": 400,
+    "answer": {
+      "error": "Phone number and verification code are required",
+      "code": "PHONE_AND_CODE_REQUIRED"
+    }
+  },
+  "right code": {
+    "status": 200,
+    "answer": {
+      "message": "Phone number verified successfully",
+      "status": "approved",
+      "verified": true
+    }
+  },
+  "wrong code": {
+    "status": 400,
+    "answer": {
+      "error": "Invalid verification code",
+      "code": "INVALID_CODE",
+      "status": "pending",
+      "verified": false
+    }
+  },
+  "right code, number with spaces": {
+    "status": 200,
+    "answer": {
+      "message": "Phone number verified successfully",
+      "status": "approved",
+      "verified": true
+    }
+  }
+}

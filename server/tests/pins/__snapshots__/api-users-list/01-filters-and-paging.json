@@ -1,0 +1,798 @@
+{
+  "one account by address part": {
+    "status": 200,
+    "answer": {
+      "users": [
+        {
+          "id": "00000000-0000-4000-8000-000000000061",
+          "email": "recruiter.pinned@example.test",
+          "name": "Pia Pinned",
+          "userType": "recruiter",
+          "phoneNumber": "+15555550162",
+          "emailVerified": true,
+          "createdAt": "<timestamp>",
+          "lastSignInAt": "<timestamp>",
+          "roles": [
+            "recruiter"
+          ],
+          "resolvedRoles": [
+            "recruiter"
+          ],
+          "raw": {
+            "id": "00000000-0000-4000-8000-000000000061",
+            "email": "recruiter.pinned@example.test",
+            "user_metadata": {
+              "name": "Pia Pinned",
+              "hierarchy": {
+                "manager_id": "00000000-0000-4000-8000-000000000005"
+              },
+              "user_role": [
+                "recruiter"
+              ],
+              "user_type": "recruiter",
+              "phoneNumber": "+15555550162",
+              "email_verified": true
+            },
+            "created_at": "<timestamp>",
+            "last_sign_in_at": "<timestamp>",
+            "email_confirmed_at": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "search in name, email, phone and type": {
+    "status": 200,
+    "answer": {
+      "users": [
+        {
+          "id": "00000000-0000-4000-8000-000000000061",
+          "email": "recruiter.pinned@example.test",
+          "name": "Pia Pinned",
+          "userType": "recruiter",
+          "phoneNumber": "+15555550162",
+          "emailVerified": true,
+          "createdAt": "<timestamp>",
+          "lastSignInAt": "<timestamp>",
+          "roles": [
+            "recruiter"
+          ],
+          "resolvedRoles": [
+            "recruiter"
+          ],
+          "raw": {
+            "id": "00000000-0000-4000-8000-000000000061",
+            "email": "recruiter.pinned@example.test",
+            "user_metadata": {
+              "name": "Pia Pinned",
+              "hierarchy": {
+                "manager_id": "00000000-0000-4000-8000-000000000005"
+              },
+              "user_role": [
+                "recruiter"
+              ],
+              "user_type": "recruiter",
+              "phoneNumber": "+15555550162",
+              "email_verified": true
+            },
+            "created_at": "<timestamp>",
+            "last_sign_in_at": "<timestamp>",
+            "email_confirmed_at": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "search by user type": {
+    "status": 200,
+    "answer": {
+      "users": [
+        {
+          "id": "00000000-0000-4000-8000-000000000063",
+          "email": "jobseeker.unconfirmed@example.test",
+          "name": "Una Unconfirmed",
+          "userType": "jobseeker",
+          "phoneNumber": "+15555550163",
+          "emailVerified": false,
+          "createdAt": "<timestamp>",
+          "lastSignInAt": null,
+          "roles": [],
+          "resolvedRoles": [
+            "jobseeker"
+          ],
+          "raw": {
+            "id": "00000000-0000-4000-8000-000000000063",
+            "email": "jobseeker.unconfirmed@example.test",
+            "user_metadata": {
+              "name": "Una Unconfirmed",
+              "user_role": [],
+              "user_type": "jobseeker",
+              "phoneNumber": "+15555550163"
+            },
+            "created_at": "<timestamp>",
+            "last_sign_in_at": null,
+            "email_confirmed_at": null
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "name filter": {
+    "status": 200,
+    "answer": {
+      "users": [
+        {
+          "id": "00000000-0000-4000-8000-000000000062",
+          "email": "recruiter.nophone@example.test",
+          "name": "Nora Nophone",
+          "userType": "recruiter",
+          "phoneNumber": "",
+          "emailVerified": true,
+          "createdAt": "<timestamp>",
+          "lastSignInAt": "<timestamp>",
+          "roles": [
+            "recruiter"
+          ],
+          "resolvedRoles": [
+            "recruiter"
+          ],
+          "raw": {
+            "id": "00000000-0000-4000-8000-000000000062",
+            "email": "recruiter.nophone@example.test",
+            "user_metadata": {
+              "name": "Nora Nophone",
+              "user_role": [
+                "recruiter"
+              ],
+              "user_type": "recruiter",
+              "email_verified": true
+            },
+            "created_at": "<timestamp>",
+            "last_sign_in_at": "<timestamp>",
+            "email_confirmed_at": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "mobile filter": {
+    "status": 200,
+    "answer": {
+      "users": [
+        {
+          "id": "00000000-0000-4000-8000-000000000061",
+          "email": "recruiter.pinned@example.test",
+          "name": "Pia Pinned",
+          "userType": "recruiter",
+          "phoneNumber": "+15555550162",
+          "emailVerified": true,
+          "createdAt": "<timestamp>",
+          "lastSignInAt": "<timestamp>",
+          "roles": [
+            "recruiter"
+          ],
+          "resolvedRoles": [
+            "recruiter"
+          ],
+          "raw": {
+            "id": "00000000-0000-4000-8000-000000000061",
+            "email": "recruiter.pinned@example.test",
+            "user_metadata": {
+              "name": "Pia Pinned",
+              "hierarchy": {
+                "manager_id": "00000000-0000-4000-8000-000000000005"
+              },
+              "user_role": [
+                "recruiter"
+              ],
+              "user_type": "recruiter",
+              "phoneNumber": "+15555550162",
+              "email_verified": true
+            },
+            "created_at": "<timestamp>",
+            "last_sign_in_at": "<timestamp>",
+            "email_confirmed_at": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "user type: admin": {
+    "status": 200,
+    "answer": {
+      "users": [
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "email": "superadmin@example.test",
+          "name": "Test Super Admin",
+          "userType": "admin",
+          "phoneNumber": "+15555550100",
+          "emailVerified": true,
+          "createdAt": "<timestamp>",
+          "lastSignInAt": "<timestamp>",
+          "roles": [
+            "superadmin"
+          ],
+          "resolvedRoles": [
+            "admin"
+          ],
+          "raw": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "email": "superadmin@example.test",
+            "user_metadata": {
+              "name": "Test Super Admin",
+              "user_role": [
+                "superadmin"
+              ],
+              "user_type": "admin",
+              "phoneNumber": "+15555550100",
+              "email_verified": true
+            },
+            "created_at": "<timestamp>",
+            "last_sign_in_at": "<timestamp>",
+            "email_confirmed_at": "<timestamp>"
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "email": "admin@example.test",
+          "name": "Test Admin",
+          "userType": "admin",
+          "phoneNumber": "+15555550100",
+          "emailVerified": true,
+          "createdAt": "<timestamp>",
+          "lastSignInAt": "<timestamp>",
+          "roles": [],
+          "resolvedRoles": [
+            "admin"
+          ],
+          "raw": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "email": "admin@example.test",
+            "user_metadata": {
+              "name": "Test Admin",
+              "user_role": [],
+              "user_type": "admin",
+              "phoneNumber": "+15555550100",
+              "email_verified": true
+            },
+            "created_at": "<timestamp>",
+            "last_sign_in_at": "<timestamp>",
+            "email_confirmed_at": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "totalFiltered": 2,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "user type: recruiter, two pages (page 1)": {
+    "status": 200,
+    "answer": {
+      "users": [
+        {
+          "id": "00000000-0000-4000-8000-000000000064",
+          "email": "recruiter.invited@example.test",
+          "name": "Ivy Invited",
+          "userType": "recruiter",
+          "phoneNumber": "",
+          "emailVerified": false,
+          "createdAt": "<timestamp>",
+          "lastSignInAt": null,
+          "roles": [
+            "recruiter"
+          ],
+          "resolvedRoles": [
+            "recruiter"
+          ],
+          "raw": {
+            "id": "00000000-0000-4000-8000-000000000064",
+            "email": "recruiter.invited@example.test",
+            "user_metadata": {
+              "name": "Ivy Invited",
+              "user_role": [
+                "recruiter"
+              ],
+              "user_type": "recruiter",
+              "phone_verified": false,
+              "onboarding_complete": false
+            },
+            "created_at": "<timestamp>",
+            "last_sign_in_at": null,
+            "email_confirmed_at": null
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000062",
+          "email": "recruiter.nophone@example.test",
+          "name": "Nora Nophone",
+          "userType": "recruiter",
+          "phoneNumber": "",
+          "emailVerified": true,
+          "createdAt": "<timestamp>",
+          "lastSignInAt": "<timestamp>",
+          "roles": [
+            "recruiter"
+          ],
+          "resolvedRoles": [
+            "recruiter"
+          ],
+          "raw": {
+            "id": "00000000-0000-4000-8000-000000000062",
+            "email": "recruiter.nophone@example.test",
+            "user_metadata": {
+              "name": "Nora Nophone",
+              "user_role": [
+                "recruiter"
+              ],
+              "user_type": "recruiter",
+              "email_verified": true
+            },
+            "created_at": "<timestamp>",
+            "last_sign_in_at": "<timestamp>",
+            "email_confirmed_at": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 2,
+        "totalFiltered": 5,
+        "totalPages": 3,
+        "hasNextPage": true,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "user type: recruiter, two pages (page 2)": {
+    "status": 200,
+    "answer": {
+      "users": [
+        {
+          "id": "00000000-0000-4000-8000-000000000061",
+          "email": "recruiter.pinned@example.test",
+          "name": "Pia Pinned",
+          "userType": "recruiter",
+          "phoneNumber": "+15555550162",
+          "emailVerified": true,
+          "createdAt": "<timestamp>",
+          "lastSignInAt": "<timestamp>",
+          "roles": [
+            "recruiter"
+          ],
+          "resolvedRoles": [
+            "recruiter"
+          ],
+          "raw": {
+            "id": "00000000-0000-4000-8000-000000000061",
+            "email": "recruiter.pinned@example.test",
+            "user_metadata": {
+              "name": "Pia Pinned",
+              "hierarchy": {
+                "manager_id": "00000000-0000-4000-8000-000000000005"
+              },
+              "user_role": [
+                "recruiter"
+              ],
+              "user_type": "recruiter",
+              "phoneNumber": "+15555550162",
+              "email_verified": true
+            },
+            "created_at": "<timestamp>",
+            "last_sign_in_at": "<timestamp>",
+            "email_confirmed_at": "<timestamp>"
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000008",
+          "email": "recruiter.director@example.test",
+          "name": "Test Recruiter Director",
+          "userType": "recruiter",
+          "phoneNumber": "+15555550100",
+          "emailVerified": true,
+          "createdAt": "<timestamp>",
+          "lastSignInAt": "<timestamp>",
+          "roles": [
+            "recruiter_director"
+          ],
+          "resolvedRoles": [
+            "recruiter_director"
+          ],
+          "raw": {
+            "id": "00000000-0000-4000-8000-000000000008",
+            "email": "recruiter.director@example.test",
+            "user_metadata": {
+              "name": "Test Recruiter Director",
+              "user_role": [
+                "recruiter_director"
+              ],
+              "user_type": "recruiter",
+              "phoneNumber": "+15555550100",
+              "email_verified": true
+            },
+            "created_at": "<timestamp>",
+            "last_sign_in_at": "<timestamp>",
+            "email_confirmed_at": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 2,
+        "limit": 2,
+        "totalFiltered": 5,
+        "totalPages": 3,
+        "hasNextPage": true,
+        "hasPrevPage": true
+      }
+    }
+  },
+  "user type: recruiter, past the last page": {
+    "status": 200,
+    "answer": {
+      "users": [],
+      "pagination": {
+        "page": 9,
+        "limit": 2,
+        "totalFiltered": 5,
+        "totalPages": 3,
+        "hasNextPage": false,
+        "hasPrevPage": true
+      }
+    }
+  },
+  "not verified": {
+    "status": 200,
+    "answer": {
+      "users": [
+        {
+          "id": "00000000-0000-4000-8000-000000000063",
+          "email": "jobseeker.unconfirmed@example.test",
+          "name": "Una Unconfirmed",
+          "userType": "jobseeker",
+          "phoneNumber": "+15555550163",
+          "emailVerified": false,
+          "createdAt": "<timestamp>",
+          "lastSignInAt": null,
+          "roles": [],
+          "resolvedRoles": [
+            "jobseeker"
+          ],
+          "raw": {
+            "id": "00000000-0000-4000-8000-000000000063",
+            "email": "jobseeker.unconfirmed@example.test",
+            "user_metadata": {
+              "name": "Una Unconfirmed",
+              "user_role": [],
+              "user_type": "jobseeker",
+              "phoneNumber": "+15555550163"
+            },
+            "created_at": "<timestamp>",
+            "last_sign_in_at": null,
+            "email_confirmed_at": null
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "verified": {
+    "status": 200,
+    "answer": {
+      "users": [
+        {
+          "id": "00000000-0000-4000-8000-000000000061",
+          "email": "recruiter.pinned@example.test",
+          "name": "Pia Pinned",
+          "userType": "recruiter",
+          "phoneNumber": "+15555550162",
+          "emailVerified": true,
+          "createdAt": "<timestamp>",
+          "lastSignInAt": "<timestamp>",
+          "roles": [
+            "recruiter"
+          ],
+          "resolvedRoles": [
+            "recruiter"
+          ],
+          "raw": {
+            "id": "00000000-0000-4000-8000-000000000061",
+            "email": "recruiter.pinned@example.test",
+            "user_metadata": {
+              "name": "Pia Pinned",
+              "hierarchy": {
+                "manager_id": "00000000-0000-4000-8000-000000000005"
+              },
+              "user_role": [
+                "recruiter"
+              ],
+              "user_type": "recruiter",
+              "phoneNumber": "+15555550162",
+              "email_verified": true
+            },
+            "created_at": "<timestamp>",
+            "last_sign_in_at": "<timestamp>",
+            "email_confirmed_at": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "a filter that is neither true nor false": {
+    "status": 200,
+    "answer": {
+      "users": [
+        {
+          "id": "00000000-0000-4000-8000-000000000061",
+          "email": "recruiter.pinned@example.test",
+          "name": "Pia Pinned",
+          "userType": "recruiter",
+          "phoneNumber": "+15555550162",
+          "emailVerified": true,
+          "createdAt": "<timestamp>",
+          "lastSignInAt": "<timestamp>",
+          "roles": [
+            "recruiter"
+          ],
+          "resolvedRoles": [
+            "recruiter"
+          ],
+          "raw": {
+            "id": "00000000-0000-4000-8000-000000000061",
+            "email": "recruiter.pinned@example.test",
+            "user_metadata": {
+              "name": "Pia Pinned",
+              "hierarchy": {
+                "manager_id": "00000000-0000-4000-8000-000000000005"
+              },
+              "user_role": [
+                "recruiter"
+              ],
+              "user_type": "recruiter",
+              "phoneNumber": "+15555550162",
+              "email_verified": true
+            },
+            "created_at": "<timestamp>",
+            "last_sign_in_at": "<timestamp>",
+            "email_confirmed_at": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "role filter": {
+    "status": 200,
+    "answer": {
+      "users": [
+        {
+          "id": "00000000-0000-4000-8000-000000000008",
+          "email": "recruiter.director@example.test",
+          "name": "Test Recruiter Director",
+          "userType": "recruiter",
+          "phoneNumber": "+15555550100",
+          "emailVerified": true,
+          "createdAt": "<timestamp>",
+          "lastSignInAt": "<timestamp>",
+          "roles": [
+            "recruiter_director"
+          ],
+          "resolvedRoles": [
+            "recruiter_director"
+          ],
+          "raw": {
+            "id": "00000000-0000-4000-8000-000000000008",
+            "email": "recruiter.director@example.test",
+            "user_metadata": {
+              "name": "Test Recruiter Director",
+              "user_role": [
+                "recruiter_director"
+              ],
+              "user_type": "recruiter",
+              "phoneNumber": "+15555550100",
+              "email_verified": true
+            },
+            "created_at": "<timestamp>",
+            "last_sign_in_at": "<timestamp>",
+            "email_confirmed_at": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "role filter, no match": {
+    "status": 200,
+    "answer": {
+      "users": [],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "totalFiltered": 0,
+        "totalPages": 0,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "manager filter": {
+    "status": 200,
+    "answer": {
+      "users": [
+        {
+          "id": "00000000-0000-4000-8000-000000000061",
+          "email": "recruiter.pinned@example.test",
+          "name": "Pia Pinned",
+          "userType": "recruiter",
+          "phoneNumber": "+15555550162",
+          "emailVerified": true,
+          "createdAt": "<timestamp>",
+          "lastSignInAt": "<timestamp>",
+          "roles": [
+            "recruiter"
+          ],
+          "resolvedRoles": [
+            "recruiter"
+          ],
+          "raw": {
+            "id": "00000000-0000-4000-8000-000000000061",
+            "email": "recruiter.pinned@example.test",
+            "user_metadata": {
+              "name": "Pia Pinned",
+              "hierarchy": {
+                "manager_id": "00000000-0000-4000-8000-000000000005"
+              },
+              "user_role": [
+                "recruiter"
+              ],
+              "user_type": "recruiter",
+              "phoneNumber": "+15555550162",
+              "email_verified": true
+            },
+            "created_at": "<timestamp>",
+            "last_sign_in_at": "<timestamp>",
+            "email_confirmed_at": "<timestamp>"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "manager filter, no match": {
+    "status": 200,
+    "answer": {
+      "users": [],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "totalFiltered": 0,
+        "totalPages": 0,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "limit 0": {
+    "status": 200,
+    "answer": {
+      "users": [],
+      "pagination": {
+        "page": 1,
+        "limit": 0,
+        "totalFiltered": 1,
+        "totalPages": null,
+        "hasNextPage": true,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "limit that is not a number": {
+    "status": 200,
+    "answer": {
+      "users": [],
+      "pagination": {
+        "page": 1,
+        "limit": null,
+        "totalFiltered": 1,
+        "totalPages": null,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  "page 0": {
+    "status": 200,
+    "answer": {
+      "users": [],
+      "pagination": {
+        "page": 0,
+        "limit": 10,
+        "totalFiltered": 1,
+        "totalPages": 1,
+        "hasNextPage": true,
+        "hasPrevPage": false
+      }
+    }
+  }
+}

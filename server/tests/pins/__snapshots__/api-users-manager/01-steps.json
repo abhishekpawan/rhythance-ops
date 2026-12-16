@@ -1,0 +1,767 @@
+{
+  "a manager that is a recruiter": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.mgr.a@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "hierarchy": {
+            "level": 2,
+            "manager_id": "<uuid>",
+            "org_id": "o1"
+          },
+          "name": "pin.mgr.a",
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.mgr.a@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.mgr.a@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "a": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter"
+      ],
+      "manager_id": "<uuid>"
+    }
+  },
+  "their own manager": {
+    "status": 400,
+    "answer": {
+      "error": "A user cannot be their own manager"
+    },
+    "a": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter"
+      ],
+      "manager_id": "<uuid>"
+    }
+  },
+  "a manager that does not exist": {
+    "status": 400,
+    "answer": {
+      "error": "Invalid manager selected"
+    },
+    "a": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter"
+      ],
+      "manager_id": "<uuid>"
+    }
+  },
+  "a manager that is a jobseeker": {
+    "status": 400,
+    "answer": {
+      "error": "Jobseekers cannot be assigned as managers"
+    },
+    "a": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter"
+      ],
+      "manager_id": "<uuid>"
+    }
+  },
+  "b under a, which is already under b: a loop": {
+    "status": 400,
+    "answer": {
+      "error": "Selecting this manager would create a circular hierarchy"
+    },
+    "a": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter"
+      ],
+      "manager_id": "<uuid>"
+    }
+  },
+  "the same manager again": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.mgr.a@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "hierarchy": {
+            "level": 2,
+            "manager_id": "<uuid>",
+            "org_id": "o1"
+          },
+          "name": "pin.mgr.a",
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.mgr.a@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.mgr.a@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "a": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter"
+      ],
+      "manager_id": "<uuid>"
+    }
+  },
+  "c under b": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.mgr.c@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "hierarchy": {
+            "manager_id": "<uuid>"
+          },
+          "name": "pin.mgr.c",
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.mgr.c@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.mgr.c@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "a": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter"
+      ],
+      "manager_id": "<uuid>"
+    }
+  },
+  "a moves under c (c is under b): no loop": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.mgr.a@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "hierarchy": {
+            "level": 2,
+            "manager_id": "<uuid>",
+            "org_id": "o1"
+          },
+          "name": "pin.mgr.a",
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.mgr.a@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.mgr.a@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "a": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter"
+      ],
+      "manager_id": "<uuid>"
+    }
+  },
+  "b under a, a under c, c under b: a loop through three": {
+    "status": 400,
+    "answer": {
+      "error": "Selecting this manager would create a circular hierarchy"
+    },
+    "a": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter"
+      ],
+      "manager_id": "<uuid>"
+    }
+  },
+  "an admin as manager": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.mgr.c@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "hierarchy": {
+            "manager_id": "<uuid>"
+          },
+          "name": "pin.mgr.c",
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.mgr.c@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.mgr.c@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "a": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter"
+      ],
+      "manager_id": "<uuid>"
+    }
+  },
+  "remove with null": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.mgr.a@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "hierarchy": {
+            "level": 2,
+            "manager_id": null,
+            "org_id": "o1"
+          },
+          "name": "pin.mgr.a",
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.mgr.a@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.mgr.a@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "a": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter"
+      ],
+      "manager_id": null
+    }
+  },
+  "remove with an empty string": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.mgr.b@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "hierarchy": {
+            "manager_id": null
+          },
+          "name": "pin.mgr.b",
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.mgr.b@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.mgr.b@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "a": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter"
+      ],
+      "manager_id": null
+    }
+  },
+  "no managerId in the body": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.mgr.b@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "hierarchy": {
+            "manager_id": null
+          },
+          "name": "pin.mgr.b",
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.mgr.b@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.mgr.b@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "a": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter"
+      ],
+      "manager_id": null
+    }
+  },
+  "a jobseeker as the person managed": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.mgr.js@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [],
+          "user_type": "jobseeker"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "hierarchy": {
+            "manager_id": "<uuid>"
+          },
+          "name": "pin.mgr.js",
+          "user_role": [],
+          "user_type": "jobseeker"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.mgr.js@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.mgr.js@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    }
+  },
+  "an admin as the person managed": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.mgr.admin@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [],
+          "user_type": "admin"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "hierarchy": {
+            "manager_id": "<uuid>"
+          },
+          "name": "pin.mgr.admin",
+          "user_role": [],
+          "user_type": "admin"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.mgr.admin@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.mgr.admin@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    }
+  },
+  "an id nobody has": {
+    "status": 404,
+    "answer": {
+      "error": "User not found"
+    }
+  },
+  "state of the managed jobseeker and admin": [
+    {
+      "user_type": "jobseeker",
+      "app_roles": [],
+      "meta_type": "jobseeker",
+      "meta_roles": [],
+      "manager_id": "<uuid>"
+    },
+    {
+      "user_type": "admin",
+      "app_roles": [],
+      "meta_type": "admin",
+      "meta_roles": [],
+      "manager_id": "<uuid>"
+    }
+  ]
+}

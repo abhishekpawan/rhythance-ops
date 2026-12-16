@@ -1,0 +1,30 @@
+{
+  "no body": {
+    "status": 400,
+    "body": {
+      "error": "Email and password are required",
+      "code": "EMAIL_AND_PASSWORD_REQUIRED"
+    }
+  },
+  "wrong password": {
+    "status": 401,
+    "body": {
+      "error": "Invalid login credentials",
+      "code": "INVALID_CREDENTIALS"
+    }
+  },
+  "no such account": {
+    "status": 401,
+    "body": {
+      "error": "Invalid login credentials",
+      "code": "INVALID_CREDENTIALS"
+    }
+  },
+  "unconfirmed, wrong password": {
+    "status": 401,
+    "body": {
+      "error": "Invalid login credentials",
+      "code": "INVALID_CREDENTIALS"
+    }
+  }
+}

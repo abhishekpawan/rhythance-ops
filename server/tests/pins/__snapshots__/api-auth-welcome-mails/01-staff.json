@@ -1,0 +1,114 @@
+{
+  "admin send-confirmation-welcome": {
+    "status": 200,
+    "answer": {
+      "skipped": true,
+      "reason": "not_a_jobseeker"
+    }
+  },
+  "admin first-login-reminder": {
+    "status": 200,
+    "answer": {
+      "skipped": true,
+      "reason": "not_a_jobseeker"
+    }
+  },
+  "superadmin send-confirmation-welcome": {
+    "status": 200,
+    "answer": {
+      "skipped": true,
+      "reason": "not_a_jobseeker"
+    }
+  },
+  "superadmin first-login-reminder": {
+    "status": 200,
+    "answer": {
+      "skipped": true,
+      "reason": "not_a_jobseeker"
+    }
+  },
+  "recruiter send-confirmation-welcome": {
+    "status": 200,
+    "answer": {
+      "skipped": true,
+      "reason": "not_a_jobseeker"
+    }
+  },
+  "recruiter first-login-reminder": {
+    "status": 200,
+    "answer": {
+      "skipped": true,
+      "reason": "not_a_jobseeker"
+    }
+  },
+  "bookkeeper send-confirmation-welcome": {
+    "status": 200,
+    "answer": {
+      "skipped": true,
+      "reason": "not_a_jobseeker"
+    }
+  },
+  "bookkeeper first-login-reminder": {
+    "status": 200,
+    "answer": {
+      "skipped": true,
+      "reason": "not_a_jobseeker"
+    }
+  },
+  "recruiter_manager send-confirmation-welcome": {
+    "status": 200,
+    "answer": {
+      "skipped": true,
+      "reason": "not_a_jobseeker"
+    }
+  },
+  "recruiter_manager first-login-reminder": {
+    "status": 200,
+    "answer": {
+      "skipped": true,
+      "reason": "not_a_jobseeker"
+    }
+  },
+  "accountant_manager send-confirmation-welcome": {
+    "status": 200,
+    "answer": {
+      "skipped": true,
+      "reason": "not_a_jobseeker"
+    }
+  },
+  "accountant_manager first-login-reminder": {
+    "status": 200,
+    "answer": {
+      "skipped": true,
+      "reason": "not_a_jobseeker"
+    }
+  },
+  "sales send-confirmation-welcome": {
+    "status": 200,
+    "answer": {
+      "skipped": true,
+      "reason": "not_a_jobseeker"
+    }
+  },
+  "sales first-login-reminder": {
+    "status": 200,
+    "answer": {
+      "skipped": true,
+      "reason": "not_a_jobseeker"
+    }
+  },
+  "recruiter_director send-confirmation-welcome": {
+    "status": 200,
+    "answer": {
+      "skipped": true,
+      "reason": "not_a_jobseeker"
+    }
+  },
+  "recruiter_director first-login-reminder": {
+    "status": 200,
+    "answer": {
+      "skipped": true,
+      "reason": "not_a_jobseeker"
+    }
+  }
+}

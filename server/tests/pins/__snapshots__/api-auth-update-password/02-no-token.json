@@ -1,0 +1,6 @@
+{
+  "status": 401,
+  "body": {
+    "error": "Authentication token is required for password reset"
+  }
+}

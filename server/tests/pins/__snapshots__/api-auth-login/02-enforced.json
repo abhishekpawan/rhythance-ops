@@ -1,0 +1,139 @@
+{
+  "admin": {
+    "status": 403,
+    "body": {
+      "error": "Staff accounts sign in with the two-step login",
+      "code": "TWO_FACTOR_REQUIRED"
+    },
+    "outbound": []
+  },
+  "superadmin": {
+    "status": 403,
+    "body": {
+      "error": "Staff accounts sign in with the two-step login",
+      "code": "TWO_FACTOR_REQUIRED"
+    },
+    "outbound": []
+  },
+  "recruiter": {
+    "status": 403,
+    "body": {
+      "error": "Staff accounts sign in with the two-step login",
+      "code": "TWO_FACTOR_REQUIRED"
+    },
+    "outbound": []
+  },
+  "bookkeeper": {
+    "status": 403,
+    "body": {
+      "error": "Staff accounts sign in with the two-step login",
+      "code": "TWO_FACTOR_REQUIRED"
+    },
+    "outbound": []
+  },
+  "recruiter_manager": {
+    "status": 403,
+    "body": {
+      "error": "Staff accounts sign in with the two-step login",
+      "code": "TWO_FACTOR_REQUIRED"
+    },
+    "outbound": []
+  },
+  "accountant_manager": {
+    "status": 403,
+    "body": {
+      "error": "Staff accounts sign in with the two-step login",
+      "code": "TWO_FACTOR_REQUIRED"
+    },
+    "outbound": []
+  },
+  "sales": {
+    "status": 403,
+    "body": {
+      "error": "Staff accounts sign in with the two-step login",
+      "code": "TWO_FACTOR_REQUIRED"
+    },
+    "outbound": []
+  },
+  "recruiter_director": {
+    "status": 403,
+    "body": {
+      "error": "Staff accounts sign in with the two-step login",
+      "code": "TWO_FACTOR_REQUIRED"
+    },
+    "outbound": []
+  },
+  "jobseeker": {
+    "status": 200,
+    "body": {
+      "message": "Login successful",
+      "user": {
+        "email": "jobseeker.sin@example.test",
+        "email_confirmed": true,
+        "phone": "",
+        "user_metadata": {
+          "email_verified": true,
+          "hasProfile": true,
+          "name": "Sam Sinclair",
+          "phoneNumber": "+15555550111",
+          "user_role": [],
+          "user_type": "jobseeker"
+        },
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [],
+          "user_type": "jobseeker"
+        }
+      },
+      "session": {
+        "keys": [
+          "access_token",
+          "expires_at",
+          "expires_in",
+          "refresh_token",
+          "token_type",
+          "user",
+          "weak_password"
+        ],
+        "token_type": "bearer",
+        "expires_in": 3600
+      }
+    },
+    "outbound": []
+  },
+  "pinned": {
+    "status": 403,
+    "body": {
+      "error": "Staff accounts sign in with the two-step login",
+      "code": "TWO_FACTOR_REQUIRED"
+    },
+    "outbound": []
+  },
+  "noPhone": {
+    "status": 403,
+    "body": {
+      "error": "Staff accounts sign in with the two-step login",
+      "code": "TWO_FACTOR_REQUIRED"
+    },
+    "outbound": []
+  },
+  "unconfirmed": {
+    "status": 401,
+    "body": {
+      "error": "Email not confirmed",
+      "code": "SIGN_IN_FAILED"
+    },
+    "outbound": []
+  },
+  "invited": {
+    "status": 401,
+    "body": {
+      "error": "Email not confirmed",
+      "code": "SIGN_IN_FAILED"
+    },
+    "outbound": []
+  }
+}

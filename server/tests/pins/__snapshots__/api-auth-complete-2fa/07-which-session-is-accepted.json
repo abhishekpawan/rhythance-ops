@@ -1,0 +1,10 @@
+{
+  "afterTheCode": 200,
+  "aPasswordOnlySessionOfTheSamePerson": {
+    "status": 401,
+    "answer": {
+      "error": "Phone verification required",
+      "code": "TWO_FACTOR_REQUIRED"
+    }
+  }
+}

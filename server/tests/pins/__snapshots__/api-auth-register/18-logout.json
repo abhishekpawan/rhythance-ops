@@ -1,0 +1,20 @@
+{
+  "no token": {
+    "status": 200,
+    "answer": {
+      "message": "Logged out successfully"
+    }
+  },
+  "admin": {
+    "status": 200,
+    "answer": {
+      "message": "Logged out successfully"
+    }
+  },
+  "jobseeker": {
+    "status": 200,
+    "answer": {
+      "message": "Logged out successfully"
+    }
+  }
+}

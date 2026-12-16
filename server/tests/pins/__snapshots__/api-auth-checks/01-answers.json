@@ -1,0 +1,81 @@
+{
+  "seeded admin, no token": {
+    "status": 200,
+    "answer": {
+      "available": false,
+      "email": "admin@example.test",
+      "existingUserId": "00000000-0000-4000-8000-000000000001"
+    }
+  },
+  "seeded admin, jobseeker token": {
+    "status": 200,
+    "answer": {
+      "available": false,
+      "email": "admin@example.test",
+      "existingUserId": "00000000-0000-4000-8000-000000000001"
+    }
+  },
+  "seeded admin, recruiter token": {
+    "status": 200,
+    "answer": {
+      "available": false,
+      "email": "admin@example.test",
+      "existingUserId": "00000000-0000-4000-8000-000000000001"
+    }
+  },
+  "same address in capitals with spaces": {
+    "status": 200,
+    "answer": {
+      "available": false,
+      "email": "admin@example.test",
+      "existingUserId": "00000000-0000-4000-8000-000000000001"
+    }
+  },
+  "free address": {
+    "status": 200,
+    "answer": {
+      "available": true,
+      "email": "nobody.here@example.test"
+    }
+  },
+  "no email": {
+    "status": 400,
+    "answer": {
+      "error": "Email parameter is required"
+    }
+  },
+  "email twice": {
+    "status": 400,
+    "answer": {
+      "error": "Email parameter is required"
+    }
+  },
+  "a number taken": {
+    "status": 200,
+    "answer": {
+      "available": false,
+      "phone": "+15555550302",
+      "existingUserId": "<uuid>"
+    }
+  },
+  "a number taken, written without the plus": {
+    "status": 200,
+    "answer": {
+      "available": true,
+      "phone": "15555550302"
+    }
+  },
+  "a number free": {
+    "status": 200,
+    "answer": {
+      "available": true,
+      "phone": "+15555550399"
+    }
+  },
+  "no number": {
+    "status": 400,
+    "answer": {
+      "error": "Phone parameter is required"
+    }
+  }
+}

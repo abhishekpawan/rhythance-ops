@@ -1,0 +1,72 @@
+{
+  "status": 201,
+  "body": {
+    "message": "Registration successful. Please check your email for verification.",
+    "user": {
+      "id": "<uuid>",
+      "aud": "authenticated",
+      "role": "authenticated",
+      "email": "pin.signup@example.test",
+      "email_confirmed_at": "<timestamp>",
+      "phone": "",
+      "last_sign_in_at": "<timestamp>",
+      "app_metadata": {
+        "provider": "email",
+        "providers": [
+          "email"
+        ],
+        "user_role": [],
+        "user_type": "jobseeker"
+      },
+      "user_metadata": {
+        "email": "pin.signup@example.test",
+        "email_verified": true,
+        "hierarchy": {
+          "level": 0,
+          "manager_id": null,
+          "org_id": null,
+          "team_id": null
+        },
+        "name": "Pin Signup",
+        "phoneNumber": "+5555550301",
+        "phone_verified": false,
+        "portal_name": "Test Portal",
+        "sub": "<uuid>",
+        "user_role": [],
+        "user_type": "jobseeker"
+      },
+      "identities": [
+        {
+          "identity_id": "<uuid>",
+          "id": "<uuid>",
+          "user_id": "<uuid>",
+          "identity_data": {
+            "email": "pin.signup@example.test",
+            "email_verified": true,
+            "hierarchy": {
+              "level": 0,
+              "manager_id": null,
+              "org_id": null,
+              "team_id": null
+            },
+            "name": "Pin Signup",
+            "phoneNumber": "+5555550301",
+            "phone_verified": false,
+            "portal_name": "Test Portal",
+            "sub": "<uuid>",
+            "user_role": [],
+            "user_type": "jobseeker"
+          },
+          "provider": "email",
+          "last_sign_in_at": "<timestamp>",
+          "created_at": "<timestamp>",
+          "updated_at": "<timestamp>",
+          "email": "pin.signup@example.test"
+        }
+      ],
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>",
+      "is_anonymous": false
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "the pinned recruiter": {
+    "status": 200,
+    "answer": {
+      "id": "00000000-0000-4000-8000-000000000061",
+      "email": "recruiter.pinned@example.test",
+      "name": "Pia Pinned",
+      "userType": "recruiter",
+      "phoneNumber": "+15555550162",
+      "emailVerified": true,
+      "createdAt": "<timestamp>",
+      "lastSignInAt": "<timestamp>",
+      "roles": [
+        "recruiter"
+      ],
+      "resolvedRoles": [
+        "recruiter"
+      ],
+      "raw": {
+        "id": "00000000-0000-4000-8000-000000000061",
+        "email": "recruiter.pinned@example.test",
+        "user_metadata": {
+          "name": "Pia Pinned",
+          "hierarchy": {
+            "manager_id": "00000000-0000-4000-8000-000000000005"
+          },
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter",
+          "phoneNumber": "+15555550162",
+          "email_verified": true
+        },
+        "created_at": "<timestamp>",
+        "last_sign_in_at": "<timestamp>",
+        "email_confirmed_at": "<timestamp>"
+      }
+    }
+  },
+  "the seeded admin": {
+    "status": 200,
+    "answer": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "email": "admin@example.test",
+      "name": "Test Admin",
+      "userType": "admin",
+      "phoneNumber": "+15555550100",
+      "emailVerified": true,
+      "createdAt": "<timestamp>",
+      "lastSignInAt": "<timestamp>",
+      "roles": [],
+      "resolvedRoles": [
+        "admin"
+      ],
+      "raw": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "email": "admin@example.test",
+        "user_metadata": {
+          "name": "Test Admin",
+          "user_role": [],
+          "user_type": "admin",
+          "phoneNumber": "+15555550100",
+          "email_verified": true
+        },
+        "created_at": "<timestamp>",
+        "last_sign_in_at": "<timestamp>",
+        "email_confirmed_at": "<timestamp>"
+      }
+    }
+  },
+  "the invited recruiter": {
+    "status": 200,
+    "answer": {
+      "id": "00000000-0000-4000-8000-000000000064",
+      "email": "recruiter.invited@example.test",
+      "name": "Ivy Invited",
+      "userType": "recruiter",
+      "phoneNumber": "",
+      "emailVerified": false,
+      "createdAt": "<timestamp>",
+      "lastSignInAt": null,
+      "roles": [
+        "recruiter"
+      ],
+      "resolvedRoles": [
+        "recruiter"
+      ],
+      "raw": {
+        "id": "00000000-0000-4000-8000-000000000064",
+        "email": "recruiter.invited@example.test",
+        "user_metadata": {
+          "name": "Ivy Invited",
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter",
+          "phone_verified": false,
+          "onboarding_complete": false
+        },
+        "created_at": "<timestamp>",
+        "last_sign_in_at": null,
+        "email_confirmed_at": null
+      }
+    }
+  },
+  "an id nobody has": {
+    "status": 404,
+    "answer": {
+      "error": "User not found"
+    }
+  },
+  "not an id": {
+    "status": 404,
+    "answer": {
+      "error": "User not found"
+    }
+  }
+}

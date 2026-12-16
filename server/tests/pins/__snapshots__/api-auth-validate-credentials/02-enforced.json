@@ -1,0 +1,437 @@
+{
+  "admin": {
+    "status": 200,
+    "body": {
+      "message": "Credentials validated - 2FA required",
+      "requiresTwoFactor": true,
+      "emailVerified": true,
+      "user": {
+        "email": "admin@example.test",
+        "email_confirmed": true,
+        "phone": "",
+        "user_metadata": {
+          "email_verified": true,
+          "name": "Test Admin",
+          "phoneNumber": "+15555550100",
+          "user_role": [],
+          "user_type": "admin"
+        },
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [],
+          "user_type": "admin"
+        }
+      }
+    },
+    "outbound": []
+  },
+  "superadmin": {
+    "status": 200,
+    "body": {
+      "message": "Credentials validated - 2FA required",
+      "requiresTwoFactor": true,
+      "emailVerified": true,
+      "user": {
+        "email": "superadmin@example.test",
+        "email_confirmed": true,
+        "phone": "",
+        "user_metadata": {
+          "email_verified": true,
+          "name": "Test Super Admin",
+          "phoneNumber": "+15555550100",
+          "user_role": [
+            "superadmin"
+          ],
+          "user_type": "admin"
+        },
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "superadmin"
+          ],
+          "user_type": "admin"
+        }
+      }
+    },
+    "outbound": []
+  },
+  "recruiter": {
+    "status": 200,
+    "body": {
+      "message": "Credentials validated - 2FA required",
+      "requiresTwoFactor": true,
+      "emailVerified": true,
+      "user": {
+        "email": "recruiter@example.test",
+        "email_confirmed": true,
+        "phone": "",
+        "user_metadata": {
+          "email_verified": true,
+          "name": "Test Recruiter",
+          "phoneNumber": "+15555550100",
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        }
+      }
+    },
+    "outbound": []
+  },
+  "bookkeeper": {
+    "status": 200,
+    "body": {
+      "message": "Credentials validated - 2FA required",
+      "requiresTwoFactor": true,
+      "emailVerified": true,
+      "user": {
+        "email": "bookkeeper@example.test",
+        "email_confirmed": true,
+        "phone": "",
+        "user_metadata": {
+          "email_verified": true,
+          "name": "Test Bookkeeper",
+          "phoneNumber": "+15555550100",
+          "user_role": [
+            "bookkeeper"
+          ],
+          "user_type": "recruiter"
+        },
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "bookkeeper"
+          ],
+          "user_type": "recruiter"
+        }
+      }
+    },
+    "outbound": []
+  },
+  "recruiter_manager": {
+    "status": 200,
+    "body": {
+      "message": "Credentials validated - 2FA required",
+      "requiresTwoFactor": true,
+      "emailVerified": true,
+      "user": {
+        "email": "recruiter.manager@example.test",
+        "email_confirmed": true,
+        "phone": "",
+        "user_metadata": {
+          "email_verified": true,
+          "name": "Test Recruiter Manager",
+          "phoneNumber": "+15555550100",
+          "user_role": [
+            "recruiter_manager"
+          ],
+          "user_type": "recruiter"
+        },
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter_manager"
+          ],
+          "user_type": "recruiter"
+        }
+      }
+    },
+    "outbound": []
+  },
+  "accountant_manager": {
+    "status": 200,
+    "body": {
+      "message": "Credentials validated - 2FA required",
+      "requiresTwoFactor": true,
+      "emailVerified": true,
+      "user": {
+        "email": "accountant.manager@example.test",
+        "email_confirmed": true,
+        "phone": "",
+        "user_metadata": {
+          "email_verified": true,
+          "name": "Test Accountant Manager",
+          "phoneNumber": "+15555550100",
+          "user_role": [
+            "accountant_manager"
+          ],
+          "user_type": "recruiter"
+        },
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "accountant_manager"
+          ],
+          "user_type": "recruiter"
+        }
+      }
+    },
+    "outbound": []
+  },
+  "sales": {
+    "status": 200,
+    "body": {
+      "message": "Credentials validated - 2FA required",
+      "requiresTwoFactor": true,
+      "emailVerified": true,
+      "user": {
+        "email": "sales@example.test",
+        "email_confirmed": true,
+        "phone": "",
+        "user_metadata": {
+          "email_verified": true,
+          "name": "Test Sales",
+          "phoneNumber": "+15555550100",
+          "user_role": [
+            "sales"
+          ],
+          "user_type": "recruiter"
+        },
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "sales"
+          ],
+          "user_type": "recruiter"
+        }
+      }
+    },
+    "outbound": []
+  },
+  "recruiter_director": {
+    "status": 200,
+    "body": {
+      "message": "Credentials validated - 2FA required",
+      "requiresTwoFactor": true,
+      "emailVerified": true,
+      "user": {
+        "email": "recruiter.director@example.test",
+        "email_confirmed": true,
+        "phone": "",
+        "user_metadata": {
+          "email_verified": true,
+          "name": "Test Recruiter Director",
+          "phoneNumber": "+15555550100",
+          "user_role": [
+            "recruiter_director"
+          ],
+          "user_type": "recruiter"
+        },
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter_director"
+          ],
+          "user_type": "recruiter"
+        }
+      }
+    },
+    "outbound": []
+  },
+  "jobseeker": {
+    "status": 200,
+    "body": {
+      "message": "Login successful",
+      "requiresTwoFactor": false,
+      "emailVerified": true,
+      "user": {
+        "email": "jobseeker.sin@example.test",
+        "email_confirmed": true,
+        "phone": "",
+        "user_metadata": {
+          "email_verified": true,
+          "hasProfile": true,
+          "name": "Sam Sinclair",
+          "phoneNumber": "+15555550111",
+          "user_role": [],
+          "user_type": "jobseeker"
+        },
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [],
+          "user_type": "jobseeker"
+        }
+      },
+      "session": {
+        "keys": [
+          "access_token",
+          "expires_at",
+          "expires_in",
+          "refresh_token",
+          "token_type",
+          "user",
+          "weak_password"
+        ],
+        "token_type": "bearer",
+        "expires_in": 3600
+      }
+    },
+    "outbound": []
+  },
+  "pinned": {
+    "status": 200,
+    "body": {
+      "message": "Credentials validated - 2FA required",
+      "requiresTwoFactor": true,
+      "emailVerified": true,
+      "user": {
+        "email": "recruiter.pinned@example.test",
+        "email_confirmed": true,
+        "phone": "",
+        "user_metadata": {
+          "email_verified": true,
+          "hierarchy": {
+            "manager_id": "00000000-0000-4000-8000-000000000005"
+          },
+          "name": "Pia Pinned",
+          "phoneNumber": "+15555550161",
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "twofa_phone": "+15555550161",
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        }
+      }
+    },
+    "outbound": []
+  },
+  "noPhone": {
+    "status": 200,
+    "body": {
+      "message": "Credentials validated - 2FA required",
+      "requiresTwoFactor": true,
+      "emailVerified": true,
+      "user": {
+        "email": "recruiter.nophone@example.test",
+        "email_confirmed": true,
+        "phone": "",
+        "user_metadata": {
+          "email_verified": true,
+          "name": "Nora Nophone",
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        }
+      }
+    },
+    "outbound": []
+  },
+  "unconfirmed": {
+    "status": 200,
+    "body": {
+      "message": "Email not confirmed",
+      "requiresTwoFactor": false,
+      "emailVerified": false,
+      "email": "jobseeker.unconfirmed@example.test",
+      "user": {
+        "email": "jobseeker.unconfirmed@example.test",
+        "email_confirmed": false,
+        "phone": "",
+        "user_metadata": {
+          "name": "Una Unconfirmed",
+          "phoneNumber": "+15555550163",
+          "user_role": [],
+          "user_type": "jobseeker"
+        },
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [],
+          "user_type": "jobseeker"
+        }
+      }
+    },
+    "outbound": []
+  },
+  "invited": {
+    "status": 200,
+    "body": {
+      "message": "Email not confirmed",
+      "requiresTwoFactor": false,
+      "emailVerified": false,
+      "email": "recruiter.invited@example.test",
+      "user": {
+        "email": "recruiter.invited@example.test",
+        "email_confirmed": false,
+        "phone": "",
+        "user_metadata": {
+          "name": "Ivy Invited",
+          "onboarding_complete": false,
+          "phone_verified": false,
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        }
+      }
+    },
+    "outbound": []
+  }
+}

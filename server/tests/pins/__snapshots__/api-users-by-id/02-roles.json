@@ -1,0 +1,85 @@
+{
+  "allowed": [
+    "admin",
+    "superadmin",
+    "recruiter_director"
+  ],
+  "answer": {
+    "status": 200,
+    "answer": {
+      "id": "00000000-0000-4000-8000-000000000062",
+      "email": "recruiter.nophone@example.test",
+      "name": "Nora Nophone",
+      "userType": "recruiter",
+      "phoneNumber": "",
+      "emailVerified": true,
+      "createdAt": "<timestamp>",
+      "lastSignInAt": "<timestamp>",
+      "roles": [
+        "recruiter"
+      ],
+      "resolvedRoles": [
+        "recruiter"
+      ],
+      "raw": {
+        "id": "00000000-0000-4000-8000-000000000062",
+        "email": "recruiter.nophone@example.test",
+        "user_metadata": {
+          "name": "Nora Nophone",
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter",
+          "email_verified": true
+        },
+        "created_at": "<timestamp>",
+        "last_sign_in_at": "<timestamp>",
+        "email_confirmed_at": "<timestamp>"
+      }
+    }
+  },
+  "refused": {
+    "recruiter": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter_director"
+      }
+    },
+    "bookkeeper": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter_director"
+      }
+    },
+    "recruiter_manager": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter_director"
+      }
+    },
+    "accountant_manager": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter_director"
+      }
+    },
+    "sales": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter_director"
+      }
+    },
+    "jobseeker": {
+      "status": 403,
+      "answer": {
+        "error": "Access denied",
+        "message": "This resource is only accessible to: admin, recruiter_director"
+      }
+    }
+  }
+}

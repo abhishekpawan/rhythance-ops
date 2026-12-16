@@ -1,0 +1,92 @@
+{
+  "a jobseeker's roles": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.roles.js@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "sales"
+          ],
+          "user_type": "jobseeker"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "name": "pin.roles.js",
+          "user_role": [
+            "sales"
+          ],
+          "user_type": "jobseeker"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.roles.js@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.roles.js@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "stored": {
+      "user_type": "jobseeker",
+      "app_roles": [
+        "sales"
+      ],
+      "meta_type": "jobseeker",
+      "meta_roles": [
+        "sales"
+      ],
+      "manager_id": null
+    }
+  },
+  "an admin's roles": {
+    "status": 403,
+    "answer": {
+      "error": "Cannot modify roles for admin users"
+    },
+    "stored": {
+      "user_type": "admin",
+      "app_roles": [],
+      "meta_type": "admin",
+      "meta_roles": [],
+      "manager_id": null
+    }
+  },
+  "the seeded super admin's roles": {
+    "status": 403,
+    "answer": {
+      "error": "Cannot modify roles for admin users"
+    }
+  },
+  "an id nobody has": {
+    "status": 404,
+    "answer": {
+      "error": "User not found"
+    }
+  }
+}

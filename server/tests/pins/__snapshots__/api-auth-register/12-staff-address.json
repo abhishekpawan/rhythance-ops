@@ -1,0 +1,76 @@
+{
+  "status": 201,
+  "body": {
+    "message": "Registration successful. Please check your email for verification.",
+    "user": {
+      "id": "<uuid>",
+      "aud": "authenticated",
+      "role": "authenticated",
+      "email": "pin.staff@example.staff",
+      "email_confirmed_at": "<timestamp>",
+      "phone": "",
+      "last_sign_in_at": "<timestamp>",
+      "app_metadata": {
+        "provider": "email",
+        "providers": [
+          "email"
+        ],
+        "user_role": [],
+        "user_type": "jobseeker"
+      },
+      "user_metadata": {
+        "email": "pin.staff@example.staff",
+        "email_verified": true,
+        "hierarchy": {
+          "level": 0,
+          "manager_id": null,
+          "org_id": null,
+          "team_id": null
+        },
+        "name": "Pin Staff",
+        "phoneNumber": "+15555550303",
+        "phone_verified": false,
+        "portal_name": "Test Portal",
+        "sub": "<uuid>",
+        "user_role": [
+          "recruiter"
+        ],
+        "user_type": "recruiter"
+      },
+      "identities": [
+        {
+          "identity_id": "<uuid>",
+          "id": "<uuid>",
+          "user_id": "<uuid>",
+          "identity_data": {
+            "email": "pin.staff@example.staff",
+            "email_verified": true,
+            "hierarchy": {
+              "level": 0,
+              "manager_id": null,
+              "org_id": null,
+              "team_id": null
+            },
+            "name": "Pin Staff",
+            "phoneNumber": "+15555550303",
+            "phone_verified": false,
+            "portal_name": "Test Portal",
+            "sub": "<uuid>",
+            "user_role": [
+              "recruiter"
+            ],
+            "user_type": "recruiter"
+          },
+          "provider": "email",
+          "last_sign_in_at": "<timestamp>",
+          "created_at": "<timestamp>",
+          "updated_at": "<timestamp>",
+          "email": "pin.staff@example.staff"
+        }
+      ],
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>",
+      "is_anonymous": false
+    }
+  }
+}

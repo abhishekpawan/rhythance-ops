@@ -1,0 +1,29 @@
+{
+  "email": "pin.claims@example.test",
+  "phone": "",
+  "email_confirmed": true,
+  "app_metadata": {
+    "provider": "email",
+    "providers": [
+      "email"
+    ],
+    "user_role": [],
+    "user_type": "jobseeker"
+  },
+  "user_metadata": {
+    "email": "pin.claims@example.test",
+    "email_verified": true,
+    "hierarchy": {
+      "level": 0,
+      "manager_id": null,
+      "org_id": null,
+      "team_id": null
+    },
+    "name": "Pin Claims",
+    "phone_verified": true,
+    "portal_name": "Test Portal",
+    "sub": "<uuid>",
+    "user_role": [],
+    "user_type": "jobseeker"
+  }
+}

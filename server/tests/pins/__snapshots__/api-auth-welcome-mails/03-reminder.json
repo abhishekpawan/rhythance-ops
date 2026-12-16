@@ -1,0 +1,45 @@
+{
+  "withProfile": {
+    "status": 200,
+    "answer": {
+      "skipped": true,
+      "reason": "has_profile"
+    }
+  },
+  "without": {
+    "status": 200,
+    "answer": {
+      "sent": true
+    }
+  },
+  "mails": [
+    {
+      "kind": "email",
+      "to": [
+        "pin.reminder.none@example.test"
+      ],
+      "from": "Test Portal Ops Portal <no-reply@example.test>",
+      "subject": "Complete Your Account Setup — Action Required",
+      "attachments": []
+    }
+  ],
+  "withoutAgain": {
+    "status": 200,
+    "answer": {
+      "skipped": true,
+      "reason": "already_sent"
+    }
+  },
+  "mailsAfterAll": [
+    {
+      "kind": "email",
+      "to": [
+        "pin.reminder.none@example.test"
+      ],
+      "from": "Test Portal Ops Portal <no-reply@example.test>",
+      "subject": "Complete Your Account Setup — Action Required",
+      "attachments": []
+    }
+  ],
+  "storedFlag": true
+}

@@ -1,0 +1,15 @@
+{
+  "me": {
+    "status": 401,
+    "answer": {
+      "error": "Phone verification required",
+      "code": "TWO_FACTOR_REQUIRED"
+    }
+  },
+  "updatePassword": {
+    "status": 200,
+    "answer": {
+      "message": "Password updated successfully"
+    }
+  }
+}

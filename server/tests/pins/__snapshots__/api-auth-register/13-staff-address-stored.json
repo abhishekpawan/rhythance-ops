@@ -1,0 +1,35 @@
+{
+  "email": "pin.staff@example.staff",
+  "phone": "15555550303",
+  "email_confirmed": true,
+  "app_metadata": {
+    "provider": "email",
+    "providers": [
+      "email"
+    ],
+    "twofa_phone": "+15555550303",
+    "user_role": [
+      "recruiter"
+    ],
+    "user_type": "recruiter"
+  },
+  "user_metadata": {
+    "email": "pin.staff@example.staff",
+    "email_verified": true,
+    "hierarchy": {
+      "level": 0,
+      "manager_id": null,
+      "org_id": null,
+      "team_id": null
+    },
+    "name": "Pin Staff",
+    "phoneNumber": "+15555550303",
+    "phone_verified": true,
+    "portal_name": "Test Portal",
+    "sub": "<uuid>",
+    "user_role": [
+      "recruiter"
+    ],
+    "user_type": "recruiter"
+  }
+}

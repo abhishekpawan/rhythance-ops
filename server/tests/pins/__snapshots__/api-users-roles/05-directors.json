@@ -1,0 +1,235 @@
+{
+  "a plain recruiter raises their own role": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "Only admins and recruiter directors can update user roles"
+    },
+    "target": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter"
+      ],
+      "manager_id": null
+    }
+  },
+  "a plain recruiter makes another a director": {
+    "status": 403,
+    "answer": {
+      "error": "Access denied",
+      "message": "Only admins and recruiter directors can update user roles"
+    },
+    "target": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter_director"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter_director"
+      ],
+      "manager_id": null
+    }
+  },
+  "a director makes a plain recruiter a director": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.roles.plain@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "last_sign_in_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter_director"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "name": "pin.roles.plain",
+          "user_role": [
+            "recruiter_director"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.roles.plain@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.roles.plain@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "target": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter_director"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter_director"
+      ],
+      "manager_id": null
+    }
+  },
+  "a director takes another director's role away": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.roles.dir2@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "name": "pin.roles.dir2",
+          "user_role": [
+            "recruiter"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.roles.dir2@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.roles.dir2@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "target": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter"
+      ],
+      "manager_id": null
+    }
+  },
+  "a director changes their own roles": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.roles.dir1@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "last_sign_in_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "sales"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "name": "pin.roles.dir1",
+          "user_role": [
+            "sales"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.roles.dir1@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.roles.dir1@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "target": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "sales"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "sales"
+      ],
+      "manager_id": null
+    }
+  }
+}

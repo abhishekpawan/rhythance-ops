@@ -1,0 +1,30 @@
+{
+  "email": "pin.signup@example.test",
+  "phone": "5555550301",
+  "email_confirmed": true,
+  "app_metadata": {
+    "provider": "email",
+    "providers": [
+      "email"
+    ],
+    "user_role": [],
+    "user_type": "jobseeker"
+  },
+  "user_metadata": {
+    "email": "pin.signup@example.test",
+    "email_verified": true,
+    "hierarchy": {
+      "level": 0,
+      "manager_id": null,
+      "org_id": null,
+      "team_id": null
+    },
+    "name": "Pin Signup",
+    "phoneNumber": "+5555550301",
+    "phone_verified": true,
+    "portal_name": "Test Portal",
+    "sub": "<uuid>",
+    "user_role": [],
+    "user_type": "jobseeker"
+  }
+}

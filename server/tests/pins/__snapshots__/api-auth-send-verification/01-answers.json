@@ -1,0 +1,100 @@
+{
+  "no number": {
+    "status": 400,
+    "answer": {
+      "error": "Phone number is required",
+      "code": "PHONE_REQUIRED"
+    }
+  },
+  "empty number": {
+    "status": 400,
+    "answer": {
+      "error": "Phone number is required",
+      "code": "PHONE_REQUIRED"
+    }
+  },
+  "no token": {
+    "status": 200,
+    "answer": {
+      "message": "Verification code sent successfully",
+      "status": "pending"
+    }
+  },
+  "as admin": {
+    "status": 200,
+    "answer": {
+      "message": "Verification code sent successfully",
+      "status": "pending"
+    }
+  },
+  "as superadmin": {
+    "status": 200,
+    "answer": {
+      "message": "Verification code sent successfully",
+      "status": "pending"
+    }
+  },
+  "as recruiter": {
+    "status": 200,
+    "answer": {
+      "message": "Verification code sent successfully",
+      "status": "pending"
+    }
+  },
+  "as bookkeeper": {
+    "status": 200,
+    "answer": {
+      "message": "Verification code sent successfully",
+      "status": "pending"
+    }
+  },
+  "as recruiter_manager": {
+    "status": 200,
+    "answer": {
+      "message": "Verification code sent successfully",
+      "status": "pending"
+    }
+  },
+  "as accountant_manager": {
+    "status": 200,
+    "answer": {
+      "message": "Verification code sent successfully",
+      "status": "pending"
+    }
+  },
+  "as sales": {
+    "status": 200,
+    "answer": {
+      "message": "Verification code sent successfully",
+      "status": "pending"
+    }
+  },
+  "as recruiter_director": {
+    "status": 200,
+    "answer": {
+      "message": "Verification code sent successfully",
+      "status": "pending"
+    }
+  },
+  "as jobseeker": {
+    "status": 200,
+    "answer": {
+      "message": "Verification code sent successfully",
+      "status": "pending"
+    }
+  },
+  "written with spaces": {
+    "status": 200,
+    "answer": {
+      "message": "Verification code sent successfully",
+      "status": "pending"
+    }
+  },
+  "written without the plus": {
+    "status": 200,
+    "answer": {
+      "message": "Verification code sent successfully",
+      "status": "pending"
+    }
+  }
+}

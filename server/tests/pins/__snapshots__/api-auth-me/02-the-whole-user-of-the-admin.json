@@ -1,0 +1,48 @@
+{
+  "user": {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "aud": "authenticated",
+    "role": "authenticated",
+    "email": "admin@example.test",
+    "email_confirmed_at": "<timestamp>",
+    "phone": "",
+    "confirmed_at": "<timestamp>",
+    "last_sign_in_at": "<timestamp>",
+    "app_metadata": {
+      "provider": "email",
+      "providers": [
+        "email"
+      ],
+      "user_role": [],
+      "user_type": "admin"
+    },
+    "user_metadata": {
+      "email_verified": true,
+      "name": "Test Admin",
+      "phoneNumber": "+15555550100",
+      "user_role": [],
+      "user_type": "admin"
+    },
+    "identities": [
+      {
+        "identity_id": "<uuid>",
+        "id": "00000000-0000-4000-8000-000000000001",
+        "user_id": "00000000-0000-4000-8000-000000000001",
+        "identity_data": {
+          "email": "admin@example.test",
+          "email_verified": false,
+          "phone_verified": false,
+          "sub": "00000000-0000-4000-8000-000000000001"
+        },
+        "provider": "email",
+        "last_sign_in_at": "<timestamp>",
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "email": "admin@example.test"
+      }
+    ],
+    "created_at": "<timestamp>",
+    "updated_at": "<timestamp>",
+    "is_anonymous": false
+  }
+}

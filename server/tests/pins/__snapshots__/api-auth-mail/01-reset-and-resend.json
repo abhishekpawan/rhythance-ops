@@ -1,0 +1,44 @@
+{
+  "reset: no email": {
+    "status": 400,
+    "answer": {
+      "error": "Email is required"
+    }
+  },
+  "reset: an address that has an account": {
+    "status": 200,
+    "answer": {
+      "message": "Password reset email sent. Please check your inbox."
+    }
+  },
+  "reset: an address with no account": {
+    "status": 200,
+    "answer": {
+      "message": "Password reset email sent. Please check your inbox."
+    }
+  },
+  "resend: no email": {
+    "status": 400,
+    "answer": {
+      "error": "Email is required"
+    }
+  },
+  "resend: a confirmed account": {
+    "status": 200,
+    "answer": {
+      "message": "Verification email has been resent. Please check your inbox."
+    }
+  },
+  "resend: an unconfirmed account": {
+    "status": 200,
+    "answer": {
+      "message": "Verification email has been resent. Please check your inbox."
+    }
+  },
+  "resend: an address with no account": {
+    "status": 200,
+    "answer": {
+      "message": "Verification email has been resent. Please check your inbox."
+    }
+  }
+}

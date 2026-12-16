@@ -1,0 +1,576 @@
+{
+  "one role": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.roles.t@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "sales"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "name": "pin.roles.t",
+          "user_role": [
+            "sales"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.roles.t@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.roles.t@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "stored": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "sales"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "sales"
+      ],
+      "manager_id": null
+    }
+  },
+  "two roles": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.roles.t@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "bookkeeper",
+            "accountant_manager"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "name": "pin.roles.t",
+          "user_role": [
+            "bookkeeper",
+            "accountant_manager"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.roles.t@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.roles.t@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "stored": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "bookkeeper",
+        "accountant_manager"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "bookkeeper",
+        "accountant_manager"
+      ],
+      "manager_id": null
+    }
+  },
+  "the old names": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.roles.t@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter_manager",
+            "bookkeeper"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "name": "pin.roles.t",
+          "user_role": [
+            "recruiter_manager",
+            "bookkeeper"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.roles.t@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.roles.t@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "stored": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter_manager",
+        "bookkeeper"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter_manager",
+        "bookkeeper"
+      ],
+      "manager_id": null
+    }
+  },
+  "spaces around a name and a repeated one": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.roles.t@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "sales",
+            "sales"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "name": "pin.roles.t",
+          "user_role": [
+            "sales",
+            "sales"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.roles.t@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.roles.t@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "stored": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "sales",
+        "sales"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "sales",
+        "sales"
+      ],
+      "manager_id": null
+    }
+  },
+  "an empty list (the account then counts as a plain recruiter)": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.roles.t@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "name": "pin.roles.t",
+          "user_role": [],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.roles.t@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.roles.t@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "stored": {
+      "user_type": "recruiter",
+      "app_roles": [],
+      "meta_type": "recruiter",
+      "meta_roles": [],
+      "manager_id": null
+    }
+  },
+  "admin is not assignable": {
+    "status": 400,
+    "answer": {
+      "error": "Invalid role: admin"
+    },
+    "stored": {
+      "user_type": "recruiter",
+      "app_roles": [],
+      "meta_type": "recruiter",
+      "meta_roles": [],
+      "manager_id": null
+    }
+  },
+  "recruiter_director is assignable": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.roles.t@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "recruiter_director"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "name": "pin.roles.t",
+          "user_role": [
+            "recruiter_director"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.roles.t@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.roles.t@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "stored": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter_director"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter_director"
+      ],
+      "manager_id": null
+    }
+  },
+  "superadmin is not assignable": {
+    "status": 400,
+    "answer": {
+      "error": "Invalid role: superadmin"
+    },
+    "stored": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter_director"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter_director"
+      ],
+      "manager_id": null
+    }
+  },
+  "jobseeker is not assignable": {
+    "status": 400,
+    "answer": {
+      "error": "Invalid role: jobseeker"
+    },
+    "stored": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter_director"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter_director"
+      ],
+      "manager_id": null
+    }
+  },
+  "a name that does not exist": {
+    "status": 400,
+    "answer": {
+      "error": "Invalid role: janitor"
+    },
+    "stored": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter_director"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter_director"
+      ],
+      "manager_id": null
+    }
+  },
+  "a good one and a bad one: nothing changes": {
+    "status": 400,
+    "answer": {
+      "error": "Invalid role: janitor"
+    },
+    "stored": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter_director"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter_director"
+      ],
+      "manager_id": null
+    }
+  },
+  "not an array": {
+    "status": 400,
+    "answer": {
+      "error": "Invalid roles payload. Expected an array of strings."
+    },
+    "stored": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "recruiter_director"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "recruiter_director"
+      ],
+      "manager_id": null
+    }
+  },
+  "a list with a number in it (dropped)": {
+    "status": 200,
+    "answer": {
+      "success": true,
+      "user": {
+        "id": "<uuid>",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "pin.roles.t@example.test",
+        "email_confirmed_at": "<timestamp>",
+        "phone": "",
+        "confirmed_at": "<timestamp>",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ],
+          "user_role": [
+            "sales"
+          ],
+          "user_type": "recruiter"
+        },
+        "user_metadata": {
+          "email_verified": true,
+          "name": "pin.roles.t",
+          "user_role": [
+            "sales"
+          ],
+          "user_type": "recruiter"
+        },
+        "identities": [
+          {
+            "identity_id": "<uuid>",
+            "id": "<uuid>",
+            "user_id": "<uuid>",
+            "identity_data": {
+              "email": "pin.roles.t@example.test",
+              "email_verified": false,
+              "phone_verified": false,
+              "sub": "<uuid>"
+            },
+            "provider": "email",
+            "last_sign_in_at": "<timestamp>",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "email": "pin.roles.t@example.test"
+          }
+        ],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "is_anonymous": false
+      }
+    },
+    "stored": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "sales"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "sales"
+      ],
+      "manager_id": null
+    }
+  },
+  "no roles in the body": {
+    "status": 400,
+    "answer": {
+      "error": "Invalid roles payload. Expected an array of strings."
+    },
+    "stored": {
+      "user_type": "recruiter",
+      "app_roles": [
+        "sales"
+      ],
+      "meta_type": "recruiter",
+      "meta_roles": [
+        "sales"
+      ],
+      "manager_id": null
+    }
+  }
+}

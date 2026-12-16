@@ -1,0 +1,24 @@
+{
+  "no token": {
+    "status": 401,
+    "answer": {
+      "error": "Missing authentication token"
+    }
+  },
+  "bad token": {
+    "status": 403,
+    "answer": {
+      "error": "Invalid or expired token"
+    }
+  },
+  "another account's id": {
+    "status": 403,
+    "answer": {
+      "error": "A phone number can only be verified for your own account",
+      "code": "NOT_YOUR_ACCOUNT"
+    }
+  },
+  "another account's id, checked first or after the code": {
+    "checksAfter": 0
+  }
+}
