@@ -524,9 +524,6 @@
         },
         "user_metadata": {
           "email_verified": true,
-          "hierarchy": {
-            "manager_id": null
-          },
           "name": "pin.mgr.b",
           "user_role": [
             "recruiter"
@@ -592,9 +589,6 @@
         },
         "user_metadata": {
           "email_verified": true,
-          "hierarchy": {
-            "manager_id": null
-          },
           "name": "pin.mgr.b",
           "user_role": [
             "recruiter"
