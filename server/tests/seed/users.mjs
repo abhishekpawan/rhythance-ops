@@ -1,5 +1,11 @@
 // Creates the synthetic accounts through the local auth API. The role is written to app_metadata.
-import { JOBSEEKERS, PASSWORD, SIGNUP_JOBSEEKER, STAFF } from "./ids.mjs";
+import {
+  AUTH_EXTRA,
+  JOBSEEKERS,
+  PASSWORD,
+  SIGNUP_JOBSEEKER,
+  STAFF,
+} from "./ids.mjs";
 
 async function authFetch(stack, path, { key, method = "POST", body }) {
   const res = await fetch(`${stack.apiUrl}/auth/v1${path}`, {
@@ -65,6 +71,69 @@ export async function createUsers(stack) {
     if (r.status >= 300)
       throw new Error(
         `creating ${account.email} failed: ${r.status} ${JSON.stringify(r.json)}`
+      );
+  }
+  // R-10: staff with a pinned number and with none, an unconfirmed jobseeker, an invited recruiter
+  const { pinned, noPhone, unconfirmed, invited } = AUTH_EXTRA;
+  const recruiterMeta = (name, extra = {}) => ({
+    name,
+    user_type: "recruiter",
+    user_role: ["recruiter"],
+    ...extra,
+  });
+  const extras = [
+    {
+      id: pinned.id,
+      email: pinned.email,
+      email_confirm: true,
+      app_metadata: {
+        user_type: "recruiter",
+        user_role: ["recruiter"],
+        twofa_phone: pinned.pinnedPhone,
+      },
+      user_metadata: recruiterMeta(pinned.name, {
+        phoneNumber: pinned.profilePhone,
+        hierarchy: { manager_id: pinned.managerId },
+      }),
+    },
+    {
+      id: noPhone.id,
+      email: noPhone.email,
+      email_confirm: true,
+      app_metadata: { user_type: "recruiter", user_role: ["recruiter"] },
+      user_metadata: recruiterMeta(noPhone.name),
+    },
+    {
+      id: unconfirmed.id,
+      email: unconfirmed.email,
+      email_confirm: false,
+      app_metadata: { user_type: "jobseeker", user_role: [] },
+      user_metadata: {
+        name: unconfirmed.name,
+        phoneNumber: unconfirmed.mobile,
+        user_type: "jobseeker",
+        user_role: [],
+      },
+    },
+    {
+      id: invited.id,
+      email: invited.email,
+      email_confirm: false,
+      app_metadata: { user_type: "recruiter", user_role: ["recruiter"] },
+      user_metadata: recruiterMeta(invited.name, {
+        onboarding_complete: false,
+        phone_verified: false,
+      }),
+    },
+  ];
+  for (const body of extras) {
+    const r = await authFetch(stack, "/admin/users", {
+      key: stack.serviceKey,
+      body: { ...body, password: PASSWORD },
+    });
+    if (r.status >= 300)
+      throw new Error(
+        `creating ${body.email} failed: ${r.status} ${JSON.stringify(r.json)}`
       );
   }
   // Open sign-up: no role is sent; the database trigger from 034 gives the jobseeker role.

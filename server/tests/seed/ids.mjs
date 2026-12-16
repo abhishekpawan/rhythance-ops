@@ -114,6 +114,41 @@ export const SIGNUP_JOBSEEKER = {
 };
 
 /**
+ * R-10 (Auth and users): four more accounts, made by the admin path (no mail is sent).
+ * pinned: a recruiter whose phone code goes to the number pinned in app_metadata (`twofa_phone`), which is not the number
+ *   in the editable profile; reports to the recruiter manager (the hierarchy screens show one link).
+ * noPhone: a recruiter with no number anywhere (the sign-in code cannot be sent: NO_2FA_PHONE).
+ * unconfirmed: a jobseeker whose email was never confirmed (the "verify your email" answer).
+ * invited: a recruiter invited but not onboarded (email not confirmed, onboarding_complete false, no phone).
+ */
+export const AUTH_EXTRA = {
+  pinned: {
+    id: uid(61),
+    email: "recruiter.pinned@example.test",
+    name: "Pia Pinned",
+    pinnedPhone: "+15555550161",
+    profilePhone: "+15555550162",
+    managerId: uid(5),
+  },
+  noPhone: {
+    id: uid(62),
+    email: "recruiter.nophone@example.test",
+    name: "Nora Nophone",
+  },
+  unconfirmed: {
+    id: uid(63),
+    email: "jobseeker.unconfirmed@example.test",
+    name: "Una Unconfirmed",
+    mobile: "+15555550163",
+  },
+  invited: {
+    id: uid(64),
+    email: "recruiter.invited@example.test",
+    name: "Ivy Invited",
+  },
+};
+
+/**
  * Support tickets of the seed (tests/seed/data.sql): fixed ids, ticket numbers 1 to 5 (the sequence hands them out in
  * insert order), fixed dates. Tickets made by a test at run time get the next numbers.
  * owner: who raised it. The messages and attachments are listed under `messages` and `attachments`.
