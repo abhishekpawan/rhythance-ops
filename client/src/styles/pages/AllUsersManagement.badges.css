@@ -1,0 +1,134 @@
+/* Dark mode support for user type badges */
+.dark .all-users-management .user-type-badge.admin {
+  background-color: #451a03; /* Darker amber background */
+  color: #fbbf24; /* Brighter amber text */
+  border-color: #f59e0b;
+}
+
+.dark .all-users-management .user-type-badge.recruiter {
+  background-color: #1e3a8a; /* Darker blue background */
+  color: #60a5fa; /* Brighter blue text */
+  border-color: #3b82f6;
+}
+
+.dark .all-users-management .user-role-badge.recruiter,
+.dark .all-users-management .user-type-badge.bookkeeper,
+.dark .all-users-management .user-type-badge.recruiter_manager,
+.dark .all-users-management .user-type-badge.accountant_manager,
+.dark .all-users-management .user-type-badge.sales,
+.dark .all-users-management .user-type-badge.recruiter_director,
+.dark .all-users-management .user-role-badge.bookkeeper,
+.dark .all-users-management .user-role-badge.recruiter_manager,
+.dark .all-users-management .user-role-badge.accountant_manager,
+.dark .all-users-management .user-role-badge.sales,
+.dark .all-users-management .user-role-badge.recruiter_director {
+  background-color: #1e3a8a;
+  color: #60a5fa;
+  border-color: #3b82f6;
+}
+
+.dark .all-users-management .user-type-badge.jobseeker {
+  background-color: #14532d; /* Darker green background */
+  color: #34d399; /* Brighter green text */
+  border-color: #10b981;
+}
+
+.dark .all-users-management .user-type-badge.default {
+  background-color: #374151; /* Darker gray background */
+  color: #e5e7eb; /* Brighter gray text */
+  border-color: #6b7280;
+}
+
+.all-users-management .user-role-badge.default {
+  background-color: #f3f4f6;
+  color: #6b7280;
+  border-color: #d1d5db;
+}
+
+/* Dark mode support for user role badges */
+.dark .all-users-management .user-role-badge.default {
+  background-color: #374151;
+  color: #e5e7eb;
+  border-color: #6b7280;
+}
+.all-users-management .manager-cell .user-role-badge,
+.all-users-management .user-role-cell .user-role-badge {
+  cursor: pointer;
+}
+
+/* Status display styling specific to all users management */
+.all-users-management .status-display {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.all-users-management .status-icon {
+  flex-shrink: 0;
+}
+
+.all-users-management .status-text {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.all-users-management .status-text.verified {
+  color: #059669;
+}
+
+.all-users-management .status-text.rejected {
+  color: #dc2626;
+}
+
+/* Dark mode support for status text */
+.dark .all-users-management .status-text.verified {
+  color: #10b981;
+}
+
+.dark .all-users-management .status-text.rejected {
+  color: #ef4444;
+}
+
+/* Table cell specific styles */
+.all-users-management .user-type-cell {
+  padding: 12px 8px;
+  vertical-align: middle;
+}
+
+.all-users-management .user-role-cell {
+  padding: 12px 8px;
+  vertical-align: middle;
+}
+
+.all-users-management .email-verified-cell {
+  padding: 12px 8px;
+  vertical-align: middle;
+}
+
+.all-users-management .created-at-cell,
+.all-users-management .last-signin-cell {
+  padding: 12px 8px;
+  vertical-align: middle;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Dark mode support for table cell text */
+.dark .all-users-management .created-at-cell,
+.dark .all-users-management .last-signin-cell {
+  color: #9ca3af;
+}
+
+/* Ensure consistent column widths */
+.all-users-management .common-table th:nth-child(7) {
+  /* Created At */
+  width: 120px;
+  min-width: 120px;
+}
+
+.all-users-management .common-table th:nth-child(8) {
+  /* Last Sign In */
+  width: 120px;
+  min-width: 120px;
+}

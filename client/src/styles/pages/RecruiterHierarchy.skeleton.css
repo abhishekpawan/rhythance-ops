@@ -1,0 +1,134 @@
+/* Loading States */
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.recruiter-hierarchy .skeleton-text {
+  background: linear-gradient(
+    90deg,
+    var(--border) 25%,
+    var(--input-bg) 50%,
+    var(--border) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: 8px;
+}
+
+.recruiter-hierarchy .org-chart-skeleton {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--spacing-4);
+  padding: var(--spacing-6);
+}
+
+.recruiter-hierarchy .org-section.skeleton {
+  width: 320px;
+  height: 80px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: var(--spacing-3);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--spacing-3);
+  /* margin: 0 auto; */
+}
+
+.recruiter-hierarchy .skeleton-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: linear-gradient(
+    90deg,
+    var(--border) 25%,
+    var(--input-bg) 50%,
+    var(--border) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  flex-shrink: 0;
+}
+
+.recruiter-hierarchy .skeleton-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  min-width: 0;
+}
+
+.recruiter-hierarchy .skeleton-name {
+  height: 14px;
+  width: 120px;
+}
+
+.recruiter-hierarchy .skeleton-email {
+  height: 11px;
+  width: 150px;
+}
+
+.recruiter-hierarchy .skeleton-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: var(--spacing-2);
+}
+
+.recruiter-hierarchy .skeleton-badge {
+  height: 16px;
+  width: 50px;
+  border-radius: 8px;
+}
+
+.recruiter-hierarchy .skeleton-member {
+  height: 16px;
+  width: 30px;
+  border-radius: 8px;
+}
+
+/* Dark mode skeleton adjustments */
+.dark .recruiter-hierarchy .skeleton-text,
+.dark .recruiter-hierarchy .skeleton-avatar,
+.dark .recruiter-hierarchy .skeleton-badge,
+.dark .recruiter-hierarchy .skeleton-member {
+  background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+  background-size: 200% 100%;
+}
+
+/* Error states */
+.recruiter-hierarchy .error-message {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  border: 1px solid #ef4444;
+  color: #dc2626;
+  padding: var(--spacing-4);
+  border-radius: 16px;
+  margin-bottom: var(--spacing-4);
+  box-shadow: 0 8px 32px rgba(239, 68, 68, 0.2);
+  animation: slideInUp 0.4s ease-out;
+}
+
+.dark .recruiter-hierarchy .error-message {
+  background: linear-gradient(
+    135deg,
+    rgba(127, 29, 29, 0.9) 0%,
+    rgba(153, 27, 27, 0.9) 100%
+  );
+  color: #fca5a5;
+  border-color: #dc2626;
+}
+
+/* Empty state */
+.recruiter-hierarchy .empty-state {
+  text-align: center;
+  padding: var(--spacing-8);
+  color: var(--text-muted);
+  font-size: var(--font-size-body);
+}

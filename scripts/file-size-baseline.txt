@@ -8,9 +8,6 @@
 323 client/src/styles/components/CustomDropdown.css
 513 client/src/styles/components/form.css
 797 client/src/styles/components/hamburgerMenu.css
-362 client/src/styles/pages/AllUsersManagement.css
 840 client/src/styles/pages/Dashboard.css
-478 client/src/styles/pages/RecruiterHierarchy.css
-393 client/src/styles/pages/userProfile.css
 429 server/src/middleware/activityLogger.ts
 520 server/src/types.ts
