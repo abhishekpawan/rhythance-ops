@@ -1,10 +1,11 @@
-import { formatCalendarDate } from "../../../utils/dateUtils";
+import { profileDay } from "../profileDates";
 import type { useSinPermitState } from "./useSinPermitState";
 
 export function createSinPermitHandlers(
   ctx: ReturnType<typeof useSinPermitState>
 ) {
   const {
+    language,
     navigate,
     pagination,
     setEmailFilter,
@@ -62,11 +63,7 @@ export function createSinPermitHandlers(
 
   // Format date for display
   const formatDate = (dateString?: string) => {
-    return formatCalendarDate(
-      dateString,
-      "short",
-      t("sinWorkPermitManagement.na")
-    );
+    return profileDay(dateString, language, t("sinWorkPermitManagement.na"));
   };
 
   return {

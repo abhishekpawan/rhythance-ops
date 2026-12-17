@@ -1,3 +1,4 @@
+import { jobseekerOptionLabel } from "../../../utils/jobseekerDisplay";
 import { EXPERIENCE_LEVELS } from "../../../constants/formOptions";
 import type { useManagementState } from "./useManagementState";
 
@@ -187,7 +188,7 @@ export function ManagementTableHead(
                   </option>
                   {EXPERIENCE_LEVELS.map((level) => (
                     <option key={level} value={level}>
-                      {level}
+                      {jobseekerOptionLabel("experience", level, t)}
                     </option>
                   ))}
                 </select>

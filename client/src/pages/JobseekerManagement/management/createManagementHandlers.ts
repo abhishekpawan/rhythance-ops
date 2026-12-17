@@ -88,7 +88,9 @@ export function createManagementHandlers(
       setMessage(t("jobSeekerProfile.profileDeleted"));
     } catch (err) {
       const errorMessage =
-        err instanceof Error ? err.message : "Failed to delete profile";
+        err instanceof Error
+          ? err.message
+          : t("messages.failedToDeleteProfile");
       setDeleteError(errorMessage);
       console.error("Error deleting profile:", err);
     } finally {

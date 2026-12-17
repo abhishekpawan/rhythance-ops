@@ -1,6 +1,6 @@
 TABLE 1
-HEADER: Statut Tous les statuts En attente Vérifié Rejeté Nécessite une attention | Statut | Nom | Email | Téléphone | Lieu | ID Employé | Expérience Toute expérience 0-6 Months 6-12 Months 1-2 Years 2-3 Years 3-4 Years 4-5 Years 5+ Years | Date d'inscription | Actions Voir • Modifier
-ROW: Vérifié | Active | Corey Corporate | jobseeker.corp@example.test | +15555550114 | Montreal, QC | E-0014 | 5 years | Jul 20, 2026, 10:00 a.m. | 
-ROW: Vérifié | Active | Hana Hybrid | jobseeker.hybrid@example.test | +15555550113 | Toronto, ON | E-0013 | 2 years | Jul 15, 2026, 10:00 a.m. | 
-ROW: Vérifié | Active | Casey Cashman | jobseeker.cash@example.test | +15555550112 | Toronto, ON | E-0012 | 1 year | Jul 12, 2026, 10:00 a.m. | 
-ROW: Vérifié | Active | Sam Sinclair | jobseeker.sin@example.test | +15555550111 | Toronto, ON | E-0011 | 3 years | Jul 10, 2026, 10:00 a.m. | 
+HEADER: Statut Tous les statuts En attente Vérifié Rejeté Nécessite une attention | Statut | Nom | Email | Téléphone | Lieu | ID Employé | Expérience Toute expérience 0-6 mois 6-12 mois 1-2 ans 2-3 ans 3-4 ans 4-5 ans 5 ans et plus | Date d'inscription | Actions Voir • Modifier
+ROW: Vérifié | Actif | Corey Corporate | jobseeker.corp@example.test | +15555550114 | Montreal, QC | E-0014 | 5 years | 20 juill. 2026, 10 h 00 | 
+ROW: Vérifié | Actif | Hana Hybrid | jobseeker.hybrid@example.test | +15555550113 | Toronto, ON | E-0013 | 2 years | 15 juill. 2026, 10 h 00 | 
+ROW: Vérifié | Actif | Casey Cashman | jobseeker.cash@example.test | +15555550112 | Toronto, ON | E-0012 | 1 year | 12 juill. 2026, 10 h 00 | 
+ROW: Vérifié | Actif | Sam Sinclair | jobseeker.sin@example.test | +15555550111 | Toronto, ON | E-0011 | 3 years | 10 juill. 2026, 10 h 00 | 

@@ -20,6 +20,7 @@ export function usePersonalInfoEmailEffect(
     setExistingDraftId,
     setExistingProfileId,
     setIsCheckingEmail,
+    t,
     watchedEmail,
   } = ctx;
   // Effect to check email availability when the email changes
@@ -68,7 +69,7 @@ export function usePersonalInfoEmailEffect(
     latestRequestRef.current = requestId;
 
     setIsCheckingEmail(true);
-    setEmailAvailabilityMessage("Checking availability...");
+    setEmailAvailabilityMessage(t("profileCreate.personalInfo.emailChecking"));
 
     // Set a timeout to delay the API call (similar to debounce)
     emailTimeoutRef.current = setTimeout(async () => {
@@ -93,30 +94,33 @@ export function usePersonalInfoEmailEffect(
         // Set the appropriate message based on the response
         if (result.available) {
           clearErrors("email");
-          setEmailAvailabilityMessage("✓ Email is available");
+          setEmailAvailabilityMessage(
+            t("profileCreate.personalInfo.emailAvailable")
+          );
         } else if (result.existingProfileId) {
           setError("email", {
             type: "manual",
-            message:
-              "A jobseeker profile already exists with this email. Please use a different email.",
+            message: t("profileCreate.personalInfo.profileExistsError"),
           });
           setEmailAvailabilityMessage(
-            "A jobseeker profile already exists with this email."
+            t("profileCreate.personalInfo.profileExists")
           );
         } else if (result.existingDraftId) {
           setError("email", {
             type: "manual",
-            message: "A draft with this email already exists.",
+            message: t("profileCreate.personalInfo.draftExists"),
           });
           setEmailAvailabilityMessage(
-            "A draft with this email already exists."
+            t("profileCreate.personalInfo.draftExists")
           );
         } else {
           setError("email", {
             type: "manual",
-            message: "This email is already in use.",
+            message: t("profileCreate.personalInfo.emailInUseError"),
           });
-          setEmailAvailabilityMessage("Email is already in use");
+          setEmailAvailabilityMessage(
+            t("profileCreate.personalInfo.emailInUse")
+          );
         }
       } catch (error) {
         // Only update state if this is still the latest request

@@ -236,10 +236,10 @@ for (const language of ["en", "fr"] as const) {
       async ({ page }) => {
         await openCreate(page, language);
         const settled = async () => {
-          // the message reads "Checking..." (always in English) while the e-mail is looked up
+          // the message reads "Checking..." ("Vérification...") while the e-mail is looked up
           await expect(page.locator(".availability-message")).toBeVisible();
           await expect(page.locator(".availability-message")).not.toHaveText(
-            "Checking..."
+            language === "fr" ? "Vérification..." : "Checking..."
           );
         };
         await fill(page, "email", "jobseeker.cash@example.test");

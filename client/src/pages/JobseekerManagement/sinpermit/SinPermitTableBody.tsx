@@ -56,9 +56,13 @@ export function SinPermitTableBody(
               >
                 <td className="status-cell">
                   {profile.isInactive ? (
-                    <span className="inactive-badge">Inactive</span>
+                    <span className="inactive-badge">
+                      {t("jobseekerManagement.status.inactive")}
+                    </span>
                   ) : (
-                    <span className="active-badge">Active</span>
+                    <span className="active-badge">
+                      {t("jobseekerManagement.status.active")}
+                    </span>
                   )}
                 </td>
                 <td className="name-cell">{profile.name}</td>

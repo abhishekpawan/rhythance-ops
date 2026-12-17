@@ -1,3 +1,4 @@
+import { jobseekerOptionLabel } from "../../../utils/jobseekerDisplay";
 import {
   LICENSE_TYPES,
   EXPERIENCE_LEVELS,
@@ -100,7 +101,7 @@ export function QualificationsStep(
               </option>
               {LICENSE_TYPES.map((license) => (
                 <option key={license} value={license}>
-                  {license}
+                  {jobseekerOptionLabel("licenseType", license, t)}
                 </option>
               ))}
             </select>
@@ -127,7 +128,7 @@ export function QualificationsStep(
               </option>
               {EXPERIENCE_LEVELS.map((level) => (
                 <option key={level} value={level}>
-                  {level}
+                  {jobseekerOptionLabel("experience", level, t)}
                 </option>
               ))}
             </select>
@@ -147,7 +148,9 @@ export function QualificationsStep(
               className="form-input"
               {...register("manualDriving")}
             >
-              <option value="NA">NA</option>
+              <option value="NA">
+                {jobseekerOptionLabel("manualDriving", "NA", t)}
+              </option>
               <option value="Yes">{t("common.yes")}</option>
               <option value="No">{t("common.no")}</option>
             </select>
@@ -171,8 +174,12 @@ export function QualificationsStep(
               className="form-input"
               {...register("availability")}
             >
-              <option value="Full-Time">Full-Time</option>
-              <option value="Part-Time">Part-Time</option>
+              <option value="Full-Time">
+                {jobseekerOptionLabel("availability", "Full-Time", t)}
+              </option>
+              <option value="Part-Time">
+                {jobseekerOptionLabel("availability", "Part-Time", t)}
+              </option>
             </select>
             {shouldShowError("availability") && (
               <p className="error-message">{allErrors.availability?.message}</p>

@@ -1,3 +1,3 @@
 TABLE 1
-HEADER: Statut Tous les statuts En attente Vérifié Rejeté Nécessite une attention | Statut | Nom | Email | Téléphone | Lieu | ID Employé | Expérience Toute expérience 0-6 Months 6-12 Months 1-2 Years 2-3 Years 3-4 Years 4-5 Years 5+ Years | Date d'inscription | Actions Voir • Modifier
-ROW: En attente | Inactive | Ely Etransfer | jobseeker.hybrid.et@example.test | +15555550115 | Vancouver, BC | E-0015 | None | Sep 1, 2026, 10:00 a.m. | 
+HEADER: Statut Tous les statuts En attente Vérifié Rejeté Nécessite une attention | Statut | Nom | Email | Téléphone | Lieu | ID Employé | Expérience Toute expérience 0-6 mois 6-12 mois 1-2 ans 2-3 ans 3-4 ans 4-5 ans 5 ans et plus | Date d'inscription | Actions Voir • Modifier
+ROW: En attente | Inactif | Ely Etransfer | jobseeker.hybrid.et@example.test | +15555550115 | Vancouver, BC | E-0015 | None | 1 sept. 2026, 10 h 00 | 

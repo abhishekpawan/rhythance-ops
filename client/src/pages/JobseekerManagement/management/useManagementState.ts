@@ -8,7 +8,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { readAddressFilters } from "./managementAddress";
 
 export function useManagementState() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const location = useLocation();
   // The filters start from the address (a bookmark, or the back button), so the first request already carries them; the
   // effect that follows the address afterwards finds the same values and changes nothing (inbox 177).
@@ -57,6 +57,7 @@ export function useManagementState() {
 
   return {
     t,
+    language,
     profiles,
     setProfiles,
     pagination,

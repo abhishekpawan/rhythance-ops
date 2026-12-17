@@ -14,7 +14,7 @@ export function CompensationOvertime(
   return (
     <>
       <div className="form-section">
-        <h3>Overtime Settings</h3>
+        <h3>{t("profileCreate.compensation.overtimeSettings")}</h3>
 
         <div className="container-form">
           <input

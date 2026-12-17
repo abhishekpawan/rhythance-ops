@@ -41,7 +41,7 @@ Passport Number:
 N/A
 SIN Number:
 N/A
-SIN Expiry: {{date}}:
+SIN Expiry:
 N/A
 Work/Study Permit UCI:
 N/A

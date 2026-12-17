@@ -44,7 +44,7 @@ Passport Number:
 N/A
 SIN Number:
 900000004
-SIN Expiry: {{date}}:
+SIN Expiry:
 2026-11-01
 Work/Study Permit UCI:
 1234567890

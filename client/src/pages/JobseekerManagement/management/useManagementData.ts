@@ -33,6 +33,7 @@ export function useManagementData(ctx: ReturnType<typeof useManagementState>) {
     setSearchTerm,
     setStatusFilter,
     statusFilter,
+    t,
   } = ctx;
   // The filters follow the address when it changes while the list is open (their first values came from the address, so on
   // mount this changes nothing)
@@ -91,7 +92,7 @@ export function useManagementData(ctx: ReturnType<typeof useManagementState>) {
       const errorMessage =
         err instanceof Error
           ? err.message
-          : "An error occurred while fetching profiles";
+          : t("jobseekerManagement.fetchFailed");
       console.error("Error fetching profiles:", err);
       setError(errorMessage);
 

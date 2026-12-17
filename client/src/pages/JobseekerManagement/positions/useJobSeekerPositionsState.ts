@@ -9,7 +9,7 @@ export function useJobSeekerPositionsState() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [assignments, setAssignments] = useState<CandidateAssignment[]>([]);
   const [statusCounts, setStatusCounts] = useState({
     active: 0,
@@ -45,6 +45,7 @@ export function useJobSeekerPositionsState() {
     navigate,
     location,
     t,
+    language,
     assignments,
     setAssignments,
     statusCounts,

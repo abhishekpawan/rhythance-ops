@@ -5,6 +5,7 @@ import type { useDraftsState } from "./useDraftsState";
 export function createDraftsHandlers(ctx: ReturnType<typeof useDraftsState>) {
   const {
     draftToDelete,
+    language,
     navigate,
     pagination,
     setCreatedDateFilter,
@@ -70,9 +71,12 @@ export function createDraftsHandlers(ctx: ReturnType<typeof useDraftsState>) {
   };
 
   // Format date for display
+  // (in Canada Eastern Time and the page's language, like the other timestamps; French uses fr-CA and the 24-hour clock)
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleString();
+    return date.toLocaleString(language === "fr" ? "fr-CA" : "en-CA", {
+      timeZone: "America/Toronto",
+    });
   };
 
   // Helper function to get email display

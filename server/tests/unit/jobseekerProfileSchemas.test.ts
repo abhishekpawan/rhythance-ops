@@ -78,7 +78,7 @@ describe("createFormSchema, the ordinary rules", () => {
     ]);
     expect(full({ billingEmail: "ok@example.test" })).toEqual([]);
     expect(full({ mobile: "" }).sort()).toEqual([
-      "mobile: Invalid phone number format",
+      "mobile: mobileInvalid",
       "mobile: mobileRequired",
     ]);
     expect(full({ sinNumber: "" })).toEqual(["sinNumber: sinNumberRequired"]);
@@ -98,12 +98,8 @@ describe("createFormSchema, the ordinary rules", () => {
 
   it("the phone number may hold digits, plus, dash, brackets and spaces only", () => {
     expect(full({ mobile: "+1 (555) 555-0111" })).toEqual([]);
-    expect(full({ mobile: "555.555.0111" })).toEqual([
-      "mobile: Invalid phone number format",
-    ]);
-    expect(full({ mobile: "call me" })).toEqual([
-      "mobile: Invalid phone number format",
-    ]);
+    expect(full({ mobile: "555.555.0111" })).toEqual(["mobile: mobileInvalid"]);
+    expect(full({ mobile: "call me" })).toEqual(["mobile: mobileInvalid"]);
   });
 
   it("the work preference needs 10 characters and the bio 100 to 500", () => {
@@ -245,17 +241,17 @@ describe("createFormSchema, the ordinary rules", () => {
   it("a hybrid payment method needs a positive hours cap; other methods ignore it", () => {
     for (const method of ["SIN and cash", "SIN and e-Transfer"]) {
       expect(full({ paymentMethod: method })).toEqual([
-        "sinPayrollHoursCap: SIN payroll hours required",
+        "sinPayrollHoursCap: sinPayrollHoursRequired",
       ]);
       expect(full({ paymentMethod: method, sinPayrollHoursCap: "0" })).toEqual([
-        "sinPayrollHoursCap: SIN payroll hours required",
+        "sinPayrollHoursCap: sinPayrollHoursRequired",
       ]);
       expect(full({ paymentMethod: method, sinPayrollHoursCap: "-3" })).toEqual(
-        ["sinPayrollHoursCap: SIN payroll hours required"]
+        ["sinPayrollHoursCap: sinPayrollHoursRequired"]
       );
       expect(
         full({ paymentMethod: method, sinPayrollHoursCap: "abc" })
-      ).toEqual(["sinPayrollHoursCap: SIN payroll hours required"]);
+      ).toEqual(["sinPayrollHoursCap: sinPayrollHoursRequired"]);
       expect(
         full({ paymentMethod: method, sinPayrollHoursCap: " 20.5 " })
       ).toEqual([]);

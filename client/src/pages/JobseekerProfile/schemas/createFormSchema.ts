@@ -30,7 +30,7 @@ export const createFormSchema = (
       mobile: z
         .string()
         .min(1, { message: messages.mobileRequired })
-        .regex(/^[0-9+\-()\s]+$/, { message: "Invalid phone number format" }),
+        .regex(/^[0-9+\-()\s]+$/, { message: messages.mobileInvalid }),
       licenseNumber: lightRules
         ? z.string().min(1, {
             message:
@@ -258,7 +258,7 @@ export const createFormSchema = (
         return !Number.isNaN(v) && v > 0;
       },
       {
-        message: "SIN payroll hours required",
+        message: messages.sinPayrollHoursRequired,
         path: ["sinPayrollHoursCap"],
       }
     );

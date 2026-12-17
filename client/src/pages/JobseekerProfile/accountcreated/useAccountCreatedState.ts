@@ -6,7 +6,7 @@ import { AccountCreatedState } from "./accountCreatedTypes";
 export function useAccountCreatedState() {
   const location = useLocation();
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [activeTab, setActiveTab] = useState<"credentials" | "profile">(
     "credentials"
@@ -48,6 +48,7 @@ export function useAccountCreatedState() {
     location,
     navigate,
     t,
+    language,
     passwordVisible,
     setPasswordVisible,
     activeTab,

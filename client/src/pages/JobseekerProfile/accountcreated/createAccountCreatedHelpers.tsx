@@ -4,7 +4,14 @@ import type { useAccountCreatedState } from "./useAccountCreatedState";
 export function createAccountCreatedHelpers(
   ctx: ReturnType<typeof useAccountCreatedState>
 ) {
-  const { passwordVisible, setCopySuccess, setPasswordVisible, state, t } = ctx;
+  const {
+    language,
+    passwordVisible,
+    setCopySuccess,
+    setPasswordVisible,
+    state,
+    t,
+  } = ctx;
   const togglePasswordVisibility = () => {
     setPasswordVisible(!passwordVisible);
   };
@@ -19,7 +26,7 @@ export function createAccountCreatedHelpers(
       })
       .catch((err) => {
         console.error("Failed to copy credentials:", err);
-        alert("Failed to copy credentials. Please copy them manually.");
+        alert(t("profileAccountCreated.copyFailed"));
       });
   };
 
@@ -28,7 +35,8 @@ export function createAccountCreatedHelpers(
     return formatCalendarDate(
       dateString,
       "short",
-      t("profileAccountCreated.na")
+      t("profileAccountCreated.na"),
+      language
     );
   };
 
@@ -76,7 +84,10 @@ export function createAccountCreatedHelpers(
   const getDisplayName = (): string => {
     const firstName = state.profile.first_name || "";
     const lastName = state.profile.last_name || "";
-    return `${firstName} ${lastName}`.trim() || "Unnamed Profile";
+    return (
+      `${firstName} ${lastName}`.trim() ||
+      t("profileAccountCreated.unnamedProfile")
+    );
   };
 
   return {

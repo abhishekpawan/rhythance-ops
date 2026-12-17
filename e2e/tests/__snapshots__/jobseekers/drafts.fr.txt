@@ -1,5 +1,5 @@
 TABLE 1
 HEADER: Titre/Email | Dernière modification | Créé le | Créé par | Dernière modification par | Actions Modifier • Supprimer
-ROW: draft.three@example.test | 2026-11-15, 4:30:00 a.m. | 2026-11-13, 4:00:00 a.m. | Casey Cashman (jobseeker.cash@example.test) | Casey Cashman (jobseeker.cash@example.test) | 
-ROW: Aucun email | 2026-11-14, 5:00:00 a.m. | 2026-11-14, 4:00:00 a.m. | Test Recruiter Manager (recruiter.manager@example.test) | Test Recruiter Director (recruiter.director@example.test) | 
-ROW: draft.one@example.test | 2026-11-12, 11:00:00 a.m. | 2026-11-10, 9:00:00 a.m. | Test Recruiter (recruiter@example.test) | Test Recruiter (recruiter@example.test) | 
+ROW: draft.three@example.test | 2026-11-15 04 h 30 min 00 s | 2026-11-13 04 h 00 min 00 s | Casey Cashman (jobseeker.cash@example.test) | Casey Cashman (jobseeker.cash@example.test) | 
+ROW: Aucun email | 2026-11-14 05 h 00 min 00 s | 2026-11-14 04 h 00 min 00 s | Test Recruiter Manager (recruiter.manager@example.test) | Test Recruiter Director (recruiter.director@example.test) | 
+ROW: draft.one@example.test | 2026-11-12 11 h 00 min 00 s | 2026-11-10 09 h 00 min 00 s | Test Recruiter (recruiter@example.test) | Test Recruiter (recruiter@example.test) | 

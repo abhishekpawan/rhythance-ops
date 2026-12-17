@@ -1,4 +1,5 @@
 import { getDisplayName, getDisplayLocation } from "./profileHelpers";
+import { parseCalendarParts } from "../../../utils/dateUtils";
 import { CandidateAssignment } from "../../../services/api/position";
 import type { useProfileState } from "./useProfileState";
 
@@ -48,20 +49,32 @@ export function createProfileRenderHelpers(
   const displayName = getDisplayName(profile, t);
   const displayLocation = getDisplayLocation(profile);
 
-  // Helper functions for rendering positions (copied from JobSeekerPositions)
+  // Helper functions for rendering positions (the same words and rules as JobSeekerPositions)
   const formatDuration = (startDate: string, endDate?: string) => {
-    const start = new Date(startDate);
-    const end = endDate ? new Date(endDate) : new Date();
+    const startParts = parseCalendarParts(startDate);
+    const endParts = parseCalendarParts(endDate);
+    const start = startParts
+      ? new Date(startParts.year, startParts.month - 1, startParts.day)
+      : new Date();
+    const end = endParts
+      ? new Date(endParts.year, endParts.month - 1, endParts.day)
+      : new Date();
     const diffTime = Math.abs(end.getTime() - start.getTime());
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
     if (diffDays < 30) {
-      return `${diffDays} days`;
+      return diffDays === 1
+        ? t("jobSeekerPositions.duration.days", { count: diffDays })
+        : t("jobSeekerPositions.duration.days_plural", { count: diffDays });
     } else if (diffDays < 365) {
       const months = Math.floor(diffDays / 30);
-      return `${months} month${months > 1 ? "s" : ""}`;
+      return months === 1
+        ? t("jobSeekerPositions.duration.months", { count: months })
+        : t("jobSeekerPositions.duration.months_plural", { count: months });
     } else {
       const years = Math.floor(diffDays / 365);
-      return `${years} year${years > 1 ? "s" : ""}`;
+      return years === 1
+        ? t("jobSeekerPositions.duration.years", { count: years })
+        : t("jobSeekerPositions.duration.years_plural", { count: years });
     }
   };
   const getStatusBadgeClass = (assignment: CandidateAssignment) => {

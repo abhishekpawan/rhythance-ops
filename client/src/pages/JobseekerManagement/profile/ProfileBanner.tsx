@@ -1,3 +1,4 @@
+import { jobseekerOptionLabel } from "../../../utils/jobseekerDisplay";
 import { profileNeedsAttention } from "./profileHelpers";
 import {
   AlertTriangle,
@@ -54,15 +55,13 @@ export function ProfileBanner(
                 profile?.verificationStatus || "pending"
               }`}
             >
-              {profile?.verificationStatus
-                ? `${t("jobSeekerProfile.status", {
-                    status:
-                      profile.verificationStatus.charAt(0).toUpperCase() +
-                      profile.verificationStatus.slice(1),
-                  })}`
-                : `${t("jobSeekerProfile.status", {
-                    status: t("jobSeekerProfile.pending"),
-                  })}`}
+              {t("jobSeekerProfile.status", {
+                status: jobseekerOptionLabel(
+                  "verificationStatus",
+                  profile?.verificationStatus || "pending",
+                  t
+                ),
+              })}
             </span>
           </div>
           {profileNeedsAttention(profile) && (

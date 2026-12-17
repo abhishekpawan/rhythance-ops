@@ -103,8 +103,7 @@ export function PersonalInfoIdentification(
             )}
             {watchedSin && !watchedSin.startsWith("9") && (
               <p className="field-note">
-                SIN expiry is not required for Canadian citizens and permanent
-                residents
+                {t("profileCreate.personalInfo.sinExpiryNotRequired")}
               </p>
             )}
           </div>

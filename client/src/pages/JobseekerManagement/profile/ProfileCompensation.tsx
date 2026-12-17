@@ -2,6 +2,7 @@ import {
   isHybridPaymentMethod,
   profileUsesCashDeductionField,
 } from "../../../lib/hybridPayrollSplit";
+import { jobseekerOptionLabel } from "../../../utils/jobseekerDisplay";
 import type { useProfileState } from "./useProfileState";
 import type { createProfileRenderHelpers } from "./createProfileRenderHelpers";
 
@@ -22,12 +23,12 @@ export function ProfileCompensation(
           <div className="detail-group">
             {renderDetailItem(
               t("jobSeekerProfile.payrateType"),
-              profile.payrateType
+              jobseekerOptionLabel("payrateType", profile.payrateType, t)
             )}
             {renderDetailItem(t("jobSeekerProfile.payRate"), profile.payRate)}
             {renderDetailItem(
               t("jobSeekerProfile.paymentMethod"),
-              profile.paymentMethod
+              jobseekerOptionLabel("paymentMethod", profile.paymentMethod, t)
             )}
             {renderDetailItem(t("jobSeekerProfile.hstGst"), profile.hstGst)}
             {isHybridPaymentMethod(profile.paymentMethod) &&

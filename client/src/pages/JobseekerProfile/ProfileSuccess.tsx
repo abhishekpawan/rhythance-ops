@@ -71,7 +71,7 @@ interface SuccessState {
 export function ProfileSuccess() {
   const location = useLocation();
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [isValidState, setIsValidState] = useState<boolean>(false);
   
   // Get data from state
@@ -101,7 +101,7 @@ export function ProfileSuccess() {
   
   // Helper function to format date
   const formatDate = (dateString?: string | null) => {
-    return formatCalendarDate(dateString, "short", t('jobSeekerProfile.nA'));
+    return formatCalendarDate(dateString, "short", t('jobSeekerProfile.nA'), language);
   };
 
 
@@ -130,7 +130,7 @@ export function ProfileSuccess() {
   const getDisplayName = (): string => {
     const firstName = profile.first_name || '';
     const lastName = profile.last_name || '';
-    return `${firstName} ${lastName}`.trim() || 'Unnamed Profile';
+    return `${firstName} ${lastName}`.trim() || t('profileAccountCreated.unnamedProfile');
   };
   
   return (

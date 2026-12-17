@@ -694,7 +694,9 @@
       "pending": "Pending",
       "verified": "Verified",
       "rejected": "Rejected",
-      "needsAttention": "Needs Attention"
+      "needsAttention": "Needs Attention",
+      "active": "Active",
+      "inactive": "Inactive"
     },
     "actions": {
       "helpText": "View • Edit",
@@ -732,7 +734,8 @@
       "confirm": "Edit Profile",
       "cancel": "Cancel"
     },
-    "backToManagement": "Back to Jobseeker Management"
+    "backToManagement": "Back to Jobseeker Management",
+    "fetchFailed": "An error occurred while fetching profiles"
   },
   "sinWorkPermitManagement": {
     "title": "SIN & Work Permit Information",
@@ -966,7 +969,8 @@
     "unnamedDocument": "Unnamed Document",
     "document": "Document",
     "failedToFetchPositions": "Failed to fetch positions",
-    "failedToFetchConsentRecords": "Failed to fetch consent records"
+    "failedToFetchConsentRecords": "Failed to fetch consent records",
+    "sinExpiryLabel": "SIN Expiry"
   },
   "profileCreate": {
     "editProfileTitle": "Edit Jobseeker Profile",
@@ -1059,7 +1063,19 @@
       "businessNumber": "Business/HST/GST Number",
       "businessNumberPlaceholder": "Enter your business number",
       "corporationName": "Corporation Name/Number",
-      "corporationNamePlaceholder": "Enter corporation name or number"
+      "corporationNamePlaceholder": "Enter corporation name or number",
+      "checking": "Checking...",
+      "viewProfile": "View Profile",
+      "editDraft": "Edit Draft",
+      "sinExpiryNotRequired": "SIN expiry is not required for Canadian citizens and permanent residents",
+      "mobileInvalid": "Invalid phone number format",
+      "emailChecking": "Checking availability...",
+      "emailAvailable": "✓ Email is available",
+      "profileExistsError": "A jobseeker profile already exists with this email. Please use a different email.",
+      "profileExists": "A jobseeker profile already exists with this email.",
+      "draftExists": "A draft with this email already exists.",
+      "emailInUseError": "This email is already in use.",
+      "emailInUse": "Email is already in use"
     },
     "address": {
       "sectionTitle": "Address Information",
@@ -1125,7 +1141,11 @@
       "payRatePlaceholder": "0.00",
       "overtimeHoursPlaceholder": "e.g., After 40 hours/week",
       "overtimeBillRatePlaceholder": "0.00",
-      "overtimePayRatePlaceholder": "0.00"
+      "overtimePayRatePlaceholder": "0.00",
+      "paymentMethodPlaceholder": "Select Payment Method",
+      "jobseekerRatesOptional": "As a jobseeker, bill rate and pay rate fields are optional.",
+      "overtimeSettings": "Overtime Settings",
+      "sinPayrollHoursRequired": "SIN payroll hours required"
     },
     "documents": {
       "viewRecipientDocument": "View Recipient Document",
@@ -1251,7 +1271,10 @@
     "verificationNoteWithCredentials": "The profile is currently pending verification. Once verified, the jobseeker will be able to access all platform features using these credentials.",
     "returnToDashboard": "Return to Dashboard",
     "viewAllJobseekers": "View All Jobseekers",
-    "backToDashboard": "Back to Dashboard"
+    "backToDashboard": "Back to Dashboard",
+    "important": "Important:",
+    "copyFailed": "Failed to copy credentials. Please copy them manually.",
+    "unnamedProfile": "Unnamed Profile"
   },
   "profileSuccess": {
     "title": "Profile Created Successfully!",
@@ -2629,5 +2652,64 @@
     "effectiveDate": "Effective Date",
     "company": "Company",
     "goBack": "Go Back"
+  },
+  "jobseekerOptions": {
+    "licenseType": {
+      "none": "None",
+      "forklifter": "Forklifter",
+      "walkInOperator": "Walk-in Operator",
+      "raymondReach": "Raymond Reach",
+      "crownReach": "Crown Reach",
+      "auditor": "Auditor",
+      "clerk": "Clerk"
+    },
+    "experience": {
+      "months06": "0-6 Months",
+      "months612": "6-12 Months",
+      "years12": "1-2 Years",
+      "years23": "2-3 Years",
+      "years34": "3-4 Years",
+      "years45": "4-5 Years",
+      "years5Plus": "5+ Years"
+    },
+    "availability": {
+      "fullTime": "Full-Time",
+      "partTime": "Part-Time"
+    },
+    "manualDriving": {
+      "na": "NA",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "paymentMethod": {
+      "cash": "Cash",
+      "corporationCheque": "Corporation-Cheque",
+      "corporationDirectDeposit": "Corporation-Direct Deposit",
+      "eTransfer": "e-Transfer",
+      "sinDirectDeposit": "SIN-Direct Deposit",
+      "sinAndCash": "SIN and cash",
+      "sinAndETransfer": "SIN and e-Transfer",
+      "cheque": "Cheque"
+    },
+    "payrateType": {
+      "hourly": "Hourly",
+      "daily": "Daily",
+      "monthly": "Monthly",
+      "salary": "Salary",
+      "commission": "Commission"
+    },
+    "hstGst": {
+      "none": "None"
+    },
+    "verificationStatus": {
+      "pending": "Pending",
+      "verified": "Verified",
+      "rejected": "Rejected"
+    },
+    "consentStatus": {
+      "pending": "Pending",
+      "completed": "Completed",
+      "expired": "Expired"
+    }
   }
 }

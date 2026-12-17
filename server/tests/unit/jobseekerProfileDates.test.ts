@@ -2,7 +2,11 @@
 // position's start and end) is shown as stored; it used to be turned into midnight UTC and written in Toronto time,
 // which is the evening before. A moment (created, updated) is still written in Toronto time.
 import { describe, expect, it } from "vitest";
-import { formatProfileDate } from "../../../client/src/pages/JobseekerManagement/profileDates";
+import {
+  formatProfileDate,
+  profileDay,
+  profileMoment,
+} from "../../../client/src/pages/JobseekerManagement/profileDates";
 
 describe("formatProfileDate, a date without a time", () => {
   it("shows the stored calendar date, whatever the machine's time zone", () => {
@@ -42,5 +46,40 @@ describe("formatProfileDate, a moment", () => {
   it("writes N/A for nothing and the text itself for what is not a date", () => {
     expect(formatProfileDate(null)).toBe("N/A");
     expect(formatProfileDate("soon")).toBe("soon");
+  });
+});
+
+describe("the dates in French (R-9b, inbox 120)", () => {
+  it("writes a calendar date out in French and a moment on the 24-hour clock, in Toronto time", () => {
+    expect(formatProfileDate("1990-01-15", false, "fr")).toBe("15 janv. 1990");
+    expect(formatProfileDate("2026-09-01", false, "fr")).toBe("1 sept. 2026");
+    expect(formatProfileDate("1990-01-15T00:00:00.000Z", false, "fr")).toBe(
+      "15 janv. 1990"
+    );
+    expect(formatProfileDate("2026-07-10T14:00:00.000Z", true, "fr")).toBe(
+      "2026-07-10 10 h 00"
+    );
+    expect(formatProfileDate("2026-07-10T20:30:00.000Z", true, "fr")).toBe(
+      "2026-07-10 16 h 30"
+    );
+  });
+
+  it("English is as it was whichever way the language is given", () => {
+    expect(formatProfileDate("1990-01-15", false, "en")).toBe("1990-01-15");
+    expect(formatProfileDate("2026-07-10T14:00:00.000Z", true, "en")).toBe(
+      "2026-07-10, 10:00 a.m."
+    );
+  });
+
+  it("the lists write a moment and a day in the page's language", () => {
+    expect(profileMoment("2026-07-10T14:00:00.000Z", "en")).toBe(
+      "Jul 10, 2026, 10:00 a.m."
+    );
+    expect(profileMoment("2026-07-10T14:00:00.000Z", "fr")).toBe(
+      "10 juill. 2026, 10 h 00"
+    );
+    expect(profileDay("2026-12-01", "en")).toBe("Dec 1, 2026");
+    expect(profileDay("2026-12-01", "fr")).toBe("1 déc. 2026");
+    expect(profileDay(null, "fr", "N/A")).toBe("N/A");
   });
 });

@@ -3,4 +3,4 @@ Last name is required
 Date of birth is required
 Valid email is required
 Mobile number is required
-String must contain at least 1 character(s)
+SIN number is required

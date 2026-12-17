@@ -694,7 +694,9 @@
       "pending": "En attente",
       "verified": "Vérifié",
       "rejected": "Rejeté",
-      "needsAttention": "Nécessite une attention"
+      "needsAttention": "Nécessite une attention",
+      "active": "Actif",
+      "inactive": "Inactif"
     },
     "actions": {
       "helpText": "Voir • Modifier",
@@ -732,7 +734,8 @@
       "confirm": "Modifier le profil",
       "cancel": "Annuler"
     },
-    "backToManagement": "Retour à la gestion des demandeurs d'emploi"
+    "backToManagement": "Retour à la gestion des demandeurs d'emploi",
+    "fetchFailed": "Une erreur est survenue lors du chargement des profils"
   },
   "sinWorkPermitManagement": {
     "title": "Informations NAS et Permis de Travail",
@@ -966,7 +969,8 @@
     "unnamedDocument": "Document sans nom",
     "document": "Document",
     "failedToFetchPositions": "Échec de la récupération des postes",
-    "failedToFetchConsentRecords": "Échec de la récupération des dossiers de consentement"
+    "failedToFetchConsentRecords": "Échec de la récupération des dossiers de consentement",
+    "sinExpiryLabel": "Expiration du NAS"
   },
   "profileCreate": {
     "editProfileTitle": "Modifier le profil du demandeur d'emploi",
@@ -1059,7 +1063,19 @@
       "businessNumber": "Numéro d'entreprise/TVH/TPS",
       "businessNumberPlaceholder": "Entrez votre numéro d'entreprise",
       "corporationName": "Nom/Numéro de société",
-      "corporationNamePlaceholder": "Entrez le nom ou le numéro de la société"
+      "corporationNamePlaceholder": "Entrez le nom ou le numéro de la société",
+      "checking": "Vérification...",
+      "viewProfile": "Voir le profil",
+      "editDraft": "Modifier le brouillon",
+      "sinExpiryNotRequired": "La date d'expiration du NAS n'est pas requise pour les citoyens canadiens et les résidents permanents",
+      "mobileInvalid": "Format de numéro de téléphone invalide",
+      "emailChecking": "Vérification de la disponibilité...",
+      "emailAvailable": "✓ Le courriel est disponible",
+      "profileExistsError": "Un profil de demandeur d'emploi existe déjà avec ce courriel. Veuillez utiliser un autre courriel.",
+      "profileExists": "Un profil de demandeur d'emploi existe déjà avec ce courriel.",
+      "draftExists": "Un brouillon existe déjà avec ce courriel.",
+      "emailInUseError": "Ce courriel est déjà utilisé.",
+      "emailInUse": "Le courriel est déjà utilisé"
     },
     "address": {
       "sectionTitle": "Informations d'adresse",
@@ -1125,7 +1141,11 @@
       "payRatePlaceholder": "0,00",
       "overtimeHoursPlaceholder": "ex. : Après 40 heures/semaine",
       "overtimeBillRatePlaceholder": "0,00",
-      "overtimePayRatePlaceholder": "0,00"
+      "overtimePayRatePlaceholder": "0,00",
+      "paymentMethodPlaceholder": "Sélectionner un mode de paiement",
+      "jobseekerRatesOptional": "En tant que demandeur d'emploi, les champs du taux de facturation et du taux de rémunération sont facultatifs.",
+      "overtimeSettings": "Paramètres des heures supplémentaires",
+      "sinPayrollHoursRequired": "Les heures de paie NAS sont requises"
     },
     "documents": {
       "sectionTitle": "Téléversement de documents",
@@ -1251,7 +1271,10 @@
     "verificationNoteWithCredentials": "Le profil est actuellement en attente de vérification. Une fois vérifié, le demandeur d'emploi pourra accéder à toutes les fonctionnalités de la plateforme en utilisant ces identifiants.",
     "returnToDashboard": "Retour au tableau de bord",
     "viewAllJobseekers": "Voir tous les demandeurs d'emploi",
-    "backToDashboard": "Retour au tableau de bord"
+    "backToDashboard": "Retour au tableau de bord",
+    "important": "Important :",
+    "copyFailed": "Impossible de copier les identifiants. Veuillez les copier manuellement.",
+    "unnamedProfile": "Profil sans nom"
   },
   "profileSuccess": {
     "title": "Profil créé avec succès !",
@@ -2629,5 +2652,64 @@
     "effectiveDate": "Date d'entrée en vigueur",
     "company": "Entreprise",
     "goBack": "Retour"
+  },
+  "jobseekerOptions": {
+    "licenseType": {
+      "none": "Aucun",
+      "forklifter": "Cariste",
+      "walkInOperator": "Opérateur de transpalette",
+      "raymondReach": "Raymond Reach",
+      "crownReach": "Crown Reach",
+      "auditor": "Vérificateur",
+      "clerk": "Commis"
+    },
+    "experience": {
+      "months06": "0-6 mois",
+      "months612": "6-12 mois",
+      "years12": "1-2 ans",
+      "years23": "2-3 ans",
+      "years34": "3-4 ans",
+      "years45": "4-5 ans",
+      "years5Plus": "5 ans et plus"
+    },
+    "availability": {
+      "fullTime": "Temps plein",
+      "partTime": "Temps partiel"
+    },
+    "manualDriving": {
+      "na": "S. O.",
+      "yes": "Oui",
+      "no": "Non"
+    },
+    "paymentMethod": {
+      "cash": "Comptant",
+      "corporationCheque": "Société - chèque",
+      "corporationDirectDeposit": "Société - dépôt direct",
+      "eTransfer": "Virement Interac",
+      "sinDirectDeposit": "NAS - dépôt direct",
+      "sinAndCash": "NAS et comptant",
+      "sinAndETransfer": "NAS et virement Interac",
+      "cheque": "Chèque"
+    },
+    "payrateType": {
+      "hourly": "Horaire",
+      "daily": "Quotidien",
+      "monthly": "Mensuel",
+      "salary": "Salaire",
+      "commission": "Commission"
+    },
+    "hstGst": {
+      "none": "Aucune"
+    },
+    "verificationStatus": {
+      "pending": "En attente",
+      "verified": "Vérifié",
+      "rejected": "Rejeté"
+    },
+    "consentStatus": {
+      "pending": "En attente",
+      "completed": "Terminé",
+      "expired": "Expiré"
+    }
   }
 }

@@ -40,7 +40,7 @@ export function useProfileState() {
   const { id } = useParams<{ id: string }>();
   const { user, isAdmin, isRecruiter, isJobSeeker } = useAuth();
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   // Add state for positions
   const [assignments, setAssignments] = useState<CandidateAssignment[]>([]);
@@ -116,6 +116,7 @@ export function useProfileState() {
     isJobSeeker,
     navigate,
     t,
+    language,
     assignments,
     setAssignments,
     positionsLoading,

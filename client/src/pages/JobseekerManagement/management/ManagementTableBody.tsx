@@ -1,5 +1,6 @@
 import { getClickableRowProps } from "../../../hooks/useClickableTableRow";
-import { formatDateTimeCanada } from "../../../utils/dateUtils";
+import { profileMoment } from "../profileDates";
+import { jobseekerOptionLabel } from "../../../utils/jobseekerDisplay";
 import { Eye, Pencil, Trash2 } from "lucide-react";
 import type { useManagementState } from "./useManagementState";
 import type { createManagementHelpers } from "./createManagementHelpers";
@@ -8,7 +9,12 @@ import type { createManagementHandlers } from "./createManagementHandlers";
 export function ManagementTableBody(
   props: Pick<
     ReturnType<typeof useManagementState>,
-    "loading" | "pagination" | "profiles" | "t" | "canDeleteProfiles"
+    | "loading"
+    | "pagination"
+    | "profiles"
+    | "t"
+    | "canDeleteProfiles"
+    | "language"
   > &
     Pick<
       ReturnType<typeof createManagementHelpers>,
@@ -27,6 +33,7 @@ export function ManagementTableBody(
     handleDeleteClick,
     handleEditClick,
     handleViewProfile,
+    language,
     loading,
     pagination,
     profiles,
@@ -117,9 +124,13 @@ export function ManagementTableBody(
                 </td>
                 <td className="status-cell">
                   {profile.isInactive ? (
-                    <span className="inactive-badge">Inactive</span>
+                    <span className="inactive-badge">
+                      {t("jobseekerManagement.status.inactive")}
+                    </span>
                   ) : (
-                    <span className="active-badge">Active</span>
+                    <span className="active-badge">
+                      {t("jobseekerManagement.status.active")}
+                    </span>
                   )}
                 </td>
                 <td className="name-cell">{profile.name}</td>
@@ -133,13 +144,11 @@ export function ManagementTableBody(
                 <td className="employee-id-cell">
                   {profile.employeeId || t("jobseekerManagement.na")}
                 </td>
-                <td className="experience-cell">{profile.experience}</td>
+                <td className="experience-cell">
+                  {jobseekerOptionLabel("experience", profile.experience, t)}
+                </td>
                 <td className="date-cell">
-                  {formatDateTimeCanada(profile.createdAt, {
-                    year: "numeric",
-                    month: "short",
-                    day: "numeric",
-                  })}
+                  {profileMoment(profile.createdAt, language)}
                 </td>
 
                 <td className="actions-cell">

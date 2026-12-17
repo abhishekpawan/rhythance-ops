@@ -81,7 +81,9 @@ export function ProfileDetails(
           <h1 className="profile-name">
             {displayName}
             {profile.isInactive && (
-              <span className="inactive-badge inactive-badge-lg">Inactive</span>
+              <span className="inactive-badge inactive-badge-lg">
+                {t("jobseekerManagement.status.inactive")}
+              </span>
             )}
           </h1>
         </div>

@@ -19,7 +19,7 @@ export function CompensationHeading(
         {isJobSeeker && (
           <span className="text-info">
             {" "}
-            As a jobseeker, bill rate and pay rate fields are optional.
+            {t("profileCreate.compensation.jobseekerRatesOptional")}
           </span>
         )}
       </p>

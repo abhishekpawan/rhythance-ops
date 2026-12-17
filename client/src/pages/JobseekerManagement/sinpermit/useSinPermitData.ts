@@ -34,6 +34,7 @@ export function useSinPermitData(ctx: ReturnType<typeof useSinPermitState>) {
     workPermitExpiryFilter,
     workPermitExpiryStatusFilter,
     workPermitUciFilter,
+    t,
   } = ctx;
   // Initialize filters from query params on mount
   useEffect(() => {
@@ -92,7 +93,7 @@ export function useSinPermitData(ctx: ReturnType<typeof useSinPermitState>) {
       const errorMessage =
         err instanceof Error
           ? err.message
-          : "An error occurred while fetching profiles";
+          : t("jobseekerManagement.fetchFailed");
       console.error("Error fetching profiles:", err);
       setError(errorMessage);
     } finally {

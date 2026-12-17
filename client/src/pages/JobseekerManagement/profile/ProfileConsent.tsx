@@ -1,3 +1,4 @@
+import { jobseekerOptionLabel } from "../../../utils/jobseekerDisplay";
 import { SkeletonCard } from "./SkeletonCard";
 import {
   FileCheck,
@@ -88,8 +89,11 @@ export function ProfileConsent(
                         </h3>
                       </div>
                       <div className={`jsp-status-badge ${record.status}`}>
-                        {record.status.charAt(0).toUpperCase() +
-                          record.status.slice(1)}
+                        {jobseekerOptionLabel(
+                          "consentStatus",
+                          record.status,
+                          t
+                        )}
                       </div>
                     </div>
                     <div className="jsp-consent-details">
@@ -123,7 +127,11 @@ export function ProfileConsent(
                         <Clock size={16} />
                         <span>
                           {t("jobSeekerProfile.consentStatus", {
-                            status: record.status,
+                            status: jobseekerOptionLabel(
+                              "consentStatus",
+                              record.status,
+                              t
+                            ).toLowerCase(),
                           })}
                         </span>
                       </div>

@@ -1,3 +1,4 @@
+import { jobseekerOptionLabel } from "../../../utils/jobseekerDisplay";
 import { PAYRATE_TYPES } from "../../../constants/formOptions";
 import type { useCompensationState } from "./useCompensationState";
 import type { createCompensationHelpers } from "./createCompensationHelpers";
@@ -41,7 +42,7 @@ export function CompensationRates(
           >
             {PAYRATE_TYPES.slice(0, 3).map((type) => (
               <option key={type} value={type}>
-                {type}
+                {jobseekerOptionLabel("payrateType", type, t)}
               </option>
             ))}
           </select>
@@ -86,7 +87,9 @@ export function CompensationRates(
             {t("profileCreate.compensation.hstGst")}
           </label>
           <select id="hstGst" className="form-input" {...register("hstGst")}>
-            <option value="">None</option>
+            <option value="">
+              {jobseekerOptionLabel("hstGst", "None", t)}
+            </option>
             <option value="5">5%</option>
             <option value="13">13%</option>
             <option value="15">15%</option>

@@ -27,7 +27,7 @@ export function AccountCreatedCredentials(
         <div className="account-details">
           <h2>{t("profileAccountCreated.accountInformation")}</h2>
           <div className="important-note">
-            <strong>Important:</strong>{" "}
+            <strong>{t("profileAccountCreated.important")}</strong>{" "}
             {state.accountCreated
               ? t("profileAccountCreated.importantAccountNote")
               : t("profileAccountCreated.importantProfileNote")}

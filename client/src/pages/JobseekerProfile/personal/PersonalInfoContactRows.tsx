@@ -64,7 +64,9 @@ export function PersonalInfoContactRows(
                   emailAvailable ? "success" : "error"
                 }`}
               >
-                {isCheckingEmail ? "Checking..." : emailAvailabilityMessage}
+                {isCheckingEmail
+                  ? t("profileCreate.personalInfo.checking")
+                  : emailAvailabilityMessage}
               </p>
 
               {/* Show View Profile button if email exists in a profile */}
@@ -74,7 +76,8 @@ export function PersonalInfoContactRows(
                   className="button secondary sm"
                   onClick={handleViewProfile}
                 >
-                  <Eye size={14} /> View Profile
+                  <Eye size={14} />{" "}
+                  {t("profileCreate.personalInfo.viewProfile")}
                 </button>
               )}
 
@@ -85,7 +88,8 @@ export function PersonalInfoContactRows(
                   className="button secondary sm"
                   onClick={handleEditDraft}
                 >
-                  <Pencil size={14} /> Edit Draft
+                  <Pencil size={14} />{" "}
+                  {t("profileCreate.personalInfo.editDraft")}
                 </button>
               )}
             </div>

@@ -1,3 +1,4 @@
+import { positionOptionLabel } from "../../../utils/positionDisplay";
 import { Briefcase, Building, MapPin, Calendar, Clock } from "lucide-react";
 import type { useJobSeekerPositionsState } from "./useJobSeekerPositionsState";
 import type { createJobSeekerPositionsSkeletons } from "./createJobSeekerPositionsSkeletons";
@@ -118,18 +119,27 @@ export function PositionsList(
                 <div className="jsp-position-meta">
                   <div className="jsp-meta-tags">
                     <span className="jsp-tag employment-type">
-                      {assignment.position?.employmentType}
+                      {positionOptionLabel(
+                        assignment.position?.employmentType,
+                        t
+                      )}
                     </span>
                     {assignment.position?.employmentTerm && (
                       <span className="jsp-tag employment-term">
-                        {assignment.position.employmentTerm}
+                        {positionOptionLabel(
+                          assignment.position.employmentTerm,
+                          t
+                        )}
                       </span>
                     )}
                     <span className="jsp-tag position-category">
-                      {assignment.position?.positionCategory}
+                      {positionOptionLabel(
+                        assignment.position?.positionCategory,
+                        t
+                      )}
                     </span>
                     <span className="jsp-tag experience">
-                      {assignment.position?.experience}
+                      {positionOptionLabel(assignment.position?.experience, t)}
                     </span>
                   </div>
                 </div>

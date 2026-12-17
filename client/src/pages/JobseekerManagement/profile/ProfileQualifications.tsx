@@ -1,3 +1,4 @@
+import { jobseekerOptionLabel } from "../../../utils/jobseekerDisplay";
 import type { useProfileState } from "./useProfileState";
 import type { createProfileRenderHelpers } from "./createProfileRenderHelpers";
 
@@ -21,19 +22,19 @@ export function ProfileQualifications(
           {renderDetailItem(t("jobSeekerProfile.bio"), profile?.bio)}
           {renderDetailItem(
             t("jobSeekerProfile.licenseType"),
-            profile?.licenseType
+            jobseekerOptionLabel("licenseType", profile?.licenseType, t)
           )}
           {renderDetailItem(
             t("jobSeekerProfile.experience"),
-            profile?.experience
+            jobseekerOptionLabel("experience", profile?.experience, t)
           )}
           {renderDetailItem(
             t("jobSeekerProfile.manualDriving"),
-            profile?.manualDriving
+            jobseekerOptionLabel("manualDriving", profile?.manualDriving, t)
           )}
           {renderDetailItem(
             t("jobSeekerProfile.availability"),
-            profile?.availability
+            jobseekerOptionLabel("availability", profile?.availability, t)
           )}
           {renderDetailItem(
             t("jobSeekerProfile.weekendAvailability"),

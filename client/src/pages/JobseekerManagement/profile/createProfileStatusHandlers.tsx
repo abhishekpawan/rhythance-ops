@@ -13,6 +13,7 @@ export function createProfileStatusHandlers(
     setProfile,
     setRejectionReason,
     setRejectionReasonError,
+    language,
     setUpdateStatus,
     t,
   } = ctx;
@@ -99,7 +100,8 @@ export function createProfileStatusHandlers(
     }
   };
 
-  const formatDate = formatProfileDate;
+  const formatDate = (value?: string | null, showTime: boolean = true) =>
+    formatProfileDate(value, showTime, language);
 
   return { handleStatusUpdate, getStatusIcon, formatDate };
 }

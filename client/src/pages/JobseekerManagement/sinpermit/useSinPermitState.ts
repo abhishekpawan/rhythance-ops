@@ -5,7 +5,7 @@ import { useAuth } from "../../../contexts/AuthContext";
 import { useNavigate, useLocation } from "react-router-dom";
 
 export function useSinPermitState() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [profiles, setProfiles] = useState<SinWorkPermitProfile[]>([]);
   const [pagination, setPagination] = useState<PaginationInfo>({
     page: 1,
@@ -36,6 +36,7 @@ export function useSinPermitState() {
 
   return {
     t,
+    language,
     profiles,
     setProfiles,
     pagination,

@@ -26,7 +26,7 @@ export function ProfileIdentification(
           )}
           {renderDetailItem(t("jobSeekerProfile.sinNumber"), profile.sinNumber)}
           {renderDetailItem(
-            t("jobSeekerProfile.sinExpiry"),
+            t("jobSeekerProfile.sinExpiryLabel"),
             formatDate(profile.sinExpiry, false)
           )}
           {renderDetailItem(

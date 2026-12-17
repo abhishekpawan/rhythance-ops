@@ -30,6 +30,8 @@ export function useProfileCreateBase(props: ProfileCreateProps) {
     dobRequired: t("profileCreate.personalInfo.dobRequired"),
     emailInvalid: t("profileCreate.personalInfo.emailInvalid"),
     mobileRequired: t("profileCreate.personalInfo.mobileRequired"),
+    sinNumberRequired: t("profileCreate.personalInfo.sinNumberRequired"),
+    mobileInvalid: t("profileCreate.personalInfo.mobileInvalid"),
     licenseNumberRequired: t(
       "profileCreate.personalInfo.licenseNumberRequired"
     ),
@@ -70,6 +72,9 @@ export function useProfileCreateBase(props: ProfileCreateProps) {
     payRateRequired: t("profileCreate.compensation.payRateRequired"),
     paymentMethodRequired: t(
       "profileCreate.compensation.paymentMethodRequired"
+    ),
+    sinPayrollHoursRequired: t(
+      "profileCreate.compensation.sinPayrollHoursRequired"
     ),
     overtimeHoursRequired: t(
       "profileCreate.compensation.overtimeHoursRequired"

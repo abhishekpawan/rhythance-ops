@@ -1,3 +1,4 @@
+import { jobseekerOptionLabel } from "../../../utils/jobseekerDisplay";
 import { PAYMENT_METHODS } from "../../../constants/formOptions";
 import type { useCompensationState } from "./useCompensationState";
 import type { createCompensationHelpers } from "./createCompensationHelpers";
@@ -41,10 +42,12 @@ export function CompensationPayment(
             className="form-input"
             {...register("paymentMethod")}
           >
-            <option value="">Select Payment Method</option>
+            <option value="">
+              {t("profileCreate.compensation.paymentMethodPlaceholder")}
+            </option>
             {PAYMENT_METHODS.map((method) => (
               <option key={method} value={method}>
-                {method}
+                {jobseekerOptionLabel("paymentMethod", method, t)}
               </option>
             ))}
           </select>

@@ -5,7 +5,7 @@ import { JobseekerDraft, PaginationInfo } from "./draftsTypes";
 
 export function useDraftsState() {
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [drafts, setDrafts] = useState<JobseekerDraft[]>([]);
   const [pagination, setPagination] = useState<PaginationInfo>({
     page: 1,
@@ -33,6 +33,7 @@ export function useDraftsState() {
   return {
     navigate,
     t,
+    language,
     drafts,
     setDrafts,
     pagination,

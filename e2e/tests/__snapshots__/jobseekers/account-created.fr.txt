@@ -3,7 +3,7 @@ Profil créé avec succès !
 Un nouveau compte a été créé pour ce profil de demandeur d'emploi.
 IdentifiantsDétails du profil
 Informations du compte
-Important: Veuillez fournir ces identifiants au demandeur d'emploi. Il en aura besoin pour se connecter à son compte.
+Important : Veuillez fournir ces identifiants au demandeur d'emploi. Il en aura besoin pour se connecter à son compte.
 Email:
 <email>
 Mot de passe:

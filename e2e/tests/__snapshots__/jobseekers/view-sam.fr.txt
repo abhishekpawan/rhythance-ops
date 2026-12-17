@@ -1,6 +1,6 @@
 Retour à la gestion des demandeurs d'emploi
 Profil du demandeur d'emploi
-Statut : Verified
+Statut : Vérifié
 Mettre à jour le statut
 Sam Sinclair
 ID Employé:
@@ -14,11 +14,11 @@ Téléphone:
 Lieu:
 Toronto, ON
 Inscrit le:
-2026-07-10, 10:00 a.m.
+2026-07-10 10 h 00
 Dernière modification:
-2026-07-10, 10:00 a.m.
+2026-07-10 10 h 00
 Date de naissance:
-1990-01-15
+15 janv. 1990
 Documents téléversés
 Document sans nom
 Type : ID
@@ -42,7 +42,7 @@ N/A
 Téléphone:
 +15555550111
 Date de naissance:
-1990-01-15
+15 janv. 1990
 Identification
 Numéro de permis:
 N/A
@@ -50,7 +50,7 @@ Numéro de passeport:
 N/A
 Numéro NAS:
 000000001
-Expiration du NAS : {{date}}:
+Expiration du NAS:
 N/A
 UCI du permis de travail/d'études:
 N/A
@@ -86,11 +86,11 @@ Disponibilité le week-end:
 Non
 Rémunération
 Type de taux de rémunération:
-Hourly
+Horaire
 Taux de rémunération:
 20
 Méthode de paiement:
-SIN-Direct Deposit
+NAS - dépôt direct
 TVH/TPS:
 N/A
 Heures supplémentaires activées:
@@ -113,53 +113,53 @@ recruiter@example.test
 Type d'utilisateur:
 recruiter
 Dernière modification le:
-2026-07-10, 10:00 a.m.
+2026-07-10 10 h 00
 Postes
 Forklift Operator
 NW002
 ACTIF
 Northwind Test Staffing Client
 Toronto, ON
-2026-09-15 -
-Durée : 2 months
-Full-time
-Temporary
-Warehouse
+15 sept. 2026 -
+Durée : 2 mois
+Temps plein
+Temporaire
+Entrepôt
 1 year
 Warehouse Associate
 NW001
 ACTIF
 Northwind Test Staffing Client
 Toronto, ON
-2026-09-01 - 2027-03-31
-Durée : 7 months
-Full-time
-Temporary
-Warehouse
-None
+1 sept. 2026 - 31 mars 2027
+Durée : 7 mois
+Temps plein
+Temporaire
+Entrepôt
+Aucun
 Line Cook Helper
 PF001
 TERMINÉ
 Prairie Test Foods Client
 Calgary, AB
-2026-08-15 - 2026-10-31
-Durée : 2 months
-Full-time
-Temporary
+15 août 2026 - 31 oct. 2026
+Durée : 2 mois
+Temps plein
+Temporaire
 Food
-None
+Aucun
 Dossiers de consentement numérique pour Sam Sinclair
 autofill-agreement.pdf
-Expired
-Envoyé : 2026-10-11, 10:10 a.m.
+Expiré
+Envoyé : 2026-10-11 10 h 10
 Complété : N/A
 Nom du consentement : N/A
-Statut : expired
+Statut : expiré
 Voir le dossier de consentement
 test-consent.pdf
-Completed
-Envoyé : 2026-10-02, 10:00 a.m.
-Complété : 2026-10-03, 11:30 a.m.
+Terminé
+Envoyé : 2026-10-02 10 h 00
+Complété : 2026-10-03 11 h 30
 Nom du consentement : Sam Sinclair
-Statut : completed
+Statut : terminé
 Voir le dossier de consentement

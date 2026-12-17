@@ -5,32 +5,32 @@ Biographie courte
 Minimum 100 caractères, maximum 500 caractères
 Type de permis
 Sélectionnez le type de permis
-None
-Forklifter
+Aucun
+Cariste
 G
 GZ
 DZ
 AZ
-Walk-in Operator
+Opérateur de transpalette
 Raymond Reach
 Crown Reach
-Auditor
+Vérificateur
 GL
-Clerk
+Commis
 Expérience
 Sélectionnez le niveau d'expérience
-0-6 Months
-6-12 Months
-1-2 Years
-2-3 Years
-3-4 Years
-4-5 Years
-5+ Years
+0-6 mois
+6-12 mois
+1-2 ans
+2-3 ans
+3-4 ans
+4-5 ans
+5 ans et plus
 Conduite manuelle ?
-NA
+S. O.
 Oui
 Non
 Disponibilité
-Full-Time
-Part-Time
+Temps plein
+Temps partiel
 Disponible pour le travail de fin de semaine

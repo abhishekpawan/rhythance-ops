@@ -8,7 +8,7 @@ import type { useJobSeekerPositionsState } from "./useJobSeekerPositionsState";
 export function createJobSeekerPositionsHelpers(
   ctx: ReturnType<typeof useJobSeekerPositionsState>
 ) {
-  const { setFilters, setPagination, statusCounts, t } = ctx;
+  const { language, setFilters, setPagination, statusCounts, t } = ctx;
   const getStatusCounts = () => {
     // Use the status counts from the API response instead of calculating client-side
     return {
@@ -20,7 +20,7 @@ export function createJobSeekerPositionsHelpers(
   };
 
   const formatDate = (dateString: string) => {
-    return formatCalendarDate(dateString);
+    return formatCalendarDate(dateString, "short", "N/A", language);
   };
 
   const formatDuration = (startDate: string, endDate?: string) => {
