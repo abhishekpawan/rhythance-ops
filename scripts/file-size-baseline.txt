@@ -9,11 +9,6 @@
 301 client/src/pages/Authentication/Login.tsx
 349 client/src/pages/Authentication/ResetPassword.tsx
 607 client/src/pages/Authentication/Signup.tsx
-322 client/src/pages/JobseekerProfile/AddressQualificationsForm.tsx
-361 client/src/pages/JobseekerProfile/CompensationForm.tsx
-621 client/src/pages/JobseekerProfile/JobseekerDrafts.tsx
-712 client/src/pages/JobseekerProfile/PersonalInfoForm.tsx
-384 client/src/pages/JobseekerProfile/ProfileAccountCreated.tsx
 473 client/src/pages/JobseekerProfile/profileSchemas.ts
 310 client/src/pages/Legal/TermsOfService.tsx
 513 client/src/pages/RecruiterHierarchy.tsx
