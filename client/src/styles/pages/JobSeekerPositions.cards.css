@@ -1,0 +1,288 @@
+/* Status-specific top accent bars */
+.jsp-position-card[data-status="current"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #4caf50, #66bb6a); /* Green gradient */
+  transform: scaleX(0);
+  transition: transform var(--transition-normal);
+}
+
+.jsp-position-card[data-status="past"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #757575, #9e9e9e); /* Gray gradient */
+  transform: scaleX(0);
+  transition: transform var(--transition-normal);
+}
+
+.jsp-position-card[data-status="future"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #ff9800, #ffb74d); /* Orange gradient */
+  transform: scaleX(0);
+  transition: transform var(--transition-normal);
+}
+
+/* Enhanced hover effects for different statuses */
+.jsp-position-card[data-status="current"]:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 24px rgba(76, 175, 80, 0.15),
+    0 4px 16px rgba(0, 0, 0, 0.1);
+  border-left-color: #388e3c; /* Darker green on hover */
+}
+
+.jsp-position-card[data-status="past"]:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 20px rgba(117, 117, 117, 0.15),
+    0 3px 12px rgba(0, 0, 0, 0.1);
+  border-left-color: #616161; /* Darker gray on hover */
+  opacity: 1;
+}
+
+.jsp-position-card[data-status="future"]:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 24px rgba(255, 152, 0, 0.15),
+    0 4px 16px rgba(0, 0, 0, 0.1);
+  border-left-color: #f57c00; /* Darker orange on hover */
+}
+
+/* Fallback for cards without data-status attribute */
+.jsp-position-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--success), var(--primary));
+  transform: scaleX(0);
+  transition: transform var(--transition-normal);
+}
+
+.jsp-position-card:hover::before {
+  transform: scaleX(1);
+}
+
+.jsp-position-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Dark mode adjustments for status-specific styling */
+.dark .jsp-position-card[data-status="current"] {
+  background: linear-gradient(
+    135deg,
+    rgba(76, 175, 80, 0.05) 0%,
+    var(--card) 50%
+  );
+  box-shadow:
+    0 3px 12px rgba(76, 175, 80, 0.15),
+    var(--card-shadow);
+}
+
+.dark .jsp-position-card[data-status="past"] {
+  background: linear-gradient(
+    135deg,
+    rgba(117, 117, 117, 0.05) 0%,
+    var(--card) 50%
+  );
+  box-shadow:
+    0 3px 12px rgba(117, 117, 117, 0.15),
+    var(--card-shadow);
+}
+
+.dark .jsp-position-card[data-status="future"] {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 152, 0, 0.05) 0%,
+    var(--card) 50%
+  );
+  box-shadow:
+    0 3px 12px rgba(255, 152, 0, 0.15),
+    var(--card-shadow);
+}
+
+.dark .jsp-position-card:hover {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.jsp-position-header {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--spacing-4);
+}
+
+.jsp-position-title {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text);
+  margin-bottom: var(--spacing-1);
+  line-height: 1.3;
+}
+
+.jsp-position-status {
+  padding: var(--spacing-1) var(--spacing-3);
+  border-radius: 9999px;
+  font-size: var(--font-size-tiny);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.jsp-position-status.current {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.jsp-position-status.past {
+  background: var(--text-muted);
+  color: var(--card);
+}
+
+.jsp-position-status.future {
+  background: var(--pending-bg);
+  color: var(--pending);
+}
+
+.jsp-position-details {
+  margin-bottom: var(--spacing-4);
+}
+
+.jsp-detail-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-2);
+  color: var(--text-muted);
+  font-size: var(--font-size-small);
+}
+
+.jsp-detail-row svg {
+  color: var(--primary);
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.jsp-position-dates {
+  background: var(--background);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-4);
+  margin-bottom: var(--spacing-4);
+  border: 1px solid var(--border);
+}
+
+.jsp-date-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-2);
+  font-size: var(--font-size-small);
+}
+
+.jsp-date-row:last-child {
+  margin-bottom: 0;
+}
+
+.jsp-date-label {
+  color: var(--text-muted);
+  font-weight: var(--font-weight-medium);
+}
+
+.jsp-date-value {
+  color: var(--text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.jsp-duration-badge {
+  background: var(--primary);
+  color: var(--card);
+  padding: var(--spacing-1) var(--spacing-3);
+  border-radius: 9999px;
+  font-size: var(--font-size-tiny);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  margin-top: var(--spacing-2);
+}
+
+.jsp-empty-state {
+  text-align: center;
+  padding: var(--spacing-8);
+  color: var(--text-muted);
+  grid-column: 1 / -1;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.jsp-empty-state svg {
+  margin-bottom: var(--spacing-4);
+  color: var(--text-muted);
+  opacity: 0.5;
+  width: 40px;
+  height: 40px;
+}
+
+.jsp-empty-state h3 {
+  font-size: var(--font-size-subheader);
+  color: var(--text);
+  margin-bottom: var(--spacing-2);
+}
+
+.jsp-empty-state p {
+  font-size: var(--font-size-body);
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.jsp-loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-8);
+  color: var(--text-muted);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.jsp-loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--border);
+  border-top: 2px solid var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: var(--spacing-4);
+}
+
+.jsp-error-state {
+  text-align: center;
+  padding: var(--spacing-8);
+  background: var(--failure-bg);
+  border: 1px solid var(--failure);
+  border-radius: var(--border-radius);
+  color: var(--failure);
+  grid-column: 1 / -1;
+  animation: shake 0.5s ease-in-out;
+}
+
+.jsp-error-state svg {
+  margin-bottom: var(--spacing-4);
+  color: var(--failure);
+  width: 40px;
+  height: 40px;
+}

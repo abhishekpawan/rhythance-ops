@@ -1,0 +1,286 @@
+.status-modal-content {
+  background-color: var(--card);
+  border-radius: var(--border-radius);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 450px;
+  animation: slideIn 0.3s ease-out;
+  border: 1px solid var(--border);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-4) var(--spacing-4) var(--spacing-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.close-button {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: var(--spacing-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.close-button:hover {
+  background-color: var(--background-secondary);
+  color: var(--text);
+}
+
+.modal-body {
+  padding: var(--spacing-4);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--spacing-2) var(--spacing-4) var(--spacing-4);
+  gap: var(--spacing-3);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Status options styling with enhanced hover effects */
+.status-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  margin-bottom: var(--spacing-2);
+}
+
+.status-option {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.status-option input[type="radio"] {
+  display: none;
+}
+
+.status-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: var(--spacing-2) var(--spacing-3);
+  padding-left: var(--spacing-3);
+  border-radius: var(--border-radius-sm);
+  transition: all 0.2s ease;
+  flex-grow: 1;
+  border-left: 3px solid transparent;
+}
+
+.status-label:hover {
+  background-color: var(--background-secondary);
+}
+
+.status-label .status-icon {
+  margin-right: var(--spacing-2);
+}
+
+.status-label span {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.status-label.disabled {
+  cursor: not-allowed;
+}
+
+.status-label.disabled:hover {
+  background-color: var(--bg-subtle);
+}
+
+/* Status-specific hover colors */
+.status-option input[value="verified"] + .status-label:hover {
+  background-color: var(--success-bg);
+  border-left: 3px solid var(--success);
+}
+
+.status-option input[value="rejected"] + .status-label:hover {
+  background-color: var(--failure-bg);
+  border-left: 3px solid var(--failure);
+}
+
+.status-option input[value="pending"] + .status-label:hover {
+  background-color: var(--pending-bg);
+  border-left: 3px solid var(--pending);
+}
+
+/* Selected status styling */
+.status-option input[value="verified"]:checked + .status-label {
+  background-color: var(--success-bg);
+  border-left: 3px solid var(--success);
+}
+
+.status-option input[value="rejected"]:checked + .status-label {
+  background-color: var(--failure-bg);
+  border-left: 3px solid var(--failure);
+}
+
+.status-option input[value="pending"]:checked + .status-label {
+  background-color: var(--pending-bg);
+  border-left: 3px solid var(--pending);
+}
+
+/* Enhanced loading indicators */
+.loading-pdfs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  border-radius: 12px;
+  background-color: rgba(var(--backgroundb), 0.3);
+  margin-bottom: 24px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.6;
+    transform: scale(0.98);
+  }
+}
+
+/* Add pulse animation to cards while loading */
+.loading-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Document validation section styling */
+.document-validation {
+  flex: 1;
+  min-width: 280px;
+  padding: var(--spacing-4);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  background:
+    radial-gradient(
+      circle at 20% 50%,
+      rgba(0, 100, 255, 0.12) 25%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 50%,
+      rgba(255, 0, 150, 0.12) 25%,
+      transparent 50%
+    ),
+    linear-gradient(135deg, rgba(0, 0, 0, 0.05) 50%, rgba(0, 0, 0, 0.03) 100%);
+}
+
+.validation-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--primary);
+}
+
+.validation-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text);
+}
+
+/* AI Validation in Progress styling */
+.validation-in-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 8px;
+  padding: 18px;
+  margin-top: 40px;
+  margin-bottom: 8px;
+}
+
+@keyframes subtle-pulse {
+  0% {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  }
+  50% {
+    box-shadow: 0 2px 10px rgba(var(--primary-rgb), 0.2);
+  }
+  100% {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  }
+}
+
+.dark .validation-in-progress {
+  animation: subtle-pulse-dark 2s infinite ease-in-out;
+}
+
+@keyframes subtle-pulse-dark {
+  0% {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+  50% {
+    box-shadow: 0 2px 10px rgba(var(--primary-rgb), 0.3);
+  }
+  100% {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.validation-loading {
+  margin-bottom: 16px;
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.validation-spinner {
+  width: 80px;
+  height: 80px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

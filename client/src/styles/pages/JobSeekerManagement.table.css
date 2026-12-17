@@ -1,0 +1,57 @@
+.actions-cell {
+  width: 120px;
+  text-align: center;
+}
+
+/* View button - use primary color */
+.view-btn {
+  color: var(--primary);
+}
+
+.view-btn:hover {
+  background: var(--primary);
+  color: var(--card);
+  transform: scale(1.05);
+}
+
+/* Edit button - use a more neutral color */
+.edit-btn {
+  color: var(--pending);
+}
+
+.edit-btn:hover {
+  background: var(--pending);
+  color: var(--card);
+  transform: scale(1.05);
+}
+
+/* Delete button - use danger color */
+.delete-btn {
+  color: var(--danger);
+}
+
+.delete-btn:hover {
+  background: var(--danger);
+  color: var(--card);
+  transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .table-container .common-table {
+    font-size: var(--font-size-small);
+  }
+}
+
+@media (max-width: 576px) {
+  .filter-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box,
+  .status-filter {
+    width: 100%;
+    max-width: none;
+  }
+}

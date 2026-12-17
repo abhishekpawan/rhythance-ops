@@ -17,9 +17,6 @@
 797 client/src/styles/components/hamburgerMenu.css
 362 client/src/styles/pages/AllUsersManagement.css
 840 client/src/styles/pages/Dashboard.css
-343 client/src/styles/pages/JobSeekerManagement.css
-1290 client/src/styles/pages/JobSeekerPositions.css
-3064 client/src/styles/pages/JobseekerProfileStyles.css
 478 client/src/styles/pages/RecruiterHierarchy.css
 393 client/src/styles/pages/userProfile.css
 429 server/src/middleware/activityLogger.ts

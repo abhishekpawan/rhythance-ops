@@ -1,0 +1,288 @@
+.jsp-page-number-btn.active:hover {
+  background: var(--primary);
+  color: var(--card);
+  transform: none;
+}
+
+/* Responsive adjustments for pagination */
+@media (max-width: 768px) {
+  .jsp-pagination-controls {
+    flex-direction: column;
+    gap: var(--spacing-3);
+    align-items: stretch;
+  }
+
+  .jsp-pagination-controls.top {
+    align-items: flex-start;
+  }
+
+  .jsp-pagination-size-selector {
+    justify-content: center;
+  }
+
+  .jsp-pagination-buttons {
+    justify-content: center;
+  }
+
+  .jsp-page-numbers {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .jsp-pagination-btn span {
+    display: none;
+  }
+
+  .jsp-pagination-text {
+    text-align: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .jsp-pagination-controls {
+    padding: var(--spacing-3) 0;
+  }
+
+  .jsp-page-numbers {
+    gap: var(--spacing-1);
+  }
+
+  .jsp-page-number-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+/* Status-specific tab colors to match card styling */
+.jsp-status-tab.active.current,
+.jsp-tab.active.current {
+  background: #4caf50; /* Green - matches current cards */
+  color: white;
+  border-color: #4caf50;
+}
+
+.jsp-status-tab.active.past,
+.jsp-tab.active.past {
+  background: #757575; /* Gray - matches past cards */
+  color: white;
+  border-color: #757575;
+}
+
+.jsp-status-tab.active.future,
+.jsp-tab.active.future {
+  background: #ff9800; /* Orange - matches future cards */
+  color: white;
+  border-color: #ff9800;
+}
+
+.jsp-status-tab.active.all,
+.jsp-tab.active.all {
+  background: var(--primary); /* Keep default primary for all */
+  color: var(--card);
+  border-color: var(--primary);
+}
+
+/* Hover effects for status-specific tabs */
+.jsp-status-tab.current:hover,
+.jsp-tab.current:hover {
+  border-color: #4caf50;
+  background: rgba(76, 175, 80, 0.1);
+}
+
+.jsp-status-tab.past:hover,
+.jsp-tab.past:hover {
+  border-color: #757575;
+  background: rgba(117, 117, 117, 0.1);
+}
+
+.jsp-status-tab.future:hover,
+.jsp-tab.future:hover {
+  border-color: #ff9800;
+  background: rgba(255, 152, 0, 0.1);
+}
+
+.jsp-status-tab.all:hover,
+.jsp-tab.all:hover {
+  border-color: var(--primary);
+}
+
+/* Count badge colors for status-specific tabs */
+.jsp-status-tab.active.current .jsp-status-count,
+.jsp-tab.active.current .jsp-count {
+  background: white;
+  color: #4caf50;
+}
+
+.jsp-status-tab.active.past .jsp-status-count,
+.jsp-tab.active.past .jsp-count {
+  background: white;
+  color: #757575;
+}
+
+.jsp-status-tab.active.future .jsp-status-count,
+.jsp-tab.active.future .jsp-count {
+  background: white;
+  color: #ff9800;
+}
+
+.jsp-status-tab.active.all .jsp-status-count,
+.jsp-tab.active.all .jsp-count {
+  background: var(--card);
+  color: var(--primary);
+}
+
+/* Skeleton Loading Styles */
+.skeleton-text {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: 4px;
+}
+
+.skeleton-badge {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: 9999px;
+}
+
+.skeleton-button {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Dark mode skeleton adjustments */
+.dark .skeleton-text {
+  background: linear-gradient(90deg, #333 25%, #444 50%, #333 75%);
+  background-size: 200% 100%;
+}
+
+.dark .skeleton-badge {
+  background: linear-gradient(90deg, #333 25%, #444 50%, #333 75%);
+  background-size: 200% 100%;
+}
+
+.dark .skeleton-button {
+  background: linear-gradient(90deg, #333 25%, #444 50%, #333 75%);
+  background-size: 200% 100%;
+}
+
+/* Skeleton Tab Styles */
+.jsp-skeleton-tabs {
+  display: flex;
+  gap: var(--spacing-2);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: var(--spacing-4);
+}
+
+.jsp-skeleton-tab {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: 9px 14px;
+  border-radius: 9999px;
+  font-size: var(--font-size-small);
+  min-width: 100px;
+  height: 36px;
+}
+
+.jsp-skeleton-tab-text {
+  width: 60px;
+  height: 14px;
+}
+
+.jsp-skeleton-tab-count {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+}
+
+/* Skeleton Card Styles */
+.jsp-skeleton-card {
+  background: var(--card);
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border);
+  padding: var(--spacing-4);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.jsp-skeleton-card-header {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--spacing-4);
+}
+
+.jsp-skeleton-card-title-section {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-2);
+}

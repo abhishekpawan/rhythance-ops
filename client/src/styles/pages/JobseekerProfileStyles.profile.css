@@ -1,0 +1,288 @@
+.profile-submission-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.profile-submission-modal.is-success .profile-submission-icon {
+  background: rgba(22, 163, 74, 0.12);
+  color: #16a34a;
+}
+
+.profile-submission-title {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--heading);
+}
+
+.profile-submission-description {
+  margin: 0.35rem 0 0;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.profile-submission-spinner {
+  animation: spin 1s linear infinite;
+}
+
+.profile-submission-steps {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.profile-submission-step {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.profile-submission-step.is-active {
+  border-color: rgba(37, 99, 235, 0.25);
+  background: rgba(37, 99, 235, 0.08);
+}
+
+.profile-submission-step.is-complete {
+  border-color: rgba(22, 163, 74, 0.22);
+  background: rgba(22, 163, 74, 0.08);
+}
+
+.profile-submission-step-indicator {
+  width: 1.25rem;
+  height: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+.profile-submission-step.is-active .profile-submission-step-indicator {
+  color: #2563eb;
+}
+
+.profile-submission-step.is-complete .profile-submission-step-indicator {
+  color: #16a34a;
+}
+
+.profile-submission-step-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.profile-submission-step-copy {
+  min-width: 0;
+}
+
+.profile-submission-step-label {
+  margin: 0;
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.profile-submission-step-description {
+  margin: 0.25rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+/* Add email validation styles */
+.email-validation-container {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.email-validation-container .availability-message {
+  margin: 0;
+}
+
+.email-validation-container button.sm {
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  height: 30px;
+  width: fit-content;
+}
+
+/* JobSeekerProfile Page Styles */
+.profile-container {
+  min-height: 100vh;
+  color: var(--text);
+  margin-left: 68px;
+  margin-top: 100px;
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.status-buttons {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+.profile-main {
+  max-width: 1200px;
+  margin: 2rem auto;
+}
+
+.error-actions {
+  display: flex;
+  gap: var(--spacing-4);
+}
+
+.profile-overview {
+  background-color: var(--card);
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  margin-bottom: var(--spacing-6);
+  position: relative;
+}
+
+.profile-banner {
+  height: 80px;
+  background-color: var(--primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 var(--spacing-4);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+}
+
+/* Add a status container for displaying multiple status pills */
+.profile-banner-status-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.profile-actions-container {
+  display: flex;
+  gap: var(--spacing-2);
+}
+.profile-actions {
+  display: flex;
+  gap: var(--spacing-2);
+  background-color: var(--card);
+  padding: 2px 10px;
+  border-radius: 2rem;
+  box-shadow: var(--card-shadow);
+}
+
+.action-icon-btn.update-status-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  width: fit-content;
+  padding: 0 10px;
+  color: var(--text);
+}
+
+.action-icon-btn.update-status-btn:hover {
+  background-color: unset;
+  border-radius: unset;
+  border: unset;
+}
+
+.action-icon-btn.update-status-btn:hover::after {
+  border-radius: unset;
+  background-color: unset;
+}
+
+/* Profile status indicator styling */
+.profile-status {
+  position: relative;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  background-color: var(--card);
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: 2rem;
+  box-shadow: var(--card-shadow);
+  transition: background-color 0.3s ease;
+}
+
+/* Status-specific background colors */
+.profile-status.verified {
+  background-color: #e6f7e6; /* Solid light green */
+  border: 1px solid #43a047;
+}
+
+.profile-status.rejected {
+  background-color: #fdeaea; /* Solid light red */
+  border: 1px solid #e53935;
+}
+
+.profile-status.pending {
+  background-color: var(--background);
+  border: 1px solid var(--text-muted);
+}
+
+/* Profile status need-attention styling with animation */
+.profile-status.need-attention {
+  background-color: rgba(255, 153, 0, 0.25);
+  border: 1px solid rgba(255, 153, 0, 0.5);
+  animation: pulse-attention 2s infinite ease-in-out;
+}
+
+/* Pulse animation for need-attention status */
+@keyframes pulse-attention {
+  0% {
+    box-shadow: 0 0 0 0 var(--text-muted);
+  }
+  70% {
+    box-shadow: 0 0 8px 3px var(--background);
+  }
+  100% {
+    box-shadow: 0 0 0 0 var(--background);
+  }
+}
+
+.profile-status .status-icon.need-attention,
+.profile-status .status-text.need-attention {
+  color: #9c4500;
+}
+
+.light .profile-status .status-icon.need-attention,
+.light .profile-status .status-text.need-attention {
+  color: #ff9900;
+}
+/* Status icons styling */
+.status-icon {
+  width: 16px;
+  height: 16px;
+}

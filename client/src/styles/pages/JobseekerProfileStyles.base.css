@@ -1,0 +1,290 @@
+/* JobseekerProfile.css */
+.profile-create-container {
+  margin-left: 68px;
+  margin-top: 120px;
+}
+/* Step Journey Progress Bar */
+.step-journey-container {
+  position: relative;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+  width: 100%;
+  max-width: 900px;
+}
+
+/* Step markers and labels */
+.step-markers {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+
+/* Progress bar as connector */
+.step-markers::before {
+  content: "";
+  position: absolute;
+  top: 18px; /* Center with bubbles */
+  left: 18px; /* Start at center of first bubble */
+  right: 18px; /* End at center of last bubble */
+  height: 4px;
+  background-color: var(--text-muted);
+  z-index: 0;
+}
+
+.dark .step-markers::before {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Progress fill for connector */
+.step-progress-fill {
+  position: absolute;
+  top: 18px; /* Center with bubbles */
+  left: 18px; /* Start at center of first bubble */
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    #4caf50,
+    #8bc34a
+  ); /* Green gradient for completion */
+  border-radius: 4px;
+  transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.4);
+  z-index: 1;
+  /* animation: progressPulse 3s infinite; */
+}
+
+@keyframes progressPulse {
+  0% {
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.4);
+  }
+}
+
+.dark .step-progress-fill {
+  background: linear-gradient(90deg, #43a047, #66bb6a);
+  box-shadow: 0 0 15px rgba(76, 175, 80, 0.5);
+  animation: progressPulseDark 3s infinite;
+}
+
+@keyframes progressPulseDark {
+  0% {
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(76, 175, 80, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+  }
+}
+
+.step-marker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.step-bubble {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--text);
+  border: 2px solid var(--color-border);
+  color: var(--background);
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 1;
+  margin-bottom: 0.75rem;
+}
+
+.step-marker.completed .step-bubble {
+  background-color: #4caf50; /* Green for completed */
+  border-color: #2e7d32;
+  color: white;
+  transform: scale(1.05);
+  transition: transform 0.3s ease-out;
+}
+
+.step-marker.completed .step-bubble:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.3);
+}
+
+.step-marker.active .step-bubble {
+  background-color: #ffc107; /* Yellow for current */
+  border-color: #ff8f00;
+  color: #333;
+  transform: scale(1.15);
+  box-shadow: 0 0 0 5px rgba(255, 193, 7, 0.2);
+  animation: pulseYellow 2s infinite;
+}
+
+@keyframes pulseYellow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(255, 193, 7, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0);
+  }
+}
+
+.dark .step-marker.active .step-bubble {
+  box-shadow: 0 0 0 5px rgba(255, 193, 7, 0.3);
+  color: #111;
+}
+
+.step-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-align: center;
+  width: 110px;
+  transition: all 0.3s ease;
+  opacity: 0.8;
+}
+
+.step-marker.active .step-label {
+  color: #ff8f00; /* Yellow text for active step */
+  font-weight: 600;
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.step-marker.completed .step-label {
+  color: #4caf50; /* Green text for completed steps */
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.dark .step-marker.active .step-label {
+  color: #ffc107; /* Brighter yellow for dark mode */
+}
+
+.dark .step-marker.completed .step-label {
+  color: #66bb6a; /* Lighter green for dark mode */
+}
+
+/* Form content transition effect */
+.form-step-container {
+  animation: fadeInStep 0.4s ease;
+  margin-bottom: 0;
+}
+
+@keyframes fadeInStep {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .step-journey-container {
+    padding: 0 1rem;
+  }
+
+  .step-label {
+    font-size: 0.75rem;
+    width: 90px;
+  }
+
+  .step-bubble {
+    width: 32px;
+    height: 32px;
+    font-size: 0.8rem;
+  }
+
+  .step-markers {
+    height: 90px;
+  }
+
+  .step-markers::before {
+    top: 16px;
+    left: 16px;
+    right: 16px;
+  }
+
+  .step-progress-fill {
+    top: 16px;
+    left: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .step-journey-container {
+    padding: 0 0.5rem;
+    margin: 2rem auto;
+  }
+
+  .step-label {
+    width: 70px;
+    font-size: 0.7rem;
+    display: none;
+  }
+
+  .step-marker.active .step-label {
+    display: block;
+  }
+
+  .step-bubble {
+    width: 24px;
+    height: 24px;
+    font-size: 0.7rem;
+  }
+
+  .step-markers {
+    height: 60px;
+  }
+
+  .step-markers::before {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+  }
+
+  .step-progress-fill {
+    top: 12px;
+    left: 12px;
+  }
+}
+
+.form-card {
+  background-color: var(--background);
+  max-width: 1200px;
+  padding: var(--spacing-6);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--color-border);
+  margin: 0 auto 2rem auto;
+}
+
+.form-content {
+  margin-bottom: var(--spacing-10);
+}
+
+.form-step-container h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--heading);
+}

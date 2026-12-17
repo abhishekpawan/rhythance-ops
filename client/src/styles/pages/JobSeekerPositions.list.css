@@ -1,0 +1,284 @@
+.jsp-error-state h3 {
+  color: var(--failure);
+  margin-bottom: var(--spacing-2);
+}
+
+/* New classes for the updated structure */
+.jsp-positions-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.jsp-filter-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.jsp-tab {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: 9px 14px;
+  border: 2px solid var(--border);
+  border-radius: 9999px;
+  background: var(--card);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  font-weight: var(--font-weight-medium);
+  position: relative;
+  overflow: hidden;
+  font-size: var(--font-size-small);
+}
+
+.jsp-tab.active {
+  background: var(--primary);
+  color: var(--card);
+  border-color: var(--primary);
+  box-shadow: var(--card-shadow);
+}
+
+.jsp-count {
+  background: var(--text);
+  color: var(--background);
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: 9999px;
+  font-size: var(--font-size-tiny);
+  font-weight: var(--font-weight-bold);
+  min-width: 18px;
+  text-align: center;
+}
+
+.jsp-tab.active .jsp-count {
+  background: var(--card);
+  color: var(--text);
+  color: var(--primary);
+}
+
+.jsp-position-title-section {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+}
+
+.jsp-position-code {
+  font-size: var(--font-size-small);
+  color: var(--text-muted);
+  font-weight: var(--font-weight-medium);
+}
+
+.jsp-status-badge {
+  padding: var(--spacing-1) var(--spacing-3);
+  border-radius: 9999px;
+  font-size: var(--font-size-tiny);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: var(--spacing-2);
+}
+
+.jsp-status-badge.current {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.jsp-status-badge.past {
+  background: var(--text-muted);
+  color: var(--card);
+}
+
+.jsp-status-badge.future {
+  background: var(--pending-bg);
+  color: var(--pending);
+}
+
+.jsp-position-meta {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-top: var(--spacing-4);
+  padding-top: var(--spacing-4);
+  border-top: 1px solid var(--border);
+}
+
+.jsp-meta-tags {
+  display: flex;
+  gap: var(--spacing-2);
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.jsp-tag {
+  padding: var(--spacing-1) var(--spacing-2);
+  background: var(--background);
+  color: var(--text-muted);
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-tiny);
+  font-weight: var(--font-weight-medium);
+}
+
+.jsp-tag.employment-term {
+  background: var(--pending-bg);
+  color: var(--pending);
+}
+
+.jsp-loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  color: var(--text-muted);
+}
+
+.jsp-empty-icon {
+  color: var(--text-muted);
+  opacity: 0.5;
+  margin-bottom: var(--spacing-4);
+}
+
+/* ==================== PAGINATION STYLES ==================== */
+
+/* Pagination Controls */
+.jsp-pagination-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-4) 0;
+  border-top: 1px solid var(--border);
+  margin-top: var(--spacing-4);
+}
+
+.jsp-pagination-controls.top {
+  border-top: none;
+  border-bottom: 1px solid var(--border);
+  margin-top: 0;
+  margin-bottom: var(--spacing-4);
+}
+
+.jsp-pagination-info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.jsp-pagination-text {
+  color: var(--text-muted);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+}
+
+.jsp-pagination-size-selector {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.jsp-page-size-label {
+  color: var(--text-muted);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.jsp-page-size-select {
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right var(--spacing-2) center;
+  background-size: 10px;
+  padding-right: 24px;
+  min-width: 50px;
+}
+
+.jsp-page-size-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.2);
+}
+
+.dark .jsp-page-size-select:focus {
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.2);
+}
+
+.jsp-pagination-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.jsp-pagination-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  background: var(--card);
+  color: var(--text);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  outline: none;
+}
+
+.jsp-pagination-btn:hover:not(:disabled) {
+  background: var(--primary);
+  color: var(--card);
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.jsp-pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--border);
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+.jsp-page-numbers {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.jsp-page-number-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  background: var(--card);
+  color: var(--text);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  outline: none;
+}
+
+.jsp-page-number-btn:hover {
+  background: var(--border);
+  border-color: var(--text-muted);
+  transform: translateY(-1px);
+}
+
+.jsp-page-number-btn.active {
+  background: var(--primary);
+  color: var(--card);
+  border-color: var(--primary);
+  font-weight: var(--font-weight-bold);
+}

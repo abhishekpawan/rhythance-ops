@@ -1,0 +1,187 @@
+.jsp-skeleton-card-title {
+  width: 180px;
+  height: 16px;
+}
+
+.jsp-skeleton-card-code {
+  width: 60px;
+  height: 14px;
+}
+
+.jsp-skeleton-card-status {
+  width: 70px;
+  height: 22px;
+  margin-top: var(--spacing-2);
+}
+
+.jsp-skeleton-card-details {
+  margin-bottom: var(--spacing-4);
+}
+
+.jsp-skeleton-detail-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-2);
+}
+
+.jsp-skeleton-detail-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.jsp-skeleton-detail-text {
+  height: 14px;
+  flex: 1;
+}
+
+.jsp-skeleton-detail-text.short {
+  width: 120px;
+}
+
+.jsp-skeleton-detail-text.medium {
+  width: 160px;
+}
+
+.jsp-skeleton-detail-text.long {
+  width: 200px;
+}
+
+.jsp-skeleton-card-meta {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-top: var(--spacing-4);
+  padding-top: var(--spacing-4);
+  border-top: 1px solid var(--border);
+}
+
+.jsp-skeleton-meta-tags {
+  display: flex;
+  gap: var(--spacing-2);
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.jsp-skeleton-tag {
+  height: 20px;
+  border-radius: var(--border-radius);
+}
+
+.jsp-skeleton-tag.small {
+  width: 60px;
+}
+
+.jsp-skeleton-tag.medium {
+  width: 80px;
+}
+
+.jsp-skeleton-tag.large {
+  width: 100px;
+}
+
+/* Skeleton Filter Panel */
+.jsp-skeleton-filter-panel {
+  background: var(--card);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-4);
+  margin-bottom: var(--spacing-6);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border);
+}
+
+.jsp-skeleton-filter-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: var(--spacing-4);
+  align-items: end;
+}
+
+.jsp-skeleton-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.jsp-skeleton-filter-label {
+  width: 80px;
+  height: 12px;
+  margin-bottom: var(--spacing-1);
+}
+
+.jsp-skeleton-filter-input {
+  width: 100%;
+  height: 32px;
+  border-radius: var(--border-radius);
+}
+
+.jsp-skeleton-filter-button {
+  width: 80px;
+  height: 32px;
+  border-radius: var(--border-radius);
+}
+
+/* Animation variations for different skeleton elements */
+.jsp-skeleton-card:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.jsp-skeleton-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.jsp-skeleton-card:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.jsp-skeleton-card:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.jsp-skeleton-card:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Responsive adjustments for skeleton */
+@media (max-width: 768px) {
+  .jsp-skeleton-filter-row {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-3);
+  }
+
+  .jsp-skeleton-tabs {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .jsp-skeleton-tab {
+    min-width: 150px;
+  }
+}
+
+@media (max-width: 576px) {
+  .jsp-skeleton-card-title-section {
+    flex-direction: column;
+    gap: var(--spacing-2);
+    align-items: flex-start;
+  }
+
+  .jsp-skeleton-detail-text.long {
+    width: 140px;
+  }
+
+  .jsp-skeleton-detail-text.medium {
+    width: 120px;
+  }
+}
