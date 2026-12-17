@@ -247,3 +247,19 @@ export function applyDraftFilters(
 
   return query;
 }
+
+/**
+ * True when the person's name or e-mail holds the text (any capitals): the drafts list's creator and updater boxes. The
+ * person is a sign-in account as `loadDraftUsers` reads it (null when it could not be read).
+ */
+export function userMatches(
+  user: { name?: string; email?: string } | null | undefined,
+  text: string
+) {
+  if (!user) return false;
+  const searchTerm = text.toLowerCase();
+  return (
+    (!!user.name && user.name.toLowerCase().includes(searchTerm)) ||
+    (!!user.email && user.email.toLowerCase().includes(searchTerm))
+  );
+}

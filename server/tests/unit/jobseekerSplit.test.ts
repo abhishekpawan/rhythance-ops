@@ -28,6 +28,7 @@ import {
 import {
   applyDraftFilters,
   applyFilters,
+  userMatches,
 } from "../../src/services/jobseeker.filters.js";
 import {
   activateJobseekerActivity,
@@ -691,6 +692,21 @@ describe("applyDraftFilters (the drafts list)", () => {
       ["gte", "created_at"],
       ["lt", "created_at"],
     ]);
+  });
+});
+
+describe("userMatches (the drafts list's creator and updater boxes)", () => {
+  const person = { name: "Test Recruiter", email: "recruiter@example.test" };
+  it("finds the text in the name or the e-mail, in any capitals", () => {
+    expect(userMatches(person, "recruiter")).toBe(true);
+    expect(userMatches(person, "TEST REC")).toBe(true);
+    expect(userMatches(person, "example.test")).toBe(true);
+    expect(userMatches(person, "director")).toBe(false);
+  });
+  it("a person that could not be read matches nothing", () => {
+    expect(userMatches(null, "a")).toBe(false);
+    expect(userMatches(undefined, "a")).toBe(false);
+    expect(userMatches({ name: "", email: undefined }, "a")).toBe(false);
   });
 });
 

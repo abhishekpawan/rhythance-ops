@@ -1,6 +1,13 @@
 import { Request, Response } from "express";
 import { supabaseAdmin } from "../services/jobseeker.client.js";
-import { applyDraftFilters } from "../services/jobseeker.filters.js";
+import {
+  applyDraftFilters,
+  userMatches,
+} from "../services/jobseeker.filters.js";
+import {
+  loadDraftUsers,
+  type DraftUser,
+} from "../services/jobseeker.draftUsers.js";
 
 /**
  * @route GET /api/jobseekers/drafts
@@ -26,6 +33,56 @@ export const listJobseekerDrafts = async (req: Request, res: Response) => {
 
     const draftFilters = { search, emailFilter, dateFilter, createdDateFilter };
 
+    // The creator and updater boxes match the name or e-mail of a sign-in account, which the drafts table does not hold.
+    // The accounts behind the drafts the other filters leave are looked up first and the matching ones go into the query
+    // as an id list, so the counts and the page are of what matched (before, the page was cut first: inbox 43).
+    const users: { [key: string]: DraftUser | null } = {};
+    let creatorMatches: string[] | null = null;
+    let updaterMatches: string[] | null = null;
+    if (creatorFilter || updaterFilter) {
+      const { data: candidates, error: candidatesError } =
+        await applyDraftFilters(
+          supabaseAdmin
+            .from("jobseeker_profile_drafts")
+            .select("created_by_user_id, updated_by_user_id"),
+          draftFilters
+        );
+      if (candidatesError) {
+        console.error("Error fetching drafts:", candidatesError);
+        return res.status(500).json({ error: "Failed to fetch drafts" });
+      }
+      const idsOf = (field: "created_by_user_id" | "updated_by_user_id") =>
+        [
+          ...new Set(
+            (candidates || [])
+              .map((draft: Record<string, string | null>) => draft[field])
+              .filter(Boolean)
+          ),
+        ] as string[];
+      if (creatorFilter) {
+        const ids = idsOf("created_by_user_id");
+        await loadDraftUsers(ids, users);
+        creatorMatches = ids.filter((id) =>
+          userMatches(users[id], creatorFilter)
+        );
+      }
+      if (updaterFilter) {
+        const ids = idsOf("updated_by_user_id");
+        await loadDraftUsers(ids, users);
+        updaterMatches = ids.filter((id) =>
+          userMatches(users[id], updaterFilter)
+        );
+      }
+    }
+    const narrow = (query: any) => {
+      query = applyDraftFilters(query, draftFilters);
+      if (creatorMatches)
+        query = query.in("created_by_user_id", creatorMatches);
+      if (updaterMatches)
+        query = query.in("updated_by_user_id", updaterMatches);
+      return query;
+    };
+
     // Get total count (unfiltered)
     const { count: totalCount, error: totalCountError } = await supabaseAdmin
       .from("jobseeker_profile_drafts")
@@ -43,7 +100,7 @@ export const listJobseekerDrafts = async (req: Request, res: Response) => {
       .from("jobseeker_profile_drafts")
       .select("*", { count: "exact", head: true });
 
-    filteredCountQuery = applyDraftFilters(filteredCountQuery, draftFilters);
+    filteredCountQuery = narrow(filteredCountQuery);
 
     const { count: filteredCount, error: filteredCountError } =
       await filteredCountQuery;
@@ -75,7 +132,7 @@ export const listJobseekerDrafts = async (req: Request, res: Response) => {
       .select(selectedFields);
 
     // Apply filters to main query
-    mainQuery = applyDraftFilters(mainQuery, draftFilters);
+    mainQuery = narrow(mainQuery);
 
     // Apply pagination and execute query
     const { data: drafts, error } = await mainQuery
@@ -115,36 +172,11 @@ export const listJobseekerDrafts = async (req: Request, res: Response) => {
     ];
     const allUserIds = [...new Set([...creatorIds, ...updaterIds])];
 
-    // Fetch user details for all users
-    const userDetailsMap: { [key: string]: any } = {};
-
-    for (const userId of allUserIds) {
-      try {
-        const { data: userData, error: userError } =
-          await supabaseAdmin.auth.admin.getUserById(userId);
-        if (!userError && userData?.user) {
-          const user = userData.user;
-          userDetailsMap[userId] = {
-            id: user.id,
-            email: user.email,
-            name:
-              user.user_metadata?.full_name ||
-              user.user_metadata?.name ||
-              user.email?.split("@")[0] ||
-              "Unknown",
-            userType: user.user_metadata?.user_type || "Unknown",
-            createdAt: user.created_at,
-            updatedAt: user.updated_at,
-          };
-        }
-      } catch (userFetchError) {
-        console.error(`Error fetching user ${userId}:`, userFetchError);
-        userDetailsMap[userId] = null;
-      }
-    }
+    // Fetch user details for all users (the ones the filter boxes already looked up are kept)
+    const userDetailsMap = await loadDraftUsers(allUserIds, users);
 
     // Transform drafts format to match client expectations
-    let formattedDrafts = drafts.map((draft: any) => {
+    const formattedDrafts = drafts.map((draft: any) => {
       const formattedDraft = {
         id: draft.id,
         user_id: draft.user_id,
@@ -165,38 +197,7 @@ export const listJobseekerDrafts = async (req: Request, res: Response) => {
       return formattedDraft;
     });
 
-    // Apply creator and updater filters (these need to be done after user details are fetched)
-    if (creatorFilter) {
-      formattedDrafts = formattedDrafts.filter((draft) => {
-        const creator = draft.creatorDetails;
-        if (!creator) return false;
-        const searchTerm = creatorFilter.toLowerCase();
-        return (
-          (creator.name && creator.name.toLowerCase().includes(searchTerm)) ||
-          (creator.email && creator.email.toLowerCase().includes(searchTerm))
-        );
-      });
-    }
-
-    if (updaterFilter) {
-      formattedDrafts = formattedDrafts.filter((draft) => {
-        const updater = draft.updaterDetails;
-        if (!updater) return false;
-        const searchTerm = updaterFilter.toLowerCase();
-        return (
-          (updater.name && updater.name.toLowerCase().includes(searchTerm)) ||
-          (updater.email && updater.email.toLowerCase().includes(searchTerm))
-        );
-      });
-    }
-
-    // Note: If creator/updater filters are applied, the pagination might not be accurate
-    // This is a limitation when filtering by related data that requires additional API calls
-    const finalCount =
-      creatorFilter || updaterFilter
-        ? formattedDrafts.length
-        : filteredCount || 0;
-    const totalPages = Math.ceil(finalCount / limit);
+    const totalPages = Math.ceil((filteredCount || 0) / limit);
     const hasNextPage = page < totalPages;
     const hasPrevPage = page > 1;
 
@@ -206,7 +207,7 @@ export const listJobseekerDrafts = async (req: Request, res: Response) => {
         page,
         limit,
         total: totalCount || 0,
-        totalFiltered: finalCount,
+        totalFiltered: filteredCount || 0,
         totalPages,
         hasNextPage,
         hasPrevPage,

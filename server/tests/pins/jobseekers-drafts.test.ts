@@ -10,8 +10,9 @@
 // The screens: the Drafts page and the staff Create Profile form are for admin, recruiter, recruiter manager and director;
 // a jobseeker's own Create Profile form saves its first draft through `PUT /api/profile/draft` (see
 // profile-draft-and-email.test.ts), which is also how these pins make a jobseeker's draft.
-// Inbox 43: the creator and updater filters of the list are applied after the page was cut, so a page can be short or empty
-// while the filtered total (a count of that page) is wrong; pinned as it is.
+// Inbox 43: the creator and updater filters of the list are applied in the query, before the page is cut, so a page is full
+// and the filtered total and the page count are of what matched (R-9b; before, the page was cut first and the total was a
+// count of that page).
 //
 // Three drafts are seeded (recruiter's, recruiter manager's, Casey's): saving a draft as one of those owners changes the
 // seeded row, so the sweep writes the three back. Everything else is made here and removed.
@@ -147,7 +148,7 @@ describe("GET /api/jobseekers/drafts", () => {
     await pin(DIR, 2, "the filters", out);
   });
 
-  it("paging, and the creator and updater filters that are applied after the page is cut (inbox 43)", async () => {
+  it("paging, and the creator and updater filters that are applied before the page is cut (inbox 43)", async () => {
     const out: Record<string, unknown> = {};
     for (const [name, q] of [
       ["one to a page, page 1", { limit: "1" }],
@@ -160,21 +161,37 @@ describe("GET /api/jobseekers/drafts", () => {
       ["not numbers", { page: "abc", limit: "xyz" }],
       ["a decimal", { limit: "2.9" }],
       [
-        "a creator on page 1 of one",
+        "a creator (two drafts match) on page 1 of one",
         { limit: "1", creatorFilter: "Test Recruiter" },
       ],
       [
-        "the same creator on page 3, where the draft is",
+        "the same creator on page 2, where the second draft is",
+        { limit: "1", page: "2", creatorFilter: "Test Recruiter" },
+      ],
+      [
+        "the same creator on page 3, past the matches",
         { limit: "1", page: "3", creatorFilter: "Test Recruiter" },
       ],
       ["a creator that matches nothing", { creatorFilter: "zzz" }],
       [
-        "an updater on page 2 of one",
+        "an updater on page 1 of one",
+        { limit: "1", updaterFilter: "Director" },
+      ],
+      [
+        "an updater on page 2, past the match",
         { limit: "1", page: "2", updaterFilter: "Director" },
+      ],
+      [
+        "a creator and an e-mail text together",
+        { creatorFilter: "Test Recruiter", emailFilter: "draft.one" },
+      ],
+      [
+        "a creator and an updater together",
+        { creatorFilter: "Test Recruiter", updaterFilter: "Director" },
       ],
     ] as Array<[string, Record<string, string>]>)
       out[name] = brief(await call("admin", list(q)));
-    await pin(DIR, 3, "paging and the late filters", out);
+    await pin(DIR, 3, "paging and the creator and updater filters", out);
   });
 });
 

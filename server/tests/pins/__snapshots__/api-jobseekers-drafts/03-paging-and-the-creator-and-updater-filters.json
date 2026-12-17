@@ -200,20 +200,27 @@
       "hasPrevPage": false
     }
   },
-  "a creator on page 1 of one": {
+  "a creator (two drafts match) on page 1 of one": {
     "status": 200,
-    "drafts": [],
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004002",
+        "email": "",
+        "creator": "Test Recruiter Manager",
+        "updater": "Test Recruiter Director"
+      }
+    ],
     "pagination": {
       "page": 1,
       "limit": 1,
       "total": 3,
-      "totalFiltered": 0,
-      "totalPages": 0,
-      "hasNextPage": false,
+      "totalFiltered": 2,
+      "totalPages": 2,
+      "hasNextPage": true,
       "hasPrevPage": false
     }
   },
-  "the same creator on page 3, where the draft is": {
+  "the same creator on page 2, where the second draft is": {
     "status": 200,
     "drafts": [
       {
@@ -224,13 +231,26 @@
       }
     ],
     "pagination": {
+      "page": 2,
+      "limit": 1,
+      "total": 3,
+      "totalFiltered": 2,
+      "totalPages": 2,
+      "hasNextPage": false,
+      "hasPrevPage": true
+    }
+  },
+  "the same creator on page 3, past the matches": {
+    "status": 200,
+    "drafts": [],
+    "pagination": {
       "page": 3,
       "limit": 1,
       "total": 3,
-      "totalFiltered": 1,
-      "totalPages": 1,
+      "totalFiltered": 2,
+      "totalPages": 2,
       "hasNextPage": false,
-      "hasPrevPage": true
+      "hasPrevPage": false
     }
   },
   "a creator that matches nothing": {
@@ -246,7 +266,7 @@
       "hasPrevPage": false
     }
   },
-  "an updater on page 2 of one": {
+  "an updater on page 1 of one": {
     "status": 200,
     "drafts": [
       {
@@ -257,13 +277,66 @@
       }
     ],
     "pagination": {
+      "page": 1,
+      "limit": 1,
+      "total": 3,
+      "totalFiltered": 1,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "an updater on page 2, past the match": {
+    "status": 200,
+    "drafts": [],
+    "pagination": {
       "page": 2,
       "limit": 1,
       "total": 3,
       "totalFiltered": 1,
       "totalPages": 1,
       "hasNextPage": false,
-      "hasPrevPage": true
+      "hasPrevPage": false
+    }
+  },
+  "a creator and an e-mail text together": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004001",
+        "email": "draft.one@example.test",
+        "creator": "Test Recruiter",
+        "updater": "Test Recruiter"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 3,
+      "totalFiltered": 1,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "a creator and an updater together": {
+    "status": 200,
+    "drafts": [
+      {
+        "id": "00000000-0000-4000-8000-000000004002",
+        "email": "",
+        "creator": "Test Recruiter Manager",
+        "updater": "Test Recruiter Director"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 3,
+      "totalFiltered": 1,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPrevPage": false
     }
   }
 }
