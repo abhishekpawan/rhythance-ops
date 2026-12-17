@@ -13,7 +13,8 @@ interface ProfileDemoAutoFillContext {
   methods: UseFormReturn<JobseekerProfileFormData>;
   currentStep: number;
   totalSteps: number;
-  stepLabel: string;
+  getStepLabelKey: (step: number) => string;
+  t: (key: string) => string;
   setIsEmailAvailable: (value: boolean | null) => void;
   handleContinue: () => Promise<void>;
 }
@@ -22,7 +23,8 @@ export function useProfileDemoAutoFill({
   methods,
   currentStep,
   totalSteps,
-  stepLabel,
+  getStepLabelKey,
+  t,
   setIsEmailAvailable,
   handleContinue,
 }: ProfileDemoAutoFillContext) {
@@ -73,7 +75,7 @@ export function useProfileDemoAutoFill({
   return (
     <DemoAutoFillWidget
       title="Job Seeker Form"
-      stepBadge={stepLabel}
+      stepBadge={t(getStepLabelKey(currentStep))}
       currentStep={currentStep}
       totalSteps={totalSteps}
       fields={getJobseekerFieldsForStep(currentStep, activeDemoPreset)}
