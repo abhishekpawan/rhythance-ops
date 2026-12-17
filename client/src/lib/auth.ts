@@ -365,20 +365,16 @@ export const updatePasswordWithResetToken = async (password: string) => {
   const { data: sessionData } = await supabase.auth.getSession();
 
   if (sessionData.session) {
-    // Try the direct Supabase update with the active session
     const { error: directError } = await supabase.auth.updateUser({ password });
 
     if (!directError) {
       return { success: true };
     }
 
-    // If direct update fails, try the API
     const result = await updatePasswordAPI(password);
     return { success: true, ...result };
   }
 
-  // If no active session, check URL tokens
-  // First check the URL hash for tokens
   const hashParams = new URLSearchParams(window.location.hash.substring(1));
   const accessToken = hashParams.get("access_token");
 
@@ -388,14 +384,12 @@ export const updatePasswordWithResetToken = async (password: string) => {
 
   // Handle case where we have access token in the hash (post Supabase redirect)
   if (accessToken) {
-    // Set the session with hash tokens
     await supabase.auth.setSession({
       access_token: accessToken,
       refresh_token: hashParams.get("refresh_token") || "",
     });
 
-    // The direct update first, as above: the server route needs a staff session that passed the phone
-    // code, which a reset link's session has not
+    // directly first: the server route needs a staff session's phone code, which a reset link has not
     const { error: hashDirectError } = await supabase.auth.updateUser({
       password,
     });
@@ -403,14 +397,12 @@ export const updatePasswordWithResetToken = async (password: string) => {
       return { success: true };
     }
 
-    // Call the API to update the password
     const result = await updatePasswordAPI(password);
     return { success: true, ...result };
   }
 
   // Handle case where we have a direct token from the URL
   if (recoveryToken) {
-    // First try to verify the token
     const { error } = await supabase.auth.verifyOtp({
       token_hash: recoveryToken,
       type: "recovery",
@@ -422,7 +414,6 @@ export const updatePasswordWithResetToken = async (password: string) => {
       );
     }
 
-    // Now update the password with the new session
     const { error: updateError } = await supabase.auth.updateUser({ password });
     if (updateError) throw updateError;
 
