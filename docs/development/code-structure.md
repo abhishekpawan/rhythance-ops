@@ -4,7 +4,7 @@
 
 **No source file over 300 lines** (TypeScript, TSX and CSS). A longer file is split by responsibility: data fetching into hooks or services, pure calculations into their own files, repeated markup into shared components, and CSS by section. JSON translation files follow the same idea by module (see [translations.md](translations.md)).
 
-The rule is applied module by module. **Done: dashboard (Nov 2026), reports (Nov 2026), support tickets (Nov 2026), admin pages / calendar / email previews / training (Nov 2026), timesheets (Nov 2026), invoices (Nov 2026), clients (Nov 2026), consent (Nov 2026), positions (Dec 2026).** Other modules still have larger files; split one when you next work on it. `scripts/check-file-size.sh` (a ratchet against `scripts/file-size-baseline.txt`) stops any file from growing or a new one from passing 300 lines; see [testing.md](testing.md).
+The rule is applied module by module. **Done: dashboard (Nov 2026), reports (Nov 2026), support tickets (Nov 2026), admin pages / calendar / email previews / training (Nov 2026), timesheets (Nov 2026), invoices (Nov 2026), clients (Nov 2026), consent (Nov 2026), positions (Dec 2026), jobseekers (Dec 2026), auth and users (Dec 2026).** Other modules still have larger files; split one when you next work on it. `scripts/check-file-size.sh` (a ratchet against `scripts/file-size-baseline.txt`) stops any file from growing or a new one from passing 300 lines; see [testing.md](testing.md).
 
 ## The routine for one module
 
@@ -213,6 +213,27 @@ R-8b (Positions "b", Dec 2026) changed some on purpose, each listed in its sessi
 The pages' hooks run in the order the old components had them, with the same dependency lists (the setters now arrive through a context object, so some effects carry an `eslint-disable-next-line react-hooks/exhaustive-deps` line that says so). `prune-imports.mjs` (in `ops/scripts/`) removes the imports a split leaves unused. `userProfile.css` and the user's own page belong to module 10.
 
 Safety net for this module (R-9): `server/tests/pins/jobseekers-*.test.ts`, `profile-draft-and-email.test.ts` (all seventeen endpoints), `server/tests/unit/jobseeker*.test.ts`, and `e2e/tests/jobseekers-*.spec.ts`, `jobseeker-documents.spec.ts` (en and fr, with the request bodies). The split (R-9s) changed none of their stored answers or request bodies; `jobseekerSplit.test.ts` and `profileSplit.test.ts` add the cases for the pure parts.
+
+## Auth and users module (R-10s)
+
+| Where | What |
+| --- | --- |
+| `server/src/routes/auth.ts` | Only mounts five routers in the order the routes had in one file: sign-up, session (logout, resend verification, me), password (reset, update), welcome mails, first-login reminder. The sign-in, phone, sign-in code, onboarding and lookup routes keep their own files (`authSignIn.ts`, `authPhone.ts`, `authSignInCode.ts`, `authOnboarding.ts`, `authLookups.ts`), mounted by `index.ts` as before |
+| `server/src/routes/auth.<part>.ts` | `supabase` (the service-role client the parts share), `register` (+ `register.activity`: the sign-up activity entry), `session`, `password` (`update-password` still runs `staffSessionGate` after its own token check), `welcomeMail` (`send-confirmation-welcome`) with `employmentAgreement` (the consent record and e-mail of the agreement, a function of the same statements that adds its e-mail to the list), `reminder` (`first-login-reminder`). Every route keeps its middleware in the same order |
+| `server/src/routes/user.ts` | Only mounts the five routers in the original order (`/api/users`: list and one user, manager, roles, invite recruiter, resend invitation) |
+| `server/src/routes/user.<part>.ts` | `supabase`, `activity` (the four activity entries), `format` (the row types, `formatAuthUser`, `applyUserFilters`: pure, the list's filters as they were inline), `list` (`GET /` and `GET /:id`), `manager`, `roles`, `invite`, `resend` |
+| `client/src/lib/auth.ts`, `roles.ts`, `demoLogin.ts` | `roles.ts` holds the role rules and the user types (every name is still exported from `auth.ts`, which keeps the session functions, so no import changed); **`demoLogin.ts` is demo only**, so `auth.ts` is the same file on every branch |
+| `client/src/pages/Authentication/Login.tsx`, `hooks/useDemoLogin.tsx` | **The demo button, handlers and modal are `hooks/useDemoLogin.tsx` (demo only, never on the four production branches).** `Login.tsx` holds three demo lines (the import, the call ending `// demo only`, and the two JSX lines `{demoLoginSection}` and `{demoLoginModal}`); `ops/scripts/login-prod.py` makes the production file from it (the `sync.sh` `DEMO_PAGES` and `DEMO_ONLY` entries) |
+| `Signup.tsx`, `signup/`, `signupSchema.ts` | Sign-up: six hooks (state, form, availability checks, phone effects, the code steps, submit) and nine sections (the fields, the footer, the brand column); `signupSchema.ts` builds the schema from `t` |
+| `CompleteSignup.tsx`, `completeSignup/`, `completeSignupSchema.ts` | The invited person's page: six hooks (state, form, phone, code, the invitation check, submit) and seven sections (the three states and the form's fields) |
+| `ResetPassword.tsx`, `resetPassword/`, `resetPasswordSchema.ts` | Four hooks (state, the token check, form, submit) and the four states as sections |
+| `client/src/pages/AllUsersManagement.tsx`, `allUsersManagement/` | The All Users page: hooks for the state, the filters from the address, the list and its paging, the manager choices, the raw-metadata helpers, the roles window, the manager window and the invite-again button; sections for the header, both pagination bars, the table head and body and the two windows |
+| `client/src/pages/RecruiterHierarchy.tsx`, `recruiterHierarchy/` | The page; the four components it defined below itself (`OrgSection`, `OrgSectionSkeleton`, `NestedReportsSection`, `PersonCard`) are one file each |
+| `client/src/styles/pages/AllUsersManagement.css`, `RecruiterHierarchy.css`, `userProfile.css` | Each only imports its parts (`.base`, `.badges`; `.base`, `.card`, `.skeleton`; `.base`, `.animations`) in the original order. Prettier writes hexadecimal colours in lower case, so the built CSS equals the old one except the letter case of those values |
+
+The hooks run in the order the old components had them, with the same dependency lists (the setters now arrive through a context object, so some effects carry an `eslint-disable-next-line react-hooks/exhaustive-deps` line that says so). The sign-up and the invited sign-up still have their own copy of the phone-code logic: merging them is R-10b. `UserProfile.tsx` and `InviteRecruiter.tsx` were under 300 lines and are unchanged.
+
+Safety net for this module (R-10): `server/tests/pins/auth-*.test.ts`, `users-*.test.ts` (the 23 endpoints), `server/tests/unit/auth*.test.ts`, `userSplit.test.ts` (the lifted list formatter and filters) and `e2e/tests/sign-in.spec.ts`, `auth-sign-up.spec.ts`, `users-admin.spec.ts` (en and fr). The split (R-10s) changed none of their stored answers.
 
 ## Shared UI pieces (`client/src/components/`)
 
