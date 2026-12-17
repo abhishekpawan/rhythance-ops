@@ -24,12 +24,8 @@ export const DROPDOWN_OPTIONS_ROLES: AccessRole[] = [
 
 export const ALL_USERS_ROLES: AccessRole[] = ["admin", "recruiter_director"];
 export const RECRUITER_HIERARCHY_ROLES: AccessRole[] = ["admin", "recruiter_director"];
-export const INVITE_INTERNAL_USER_ROLES: AccessRole[] = [
-  "admin",
-  "recruiter_manager",
-  "accountant_manager",
-  "recruiter_director",
-];
+// Admin only: POST /api/users/invite-recruiter and resend-invitation refuse every other role (inbox 172)
+export const INVITE_INTERNAL_USER_ROLES: AccessRole[] = ["admin"];
 
 export const JOBSEEKER_LIST_ROLES: AccessRole[] = [
   "admin",

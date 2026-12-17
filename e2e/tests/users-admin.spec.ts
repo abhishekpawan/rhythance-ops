@@ -1,5 +1,5 @@
 // Users and roles, the screens (R-10, gate), in English and in French:
-//   /all-users-management   the list with its filters and paging, the role window, the manager window, "invite again"
+//   /all-users-management   the list with its filters and paging, the role window, the manager window, "invite again" (the admin only)
 //   /invite-recruiter       the invitation form
 //   /recruiter-hierarchy    the chart of admins, managers and the people under them
 //   /profile                the signed-in person's own page (a screen of Auth and users since R-9)
@@ -76,13 +76,8 @@ async function listRows(page: Page, rows: number) {
 
 // REPORTS-style access, from client/src/constants/accessControl.ts
 const MAY_OPEN_USERS = new Set(["admin", "superadmin", "recruiter_director"]);
-const MAY_OPEN_INVITE = new Set([
-  "admin",
-  "superadmin",
-  "recruiter_manager",
-  "accountant_manager",
-  "recruiter_director",
-]);
+// the server lets only the admin invite (inbox 172), so the screen opens for the admin only
+const MAY_OPEN_INVITE = new Set(["admin", "superadmin"]);
 
 const FILTERS: Array<[string, string, number]> = [
   ["recruiter addresses", "?email=recruiter.", 5],
@@ -288,6 +283,33 @@ for (const language of ["en", "fr"] as const) {
     );
   });
 
+  // The recruiter director opens the list but cannot invite: the server answers the admin only (inbox 172), so the
+  // screen shows the "Invited" badge and no "Invite Again" button.
+  base.describe(`the list for the recruiter director in ${language}`, () => {
+    base.use({ language });
+    base.afterEach(() => sweepAccounts());
+
+    base(
+      "an invited recruiter shows 'Invited' and no button to invite again",
+      async ({ page }) => {
+        const made = await makeAccount({
+          tag: "invited.director",
+          type: "recruiter",
+          name: "Invited Director Journey",
+          confirmed: false,
+          userMetadata: { onboarding_complete: false },
+        });
+        await signIn(page, staff.recruiter_director, true);
+        await page.goto(`${LIST}?email=${made.email}`);
+        await listRows(page, 1);
+        await expect(page.locator(".onboarding-badge.invited")).toBeVisible();
+        await expect(
+          page.getByRole("button", { name: W.inviteAgain })
+        ).toHaveCount(0);
+      }
+    );
+  });
+
   base.describe(`invite a recruiter in ${language}`, () => {
     base.use({ language, storageState: ".auth/admin.json" });
     base.afterEach(() => sweepAccounts("journey.invite@example.test"));
@@ -390,37 +412,29 @@ for (const language of ["en", "fr"] as const) {
   });
 }
 
-base.describe("what the invite screen offers and the server allows", () => {
-  base.use({ language: "en" });
-  base.afterEach(() => sweepAccounts("journey.refused@example.test"));
+base.describe(
+  "the invite screen is for the admin only, like the server",
+  () => {
+    base.use({ language: "en" });
 
-  // The screen opens for the recruiter manager, the accountant manager and the recruiter director; the server answers
-  // only the admin (inbox row from R-10). The screen shows the server's refusal and nothing is made.
-  for (const key of [
-    "recruiter_manager",
-    "accountant_manager",
-    "recruiter_director",
-  ]) {
-    base(`${key} opens the form, sends it and is refused`, async ({ page }) => {
-      await signIn(page, staff[key], true);
-      const calls = watchCalls(page);
-      await page.goto(INVITE);
-      await page.locator("#name").fill("Refused Journey");
-      await page.locator("#email").fill("journey.refused@example.test");
-      await page.getByRole("button", { name: "Send Invite" }).click();
-      await expect(page.locator(".error-container")).toBeVisible();
-      const sent = calls.of("POST", /invite-recruiter$/);
-      expect(sent).toHaveLength(1);
-      expect((await sent[0].response())!.status()).toBe(403);
-      expect(
-        await accountByEmail("journey.refused@example.test")
-      ).toBeUndefined();
-      expect(
-        await page.locator(".error-container").innerText()
-      ).toMatchSnapshot(["users", "invite-refused.en.txt"]);
-    });
+    // The recruiter manager, the accountant manager and the recruiter director used to open the form and be refused by the
+    // server after the last step (inbox 172): the screen sends them to the dashboard and nothing is sent.
+    for (const key of [
+      "recruiter_manager",
+      "accountant_manager",
+      "recruiter_director",
+    ]) {
+      base(`${key} cannot open the form`, async ({ page }) => {
+        await signIn(page, staff[key], true);
+        const calls = watchCalls(page);
+        await page.goto(INVITE);
+        await expect(page).toHaveURL(/\/dashboard$/);
+        await expect(page.locator("#email")).toHaveCount(0);
+        expect(calls.of("POST", /invite-recruiter$/)).toHaveLength(0);
+      });
+    }
   }
-});
+);
 
 // keep the unused import honest: the password is the one every account of the seed has
 void PASSWORD;

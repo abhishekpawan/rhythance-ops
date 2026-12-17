@@ -684,7 +684,7 @@ export function AllUsersManagement() {
                             const onboardingComplete = getOnboardingCompleteFromRaw(user.raw as Record<string, unknown>);
                             const isInvited = onboardingComplete === false;
                             
-                            if (isInvited) {
+                            if (isInvited && isAdmin) {
                               return (
                                 <button
                                   className="button secondary small"

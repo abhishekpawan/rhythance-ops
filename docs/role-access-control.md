@@ -37,7 +37,7 @@ These rules map directly to the hamburger menu pages and route guards.
 | --- | --- |
 | All Users | `admin`, `recruiter_director` |
 | Recruiter Hierarchy | `admin`, `recruiter_director` |
-| Invite Recruiter/Accountant | `admin`, `recruiter_manager`, `accountant_manager`, `recruiter_director` |
+| Invite Recruiter/Accountant | `admin` (the server's invite and resend-invitation routes answer the admin only, so the screen is the admin's; since DEV-14, inbox 172) |
 
 ### Jobseekers
 
@@ -188,7 +188,7 @@ These are not the page-level rules. They must be enforced separately inside page
 | Delete Client | `admin`, `recruiter_manager`, `recruiter_director` |
 | Delete Position | `admin`, `recruiter_manager`, `recruiter_director` |
 | Remove assigned jobseeker from a position | `admin`, `recruiter_manager`, `recruiter_director` |
-| Invite Recruiter/Accountant submit action | `admin`, `recruiter_manager`, `accountant_manager`, `recruiter_director` |
+| Invite Recruiter/Accountant submit action, and "Invite Again" on the All Users page | `admin` |
 | Edit Single Timesheet | `admin`, `recruiter`, `bookkeeper`, `recruiter_manager`, `recruiter_director` |
 | Delete Timesheet | `admin`, `bookkeeper`, `recruiter_manager`, `recruiter_director` |
 | Edit Invoice | `admin`, `accountant_manager`, `bookkeeper` |
@@ -203,7 +203,7 @@ The tables above describe the **UI**. On the server, `authorizeRoles(["recruiter
 | --- | --- | --- |
 | Create consent request | super admin | super admin only (the same since R-7b; before, the UI offered it to four roles and the others were refused with a 403 after the last step) |
 | Dropdown options (add, change, delete) | admin, recruiter manager, accountant manager, recruiter director | admin only; reading is open to every internal role |
-| Invite / resend invitation | admin, recruiter manager, accountant manager, recruiter director | admin only |
+| Invite / resend invitation | admin | admin only (the same since DEV-14, inbox 172; before, the screen was open to the recruiter manager, the accountant manager and the recruiter director, who were refused after filling the form, and the director saw an "Invite Again" button that failed) |
 | Consent templates (create, delete) | super admin | admin |
 | Reports, invoices | roles in the tables above | any internal role |
 | Clients and positions (`GET /api/clients`, `GET /api/positions`) | All Clients: `admin`, `recruiter_manager`, `accountant_manager`, `recruiter_director`, `sales`; All Positions: as in the Positions table | any internal role, so `recruiter` and `bookkeeper` can read the client list although they do not see the All Clients page. **Intended, not a gap:** the timesheet, invoice, report, consent and position screens read the lists to fill pickers. Changing a client or position is limited to the roles in the tables above. |
