@@ -394,6 +394,15 @@ export const updatePasswordWithResetToken = async (password: string) => {
       refresh_token: hashParams.get("refresh_token") || "",
     });
 
+    // The direct update first, as above: the server route needs a staff session that passed the phone
+    // code, which a reset link's session has not
+    const { error: hashDirectError } = await supabase.auth.updateUser({
+      password,
+    });
+    if (!hashDirectError) {
+      return { success: true };
+    }
+
     // Call the API to update the password
     const result = await updatePasswordAPI(password);
     return { success: true, ...result };
