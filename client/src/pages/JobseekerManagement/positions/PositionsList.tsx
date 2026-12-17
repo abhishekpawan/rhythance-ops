@@ -1,3 +1,4 @@
+import { EmptyState } from "../../../components/EmptyState";
 import { positionOptionLabel } from "../../../utils/positionDisplay";
 import { Briefcase, Building, MapPin, Calendar, Clock } from "lucide-react";
 import type { useJobSeekerPositionsState } from "./useJobSeekerPositionsState";
@@ -39,17 +40,18 @@ export function PositionsList(
       ) : (
         <div className="jsp-positions-list">
           {assignments.length === 0 ? (
-            <div className="jsp-empty-state">
-              <Briefcase size={48} className="jsp-empty-icon" />
-              <h3>{t("jobSeekerPositions.emptyState.noPositionsFound")}</h3>
-              <p>
-                {activeTab === "all"
+            <EmptyState
+              className="jsp-empty-state"
+              icon={<Briefcase size={48} className="jsp-empty-icon" />}
+              title={t("jobSeekerPositions.emptyState.noPositionsFound")}
+              description={
+                activeTab === "all"
                   ? t("jobSeekerPositions.emptyState.noAssignments")
                   : t("jobSeekerPositions.emptyState.noTabPositions", {
                       status: activeTab,
-                    })}
-              </p>
-            </div>
+                    })
+              }
+            />
           ) : (
             assignments.map((assignment) => (
               <div

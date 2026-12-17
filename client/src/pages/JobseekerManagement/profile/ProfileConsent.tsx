@@ -1,3 +1,4 @@
+import { EmptyState } from "../../../components/EmptyState";
 import { jobseekerOptionLabel } from "../../../utils/jobseekerDisplay";
 import { SkeletonCard } from "./SkeletonCard";
 import {
@@ -70,11 +71,12 @@ export function ProfileConsent(
           ) : (
             <div className="jsp-consent-list">
               {consentRecords.length === 0 ? (
-                <div className="jsp-empty-state">
-                  <FileCheck size={48} className="jsp-empty-icon" />
-                  <h3>{t("jobSeekerProfile.noConsentRecords")}</h3>
-                  <p>{t("jobSeekerProfile.noConsentMessage")}</p>
-                </div>
+                <EmptyState
+                  className="jsp-empty-state"
+                  icon={<FileCheck size={48} className="jsp-empty-icon" />}
+                  title={t("jobSeekerProfile.noConsentRecords")}
+                  description={t("jobSeekerProfile.noConsentMessage")}
+                />
               ) : (
                 consentRecords.map((record) => (
                   <div

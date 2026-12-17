@@ -1,3 +1,4 @@
+import { EmptyState } from "../../../components/EmptyState";
 import { positionOptionLabel } from "../../../utils/positionDisplay";
 import { SkeletonCard } from "./SkeletonCard";
 import {
@@ -73,11 +74,12 @@ export function ProfilePositions(
           ) : (
             <div className="jsp-positions-list">
               {assignments.length === 0 ? (
-                <div className="jsp-empty-state">
-                  <Briefcase size={48} className="jsp-empty-icon" />
-                  <h3>{t("jobSeekerProfile.noPositionsFound")}</h3>
-                  <p>{t("jobSeekerProfile.noPositionsMessage")}</p>
-                </div>
+                <EmptyState
+                  className="jsp-empty-state"
+                  icon={<Briefcase size={48} className="jsp-empty-icon" />}
+                  title={t("jobSeekerProfile.noPositionsFound")}
+                  description={t("jobSeekerProfile.noPositionsMessage")}
+                />
               ) : (
                 assignments.map((assignment) => (
                   <div

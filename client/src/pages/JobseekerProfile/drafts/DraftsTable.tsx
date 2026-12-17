@@ -1,3 +1,4 @@
+import { EmptyState } from "../../../components/EmptyState";
 import { Clock, User, Pencil, Trash2 } from "lucide-react";
 import type { useDraftsState } from "./useDraftsState";
 import type { createDraftsHandlers } from "./createDraftsHandlers";
@@ -200,19 +201,22 @@ export function DraftsTable(
             ) : drafts.length === 0 ? (
               <tr>
                 <td colSpan={6} className="empty-state-cell">
-                  <div className="empty-state">
-                    <p>{t("jobseekerDrafts.emptyState.noDraftsFound")}</p>
-                    <button
-                      className="button primary"
-                      onClick={() =>
-                        navigate("/profile/create", {
-                          state: { isNewForm: true },
-                        })
-                      }
-                    >
-                      {t("jobseekerDrafts.emptyState.createNewProfile")}
-                    </button>
-                  </div>
+                  <EmptyState
+                    className="empty-state"
+                    description={t("jobseekerDrafts.emptyState.noDraftsFound")}
+                    action={
+                      <button
+                        className="button primary"
+                        onClick={() =>
+                          navigate("/profile/create", {
+                            state: { isNewForm: true },
+                          })
+                        }
+                      >
+                        {t("jobseekerDrafts.emptyState.createNewProfile")}
+                      </button>
+                    }
+                  />
                 </td>
               </tr>
             ) : (

@@ -1,3 +1,4 @@
+import { EmptyState } from "../../../components/EmptyState";
 import { getExpiryStatus, getExpiryIcon } from "./expiryHelpers";
 import { getClickableRowProps } from "../../../hooks/useClickableTableRow";
 import { Eye } from "lucide-react";
@@ -35,9 +36,10 @@ export function SinPermitTableBody(
         ) : profiles.length === 0 ? (
           <tr>
             <td colSpan={11} className="empty-state-cell">
-              <div className="empty-state">
-                <p>{t("sinWorkPermitManagement.emptyState.noProfiles")}</p>
-              </div>
+              <EmptyState
+                className="empty-state"
+                description={t("sinWorkPermitManagement.emptyState.noProfiles")}
+              />
             </td>
           </tr>
         ) : (

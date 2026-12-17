@@ -1,3 +1,4 @@
+import { EmptyState } from "../../../components/EmptyState";
 import { getClickableRowProps } from "../../../hooks/useClickableTableRow";
 import { profileMoment } from "../profileDates";
 import { jobseekerOptionLabel } from "../../../utils/jobseekerDisplay";
@@ -100,9 +101,10 @@ export function ManagementTableBody(
         ) : profiles.length === 0 ? (
           <tr>
             <td colSpan={10} className="empty-state-cell">
-              <div className="empty-state">
-                <p>{t("jobseekerManagement.emptyState.noProfiles")}</p>
-              </div>
+              <EmptyState
+                className="empty-state"
+                description={t("jobseekerManagement.emptyState.noProfiles")}
+              />
             </td>
           </tr>
         ) : (
