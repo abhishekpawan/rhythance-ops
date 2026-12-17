@@ -7,7 +7,6 @@ export function createDraftsHandlers(ctx: ReturnType<typeof useDraftsState>) {
     draftToDelete,
     language,
     navigate,
-    pagination,
     setCreatedDateFilter,
     setCreatorFilter,
     setDateFilter,
@@ -123,18 +122,6 @@ export function createDraftsHandlers(ctx: ReturnType<typeof useDraftsState>) {
     setPagination((prev) => ({ ...prev, limit: newLimit, page: 1 }));
   };
 
-  const handlePreviousPage = () => {
-    if (pagination.hasPrevPage) {
-      setPagination((prev) => ({ ...prev, page: prev.page - 1 }));
-    }
-  };
-
-  const handleNextPage = () => {
-    if (pagination.hasNextPage) {
-      setPagination((prev) => ({ ...prev, page: prev.page + 1 }));
-    }
-  };
-
   return {
     handleNavigateBack,
     handleEditDraft,
@@ -146,7 +133,5 @@ export function createDraftsHandlers(ctx: ReturnType<typeof useDraftsState>) {
     resetFilters,
     handlePageChange,
     handleLimitChange,
-    handlePreviousPage,
-    handleNextPage,
   };
 }

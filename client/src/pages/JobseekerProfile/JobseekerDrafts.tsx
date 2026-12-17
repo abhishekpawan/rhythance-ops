@@ -8,9 +8,9 @@ import { createDraftsHandlers } from "./drafts/createDraftsHandlers";
 import { DraftsHeader } from "./drafts/DraftsHeader";
 import { DraftsError } from "./drafts/DraftsError";
 import { DraftsFilterHeader } from "./drafts/DraftsFilterHeader";
-import { DraftsPaginationTop } from "./drafts/DraftsPaginationTop";
+import { Pagination } from "../../components/Pagination";
+import { jobseekerPaginationLabels } from "../JobseekerManagement/jobseekerPaginationLabels";
 import { DraftsTable } from "./drafts/DraftsTable";
-import { DraftsPaginationBottom } from "./drafts/DraftsPaginationBottom";
 import { DraftsDeleteModal } from "./drafts/DraftsDeleteModal";
 
 export function JobseekerDrafts() {
@@ -24,6 +24,11 @@ export function JobseekerDrafts() {
   };
 
   const view = view1;
+  const paginationWords = jobseekerPaginationLabels(
+    view.t,
+    view.pagination,
+    "drafts"
+  );
 
   return (
     <div className="page-container">
@@ -35,11 +40,23 @@ export function JobseekerDrafts() {
         <div className="card">
           <DraftsFilterHeader {...view} />
 
-          <DraftsPaginationTop {...view} />
+          <Pagination
+            position="top"
+            pagination={view.pagination}
+            labels={paginationWords.labels}
+            onLimitChange={view.handleLimitChange}
+          />
 
           <DraftsTable {...view} />
 
-          <DraftsPaginationBottom {...view} />
+          {!view.loading && (
+            <Pagination
+              position="bottom"
+              pagination={view.pagination}
+              labels={paginationWords.labels}
+              onPageChange={view.handlePageChange}
+            />
+          )}
         </div>
       </div>
 

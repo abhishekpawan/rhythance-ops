@@ -10,7 +10,6 @@ export function createManagementHandlers(
   const {
     fetchProfiles,
     navigate,
-    pagination,
     profileToDelete,
     profileToEdit,
     setDateFilter,
@@ -127,18 +126,6 @@ export function createManagementHandlers(
     setPagination((prev) => ({ ...prev, limit: newLimit, page: 1 }));
   };
 
-  const handlePreviousPage = () => {
-    if (pagination.hasPrevPage) {
-      handlePageChange(pagination.page - 1);
-    }
-  };
-
-  const handleNextPage = () => {
-    if (pagination.hasNextPage) {
-      handlePageChange(pagination.page + 1);
-    }
-  };
-
   return {
     handleCreateProfile,
     handleViewDrafts,
@@ -152,7 +139,5 @@ export function createManagementHandlers(
     resetFilters,
     handlePageChange,
     handleLimitChange,
-    handlePreviousPage,
-    handleNextPage,
   };
 }

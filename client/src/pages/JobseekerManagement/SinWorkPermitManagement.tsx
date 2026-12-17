@@ -7,10 +7,10 @@ import { useSinPermitData } from "./sinpermit/useSinPermitData";
 import { createSinPermitHandlers } from "./sinpermit/createSinPermitHandlers";
 import { SinPermitHeader } from "./sinpermit/SinPermitHeader";
 import { SinPermitFilterHeader } from "./sinpermit/SinPermitFilterHeader";
-import { SinPermitPaginationTop } from "./sinpermit/SinPermitPaginationTop";
+import { Pagination } from "../../components/Pagination";
+import { jobseekerPaginationLabels } from "./jobseekerPaginationLabels";
 import { SinPermitTableHead } from "./sinpermit/SinPermitTableHead";
 import { SinPermitTableBody } from "./sinpermit/SinPermitTableBody";
-import { SinPermitPaginationBottom } from "./sinpermit/SinPermitPaginationBottom";
 
 export function SinWorkPermitManagement() {
   const r_useSinPermitState = useSinPermitState();
@@ -25,6 +25,11 @@ export function SinWorkPermitManagement() {
   };
   const { loading } = view1;
   const view = view1;
+  const paginationWords = jobseekerPaginationLabels(
+    view.t,
+    view.pagination,
+    "sin"
+  );
 
   return (
     <div className="page-container">
@@ -34,7 +39,12 @@ export function SinWorkPermitManagement() {
         <div className="card">
           <SinPermitFilterHeader {...view} />
 
-          <SinPermitPaginationTop {...view} />
+          <Pagination
+            position="top"
+            pagination={view.pagination}
+            labels={paginationWords.labels}
+            onLimitChange={view.handleLimitChange}
+          />
 
           <div
             className={`table-container ${
@@ -47,7 +57,15 @@ export function SinWorkPermitManagement() {
             </table>
           </div>
 
-          <SinPermitPaginationBottom {...view} />
+          {!loading && (
+            <Pagination
+              position="bottom"
+              pagination={view.pagination}
+              labels={paginationWords.labels}
+              onPageChange={view.handlePageChange}
+              pageLabel={paginationWords.pageLabel}
+            />
+          )}
         </div>
       </div>
     </div>

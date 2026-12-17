@@ -7,7 +7,6 @@ export function createSinPermitHandlers(
   const {
     language,
     navigate,
-    pagination,
     setEmailFilter,
     setNameFilter,
     setPagination,
@@ -49,18 +48,6 @@ export function createSinPermitHandlers(
     setPagination((prev) => ({ ...prev, limit: newLimit, page: 1 }));
   };
 
-  const handlePreviousPage = () => {
-    if (pagination.hasPrevPage) {
-      handlePageChange(pagination.page - 1);
-    }
-  };
-
-  const handleNextPage = () => {
-    if (pagination.hasNextPage) {
-      handlePageChange(pagination.page + 1);
-    }
-  };
-
   // Format date for display
   const formatDate = (dateString?: string) => {
     return profileDay(dateString, language, t("sinWorkPermitManagement.na"));
@@ -71,8 +58,6 @@ export function createSinPermitHandlers(
     resetFilters,
     handlePageChange,
     handleLimitChange,
-    handlePreviousPage,
-    handleNextPage,
     formatDate,
   };
 }

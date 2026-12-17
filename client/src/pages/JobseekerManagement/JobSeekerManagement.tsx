@@ -8,10 +8,10 @@ import { createManagementHelpers } from "./management/createManagementHelpers";
 import { createManagementHandlers } from "./management/createManagementHandlers";
 import { ManagementHeader } from "./management/ManagementHeader";
 import { ManagementFilterHeader } from "./management/ManagementFilterHeader";
-import { ManagementPaginationTop } from "./management/ManagementPaginationTop";
+import { Pagination } from "../../components/Pagination";
+import { jobseekerPaginationLabels } from "./jobseekerPaginationLabels";
 import { ManagementTableHead } from "./management/ManagementTableHead";
 import { ManagementTableBody } from "./management/ManagementTableBody";
-import { ManagementPaginationBottom } from "./management/ManagementPaginationBottom";
 import { ManagementModals } from "./management/ManagementModals";
 
 export function JobSeekerManagement() {
@@ -32,6 +32,11 @@ export function JobSeekerManagement() {
   };
   const { loading } = view1;
   const view = view1;
+  const paginationWords = jobseekerPaginationLabels(
+    view.t,
+    view.pagination,
+    "list"
+  );
 
   return (
     <div className="page-container">
@@ -41,7 +46,12 @@ export function JobSeekerManagement() {
         <div className="card">
           <ManagementFilterHeader {...view} />
 
-          <ManagementPaginationTop {...view} />
+          <Pagination
+            position="top"
+            pagination={view.pagination}
+            labels={paginationWords.labels}
+            onLimitChange={view.handleLimitChange}
+          />
 
           <div
             className={`table-container ${
@@ -54,7 +64,15 @@ export function JobSeekerManagement() {
             </table>
           </div>
 
-          <ManagementPaginationBottom {...view} />
+          {!loading && (
+            <Pagination
+              position="bottom"
+              pagination={view.pagination}
+              labels={paginationWords.labels}
+              onPageChange={view.handlePageChange}
+              pageLabel={paginationWords.pageLabel}
+            />
+          )}
         </div>
       </div>
 
