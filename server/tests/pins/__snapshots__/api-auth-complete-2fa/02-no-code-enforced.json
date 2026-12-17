@@ -73,7 +73,6 @@
         "phone": "",
         "user_metadata": {
           "email_verified": true,
-          "hasProfile": true,
           "name": "Sam Sinclair",
           "phoneNumber": "+15555550111",
           "user_role": [],

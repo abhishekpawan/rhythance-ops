@@ -107,6 +107,8 @@ const STAMP = /\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)/g;
 export function scrub(value: unknown): unknown {
   return JSON.parse(
     JSON.stringify(value, (k, v) => {
+      // set on the seeded jobseekers by a database trigger (until migration 043) or by the seed (after it): not recorded
+      if (k === "hasProfile") return undefined;
       if (k === "expires_at" && typeof v === "number") return "<number>";
       // tests/access/by-role.test.ts removes the bookkeeper's manager, which leaves `{ manager_id: null }` behind when
       // it ran before this file: an empty hierarchy is not part of what the pins record
