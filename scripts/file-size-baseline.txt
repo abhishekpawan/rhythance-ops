@@ -9,10 +9,8 @@
 301 client/src/pages/Authentication/Login.tsx
 349 client/src/pages/Authentication/ResetPassword.tsx
 607 client/src/pages/Authentication/Signup.tsx
-473 client/src/pages/JobseekerProfile/profileSchemas.ts
 310 client/src/pages/Legal/TermsOfService.tsx
 513 client/src/pages/RecruiterHierarchy.tsx
-324 client/src/services/api/jobseeker.ts
 663 client/src/styles/components/CommonTable.css
 323 client/src/styles/components/CustomDropdown.css
 513 client/src/styles/components/form.css
