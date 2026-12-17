@@ -9,7 +9,6 @@
 301 client/src/pages/Authentication/Login.tsx
 349 client/src/pages/Authentication/ResetPassword.tsx
 607 client/src/pages/Authentication/Signup.tsx
-928 client/src/pages/JobseekerManagement/JobSeekerManagement.tsx
 694 client/src/pages/JobseekerManagement/JobSeekerPositions.tsx
 716 client/src/pages/JobseekerManagement/SinWorkPermitManagement.tsx
 322 client/src/pages/JobseekerProfile/AddressQualificationsForm.tsx
