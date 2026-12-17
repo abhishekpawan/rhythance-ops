@@ -6,7 +6,6 @@
 843 client/src/pages/AllUsersManagement.tsx
 568 client/src/pages/Authentication/CompleteSignup.tsx
 349 client/src/pages/Authentication/ResetPassword.tsx
-607 client/src/pages/Authentication/Signup.tsx
 310 client/src/pages/Legal/TermsOfService.tsx
 513 client/src/pages/RecruiterHierarchy.tsx
 663 client/src/styles/components/CommonTable.css
