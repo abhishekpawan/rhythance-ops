@@ -43,7 +43,8 @@ export function UserProfile() {
         phone: user.user_metadata?.phoneNumber || '',
         name: user.user_metadata?.name || '',
         userType: user.user_metadata?.user_type || 'jobseeker',
-        emailVerified: user.user_metadata?.email_verified || false,
+        // the stored confirmation (as the sign-in decides), not the metadata copy of it (inbox 150)
+        emailVerified: !!user.email_confirmed_at,
         phoneVerified: user.user_metadata?.phone_verified || false,
         createdAt: user.created_at || '',
         lastSignIn: user.last_sign_in_at || '',

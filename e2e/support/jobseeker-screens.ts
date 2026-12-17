@@ -104,6 +104,28 @@ export async function patchProfile(
     throw new Error(`could not patch the profile: ${await r.text()}`);
 }
 
+/**
+ * Sets keys of a sign-in account's `user_metadata` (the admin API: keys not named stay) and returns what the keys were
+ * before, to put back with the same call.
+ */
+export async function setUserMetadata(
+  userId: string,
+  keys: Record<string, unknown>
+) {
+  const read = await rest(`/auth/v1/admin/users/${userId}`);
+  expect(read.status).toBe(200);
+  const before = ((await read.json()).user_metadata ?? {}) as Record<
+    string,
+    unknown
+  >;
+  const r = await rest(`/auth/v1/admin/users/${userId}`, {
+    method: "PUT",
+    body: JSON.stringify({ user_metadata: { ...before, ...keys } }),
+  });
+  expect(r.status, await r.clone().text()).toBeLessThan(300);
+  return Object.fromEntries(Object.keys(keys).map((k) => [k, before[k]]));
+}
+
 /** Remembers the files a request named, so that the sweep removes them. */
 export function rememberUploads(documents: Array<Record<string, any>>) {
   for (const d of documents) if (d.documentPath) uploaded.add(d.documentPath);

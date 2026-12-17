@@ -25,10 +25,12 @@ import {
   profileRow,
   PROFILE,
   savedProfiles,
+  setUserMetadata,
   sweepJobseekers,
   watchJobseekerCalls,
 } from "../support/jobseeker-screens";
 import { setAgreementSigned } from "../support/position-screens";
+import { STAFF } from "../../server/tests/seed/ids.mjs";
 
 base.describe.configure({ mode: "serial" });
 
@@ -575,6 +577,42 @@ for (const language of ["en", "fr"] as const) {
         (await landings(page, language)).join("\n") + "\n"
       ).toMatchSnapshot(["jobseekers", `who-jobseeker.${language}.txt`]);
     });
+  });
+}
+
+// ---- the signed-in person's own page: the verified badge (inbox 150) ----------------------------------------------------
+
+for (const language of ["en", "fr"] as const) {
+  base.describe(`own page in ${language}`, () => {
+    base.use({ language, storageState: { cookies: [], origins: [] } });
+
+    base(
+      "the e-mail badge follows the confirmed address (what the account stores), not the metadata copy of it (inbox 150)",
+      async ({ page }) => {
+        // the recruiter's address is confirmed; only the copy in the metadata says it is not
+        const before = await setUserMetadata(STAFF.recruiter.id, {
+          email_verified: false,
+        });
+        try {
+          await signIn(page, staff.recruiter, true);
+          await page.goto("/profile");
+          await expect(page.locator("html")).toHaveAttribute("lang", language);
+          await expect(page.locator(".profile-name")).toHaveText(
+            staff.recruiter.name
+          );
+          const email = page.locator(".detail-row").first();
+          await expect(email).toContainText(staff.recruiter.email);
+          await expect(
+            email.locator(".verification-status .verified")
+          ).toBeVisible();
+          await expect(
+            email.locator(".verification-status .pending")
+          ).toHaveCount(0);
+        } finally {
+          await setUserMetadata(STAFF.recruiter.id, before);
+        }
+      }
+    );
   });
 }
 
