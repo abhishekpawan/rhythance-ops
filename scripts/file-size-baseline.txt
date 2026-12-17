@@ -11,7 +11,6 @@
 607 client/src/pages/Authentication/Signup.tsx
 322 client/src/pages/JobseekerProfile/AddressQualificationsForm.tsx
 361 client/src/pages/JobseekerProfile/CompensationForm.tsx
-1350 client/src/pages/JobseekerProfile/DocumentUploadForm.tsx
 621 client/src/pages/JobseekerProfile/JobseekerDrafts.tsx
 712 client/src/pages/JobseekerProfile/PersonalInfoForm.tsx
 384 client/src/pages/JobseekerProfile/ProfileAccountCreated.tsx
