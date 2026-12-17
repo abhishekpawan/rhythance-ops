@@ -309,6 +309,34 @@ for (const language of ["en", "fr"] as const) {
       });
     }
 
+    base(
+      "the profile page asks once for its positions and once for its consent records (inbox 178)",
+      async ({ page }) => {
+        const asked = { positions: [] as string[], consent: [] as string[] };
+        page.on("request", (r) => {
+          const { pathname, search } = new URL(r.url());
+          if (
+            r.method() === "GET" &&
+            /^\/api\/positions\/candidate\/[^/]+\/assignments$/.test(pathname)
+          )
+            asked.positions.push(search);
+          if (
+            r.method() === "GET" &&
+            /^\/api\/consent\/entity-records\/[^/]+$/.test(pathname)
+          )
+            asked.consent.push(search);
+        });
+        await page.goto(`/jobseekers/${PROFILE.sin}`);
+        await expect(page.locator(".profile-details")).toBeVisible();
+        await page.waitForLoadState("networkidle");
+        await expect(page.locator(".loading-spinner")).toHaveCount(0);
+        expect(asked.positions).toHaveLength(1);
+        expect(new URLSearchParams(asked.positions[0]).get("page")).toBe("1");
+        expect(asked.consent).toHaveLength(1);
+        expect(new URLSearchParams(asked.consent[0]).get("page")).toBe("1");
+      }
+    );
+
     base("a profile nobody has", async ({ page }) => {
       await page.goto("/jobseekers/00000000-0000-4000-8000-0000000000ee");
       await page.waitForLoadState("networkidle");
