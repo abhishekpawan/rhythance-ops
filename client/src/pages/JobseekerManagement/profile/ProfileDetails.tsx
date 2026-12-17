@@ -1,3 +1,4 @@
+import { StatusBadge } from "../../../components/StatusBadge";
 import { getSinExpiryAlert, getWorkPermitExpiryAlert } from "./profileHelpers";
 import { User } from "lucide-react";
 import type { createRejectionReason } from "./createRejectionReason";
@@ -81,9 +82,12 @@ export function ProfileDetails(
           <h1 className="profile-name">
             {displayName}
             {profile.isInactive && (
-              <span className="inactive-badge inactive-badge-lg">
-                {t("jobseekerManagement.status.inactive")}
-              </span>
+              <StatusBadge
+                variant="plain"
+                baseClass="inactive-badge"
+                tone="inactive-badge-lg"
+                label={t("jobseekerManagement.status.inactive")}
+              />
             )}
           </h1>
         </div>
