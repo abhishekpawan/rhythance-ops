@@ -358,9 +358,19 @@ describe("only signed-in staff", () => {
       body: { data: { user_type: "admin", user_role: ["admin"] } },
     });
     expect(edit.status).toBe(200);
-    for (const fn of ["ai_chat_run", "ai_chat_schema"]) {
-      const again = await rpc(fn, token, BODY[fn]);
-      expect(again.text, fn).toContain("AI_CHAT_NOT_STAFF");
+    try {
+      for (const fn of ["ai_chat_run", "ai_chat_schema"]) {
+        const again = await rpc(fn, token, BODY[fn]);
+        expect(again.text, fn).toContain("AI_CHAT_NOT_STAFF");
+      }
+    } finally {
+      // put the seeded account's own metadata back: later files pin it
+      const back = await supabase("/auth/v1/user", {
+        token,
+        method: "PUT",
+        body: { data: { user_type: "jobseeker", user_role: [] } },
+      });
+      expect(back.status, back.text).toBe(200);
     }
   });
 
