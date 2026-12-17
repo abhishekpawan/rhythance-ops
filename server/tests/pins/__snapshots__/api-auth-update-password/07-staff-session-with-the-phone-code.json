@@ -1,0 +1,9 @@
+{
+  "updatePassword": {
+    "status": 200,
+    "answer": {
+      "message": "Password updated successfully"
+    }
+  },
+  "newPasswordSignsIn": 200
+}

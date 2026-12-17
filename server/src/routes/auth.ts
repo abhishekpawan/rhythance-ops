@@ -5,8 +5,9 @@ import { authenticateToken } from "../middleware/auth.js";
 import { activityLogger } from "../middleware/activityLogger.js";
 import { getPortalSettingSync } from "../services/portalSettings.js";
 import { createSignInClient } from "../utils/signInClient.js";
+import { staffSessionGate } from "../services/staffTwoFactor.js";
 import { roleAppMetadata } from "../utils/trustedRoles.js";
-import { normalizeToE164 } from "../utils/phoneNumber.js";
+import { parseE164 } from "../utils/phoneNumber.js";
 
 dotenv.config();
 
@@ -65,15 +66,20 @@ router.post(
   async (req, res) => {
     try {
       const { email, password, name, phoneNumber } = req.body;
-      const normalizedPhone = phoneNumber
-        ? normalizeToE164(phoneNumber)
-        : undefined;
-
       if (!email || !password) {
         return res
           .status(400)
           .json({ error: "Email and password are required" });
       }
+
+      // A number is stored in one form (+ and digits); text that is not a number is refused
+      const parsedPhone = phoneNumber ? parseE164(phoneNumber) : undefined;
+      if (phoneNumber && !parsedPhone) {
+        return res
+          .status(400)
+          .json({ error: "Invalid phone number", code: "INVALID_PHONE" });
+      }
+      const normalizedPhone = parsedPhone ?? undefined;
 
       // Every sign-up is a jobseeker: staff accounts come only from an invitation (inbox 170)
       const userType = "jobseeker";
@@ -247,6 +253,24 @@ router.post("/update-password", async (req, res) => {
       return res.status(401).json({ error: "User not found" });
     }
 
+    // A staff session needs its phone code like on every other staff endpoint (inbox 171)
+    const gate = await staffSessionGate(
+      userData.user,
+      token,
+      req.originalUrl.split("?")[0]
+    );
+    if (gate === "refuse") {
+      return res.status(401).json({
+        error: "Phone verification required",
+        code: "TWO_FACTOR_REQUIRED",
+      });
+    }
+    if (gate === "unavailable") {
+      return res
+        .status(503)
+        .json({ error: "Could not check the sign-in, try again" });
+    }
+
     // Try with service role first (most reliable)
     try {
       const { error } = await supabase.auth.admin.updateUserById(
@@ -336,78 +360,6 @@ router.get("/me", authenticateToken, async (req, res) => {
   } catch (error) {
     console.error("Get user error:", error);
     return res.status(500).json({ error: "Failed to get user" });
-  }
-});
-
-// Check if email is available
-router.get("/check-email", async (req, res) => {
-  try {
-    const { email } = req.query;
-
-    if (!email || typeof email !== "string") {
-      return res.status(400).json({ error: "Email parameter is required" });
-    }
-
-    const emailNormalized = email.trim().toLowerCase();
-
-    // Use existing SQL function to check if user exists by email
-    const { data: userId, error } = await supabase.rpc("get_user_id_by_email", {
-      user_email: emailNormalized,
-    });
-
-    if (error) {
-      console.error("Error checking email availability:", error);
-      return res
-        .status(500)
-        .json({ error: "Failed to check email availability" });
-    }
-
-    // If userId is not null, email is already taken
-    const emailExists = userId !== null;
-
-    return res.json({
-      available: !emailExists,
-      email: emailNormalized,
-      ...(emailExists && { existingUserId: userId }),
-    });
-  } catch (error) {
-    console.error("Error checking email availability:", error);
-    return res.status(500).json({ error: "Internal server error" });
-  }
-});
-
-// Check if phone number is available
-router.get("/check-phone", async (req, res) => {
-  try {
-    const { phone } = req.query;
-
-    if (!phone || typeof phone !== "string") {
-      return res.status(400).json({ error: "Phone parameter is required" });
-    }
-
-    // Use SQL function to check if user exists by phone number
-    const { data: userId, error } = await supabase.rpc("get_user_id_by_phone", {
-      user_phone: phone,
-    });
-
-    if (error) {
-      console.error("Error checking phone availability:", error);
-      return res
-        .status(500)
-        .json({ error: "Failed to check phone availability" });
-    }
-
-    // If userId is not null, phone is already taken
-    const phoneExists = userId !== null;
-
-    return res.json({
-      available: !phoneExists,
-      phone: phone,
-      ...(phoneExists && { existingUserId: userId }),
-    });
-  } catch (error) {
-    console.error("Error checking phone availability:", error);
-    return res.status(500).json({ error: "Internal server error" });
   }
 });
 

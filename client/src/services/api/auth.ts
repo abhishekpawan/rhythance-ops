@@ -138,7 +138,7 @@ export const completeOnboardingAPI = async (password?: string, phoneNumber?: str
 
 export const checkAuthEmailAvailability = async (
   email: string
-): Promise<{ available: boolean; email: string; existingUserId?: string }> => {
+): Promise<{ available: boolean; email: string }> => {
   try {
     const response = await api.get(`/api/auth/check-email`, {
       params: { email },
@@ -156,7 +156,7 @@ export const checkAuthEmailAvailability = async (
 
 export const checkPhoneAvailability = async (
   phone: string
-): Promise<{ available: boolean; phone: string; existingUserId?: string }> => {
+): Promise<{ available: boolean; phone: string }> => {
   try {
     const response = await api.get(`/api/auth/check-phone`, {
       params: { phone },

@@ -163,7 +163,7 @@ describe("POST /api/auth/register", () => {
     await pin(DIR, 9, "role claims stored", await stored(SIGNUPS[5]));
   });
 
-  it("a number that is not a phone number: what is stored", async () => {
+  it("a number that is not a phone number is refused (400) and no account is made (inbox 171)", async () => {
     const r = await register({
       email: SIGNUPS[6],
       password: "Test-Passw0rd!",
@@ -177,6 +177,7 @@ describe("POST /api/auth/register", () => {
       "phone that is not a number stored",
       await stored(SIGNUPS[6])
     );
+    expect(r.status).toBe(400);
   });
 
   it("an address the portal settings call staff still becomes a jobseeker: staff come only by invitation (inbox 170)", async () => {
@@ -239,7 +240,7 @@ const EMAIL_CHECK = "/api/auth/check-email";
 const PHONE_CHECK = "/api/auth/check-phone";
 
 describe("GET /api/auth/check-email and check-phone", () => {
-  it("answer anyone, signed in or not, for any address (and name the account)", async () => {
+  it("answer anyone, signed in or not, for any address or number: free or taken, never the account (inbox 171)", async () => {
     const out: Record<string, unknown> = {};
     const ask = async (name: string, path: string, who: Role | "anon") => {
       const r =
@@ -288,6 +289,25 @@ describe("GET /api/auth/check-email and check-phone", () => {
     await ask("a number free", `${PHONE_CHECK}?phone=%2B15555550399`, "anon");
     await ask("no number", PHONE_CHECK, "anon");
     await pin(CHECKS, 1, "answers", out);
+    // yes or no only: the account is never named
+    expect(JSON.stringify(out)).not.toContain("existingUserId");
+    // a number is the same number written with or without the plus, with spaces or dashes
+    const taken = (n: string) => out[n] as { answer: { available: boolean } };
+    expect(taken("a number taken").answer.available).toBe(false);
+    expect(
+      taken("a number taken, written without the plus").answer.available
+    ).toBe(false);
+    for (const written of [
+      "15555550302",
+      "%2B1%20555%20555%200302",
+      "%2B1-555-555-0302",
+    ]) {
+      const r = await server(`${PHONE_CHECK}?phone=${written}`);
+      expect(r.json, written).toEqual({
+        available: false,
+        phone: "+15555550302",
+      });
+    }
     // every role gets the same answer for a given address: nothing is role-specific
     const m = await matrix(`${EMAIL_CHECK}?email=admin@example.test`, ROLES);
     expect(m.refused).toEqual({});

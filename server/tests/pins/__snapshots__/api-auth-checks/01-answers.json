@@ -3,32 +3,28 @@
     "status": 200,
     "answer": {
       "available": false,
-      "email": "admin@example.test",
-      "existingUserId": "00000000-0000-4000-8000-000000000001"
+      "email": "admin@example.test"
     }
   },
   "seeded admin, jobseeker token": {
     "status": 200,
     "answer": {
       "available": false,
-      "email": "admin@example.test",
-      "existingUserId": "00000000-0000-4000-8000-000000000001"
+      "email": "admin@example.test"
     }
   },
   "seeded admin, recruiter token": {
     "status": 200,
     "answer": {
       "available": false,
-      "email": "admin@example.test",
-      "existingUserId": "00000000-0000-4000-8000-000000000001"
+      "email": "admin@example.test"
     }
   },
   "same address in capitals with spaces": {
     "status": 200,
     "answer": {
       "available": false,
-      "email": "admin@example.test",
-      "existingUserId": "00000000-0000-4000-8000-000000000001"
+      "email": "admin@example.test"
     }
   },
   "free address": {
@@ -54,15 +50,14 @@
     "status": 200,
     "answer": {
       "available": false,
-      "phone": "+15555550302",
-      "existingUserId": "<uuid>"
+      "phone": "+15555550302"
     }
   },
   "a number taken, written without the plus": {
     "status": 200,
     "answer": {
-      "available": true,
-      "phone": "15555550302"
+      "available": false,
+      "phone": "+15555550302"
     }
   },
   "a number free": {

@@ -4,8 +4,9 @@
 // Who may call what, worked out from the routes: `me`, `send-confirmation-welcome` and `first-login-reminder` any
 // signed-in account (the two mails only act for a jobseeker); `complete-onboarding` only an invited staff account that
 // has not onboarded and has no pinned number (403 for everyone else, a jobseeker included), and only for a number a code
-// was entered for (DEV-14, inbox 169); `update-password` takes any valid token and checks it itself (no middleware). Each
-// test makes its own accounts (fixed addresses) so the seeded ones are never changed.
+// was entered for (DEV-14, inbox 169); `update-password` takes any valid token and checks it itself (no middleware), a
+// staff session also needs its phone code (DEV-14, inbox 171). Each test makes its own accounts (fixed addresses) so the
+// seeded ones are never changed.
 //
 // SendGrid is a recorder: the two mails are read from its file, never sent.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -134,7 +135,7 @@ describe("POST /api/auth/update-password", () => {
     });
   });
 
-  it("a staff session that has not entered the phone code can still set its password (the route has no middleware)", async () => {
+  it("a staff session that has not entered the phone code cannot set its password, one that has can (inbox 171)", async () => {
     const staff = await mk({
       label: "pin.pw.staff",
       type: "recruiter",
@@ -149,9 +150,35 @@ describe("POST /api/auth/update-password", () => {
       body: { password: "Another-Passw0rd!" },
       twoFactor: true,
     });
+    const stillOld = await supabase("/auth/v1/token?grant_type=password", {
+      method: "POST",
+      body: { email: staff.email, password: PASSWORD },
+    });
     await pin(PW, 6, "staff session without the phone code", {
       me: { status: other.status, answer: other.json },
       updatePassword: { status: r.status, answer: r.json },
+      oldPasswordStillSignsIn: stillOld.status,
+    });
+    // with the phone code (complete-2fa) the same account may set its password
+    const withCode = await server("/api/auth/complete-2fa", {
+      method: "POST",
+      twoFactor: true,
+      body: { email: staff.email, password: PASSWORD, code: "000000" },
+    });
+    expect(withCode.status, withCode.text).toBe(200);
+    const ok = await server("/api/auth/update-password", {
+      method: "POST",
+      token: withCode.json.session.access_token,
+      body: { password: "Another-Passw0rd!" },
+      twoFactor: true,
+    });
+    const nowNew = await supabase("/auth/v1/token?grant_type=password", {
+      method: "POST",
+      body: { email: staff.email, password: "Another-Passw0rd!" },
+    });
+    await pin(PW, 7, "staff session with the phone code", {
+      updatePassword: { status: ok.status, answer: ok.json },
+      newPasswordSignsIn: nowNew.status,
     });
   });
 });
