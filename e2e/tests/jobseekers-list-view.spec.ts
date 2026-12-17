@@ -74,6 +74,17 @@ async function listRows(page: Page, rows: number) {
   return lines.join("\n") + "\n";
 }
 
+/** The query strings of every request the list sends for its rows (GET /api/jobseekers). */
+function listRequests(page: Page) {
+  const asked: string[] = [];
+  page.on("request", (r) => {
+    const { pathname, search } = new URL(r.url());
+    if (r.method() === "GET" && pathname === "/api/jobseekers")
+      asked.push(search);
+  });
+  return asked;
+}
+
 async function openList(page: Page, language: string, query = "") {
   await page.goto(`${LIST}${query}`);
   await expect(page.locator("html")).toHaveAttribute("lang", language);
@@ -113,6 +124,59 @@ for (const language of ["en", "fr"] as const) {
         ]);
       });
     }
+
+    base(
+      "opened from an address with filters (a bookmark), the list asks once, with those filters (inbox 177)",
+      async ({ page }) => {
+        const asked = listRequests(page);
+        await page.goto(`${LIST}?search=Sam&status=verified&location=Toronto`);
+        await expect(page.locator("html")).toHaveAttribute("lang", language);
+        await listTable(page, 1);
+        await expect(page.locator(".search-input")).toHaveValue("Sam");
+        await page.waitForLoadState("networkidle");
+        expect(asked).toHaveLength(1);
+        const q = new URLSearchParams(asked[0]);
+        expect(q.get("search")).toBe("Sam");
+        expect(q.get("statusFilter")).toBe("verified");
+        expect(q.get("locationFilter")).toBe("Toronto");
+      }
+    );
+
+    base(
+      "the back button returns to the list with its address's filters: one request; a new address while the list is open: one request (inbox 177)",
+      async ({ page }) => {
+        const asked = listRequests(page);
+        await page.goto(`${LIST}?search=Sam`);
+        await listTable(page, 1);
+        await page.waitForLoadState("networkidle");
+        expect(asked).toHaveLength(1);
+        // open the profile (the list is left), then go back: the page is built again from the address
+        await page.locator("table.common-table tbody tr").first().click();
+        await expect(page).toHaveURL(/\/jobseekers\//);
+        asked.length = 0;
+        await page.goBack();
+        await expect(page).toHaveURL(/search=Sam/);
+        await listTable(page, 1);
+        await page.waitForLoadState("networkidle");
+        // the page may answer from what it kept (no request) but never asks for the whole list
+        expect(asked.length).toBeLessThanOrEqual(1);
+        for (const query of asked)
+          expect(new URLSearchParams(query).get("search")).toBe("Sam");
+        // the address changes while the list is open (the browser's own address change): the filters follow
+        asked.length = 0;
+        await page.evaluate(() => {
+          window.history.pushState({}, "", "/jobseeker-management?name=cash");
+          window.dispatchEvent(new PopStateEvent("popstate"));
+        });
+        await listTable(page, 1);
+        await expect(page.locator(".search-input")).toHaveValue("");
+        await page.waitForLoadState("networkidle");
+        expect(asked).toHaveLength(1);
+        const q = new URLSearchParams(asked[0]);
+        expect(q.get("nameFilter")).toBe("cash");
+        expect(q.get("search")).toBeNull();
+      }
+    );
 
     base("typing in the search box and the reset button", async ({ page }) => {
       await openList(page, language);

@@ -1,5 +1,6 @@
 import { useEffect, useCallback } from "react";
 import { getJobseekerProfiles } from "../../../services/api/jobseeker";
+import { readAddressFilters } from "./managementAddress";
 import type { useManagementState } from "./useManagementState";
 
 export function useManagementData(ctx: ReturnType<typeof useManagementState>) {
@@ -33,28 +34,21 @@ export function useManagementData(ctx: ReturnType<typeof useManagementState>) {
     setStatusFilter,
     statusFilter,
   } = ctx;
-  // --- New: Initialize filters from query params on mount ---
+  // The filters follow the address when it changes while the list is open (their first values came from the address, so on
+  // mount this changes nothing)
   useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    setNameFilter(params.get("name") || "");
-    setEmailFilter(params.get("email") || "");
-    setPhoneFilter(params.get("phone") || "");
-    setLocationFilter(params.get("location") || "");
-    setEmployeeIdFilter(params.get("employeeId") || "");
-    setExperienceFilter(params.get("experience") || "all");
-    setStatusFilter(params.get("status") || "all");
-    setDateFilter(params.get("date") || "");
-    setSearchTerm(params.get("search") || "");
-    // Optionally: setPagination if you want to support page/limit in URL
-
-    // Example: How to use filter params in the URL
-    //
-    //   /jobseeker-management?name=John&email=john@example.com&phone=1234567890&location=New%20York&employeeId=EMP001&experience=Senior&status=verified&date=2024-06-01&search=developer
-    //
-    // Any combination of these params can be used to pre-populate filters on page load.
+    const filters = readAddressFilters(location.search);
+    setNameFilter(filters.nameFilter);
+    setEmailFilter(filters.emailFilter);
+    setPhoneFilter(filters.phoneFilter);
+    setLocationFilter(filters.locationFilter);
+    setEmployeeIdFilter(filters.employeeIdFilter);
+    setExperienceFilter(filters.experienceFilter);
+    setStatusFilter(filters.statusFilter);
+    setDateFilter(filters.dateFilter);
+    setSearchTerm(filters.searchTerm);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.search]);
-  // --- End new code ---
 
   // Check for success message in navigation state (e.g., from edit page)
   useEffect(() => {
