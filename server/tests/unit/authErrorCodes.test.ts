@@ -19,6 +19,8 @@ const SERVER_FILES = [
   "server/src/routes/authSignIn.ts",
   "server/src/routes/authSignInCode.ts",
   "server/src/routes/authPhone.ts",
+  "server/src/routes/authOnboarding.ts",
+  "server/src/routes/auth.ts",
   "server/src/middleware/otpRateLimits.ts",
 ];
 const serverCodes = new Set(

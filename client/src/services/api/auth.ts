@@ -110,11 +110,13 @@ export const sendOtpAPI = async (phoneNumber: string) => {
   }
 };
 
-export const verifyOtpAPI = async (phoneNumber: string, code: string) => {
+// `userId`: the signed-in person's own id (the invited staff member's last step), so the server keeps the proof of the number
+export const verifyOtpAPI = async (phoneNumber: string, code: string, userId?: string) => {
   try {
     const response = await api.post("/api/auth/verify-otp", {
       phoneNumber,
       code,
+      ...(userId ? { userId } : {}),
     });
     return response.data;
   } catch (error) {
@@ -130,10 +132,7 @@ export const completeOnboardingAPI = async (password?: string, phoneNumber?: str
     });
     return response.data;
   } catch (error) {
-    if (axios.isAxiosError(error) && error.response) {
-      throw new Error(error.response.data.error || "Failed to complete onboarding");
-    }
-    throw error;
+    throw toAuthApiError(error, "Failed to complete onboarding");
   }
 };
 

@@ -19,6 +19,7 @@
           "providers": [
             "email"
           ],
+          "twofa_phone": "+15555550100",
           "user_role": [],
           "user_type": "admin"
         }
@@ -66,6 +67,7 @@
           "providers": [
             "email"
           ],
+          "twofa_phone": "+15555550100",
           "user_role": [
             "superadmin"
           ],
@@ -115,6 +117,7 @@
           "providers": [
             "email"
           ],
+          "twofa_phone": "+15555550100",
           "user_role": [
             "recruiter"
           ],
@@ -164,6 +167,7 @@
           "providers": [
             "email"
           ],
+          "twofa_phone": "+15555550100",
           "user_role": [
             "bookkeeper"
           ],
@@ -213,6 +217,7 @@
           "providers": [
             "email"
           ],
+          "twofa_phone": "+15555550100",
           "user_role": [
             "recruiter_manager"
           ],
@@ -262,6 +267,7 @@
           "providers": [
             "email"
           ],
+          "twofa_phone": "+15555550100",
           "user_role": [
             "accountant_manager"
           ],
@@ -311,6 +317,7 @@
           "providers": [
             "email"
           ],
+          "twofa_phone": "+15555550100",
           "user_role": [
             "sales"
           ],
@@ -360,6 +367,7 @@
           "providers": [
             "email"
           ],
+          "twofa_phone": "+15555550100",
           "user_role": [
             "recruiter_director"
           ],

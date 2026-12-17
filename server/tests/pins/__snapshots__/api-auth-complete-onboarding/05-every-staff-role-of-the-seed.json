@@ -1,0 +1,58 @@
+{
+  "admin": {
+    "status": 403,
+    "answer": {
+      "error": "Onboarding is only for an invited account that has not finished it",
+      "code": "ONBOARDING_NOT_ALLOWED"
+    }
+  },
+  "superadmin": {
+    "status": 403,
+    "answer": {
+      "error": "Onboarding is only for an invited account that has not finished it",
+      "code": "ONBOARDING_NOT_ALLOWED"
+    }
+  },
+  "recruiter": {
+    "status": 403,
+    "answer": {
+      "error": "Onboarding is only for an invited account that has not finished it",
+      "code": "ONBOARDING_NOT_ALLOWED"
+    }
+  },
+  "bookkeeper": {
+    "status": 403,
+    "answer": {
+      "error": "Onboarding is only for an invited account that has not finished it",
+      "code": "ONBOARDING_NOT_ALLOWED"
+    }
+  },
+  "recruiter_manager": {
+    "status": 403,
+    "answer": {
+      "error": "Onboarding is only for an invited account that has not finished it",
+      "code": "ONBOARDING_NOT_ALLOWED"
+    }
+  },
+  "accountant_manager": {
+    "status": 403,
+    "answer": {
+      "error": "Onboarding is only for an invited account that has not finished it",
+      "code": "ONBOARDING_NOT_ALLOWED"
+    }
+  },
+  "sales": {
+    "status": 403,
+    "answer": {
+      "error": "Onboarding is only for an invited account that has not finished it",
+      "code": "ONBOARDING_NOT_ALLOWED"
+    }
+  },
+  "recruiter_director": {
+    "status": 403,
+    "answer": {
+      "error": "Onboarding is only for an invited account that has not finished it",
+      "code": "ONBOARDING_NOT_ALLOWED"
+    }
+  }
+}

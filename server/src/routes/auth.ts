@@ -1,12 +1,11 @@
 import express from "express";
 import { createClient } from "@supabase/supabase-js";
 import dotenv from "dotenv";
-import { authenticateToken, authorizeRoles } from "../middleware/auth.js";
+import { authenticateToken } from "../middleware/auth.js";
 import { activityLogger } from "../middleware/activityLogger.js";
 import { getPortalSettingSync } from "../services/portalSettings.js";
 import { createSignInClient } from "../utils/signInClient.js";
 import { isRecruiterEmail } from "../utils/recruiterEmail.js";
-import { pinnedPhone, recordVerifiedSession, sessionIdFromToken } from "../services/staffTwoFactor.js";
 import { roleAppMetadata, PortalUserType } from "../utils/trustedRoles.js";
 import { normalizeToE164 } from "../utils/phoneNumber.js";
 
@@ -307,112 +306,6 @@ router.post("/update-password", async (req, res) => {
     return res.status(500).json({ error: "Failed to update password" });
   }
 });
-
-// Complete onboarding: set password (if provided), phone metadata, and mark onboarding complete
-router.post(
-  "/complete-onboarding",
-  authenticateToken,
-  authorizeRoles(["admin", "recruiter"]),
-  activityLogger({
-    onSuccess: (req, res) => {
-      const user = req.user;
-      const userName = user?.user_metadata?.name || user?.email || "Unknown";
-      return {
-        actionType: "complete_onboarding",
-        actionVerb: "completed",
-        primaryEntityType: "user",
-        primaryEntityId: user?.id,
-        primaryEntityName: userName,
-        displayMessage: `${userName} completed onboarding`,
-        category: "user_management",
-        priority: "normal",
-        metadata: {
-          hasPassword: !!req.body.password,
-          hasPhone: !!req.body.phoneNumber,
-          userType: user?.user_metadata?.user_type || "unknown",
-        },
-      };
-    },
-  }),
-  async (req, res) => {
-    try {
-      const { password } = req.body as {
-        password?: string;
-        phoneNumber?: string;
-      };
-      const phoneNumberRaw = (req.body as any).phoneNumber as
-        | string
-        | undefined;
-      const phoneNumber = normalizeToE164(phoneNumberRaw);
-
-      // Get current user from auth middleware
-      const userId = req.user?.id;
-      if (!userId) {
-        return res.status(401).json({ error: "Not authenticated" });
-      }
-
-      // Update password if provided
-      if (password && password.length >= 8) {
-        const { error: passErr } = await supabase.auth.admin.updateUserById(
-          userId,
-          { password }
-        );
-        if (passErr) {
-          return res.status(400).json({ error: "Failed to set password" });
-        }
-      }
-
-      // Merge metadata: set phone and flags
-      const { data: current, error: getErr } =
-        await supabase.auth.admin.getUserById(userId);
-      if (getErr || !current?.user) {
-        return res.status(400).json({ error: "Failed to load user" });
-      }
-      const currentMeta = (current.user as any).user_metadata || {};
-      const updatedMeta = {
-        ...currentMeta,
-        onboarding_complete: true,
-        phone_verified: !!phoneNumber || currentMeta.phone_verified || false,
-        ...(phoneNumber ? { phoneNumber } : {}),
-      };
-
-      // Update phone field and metadata atomically (two calls as required by API)
-      if (phoneNumber) {
-        await supabase.auth.admin.updateUserById(userId, {
-          phone: phoneNumber as any,
-        });
-      }
-      // First onboarding of invited staff: this number becomes the one their phone code is checked
-      // against (changing it later is not possible from here), and this session counts as verified
-      // (they proved the number with a code on the previous screen).
-      const pinsPhone =
-        !!phoneNumber && !pinnedPhone(current.user as any);
-      const { error: metaErr } = await supabase.auth.admin.updateUserById(
-        userId,
-        {
-          user_metadata: updatedMeta,
-          ...(pinsPhone ? { app_metadata: { twofa_phone: phoneNumber } } : {}),
-        }
-      );
-      if (metaErr) {
-        return res.status(400).json({ error: "Failed to update profile" });
-      }
-      const sessionId = sessionIdFromToken(
-        String(req.headers.authorization ?? "").split(" ")[1] ?? ""
-      );
-      if (pinsPhone && sessionId) {
-        await recordVerifiedSession(userId, sessionId).catch((e) =>
-          console.error("Onboarding session record error:", e)
-        );
-      }
-
-      return res.status(200).json({ success: true });
-    } catch (e) {
-      console.error("Complete onboarding error:", e);
-      return res.status(500).json({ error: "Failed to complete onboarding" });
-    }
-  }
-);
 
 // Resend verification email
 router.post("/resend-verification", async (req, res) => {

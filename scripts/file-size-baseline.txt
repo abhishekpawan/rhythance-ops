@@ -20,6 +20,6 @@
 478 client/src/styles/pages/RecruiterHierarchy.css
 393 client/src/styles/pages/userProfile.css
 429 server/src/middleware/activityLogger.ts
-850 server/src/routes/auth.ts
+743 server/src/routes/auth.ts
 765 server/src/routes/user.ts
 520 server/src/types.ts

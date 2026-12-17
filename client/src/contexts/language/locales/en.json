@@ -207,7 +207,10 @@
       "SEND_CODE_FAILED": "Failed to send verification code",
       "INVALID_CODE": "Invalid verification code",
       "CHECK_CODE_FAILED": "Failed to verify code",
-      "NOT_YOUR_ACCOUNT": "A phone number can only be verified for your own account"
+      "NOT_YOUR_ACCOUNT": "A phone number can only be verified for your own account",
+      "ONBOARDING_NOT_ALLOWED": "This account cannot be set up from this page. Please contact support.",
+      "INVALID_PHONE": "Please enter a valid phone number",
+      "PHONE_NOT_VERIFIED": "Please verify your phone number with a code first"
     },
     "termsPrivacyNotice": "By continuing, you agree to our",
     "termsOfService": "Terms of Service",

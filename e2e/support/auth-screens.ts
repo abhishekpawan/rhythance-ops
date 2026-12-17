@@ -56,6 +56,46 @@ export async function makeAccount(o: {
   return { id: j.id, email, name: o.name };
 }
 
+/**
+ * A recruiter invited the way the portal invites one: through the auth service's own invitation call, so the account
+ * carries `invited_at` (only such an account may pin its first phone number, inbox 169). The mail has nowhere to go
+ * here; the link's session is stood in for by a password, so a journey can sign the account in.
+ */
+export async function makeInvitedAccount(o: {
+  tag: string;
+  name: string;
+}): Promise<MadeAccount> {
+  const email = `${JOURNEY}${o.tag}@example.test`;
+  const invite = await fetch(`${stack.apiUrl}/auth/v1/invite`, {
+    method: "POST",
+    headers: {
+      apikey: stack.serviceKey,
+      Authorization: `Bearer ${stack.serviceKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      email,
+      data: {
+        name: o.name,
+        user_type: "recruiter",
+        user_role: ["recruiter"],
+        onboarding_complete: false,
+        phone_verified: false,
+      },
+    }),
+  });
+  const invited = await invite.json();
+  expect(invite.status, JSON.stringify(invited)).toBeLessThan(300);
+  const r = await authAdmin("PUT", `/users/${invited.id}`, {
+    password: PASSWORD,
+    email_confirm: true,
+    app_metadata: { user_type: "recruiter", user_role: ["recruiter"] },
+  });
+  const j = await r.json();
+  expect(r.status, JSON.stringify(j)).toBeLessThan(300);
+  return { id: invited.id, email, name: o.name };
+}
+
 /** Removes every account a journey made (and the one a sign-up journey made, by address). */
 export async function sweepAccounts(...extraEmails: string[]) {
   const r = await authAdmin("GET", "/users?per_page=1000");

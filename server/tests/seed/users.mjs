@@ -27,14 +27,14 @@ async function authFetch(stack, path, { key, method = "POST", body }) {
   return { status: res.status, json };
 }
 
-function adminBody(account, userType, userRole, extra = {}) {
+function adminBody(account, userType, userRole, extra = {}, appExtra = {}) {
   return {
     id: account.id,
     email: account.email,
     password: PASSWORD,
     email_confirm: true,
     phone: undefined,
-    app_metadata: { user_type: userType, user_role: userRole },
+    app_metadata: { user_type: userType, user_role: userRole, ...appExtra },
     // what the portal screens read; the server writes the same values to both
     user_metadata: {
       name: account.name,
@@ -50,10 +50,14 @@ export async function createUsers(stack) {
   for (const account of Object.values(STAFF)) {
     const r = await authFetch(stack, "/admin/users", {
       key: stack.serviceKey,
+      // Every staff account has its phone-code number pinned in app_metadata, as the live databases have it since
+      // migration 035: a staff account with no pinned number cannot finish the phone-code sign-in (inbox 169)
       body: adminBody(
         { ...account, mobile: "+15555550100" },
         account.userType,
-        account.userRole
+        account.userRole,
+        {},
+        { twofa_phone: "+15555550100" }
       ),
     });
     if (r.status >= 300)

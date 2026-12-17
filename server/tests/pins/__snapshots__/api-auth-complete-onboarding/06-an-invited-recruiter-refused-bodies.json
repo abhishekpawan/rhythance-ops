@@ -1,0 +1,76 @@
+{
+  "no number": {
+    "status": 400,
+    "answer": {
+      "error": "Phone number is required",
+      "code": "PHONE_REQUIRED"
+    },
+    "stored": {
+      "phone": "",
+      "onboarding_complete": false,
+      "phone_verified": false,
+      "phoneNumber": null,
+      "twofa_phone": null,
+      "verified_phone": null
+    }
+  },
+  "not a number": {
+    "status": 400,
+    "answer": {
+      "error": "Invalid phone number",
+      "code": "INVALID_PHONE"
+    },
+    "stored": {
+      "phone": "",
+      "onboarding_complete": false,
+      "phone_verified": false,
+      "phoneNumber": null,
+      "twofa_phone": null,
+      "verified_phone": null
+    }
+  },
+  "a number no code was entered for": {
+    "status": 400,
+    "answer": {
+      "error": "Verify this phone number with a code first",
+      "code": "PHONE_NOT_VERIFIED"
+    },
+    "stored": {
+      "phone": "",
+      "onboarding_complete": false,
+      "phone_verified": false,
+      "phoneNumber": null,
+      "twofa_phone": null,
+      "verified_phone": null
+    }
+  },
+  "another number than the proven one": {
+    "status": 400,
+    "answer": {
+      "error": "Verify this phone number with a code first",
+      "code": "PHONE_NOT_VERIFIED"
+    },
+    "stored": {
+      "phone": "15555550346",
+      "onboarding_complete": false,
+      "phone_verified": true,
+      "phoneNumber": null,
+      "twofa_phone": null,
+      "verified_phone": "+15555550346"
+    }
+  },
+  "the proven number written without the plus, a short password": {
+    "status": 200,
+    "answer": {
+      "success": true
+    },
+    "stored": {
+      "phone": "15555550346",
+      "onboarding_complete": true,
+      "phone_verified": true,
+      "phoneNumber": "+15555550346",
+      "twofa_phone": "+15555550346",
+      "verified_phone": null
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "pinnedAccountSendsAnotherNumber": {
+    "status": 403,
+    "answer": {
+      "error": "Onboarding is only for an invited account that has not finished it",
+      "code": "ONBOARDING_NOT_ALLOWED"
+    },
+    "stored": {
+      "phone": "",
+      "onboarding_complete": null,
+      "phone_verified": null,
+      "phoneNumber": "+15555550342",
+      "twofa_phone": "+15555550341",
+      "verified_phone": null
+    }
+  },
+  "staffAccountMadeAnotherWay": {
+    "status": 403,
+    "answer": {
+      "error": "Onboarding is only for an invited account that has not finished it",
+      "code": "ONBOARDING_NOT_ALLOWED"
+    },
+    "stored": {
+      "phone": "",
+      "onboarding_complete": false,
+      "phone_verified": null,
+      "phoneNumber": null,
+      "twofa_phone": null,
+      "verified_phone": null
+    },
+    "oldPasswordStillSignsIn": 200
+  }
+}

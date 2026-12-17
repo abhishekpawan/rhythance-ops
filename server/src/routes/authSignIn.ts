@@ -151,6 +151,13 @@ router.post("/validate-credentials", async (req, res) => {
 
       // When enforced, the screen must send the code to the number on file, not the editable profile one
       const phone = enforced ? twoFactorPhone(data.user) : null;
+      if (enforced && !phone) {
+        // A staff account with no pinned number cannot finish the phone-code sign-in (inbox 169)
+        return res.status(400).json({
+          error: "No phone number on file for two-step login",
+          code: "NO_2FA_PHONE",
+        });
+      }
       const user = phone
         ? {
             ...data.user,

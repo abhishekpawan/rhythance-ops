@@ -21,6 +21,7 @@
           "providers": [
             "email"
           ],
+          "twofa_phone": "+15555550100",
           "user_role": [],
           "user_type": "admin"
         }
@@ -52,6 +53,7 @@
           "providers": [
             "email"
           ],
+          "twofa_phone": "+15555550100",
           "user_role": [
             "superadmin"
           ],
@@ -85,6 +87,7 @@
           "providers": [
             "email"
           ],
+          "twofa_phone": "+15555550100",
           "user_role": [
             "recruiter"
           ],
@@ -118,6 +121,7 @@
           "providers": [
             "email"
           ],
+          "twofa_phone": "+15555550100",
           "user_role": [
             "bookkeeper"
           ],
@@ -151,6 +155,7 @@
           "providers": [
             "email"
           ],
+          "twofa_phone": "+15555550100",
           "user_role": [
             "recruiter_manager"
           ],
@@ -184,6 +189,7 @@
           "providers": [
             "email"
           ],
+          "twofa_phone": "+15555550100",
           "user_role": [
             "accountant_manager"
           ],
@@ -217,6 +223,7 @@
           "providers": [
             "email"
           ],
+          "twofa_phone": "+15555550100",
           "user_role": [
             "sales"
           ],
@@ -250,6 +257,7 @@
           "providers": [
             "email"
           ],
+          "twofa_phone": "+15555550100",
           "user_role": [
             "recruiter_director"
           ],
@@ -339,34 +347,10 @@
     "outbound": []
   },
   "noPhone": {
-    "status": 200,
+    "status": 400,
     "body": {
-      "message": "Credentials validated - 2FA required",
-      "requiresTwoFactor": true,
-      "emailVerified": true,
-      "user": {
-        "email": "recruiter.nophone@example.test",
-        "email_confirmed": true,
-        "phone": "",
-        "user_metadata": {
-          "email_verified": true,
-          "name": "Nora Nophone",
-          "user_role": [
-            "recruiter"
-          ],
-          "user_type": "recruiter"
-        },
-        "app_metadata": {
-          "provider": "email",
-          "providers": [
-            "email"
-          ],
-          "user_role": [
-            "recruiter"
-          ],
-          "user_type": "recruiter"
-        }
-      }
+      "error": "No phone number on file for two-step login",
+      "code": "NO_2FA_PHONE"
     },
     "outbound": []
   },

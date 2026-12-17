@@ -6,15 +6,17 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it, inject } from "vitest";
 import { PASSWORD, server, staffEmails, supabase } from "../support/api";
+import { makeInvited } from "../support/invited";
 
 const STAFF_ONLY_GET = "/api/clients";
 const PINNED_PHONE = "+15555550111";
 const ATTACKER_PHONE = "+15555550999";
 const GOOD_CODE = "000000";
 
+const unpinnedEmail = `unpinned-${randomUUID().slice(0, 8)}@example.test`;
 const pinnedEmail = `pinned-${randomUUID().slice(0, 8)}@example.test`;
 const jobseekerEmail = `jobseeker-${randomUUID().slice(0, 8)}@example.test`;
-const inviteeEmail = `invitee-${randomUUID().slice(0, 8)}@example.test`;
+let inviteeEmail = "";
 let inviteeId = "";
 
 const authAdmin = (method: string, path: string, body?: unknown) =>
@@ -62,16 +64,19 @@ beforeAll(async () => {
     user_metadata: { name: "Pinned", phoneNumber: PINNED_PHONE },
   });
   expect(pinned.status, pinned.text).toBeLessThan(300);
-  // an invited recruiter who has not finished onboarding: no phone number anywhere yet
-  const invitee = await authAdmin("POST", "", {
-    email: inviteeEmail,
+  // a staff account made another way: a number in its profile, none pinned
+  const unpinned = await authAdmin("POST", "", {
+    email: unpinnedEmail,
     password: PASSWORD,
     email_confirm: true,
     app_metadata: { user_type: "recruiter", user_role: ["recruiter"] },
-    user_metadata: { name: "Invitee", onboarding_complete: false },
+    user_metadata: { name: "Unpinned", phoneNumber: "+15555550100" },
   });
-  expect(invitee.status, invitee.text).toBeLessThan(300);
-  inviteeId = invitee.json.id;
+  expect(unpinned.status, unpinned.text).toBeLessThan(300);
+  // an invited recruiter who has not finished onboarding: no phone number anywhere yet
+  const invitee = await makeInvited(`invitee-${randomUUID().slice(0, 8)}`);
+  inviteeEmail = invitee.email;
+  inviteeId = invitee.id;
   // a jobseeker made like the sign-up page makes one (role in app_metadata, plus a phone in the profile)
   const jobseeker = await authAdmin("POST", "", {
     email: jobseekerEmail,
@@ -202,12 +207,23 @@ describe("with enforcement on: staff", () => {
     ).toBe(401);
   });
 
-  it("an account without a pinned number falls back to its profile number", async () => {
-    const ok = await complete2fa(staffEmails.admin, { code: GOOD_CODE });
-    expect(ok.status, ok.text).toBe(200);
-    expect(
-      outbound().some((e) => e.kind === "sms-check" && e.to === "+15555550100")
-    ).toBe(true);
+  it("a staff account without a pinned number cannot finish the sign-in: its profile number is never used (inbox 169)", async () => {
+    const before = outbound().length;
+    const refused = await complete2fa(unpinnedEmail, { code: GOOD_CODE });
+    expect(refused.status).toBe(400);
+    expect(refused.json.code).toBe("NO_2FA_PHONE");
+    expect(refused.json.session).toBeUndefined();
+    // the screen's first step says so too, before any code is asked for
+    const validate = await server("/api/auth/validate-credentials", {
+      method: "POST",
+      twoFactor: true,
+      body: { email: unpinnedEmail, password: PASSWORD },
+    });
+    expect(validate.status).toBe(400);
+    expect(validate.json.code).toBe("NO_2FA_PHONE");
+    expect(validate.json.session).toBeUndefined();
+    // no code was checked against the profile number
+    expect(outbound().slice(before)).toEqual([]);
   });
 
   it("an invited staff member can finish onboarding with a session from a link, and that session is then accepted", async () => {
@@ -215,6 +231,37 @@ describe("with enforcement on: staff", () => {
     expect(
       (await server(STAFF_ONLY_GET, { token, twoFactor: true })).status
     ).toBe(401);
+
+    // a number no code was entered for is not pinned
+    const unproven = await server("/api/auth/complete-onboarding", {
+      method: "POST",
+      token,
+      twoFactor: true,
+      body: { phoneNumber: "+15555550123" },
+    });
+    expect(unproven.status).toBe(400);
+    expect(unproven.json.code).toBe("PHONE_NOT_VERIFIED");
+    expect(
+      (await server(STAFF_ONLY_GET, { token, twoFactor: true })).status
+    ).toBe(401);
+
+    // the code is entered with the person's own session (the link session, before any phone code)
+    const proof = await server("/api/auth/verify-otp", {
+      method: "POST",
+      token,
+      twoFactor: true,
+      body: { phoneNumber: "+15555550123", code: GOOD_CODE, userId: inviteeId },
+    });
+    expect(proof.status, proof.text).toBe(200);
+    // a different number than the one proven is refused
+    const other = await server("/api/auth/complete-onboarding", {
+      method: "POST",
+      token,
+      twoFactor: true,
+      body: { phoneNumber: ATTACKER_PHONE },
+    });
+    expect(other.status).toBe(400);
+    expect(other.json.code).toBe("PHONE_NOT_VERIFIED");
 
     const done = await server("/api/auth/complete-onboarding", {
       method: "POST",
@@ -230,8 +277,9 @@ describe("with enforcement on: staff", () => {
     const user = (await authAdmin("GET", `/${inviteeId}`)).json;
     expect(user.app_metadata.twofa_phone).toBe("+15555550123");
     expect(user.app_metadata.user_type).toBe("recruiter"); // role untouched
+    expect(user.app_metadata.verified_phone).toBeUndefined(); // the proof is used up
 
-    // once pinned, another password-only session cannot re-pin a different number
+    // once pinned, another password-only session cannot re-pin a different number, or prove one
     const again = await signIn(inviteeEmail);
     const retry = await server("/api/auth/complete-onboarding", {
       method: "POST",
@@ -240,6 +288,13 @@ describe("with enforcement on: staff", () => {
       body: { phoneNumber: ATTACKER_PHONE },
     });
     expect(retry.status).toBe(401);
+    const reproof = await server("/api/auth/verify-otp", {
+      method: "POST",
+      token: again,
+      twoFactor: true,
+      body: { phoneNumber: ATTACKER_PHONE, code: GOOD_CODE, userId: inviteeId },
+    });
+    expect(reproof.status).toBe(401);
     const after = (await authAdmin("GET", `/${inviteeId}`)).json;
     expect(after.app_metadata.twofa_phone).toBe("+15555550123");
   });

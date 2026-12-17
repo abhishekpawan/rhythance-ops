@@ -8,6 +8,7 @@ import {
   sendCodeLimiters,
 } from "../middleware/otpRateLimits.js";
 import { normalizeToE164 } from "../utils/phoneNumber.js";
+import { proofUpdate } from "../services/phoneProof.js";
 
 dotenv.config();
 
@@ -167,6 +168,8 @@ router.post(
                       ...currentMetadata,
                       phone_verified: true,
                     },
+                    // an invited staff member's proof of the number they will pin (inbox 169)
+                    ...proofUpdate(userData.user, phoneNumber),
                   });
 
                 if (metadataError) {

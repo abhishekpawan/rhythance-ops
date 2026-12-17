@@ -384,7 +384,7 @@ describe("POST /api/auth/send-sign-in-code", () => {
 });
 
 describe("the number a sign-in code goes to when the person can edit it", () => {
-  it("an account with no pinned number is texted at the number it edited itself; a pinned account is not", async () => {
+  it("a staff account with no pinned number is refused whatever number it put in its own profile (no text, no session); a pinned account is texted at the pinned number (inbox 169)", async () => {
     const m = { twoFactor: true };
     const out: Record<string, unknown> = {};
     for (const [label, pinnedPhone] of [
@@ -421,6 +421,15 @@ describe("the number a sign-in code goes to when the person can edit it", () => 
               twoFactor: true,
             })
           : undefined;
+        if (!pinnedPhone) {
+          expect(sent.json.code).toBe("NO_2FA_PHONE");
+          expect(done.json.code).toBe("NO_2FA_PHONE");
+          expect(
+            recorded(log(m))
+              .slice(from)
+              .filter((e) => e.to === "+15555550372")
+          ).toEqual([]);
+        }
         out[label] = {
           edit: edit.status,
           sendCode: sent.status,

@@ -190,7 +190,7 @@ export function CompleteSignup() {
     setError(null);
 
     try {
-      await verifyOtpAPI(phoneValue, otpCode);
+      await verifyOtpAPI(phoneValue, otpCode, (await supabase.auth.getSession()).data.session?.user.id);
       setIsPhoneVerified(true);
       setShowOtpInput(false);
     } catch (err) {
@@ -306,7 +306,7 @@ export function CompleteSignup() {
       await completeOnboardingAPI(data.password, phoneValue);
       setMessage(t("completeSignup.accountCompletedSuccess"));
     } catch (err) {
-      setError(err instanceof Error ? err.message : t("completeSignup.failedToCompleteSignup"));
+      setError(authErrorMessage(err, t, "completeSignup.failedToCompleteSignup"));
     } finally {
       setLoading(false);
     }

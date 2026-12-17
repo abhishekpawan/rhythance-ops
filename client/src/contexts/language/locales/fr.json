@@ -207,6 +207,9 @@
       "SEND_CODE_FAILED": "Échec de l'envoi du code de vérification",
       "INVALID_CODE": "Code de vérification invalide",
       "CHECK_CODE_FAILED": "Échec de la vérification du code",
+      "ONBOARDING_NOT_ALLOWED": "Ce compte ne peut pas être configuré depuis cette page. Veuillez contacter le support.",
+      "INVALID_PHONE": "Veuillez saisir un numéro de téléphone valide",
+      "PHONE_NOT_VERIFIED": "Veuillez d'abord vérifier votre numéro de téléphone avec un code",
       "NOT_YOUR_ACCOUNT": "Un numéro de téléphone ne peut être vérifié que pour votre propre compte"
     },
     "termsPrivacyNotice": "En continuant, vous acceptez nos",

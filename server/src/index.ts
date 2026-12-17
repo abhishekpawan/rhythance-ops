@@ -6,6 +6,7 @@ import authRoutes from "./routes/auth.js";
 import authSignInRoutes from "./routes/authSignIn.js";
 import authPhoneRoutes from "./routes/authPhone.js";
 import authSignInCodeRoutes from "./routes/authSignInCode.js";
+import authOnboardingRoutes from "./routes/authOnboarding.js";
 import userRoutes from "./routes/user.js";
 import profileRoutes from "./routes/profile.js";
 import jobseekersRoutes from "./routes/jobseekers.js";
@@ -101,6 +102,7 @@ app.get("/health", (req, res) => {
 app.use("/api/auth", authSignInRoutes);
 app.use("/api/auth", authPhoneRoutes);
 app.use("/api/auth", authSignInCodeRoutes);
+app.use("/api/auth", authOnboardingRoutes);
 app.use("/api/auth", authRoutes);
 
 // User routes

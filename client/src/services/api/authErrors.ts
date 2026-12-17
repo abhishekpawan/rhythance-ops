@@ -26,6 +26,9 @@ export const AUTH_ERROR_CODES = [
   "INVALID_CODE",
   "CHECK_CODE_FAILED",
   "NOT_YOUR_ACCOUNT",
+  "ONBOARDING_NOT_ALLOWED",
+  "INVALID_PHONE",
+  "PHONE_NOT_VERIFIED",
 ] as const;
 
 export class AuthApiError extends Error {

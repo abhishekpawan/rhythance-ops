@@ -1,0 +1,42 @@
+{
+  "invitedByTheAuthService": true,
+  "beforeTheProof": {
+    "phone": "",
+    "onboarding_complete": false,
+    "phone_verified": false,
+    "phoneNumber": null,
+    "twofa_phone": null,
+    "verified_phone": null
+  },
+  "proof": {
+    "status": 200,
+    "answer": {
+      "message": "Phone number verified successfully",
+      "status": "approved",
+      "verified": true
+    }
+  },
+  "afterTheProof": {
+    "phone": "15555550331",
+    "onboarding_complete": false,
+    "phone_verified": true,
+    "phoneNumber": null,
+    "twofa_phone": null,
+    "verified_phone": "+15555550331"
+  },
+  "completeOnboarding": {
+    "status": 200,
+    "answer": {
+      "success": true
+    }
+  },
+  "stored": {
+    "phone": "15555550331",
+    "onboarding_complete": true,
+    "phone_verified": true,
+    "phoneNumber": "+15555550331",
+    "twofa_phone": "+15555550331",
+    "verified_phone": null
+  },
+  "signInWithTheNewPassword": 200
+}

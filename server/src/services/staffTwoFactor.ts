@@ -33,6 +33,8 @@ interface UserLike {
   id: string;
   app_metadata?: Record<string, unknown>;
   user_metadata?: Record<string, unknown>;
+  /** Set by the auth service when the account is created by an invitation; the person cannot change it. */
+  invited_at?: string | null;
 }
 
 export const twoFactorEnforced = (): Promise<boolean> =>
@@ -52,17 +54,41 @@ export function pinnedPhone(user: UserLike): string | null {
 
 /**
  * The number the phone code is checked against. Never a number the browser sends. The pinned number
- * comes from app_metadata (users cannot edit it); an account created after migration 035 by a path that
- * does not pin falls back to the number in its profile.
+ * comes from app_metadata (users cannot edit it). A staff account with no pinned number has none: the
+ * number in its profile is something the person edits, so it is never used for staff (inbox 169).
+ * Only a non-staff account (the demo's staff-looking addresses, with the phone code off) falls back to
+ * the number in its profile.
  */
 export function twoFactorPhone(user: UserLike): string | null {
   const pinned = pinnedPhone(user);
   if (pinned) return pinned;
+  if (isStaffUser(user)) return null;
   const profile = user.user_metadata?.phoneNumber;
   if (typeof profile !== "string" || !profile.trim()) return null;
   const trimmed = profile.replace(/\s+/g, "");
   return trimmed.startsWith("+") ? trimmed : `+${trimmed}`;
 }
+
+/**
+ * The one case where a staff account with no pinned number may pin one: a person who was invited (the auth
+ * service's own `invited_at`, which they cannot edit) and has not finished onboarding. Anything else, a
+ * staff account made by another path included, is refused: the number is set by an administrator.
+ */
+export function mayPinFirstNumber(user: UserLike): boolean {
+  return (
+    isStaffUser(user) &&
+    !pinnedPhone(user) &&
+    typeof user.invited_at === "string" &&
+    user.invited_at !== "" &&
+    user.user_metadata?.onboarding_complete !== true
+  );
+}
+
+/** The two calls an invited person makes with the link session, before any phone code: proving a number, then finishing. */
+const ONBOARDING_PATHS = new Set([
+  "/api/auth/verify-otp",
+  "/api/auth/complete-onboarding",
+]);
 
 /** The session id inside a Supabase access token. The token was already verified by Supabase. */
 export function sessionIdFromToken(token: string): string | null {
@@ -197,8 +223,8 @@ export type GateResult = "allow" | "refuse" | "unavailable";
 
 /**
  * Called by authenticateToken for every request. Staff only, and only when the flag is on.
- * `path` is the request path: the one call an invited staff member makes before they have a number
- * on file (complete-onboarding) is let through, and it records their session itself.
+ * `path` is the request path: the two calls an invited staff member makes before they have a number
+ * on file (verify-otp, then complete-onboarding) are let through; complete-onboarding records the session itself.
  */
 export async function staffSessionGate(
   user: UserLike,
@@ -213,8 +239,6 @@ export async function staffSessionGate(
     if (found === "verified") return "allow";
     if (found === "unavailable") return "unavailable";
   }
-  if (path === "/api/auth/complete-onboarding" && !pinnedPhone(user)) {
-    return "allow";
-  }
+  if (ONBOARDING_PATHS.has(path) && mayPinFirstNumber(user)) return "allow";
   return "refuse";
 }

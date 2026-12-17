@@ -8,13 +8,14 @@
 // Sign-in itself is in sign-in.spec.ts. Accounts made here have the address prefix `journey.` and are removed after each
 // test. No message leaves this machine: the phone codes and the e-mails go to the recorders.
 import { expect, test as base } from "../support/fixtures";
-import { PASSWORD } from "../support/accounts";
+import { PASSWORD, SMS_CODE } from "../support/accounts";
 import { screenText } from "../support/screen";
 import {
   verifyPhone,
   accountByEmail,
   bodyOf,
   makeAccount,
+  makeInvitedAccount,
   recoveryToken,
   sessionTokens,
   storedAccount,
@@ -216,11 +217,9 @@ base.describe("complete sign-up of an invited recruiter", () => {
   base(
     "the invitation, the phone code and a password finish the account",
     async ({ page }) => {
-      const made = await makeAccount({
+      const made = await makeInvitedAccount({
         tag: "invited",
-        type: "recruiter",
         name: "Invited Journey",
-        userMetadata: { onboarding_complete: false, phone_verified: false },
       });
       const { access, refresh } = await sessionTokens(made.email);
       const calls = watchCalls(page);
@@ -239,16 +238,50 @@ base.describe("complete sign-up of an invited recruiter", () => {
         password: NEW_PASSWORD,
         phoneNumber: "+14165550141",
       });
+      // the code is entered with the person's own id, so the server keeps the proof of that number
+      const proof = calls.of("POST", /verify-otp$/);
+      expect(proof).toHaveLength(1);
+      expect(bodyOf(proof[0])).toEqual({
+        phoneNumber: "+14165550141",
+        code: SMS_CODE,
+        userId: made.id,
+      });
       const stored = await storedAccount(made.id);
       expect(stored.user_metadata.onboarding_complete).toBe(true);
       expect(stored.user_metadata.phone_verified).toBe(true);
       expect(stored.app_metadata.twofa_phone).toBe("+14165550141");
+      expect(stored.app_metadata.verified_phone).toBeUndefined();
       expect(await screenText(page, ".centered-card")).toMatchSnapshot([
         "auth",
         "complete-signup-done.en.txt",
       ]);
     }
   );
+
+  base("a staff account that was not invited is told it cannot be set up here and nothing is stored", async ({ page }) => {
+    const made = await makeAccount({
+      tag: "notinvited",
+      type: "recruiter",
+      name: "Not Invited Journey",
+      userMetadata: { onboarding_complete: false, phone_verified: false },
+    });
+    const { access, refresh } = await sessionTokens(made.email);
+    await page.goto(
+      `/complete-signup?access_token=${access}&refresh_token=${refresh}&type=invite`
+    );
+    await expect(page.locator("#password")).toBeVisible({ timeout: 45_000 });
+    await verifyPhone(page, "+1 416 555 0142", WORDS.en);
+    await page.locator("#password").fill(NEW_PASSWORD);
+    await page.locator("#confirmPassword").fill(NEW_PASSWORD);
+    await page.locator('form button[type="submit"]').click();
+    await expect(page.locator(".error-container")).toContainText(
+      "This account cannot be set up from this page"
+    );
+    const stored = await storedAccount(made.id);
+    expect(stored.user_metadata.onboarding_complete).toBe(false);
+    expect(stored.app_metadata.twofa_phone).toBeUndefined();
+    expect(stored.app_metadata.verified_phone).toBeUndefined();
+  });
 
   base("an address with no invitation is told so", async ({ page }) => {
     await page.goto("/complete-signup");

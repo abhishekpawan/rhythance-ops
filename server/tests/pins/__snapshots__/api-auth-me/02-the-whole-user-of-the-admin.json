@@ -13,6 +13,7 @@
       "providers": [
         "email"
       ],
+      "twofa_phone": "+15555550100",
       "user_role": [],
       "user_type": "admin"
     },
