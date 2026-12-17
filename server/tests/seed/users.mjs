@@ -21,7 +21,7 @@ async function authFetch(stack, path, { key, method = "POST", body }) {
   return { status: res.status, json };
 }
 
-function adminBody(account, userType, userRole) {
+function adminBody(account, userType, userRole, extra = {}) {
   return {
     id: account.id,
     email: account.email,
@@ -35,6 +35,7 @@ function adminBody(account, userType, userRole) {
       phoneNumber: account.mobile,
       user_type: userType,
       user_role: userRole,
+      ...extra,
     },
   };
 }
@@ -57,7 +58,9 @@ export async function createUsers(stack) {
   for (const account of Object.values(JOBSEEKERS)) {
     const r = await authFetch(stack, "/admin/users", {
       key: stack.serviceKey,
-      body: adminBody(account, "jobseeker", []),
+      // each has a profile in the data file; the server sets hasProfile when it makes a profile (the live databases
+      // have no trigger for it, migration 043), so the seed sets it here
+      body: adminBody(account, "jobseeker", [], { hasProfile: true }),
     });
     if (r.status >= 300)
       throw new Error(
