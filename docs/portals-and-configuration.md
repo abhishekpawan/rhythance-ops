@@ -93,7 +93,7 @@ Values that used to be typed into the code per branch.
 | Company details | `company.name`, `company.address`, `company.address2`, `company.taxNumber` | Invoice PDF (the app refuses to create an invoice while these are not loaded) |
 | Branding | `branding.brandName`, `branding.aiChatTitle` | Tab title, headings, logo alt text, AI chat title |
 | Portal switcher | `switcher.currentLogo`, `switcher.options` | The header icon that opens the other portals; empty hides it (demo and public demo) |
-| Staff email recognition | `access.staffEmailContains`, `access.staffEmailExcluded` | Sign-ups and logins whose email matches are treated as staff (recruiter/admin side) instead of jobseeker; matching ignores case |
+| Staff email recognition | `access.staffEmailContains`, `access.staffEmailExcluded` | While the server does not enforce the phone code (the demo databases), a login whose email matches is asked for the sign-in code like staff; matching ignores case. A sign-up never makes staff, whatever the list holds: staff come only by invitation (since DEV-14, inbox 170). An entry without `$` matches anywhere in the address, so end each entry with `$` (`@company.com$`) |
 | Legal pages | `legal.companyName`, `legal.companyShortName`, `legal.contactAddress`, `legal.contactEmail`, `legal.contactPhone` | Privacy Policy and Terms of Service. The contact block shows only what is filled in; all three empty hides it |
 | Training | `training.video1`, `training.video2` | YouTube ids of the two mandatory training videos |
 

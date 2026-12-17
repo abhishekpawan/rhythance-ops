@@ -179,7 +179,7 @@ describe("POST /api/auth/register", () => {
     );
   });
 
-  it("an address the portal settings call staff becomes a recruiter with the number it sent (the staff list is a substring match)", async () => {
+  it("an address the portal settings call staff still becomes a jobseeker: staff come only by invitation (inbox 170)", async () => {
     try {
       const saved = await putSettings({
         "access.staffEmailContains": "@example.staff",
@@ -223,6 +223,12 @@ describe("POST /api/auth/register", () => {
         })
       );
       await pin(DIR, 17, "excluded address stored", await stored(SIGNUPS[4]));
+      for (const address of [SIGNUPS[2], SIGNUPS[3], SIGNUPS[4]]) {
+        const account = await stored(address);
+        expect(account?.app_metadata.user_type, address).toBe("jobseeker");
+        expect(account?.app_metadata.user_role, address).toEqual([]);
+        expect(account?.app_metadata.twofa_phone, address).toBeUndefined();
+      }
     } finally {
       await clearSettings();
     }

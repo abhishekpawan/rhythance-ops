@@ -7,11 +7,8 @@
     "providers": [
       "email"
     ],
-    "twofa_phone": "+15555550303",
-    "user_role": [
-      "recruiter"
-    ],
-    "user_type": "recruiter"
+    "user_role": [],
+    "user_type": "jobseeker"
   },
   "user_metadata": {
     "email": "pin.staff@example.staff",
@@ -27,9 +24,7 @@
     "phone_verified": true,
     "portal_name": "Test Portal",
     "sub": "<uuid>",
-    "user_role": [
-      "recruiter"
-    ],
-    "user_type": "recruiter"
+    "user_role": [],
+    "user_type": "jobseeker"
   }
 }

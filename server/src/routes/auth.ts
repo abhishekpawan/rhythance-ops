@@ -5,8 +5,7 @@ import { authenticateToken } from "../middleware/auth.js";
 import { activityLogger } from "../middleware/activityLogger.js";
 import { getPortalSettingSync } from "../services/portalSettings.js";
 import { createSignInClient } from "../utils/signInClient.js";
-import { isRecruiterEmail } from "../utils/recruiterEmail.js";
-import { roleAppMetadata, PortalUserType } from "../utils/trustedRoles.js";
+import { roleAppMetadata } from "../utils/trustedRoles.js";
 import { normalizeToE164 } from "../utils/phoneNumber.js";
 
 dotenv.config();
@@ -76,13 +75,8 @@ router.post(
           .json({ error: "Email and password are required" });
       }
 
-      // Determine user type based on email
-      let userType = "jobseeker"; // Default type
-
-      // Check for recruiter email pattern
-      if (isRecruiterEmail(email)) {
-        userType = "recruiter";
-      }
+      // Every sign-up is a jobseeker: staff accounts come only from an invitation (inbox 170)
+      const userType = "jobseeker";
 
       // Create user metadata with phoneNumber if provided
       const userMetadata: Record<string, any> = {
@@ -90,12 +84,7 @@ router.post(
         portal_name: getPortalSettingSync("portal.name"),
         user_type: userType,
         // Ensure user_role exists for new users
-        user_role:
-          userType === "recruiter"
-            ? ["recruiter"]
-            : userType === "admin"
-              ? ["admin"]
-              : [],
+        user_role: [],
         // Ensure hierarchy container exists for new users
         hierarchy: {
           org_id: null,
@@ -149,11 +138,7 @@ router.post(
         try {
           await supabase.auth.admin.updateUserById(user.id, {
             user_metadata: updatedMeta,
-            app_metadata: {
-              ...roleAppMetadata(userType as PortalUserType, userMetadata.user_role),
-              // Staff phone code is checked against this number (users cannot edit app_metadata)
-              ...(userType === "recruiter" && normalizedPhone ? { twofa_phone: normalizedPhone } : {}),
-            },
+            app_metadata: roleAppMetadata(userType, userMetadata.user_role),
             ...(normalizedPhone ? { phone: normalizedPhone as any } : {}),
           });
         } catch (metaUpdateErr) {
