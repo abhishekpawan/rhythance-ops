@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { validateCredentials, demoLogin } from "../../lib/auth";
+import { validateCredentials } from "../../lib/auth";
 import { authErrorMessage } from "../../services/api/authErrors";
 import { Eye, EyeOff } from "lucide-react";
 import { useLanguage } from "../../contexts/language/language-provider";
@@ -11,20 +11,23 @@ import "../../styles/variables.css";
 import "../../styles/pages/Login.css";
 import "../../styles/components/form.css";
 import "../../styles/components/button.css";
-import "../../styles/components/demo-login-modal.css";
 import loginLogo from "../../assets/brand/login.png";
 import motionFalconLogo from "../../assets/logos/motion-falcon-logo.png";
 import { AuthToolbar } from "../../components/SignedOutHelp/AuthToolbar";
-import { DemoLoginModal } from "../../components/DemoLoginModal";
+import { useDemoLogin } from "./hooks/useDemoLogin";
 
 export function Login() {
   const { t } = useLanguage();
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
-  const [isDemoLoading, setIsDemoLoading] = useState(false);
   const navigate = useNavigate();
+  const { demoLoginSection, demoLoginModal } = useDemoLogin({
+    t,
+    navigate,
+    setError,
+    isLoading,
+  }); // demo only
 
   const loginSchema = z.object({
     email: z.string().email({ message: t("validation.emailInvalid") }),
@@ -102,40 +105,6 @@ export function Login() {
       setError(authErrorMessage(error, t, "auth.invalidCredentials"));
       setIsLoading(false);
     }
-  };
-
-  const handleDemoLogin = async (email: string) => {
-    setIsDemoLoading(true);
-    setError(null);
-
-    try {
-      // Use demo login function to bypass normal flow
-      const result = await demoLogin(email);
-
-      // Check if email is verified (should be true for demo users)
-      if (!result.user.user_metadata?.email_verified && result.user.email) {
-        navigate("/verification-pending", {
-          state: {
-            email: result.user.email,
-            fromLogin: true,
-          },
-        });
-        return;
-      }
-
-      // For demo users, bypass 2FA even if they're recruiter/admin
-      // Since demo users don't have phone numbers, we skip 2FA
-      // and directly navigate to dashboard
-      setIsDemoModalOpen(false);
-      navigate("/dashboard");
-    } catch (error) {
-      setError(authErrorMessage(error, t, "demoLogin.error.failed"));
-      setIsDemoLoading(false);
-    }
-  };
-
-  const handleSelectDemoUser = (user: { email: string }) => {
-    handleDemoLogin(user.email);
   };
 
   return (
@@ -243,16 +212,7 @@ export function Login() {
             </Link>
           </div>
 
-          <div className="demo-login-section">
-            <button
-              type="button"
-              className="button button-outline demo-login-button"
-              onClick={() => setIsDemoModalOpen(true)}
-              disabled={isLoading || isDemoLoading}
-            >
-              {t("demoLogin.startDemo")}
-            </button>
-          </div>
+          {demoLoginSection}
 
           <div className="terms-privacy-notice">
             {t("auth.termsPrivacyNotice")}{" "}
@@ -289,13 +249,7 @@ export function Login() {
         <span>Motion Falcon</span>
       </div>
 
-      {/* Demo Login Modal */}
-      <DemoLoginModal
-        isOpen={isDemoModalOpen}
-        onClose={() => setIsDemoModalOpen(false)}
-        onSelectUser={handleSelectDemoUser}
-        isLoading={isDemoLoading}
-      />
+      {demoLoginModal}
     </div>
   );
 }
