@@ -9,6 +9,7 @@ import {
 import '../../styles/pages/JobseekerProfileStyles.css';
 import { formatCalendarDate } from '../../utils/dateUtils';
 import { jobseekerOptionLabel } from '../../utils/jobseekerDisplay';
+import { renderProfileDetailItem } from './profileDetailItem';
 
 // Define a profile type based on the Supabase DB fields
 interface JobseekerProfile {
@@ -107,25 +108,12 @@ export function ProfileSuccess() {
 
 
   // Helper function to render detail items
-  const renderDetailItem = (label: string, value?: string | number | boolean | null) => {
-    const displayValue = value === null || value === undefined || value === '' ? t('jobSeekerProfile.nA') : 
-                         typeof value === 'boolean' ? (value ? t('jobSeekerProfile.yes') : t('jobSeekerProfile.no')) : 
-                         value;
-    
-    let finalDisplayValue: string | number = displayValue;
-    if (typeof displayValue === 'string' && displayValue !== t('jobSeekerProfile.nA')) {
-        if (['license_number', 'passport_number', 'sin_number', 'business_number'].includes(label.toLowerCase().replace(/ /g, ''))) {
-             finalDisplayValue = displayValue.length > 20 ? '********' : displayValue; 
-        }
-    }
-
-    return (
-      <div className="detail-item">
-        <p className="detail-label">{label}</p>
-        <p className="detail-value">{finalDisplayValue}</p>
-      </div>
-    );
-  };
+  const renderDetailItem = (label: string, value?: string | number | boolean | null) =>
+    renderProfileDetailItem(label, value, {
+      na: t('jobSeekerProfile.nA'),
+      yes: t('jobSeekerProfile.yes'),
+      no: t('jobSeekerProfile.no'),
+    });
 
   // Get name from profile
   const getDisplayName = (): string => {

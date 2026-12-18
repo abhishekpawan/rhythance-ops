@@ -1,4 +1,5 @@
 import { formatCalendarDate } from "../../../utils/dateUtils";
+import { renderProfileDetailItem } from "../profileDetailItem";
 import type { useAccountCreatedState } from "./useAccountCreatedState";
 
 export function createAccountCreatedHelpers(
@@ -44,41 +45,12 @@ export function createAccountCreatedHelpers(
   const renderDetailItem = (
     label: string,
     value?: string | number | boolean | null
-  ) => {
-    const displayValue =
-      value === null || value === undefined || value === ""
-        ? t("profileAccountCreated.na")
-        : typeof value === "boolean"
-          ? value
-            ? t("profileAccountCreated.yes")
-            : t("profileAccountCreated.no")
-          : value;
-
-    let finalDisplayValue: string | number = displayValue;
-    if (
-      typeof displayValue === "string" &&
-      displayValue !== t("profileAccountCreated.na")
-    ) {
-      if (
-        [
-          "license_number",
-          "passport_number",
-          "sin_number",
-          "business_number",
-        ].includes(label.toLowerCase().replace(/ /g, ""))
-      ) {
-        finalDisplayValue =
-          displayValue.length > 20 ? "********" : displayValue;
-      }
-    }
-
-    return (
-      <div className="detail-item">
-        <p className="detail-label">{label}</p>
-        <p className="detail-value">{finalDisplayValue}</p>
-      </div>
-    );
-  };
+  ) =>
+    renderProfileDetailItem(label, value, {
+      na: t("profileAccountCreated.na"),
+      yes: t("profileAccountCreated.yes"),
+      no: t("profileAccountCreated.no"),
+    });
 
   // Get name from profile
   const getDisplayName = (): string => {
