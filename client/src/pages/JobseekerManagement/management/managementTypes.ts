@@ -8,12 +8,5 @@ export interface ExtendedJobSeekerProfile extends JobSeekerProfile {
   documents?: DocumentRecord[];
 }
 
-export interface PaginationInfo {
-  page: number;
-  limit: number;
-  total: number;
-  totalFiltered: number;
-  totalPages: number;
-  hasNextPage: boolean;
-  hasPrevPage: boolean;
-}
+// the paging answer of the list: one type for the three jobseeker lists (inbox 179)
+export type { JobseekerPaging as PaginationInfo } from "../jobseekerPaging";

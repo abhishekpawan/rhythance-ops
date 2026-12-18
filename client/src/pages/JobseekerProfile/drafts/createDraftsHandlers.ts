@@ -1,3 +1,4 @@
+import { createPagingHandlers } from "../../JobseekerManagement/jobseekerPaging";
 import { deleteJobseekerDraft } from "../../../services/api/jobseeker";
 import { JobseekerDraft } from "./draftsTypes";
 import type { useDraftsState } from "./useDraftsState";
@@ -114,13 +115,8 @@ export function createDraftsHandlers(ctx: ReturnType<typeof useDraftsState>) {
     setPagination((prev) => ({ ...prev, page: 1 }));
   };
 
-  const handlePageChange = (newPage: number) => {
-    setPagination((prev) => ({ ...prev, page: newPage }));
-  };
-
-  const handleLimitChange = (newLimit: number) => {
-    setPagination((prev) => ({ ...prev, limit: newLimit, page: 1 }));
-  };
+  const { handlePageChange, handleLimitChange } =
+    createPagingHandlers(setPagination);
 
   return {
     handleNavigateBack,

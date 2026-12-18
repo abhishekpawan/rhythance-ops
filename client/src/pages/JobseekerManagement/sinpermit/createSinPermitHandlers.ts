@@ -1,3 +1,4 @@
+import { createPagingHandlers } from "../jobseekerPaging";
 import { profileDay } from "../profileDates";
 import type { useSinPermitState } from "./useSinPermitState";
 
@@ -39,14 +40,8 @@ export function createSinPermitHandlers(
     setPagination((prev) => ({ ...prev, page: 1 }));
   };
 
-  // Pagination handlers
-  const handlePageChange = (newPage: number) => {
-    setPagination((prev) => ({ ...prev, page: newPage }));
-  };
-
-  const handleLimitChange = (newLimit: number) => {
-    setPagination((prev) => ({ ...prev, limit: newLimit, page: 1 }));
-  };
+  const { handlePageChange, handleLimitChange } =
+    createPagingHandlers(setPagination);
 
   // Format date for display
   const formatDate = (dateString?: string) => {

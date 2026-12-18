@@ -1,3 +1,4 @@
+import { createPagingHandlers } from "../jobseekerPaging";
 import { ExtendedJobSeekerProfile } from "./managementTypes";
 import { deleteJobseeker } from "../../../services/api/jobseeker";
 import type { useManagementState } from "./useManagementState";
@@ -117,14 +118,8 @@ export function createManagementHandlers(
     setPagination((prev) => ({ ...prev, page: 1 }));
   };
 
-  // Pagination handlers
-  const handlePageChange = (newPage: number) => {
-    setPagination((prev) => ({ ...prev, page: newPage }));
-  };
-
-  const handleLimitChange = (newLimit: number) => {
-    setPagination((prev) => ({ ...prev, limit: newLimit, page: 1 }));
-  };
+  const { handlePageChange, handleLimitChange } =
+    createPagingHandlers(setPagination);
 
   return {
     handleCreateProfile,

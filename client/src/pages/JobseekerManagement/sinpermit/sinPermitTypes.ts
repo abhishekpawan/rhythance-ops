@@ -10,12 +10,5 @@ export interface SinWorkPermitProfile extends JobSeekerProfile {
   workPermitExpiry?: string;
 }
 
-export interface PaginationInfo {
-  page: number;
-  limit: number;
-  total: number;
-  totalFiltered: number;
-  totalPages: number;
-  hasNextPage: boolean;
-  hasPrevPage: boolean;
-}
+// the paging answer of the list: one type for the three jobseeker lists (inbox 179)
+export type { JobseekerPaging as PaginationInfo } from "../jobseekerPaging";
