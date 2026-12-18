@@ -67,6 +67,9 @@ Comma-separated text. A sign-up or login whose email contains any of these (for 
 Staff email: never staff
 PAR DÉFAUT
 Comma-separated exact emails that are never treated as staff.
+Support team emails
+PAR DÉFAUT
+Comma-separated exact emails of staff accounts that answer support tickets as the Support Team (see every ticket, reply, internal notes, change status), in addition to superadmin accounts.
 PAGES JURIDIQUES (POLITIQUE DE CONFIDENTIALITÉ ET CONDITIONS D'UTILISATION)
 Legal company name
 DÉFINI POUR CE PORTAIL
