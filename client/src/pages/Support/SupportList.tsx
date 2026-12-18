@@ -2,7 +2,6 @@ import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Plus, AlertCircle, LifeBuoy } from "lucide-react";
 import { AppHeader } from "../../components/AppHeader";
-import { useAuth } from "../../contexts/AuthContext";
 import { useLanguage } from "../../contexts/language/language-provider";
 import { getTickets } from "../../services/api/support";
 import { SupportTicket, SupportTicketStatus } from "../../types/support";
@@ -10,20 +9,16 @@ import { EmptyState } from "../../components/EmptyState";
 import { Pagination } from "../../components/Pagination";
 import type { PaginationInfo } from "../../hooks/usePagination";
 import { SupportListTable } from "./SupportListTable";
-import { isSuperAdmin, hasAnyExactAccessRole } from "../../lib/auth";
-import { SUPPORT_SHARED_VIEW_ROLES } from "../../constants/accessControl";
+import { useSupportViewer } from "./useSupportViewer";
 import "../../styles/components/CommonTable.css";
 import "../../styles/pages/Support.css";
 
 export const SupportList: React.FC = () => {
-  const { user } = useAuth();
   const { t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
 
-  const superAdmin = isSuperAdmin(user);
-  const canViewShared =
-    superAdmin || hasAnyExactAccessRole(user, SUPPORT_SHARED_VIEW_ROLES);
+  const { canViewShared } = useSupportViewer();
 
   // Default scope: defaults to 'mine' for all users
   const [scope, setScope] = useState<"mine" | "all">("mine");

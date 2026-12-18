@@ -1,6 +1,7 @@
 /**
  * Role & Permission Helpers for Support module
  */
+import { getPortalSettingSync } from "./portalSettings.js";
 
 /**
  * Normalizes legacy role names to current system role names.
@@ -85,18 +86,33 @@ export function resolveUserDisplayName(user: Express.Request["user"] | undefined
 }
 
 /**
- * Agent: user_role contains 'superadmin' (agent is also treated as sharedViewer).
+ * A staff account (trusted user_type admin or recruiter) whose sign-in email is listed in the portal setting
+ * access.supportAgentEmails. The email is the account's own, which the person cannot change without confirming it.
+ */
+function isListedSupportEmail(user: NonNullable<Express.Request["user"]>): boolean {
+  const type = user.user_metadata?.user_type;
+  if (type !== "admin" && type !== "recruiter") return false;
+  const email = typeof user.email === "string" ? user.email.trim().toLowerCase() : "";
+  if (!email) return false;
+  return getPortalSettingSync("access.supportAgentEmails")
+    .split(",")
+    .map((item) => item.trim().toLowerCase())
+    .some((item) => item === email);
+}
+
+/**
+ * Agent: user_role contains 'superadmin', or a staff account listed in the support team emails setting
+ * (agent is also treated as sharedViewer).
  */
 export function isSupportAgent(user: Express.Request["user"] | undefined): boolean {
   if (!user) return false;
   const rawRoles = user.user_metadata?.user_role;
   if (Array.isArray(rawRoles)) {
-    return rawRoles.some((r) => typeof r === "string" && r.toLowerCase().trim() === "superadmin");
+    if (rawRoles.some((r) => typeof r === "string" && r.toLowerCase().trim() === "superadmin")) return true;
+  } else if (typeof rawRoles === "string") {
+    if (rawRoles.toLowerCase().trim() === "superadmin") return true;
   }
-  if (typeof rawRoles === "string") {
-    return rawRoles.toLowerCase().trim() === "superadmin";
-  }
-  return false;
+  return isListedSupportEmail(user);
 }
 
 /**

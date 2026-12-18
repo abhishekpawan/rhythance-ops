@@ -31,6 +31,7 @@
         "switcher.options": "",
         "access.staffEmailContains": "",
         "access.staffEmailExcluded": "",
+        "access.supportAgentEmails": "",
         "legal.companyName": "Test Staffing Inc.",
         "legal.companyShortName": "Motion Falcon Group",
         "legal.contactAddress": "",

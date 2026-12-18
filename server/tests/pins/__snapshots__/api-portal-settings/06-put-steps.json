@@ -203,6 +203,17 @@
           "updatedByName": null
         },
         {
+          "key": "access.supportAgentEmails",
+          "group": "access",
+          "label": "Support team emails",
+          "description": "Comma-separated exact emails of staff accounts that answer support tickets as the Support Team (see every ticket, reply, internal notes, change status), in addition to superadmin accounts.",
+          "defaultValue": "",
+          "value": "",
+          "source": "default",
+          "updatedAt": null,
+          "updatedByName": null
+        },
+        {
           "key": "legal.companyName",
           "group": "legal",
           "label": "Legal company name",
@@ -486,6 +497,17 @@
           "group": "access",
           "label": "Staff email: never staff",
           "description": "Comma-separated exact emails that are never treated as staff.",
+          "defaultValue": "",
+          "value": "",
+          "source": "default",
+          "updatedAt": null,
+          "updatedByName": null
+        },
+        {
+          "key": "access.supportAgentEmails",
+          "group": "access",
+          "label": "Support team emails",
+          "description": "Comma-separated exact emails of staff accounts that answer support tickets as the Support Team (see every ticket, reply, internal notes, change status), in addition to superadmin accounts.",
           "defaultValue": "",
           "value": "",
           "source": "default",
@@ -783,6 +805,17 @@
           "updatedByName": null
         },
         {
+          "key": "access.supportAgentEmails",
+          "group": "access",
+          "label": "Support team emails",
+          "description": "Comma-separated exact emails of staff accounts that answer support tickets as the Support Team (see every ticket, reply, internal notes, change status), in addition to superadmin accounts.",
+          "defaultValue": "",
+          "value": "",
+          "source": "default",
+          "updatedAt": null,
+          "updatedByName": null
+        },
+        {
           "key": "legal.companyName",
           "group": "legal",
           "label": "Legal company name",
@@ -1066,6 +1099,17 @@
           "group": "access",
           "label": "Staff email: never staff",
           "description": "Comma-separated exact emails that are never treated as staff.",
+          "defaultValue": "",
+          "value": "",
+          "source": "default",
+          "updatedAt": null,
+          "updatedByName": null
+        },
+        {
+          "key": "access.supportAgentEmails",
+          "group": "access",
+          "label": "Support team emails",
+          "description": "Comma-separated exact emails of staff accounts that answer support tickets as the Support Team (see every ticket, reply, internal notes, change status), in addition to superadmin accounts.",
           "defaultValue": "",
           "value": "",
           "source": "default",

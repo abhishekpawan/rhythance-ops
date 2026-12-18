@@ -231,3 +231,21 @@ export async function patchTicket(
     return handleApiError(error, "Failed to update ticket");
   }
 }
+
+/** What the signed-in person may do in the support module, as the server decides it. */
+export interface SupportViewer {
+  isAgent: boolean;
+  canViewShared: boolean;
+}
+
+export async function getSupportViewer(): Promise<SupportViewer> {
+  try {
+    const res = await api.get("/api/support/me");
+    return {
+      isAgent: res.data?.isAgent === true,
+      canViewShared: res.data?.canViewShared === true,
+    };
+  } catch (error) {
+    return handleApiError(error, "Failed to load support access");
+  }
+}

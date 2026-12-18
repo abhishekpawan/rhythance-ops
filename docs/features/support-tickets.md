@@ -10,7 +10,9 @@ Routes: `/support` (list), `/support/new`, `/support/:id`. Access for the pages 
 | --- | --- | --- |
 | **Requester** | Any logged-in user who is not a jobseeker | Create tickets, reply on their own tickets, confirm a resolution, reopen |
 | **Shared viewer** | `admin`, `recruiter`, `recruiter_manager`, `recruiter_director` (`SUPPORT_SHARED_VIEW_ROLES`) | Also see everyone's tickets (`scope=all`) |
-| **Agent** | `superadmin` in the user's roles | See all tickets, reply publicly or with internal notes, change status, priority, title, assignee and effort |
+| **Agent** | `superadmin` in the user's roles, or a staff account (admin or recruiter) whose email is listed in the portal setting `access.supportAgentEmails` (exact, case ignored) | See all tickets, reply publicly or with internal notes, change status, priority, title, assignee and effort |
+
+The support pages ask the server who they are with `GET /api/support/me` (`isAgent`, `canViewShared`) instead of reading the role in the browser.
 
 A user who is neither the owner nor an agent gets "not found" for a ticket (not "forbidden"), so ticket ids do not leak.
 

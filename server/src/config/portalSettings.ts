@@ -184,6 +184,14 @@ export const PORTAL_SETTINGS: ReadonlyArray<PortalSettingDefinition> = [
     defaultValue: "",
   },
   {
+    key: "access.supportAgentEmails",
+    group: "access",
+    label: "Support team emails",
+    description:
+      "Comma-separated exact emails of staff accounts that answer support tickets as the Support Team (see every ticket, reply, internal notes, change status), in addition to superadmin accounts.",
+    defaultValue: "",
+  },
+  {
     key: "legal.companyName",
     group: "legal",
     label: "Legal company name",

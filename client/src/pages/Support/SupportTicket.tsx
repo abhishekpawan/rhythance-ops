@@ -2,7 +2,6 @@ import React from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft, RefreshCw, AlertCircle } from "lucide-react";
 import { AppHeader } from "../../components/AppHeader";
-import { useAuth } from "../../contexts/AuthContext";
 import { useLanguage } from "../../contexts/language/language-provider";
 import { SupportResolutionPanel } from "./SupportResolutionPanel";
 import { SupportThread } from "./SupportThread";
@@ -12,16 +11,15 @@ import { SupportTicketHeaderCard } from "./SupportTicketHeaderCard";
 import { useSupportTicket } from "./useSupportTicket";
 import { useSupportTicketActions } from "./useSupportTicketActions";
 import { formatTicketNumber, getNextStatuses } from "./supportTicketHelpers";
-import { isSuperAdmin } from "../../lib/auth";
+import { useSupportViewer } from "./useSupportViewer";
 import "../../styles/pages/Support.css";
 
 export const SupportTicketPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { user } = useAuth();
   const { t } = useLanguage();
 
-  const superAdmin = isSuperAdmin(user);
+  const { isAgent: superAdmin } = useSupportViewer();
 
   const {
     ticket,
