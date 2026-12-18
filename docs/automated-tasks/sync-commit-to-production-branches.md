@@ -124,7 +124,7 @@ The six branches run the **same code**. What differs per portal lives in its dat
 
 ```bash
 git fetch origin && git fetch public
-ALLOW='^(CLAUDE\.md|\.claude/|ops/|client/index\.html|client/src/assets/|client/src/components/(DemoAutoFillWidget/|DemoLoginModal\.tsx)|client/src/lib/auth\.ts|client/src/pages/Authentication/Login\.tsx|client/src/pages/ClientManagement/(ClientCreate\.tsx|create/useClientDemoAutoFill\.tsx)|client/src/pages/JobseekerProfile/(ProfileCreate\.tsx|hooks/useProfileDemoAutoFill\.tsx)|client/src/pages/PositionManagement/(PositionCreate\.tsx|hooks/usePositionDemoAutoFill\.tsx)|client/src/styles/components/(button|demo-login-modal)\.css)'
+ALLOW='^(CLAUDE\.md|\.claude/|ops/|client/index\.html|client/src/assets/|client/src/components/(DemoAutoFillWidget/|DemoLoginModal\.tsx)|client/src/lib/demoLogin\.ts|client/src/pages/Authentication/(Login\.tsx|hooks/useDemoLogin\.tsx)|client/src/pages/ClientManagement/(ClientCreate\.tsx|create/useClientDemoAutoFill\.tsx)|client/src/pages/JobseekerProfile/(ProfileCreate\.tsx|hooks/useProfileDemoAutoFill\.tsx)|client/src/pages/PositionManagement/(PositionCreate\.tsx|hooks/usePositionDemoAutoFill\.tsx)|client/src/styles/components/(button|demo-login-modal)\.css)'
 for b in allstaff-production canhire-production godspeed-production hdgroup-production; do
   echo "$b: $(git diff --name-only origin/multiple-login-demo origin/$b | grep -vE "$ALLOW" | wc -l) unexpected"
 done
