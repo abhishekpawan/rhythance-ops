@@ -1,6 +1,9 @@
 import { Request, Response } from "express";
 import { addressCaller } from "../routes/profileSubmitAccess.js";
-import { supabase } from "../services/profile.client.js";
+import {
+  draftWithEmail,
+  profileWithEmail,
+} from "../services/jobseeker.emailOwner.js";
 
 export const checkProfileEmail = async (req: Request, res: Response) => {
   try {
@@ -20,11 +23,7 @@ export const checkProfileEmail = async (req: Request, res: Response) => {
     }
 
     // Check if the email already exists in jobseeker_profiles table
-    const { data: existingProfile, error: lookupError } = await supabase
-      .from("jobseeker_profiles")
-      .select("id")
-      .eq("email", email)
-      .maybeSingle();
+    const { id: profileId, error: lookupError } = await profileWithEmail(email);
 
     if (lookupError) {
       console.error(
@@ -37,20 +36,17 @@ export const checkProfileEmail = async (req: Request, res: Response) => {
     }
 
     // If email exists in a profile, return not available with the profile ID
-    if (existingProfile) {
+    if (profileId) {
       return res.status(200).json({
         available: false,
         email: email,
-        existingProfileId: existingProfile.id,
+        existingProfileId: profileId,
       });
     }
 
     // If not found in profiles, check in drafts
-    const { data: existingDraft, error: draftLookupError } = await supabase
-      .from("jobseeker_profile_drafts")
-      .select("id")
-      .eq("email", email)
-      .maybeSingle();
+    const { id: draftId, error: draftLookupError } =
+      await draftWithEmail(email);
 
     if (draftLookupError) {
       console.error(
@@ -63,11 +59,11 @@ export const checkProfileEmail = async (req: Request, res: Response) => {
     }
 
     // If email exists in a draft, return not available with the draft ID
-    if (existingDraft) {
+    if (draftId) {
       return res.status(200).json({
         available: false,
         email: email,
-        existingDraftId: existingDraft.id,
+        existingDraftId: draftId,
       });
     }
 

@@ -1,5 +1,10 @@
 import { Request, Response } from "express";
 import { supabaseAdmin } from "../services/jobseeker.client.js";
+import { emailTakenAnswer } from "../services/jobseeker.emailOwner.js";
+import {
+  draftChangeColumns,
+  draftNewColumns,
+} from "../services/jobseeker.draftRow.js";
 
 /**
  * @route POST /api/jobseekers/drafts
@@ -38,62 +43,16 @@ export const createJobseekerDraft = async (req: Request, res: Response) => {
     if (existingUserDraft) {
       const now = new Date().toISOString();
 
-      // If email has changed, check if it exists in profiles or other drafts
+      // If email has changed, check if it exists in profiles or other drafts (excluding the current user's draft)
       if (email && email !== existingUserDraft.email) {
-        // Check profiles
-        const { data: emailExists, error: emailCheckError } =
-          await supabaseAdmin
-            .from("jobseeker_profiles")
-            .select("id")
-            .eq("email", email)
-            .maybeSingle();
-
-        if (emailCheckError) {
-          console.error(
-            "Error checking email existence in profiles:",
-            emailCheckError
-          );
-        } else if (emailExists) {
-          return res.status(409).json({
-            error:
-              "A jobseeker profile already exists with this email. Please use a different email.",
-            existingProfileId: emailExists.id,
-          });
-        }
-
-        // Check other drafts (excluding current user's draft)
-        const { data: draftEmailExists, error: draftEmailCheckError } =
-          await supabaseAdmin
-            .from("jobseeker_profile_drafts")
-            .select("id")
-            .eq("email", email)
-            .neq("id", existingUserDraft.id)
-            .maybeSingle();
-
-        if (draftEmailCheckError) {
-          console.error(
-            "Error checking email existence in drafts:",
-            draftEmailCheckError
-          );
-        } else if (draftEmailExists) {
-          return res.status(409).json({
-            error: "A draft with this email already exists.",
-            existingDraftId: draftEmailExists.id,
-          });
-        }
+        const taken = await emailTakenAnswer(email, existingUserDraft.id);
+        if (taken) return res.status(409).json(taken);
       }
 
       // Update existing draft
       const { data: updatedDraft, error: updateError } = await supabaseAdmin
         .from("jobseeker_profile_drafts")
-        .update({
-          form_data: draftData,
-          last_updated: now,
-          current_step: currentStep,
-          email: email,
-          updated_at: now,
-          updated_by_user_id: userId,
-        })
+        .update(draftChangeColumns(userId, draftData, currentStep, email, now))
         .eq("id", existingUserDraft.id)
         .select()
         .single();
@@ -120,44 +79,8 @@ export const createJobseekerDraft = async (req: Request, res: Response) => {
 
     // If no existing draft, check if email exists in profiles or other drafts
     if (email) {
-      const { data: emailExists, error: emailCheckError } = await supabaseAdmin
-        .from("jobseeker_profiles")
-        .select("id")
-        .eq("email", email)
-        .maybeSingle();
-
-      if (emailCheckError) {
-        console.error(
-          "Error checking email existence in profiles:",
-          emailCheckError
-        );
-      } else if (emailExists) {
-        return res.status(409).json({
-          error:
-            "A jobseeker profile already exists with this email. Please use a different email.",
-          existingProfileId: emailExists.id,
-        });
-      }
-
-      // Check if the email exists in another draft (not the current user's)
-      const { data: draftEmailExists, error: draftEmailCheckError } =
-        await supabaseAdmin
-          .from("jobseeker_profile_drafts")
-          .select("id")
-          .eq("email", email)
-          .maybeSingle();
-
-      if (draftEmailCheckError) {
-        console.error(
-          "Error checking email existence in drafts:",
-          draftEmailCheckError
-        );
-      } else if (draftEmailExists) {
-        return res.status(409).json({
-          error: "A draft with this email already exists.",
-          existingDraftId: draftEmailExists.id,
-        });
-      }
+      const taken = await emailTakenAnswer(email);
+      if (taken) return res.status(409).json(taken);
     }
 
     // Set the current timestamp
@@ -166,19 +89,7 @@ export const createJobseekerDraft = async (req: Request, res: Response) => {
     // Create new draft with tracking fields
     const { data: newDraft, error } = await supabaseAdmin
       .from("jobseeker_profile_drafts")
-      .insert([
-        {
-          user_id: userId,
-          form_data: draftData,
-          last_updated: now,
-          current_step: currentStep,
-          email: email, // Ensure email is saved
-          created_at: now,
-          created_by_user_id: userId,
-          updated_at: now,
-          updated_by_user_id: userId,
-        },
-      ])
+      .insert([draftNewColumns(userId, draftData, currentStep, email, now)])
       .select()
       .single();
 

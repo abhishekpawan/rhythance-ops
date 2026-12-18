@@ -4,7 +4,10 @@ import type {
   DbJobseekerProfile,
   DocumentRecord,
 } from "../services/jobseeker.types.js";
-import { canAccessProfile } from "../services/jobseeker.helpers.js";
+import {
+  canAccessProfile,
+  toCamelCaseRow,
+} from "../services/jobseeker.helpers.js";
 import { mergeAiValidations } from "../services/jobseeker.documents.js";
 
 /**
@@ -69,11 +72,7 @@ export const getJobseekerProfile = async (req: Request, res: Response) => {
     }
 
     // Convert snake_case keys to camelCase for the entire profile object
-    const formattedProfile: { [key: string]: any } = {};
-    Object.entries(profile).forEach(([key, value]) => {
-      const camelKey = key.replace(/_([a-z])/g, (m, p1) => p1.toUpperCase());
-      formattedProfile[camelKey] = value;
-    });
+    const formattedProfile = toCamelCaseRow(profile);
 
     // If profile has documents, fetch AI validation data for each document
     if (profile.documents && profile.documents.length > 0) {

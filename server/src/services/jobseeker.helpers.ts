@@ -57,3 +57,19 @@ export function extractLocation(
   const parts = [profile.city, profile.province].filter(Boolean); // Filter out null/undefined
   return parts.length > 0 ? parts.join(", ") : undefined;
 }
+
+/** A database column name as the API writes it: `first_name` is `firstName`. */
+export function toCamelKey(key: string): string {
+  return key.replace(/_([a-z])/g, (_match, letter: string) =>
+    letter.toUpperCase()
+  );
+}
+
+/** A database row with every key written in camel case (the values as they are). */
+export function toCamelCaseRow(row: object) {
+  const out: { [key: string]: any } = {};
+  Object.entries(row).forEach(([key, value]) => {
+    out[toCamelKey(key)] = value;
+  });
+  return out;
+}

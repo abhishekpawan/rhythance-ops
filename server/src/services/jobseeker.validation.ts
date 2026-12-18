@@ -1,7 +1,7 @@
 import type { DocumentRecord } from "./jobseeker.types.js";
 
-// The document rules of PUT /api/jobseekers/profile/:id/update (moved out of routes/jobseekers.ts unchanged, R-9s). The
-// profile route has its own identical copy (services/profile.validation.ts): one copy is R-9b's.
+// The document rules of PUT /api/jobseekers/profile/:id/update and of POST /api/profile/submit (moved out of the two routes
+// unchanged, R-9s; the profile route's identical copy was removed in R-9b, inbox 179).
 
 function hasUploadedDocument(
   documents: DocumentRecord[] | undefined,

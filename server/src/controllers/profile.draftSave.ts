@@ -1,5 +1,9 @@
 import { Request, Response } from "express";
 import { supabase } from "../services/profile.client.js";
+import {
+  draftChangeColumns,
+  draftNewColumns,
+} from "../services/jobseeker.draftRow.js";
 
 export const saveProfileDraft = async (req: Request, res: Response) => {
   try {
@@ -30,14 +34,7 @@ export const saveProfileDraft = async (req: Request, res: Response) => {
       // Update existing draft
       const { data, error } = await supabase
         .from("jobseeker_profile_drafts")
-        .update({
-          form_data: draftData,
-          last_updated: now,
-          current_step: currentStep,
-          updated_at: now,
-          updated_by_user_id: userId,
-          email: email, // Add email field explicitly
-        })
+        .update(draftChangeColumns(userId, draftData, currentStep, email, now))
         .eq("user_id", userId);
 
       if (error) {
@@ -57,19 +54,7 @@ export const saveProfileDraft = async (req: Request, res: Response) => {
       // Create new draft
       const { data, error } = await supabase
         .from("jobseeker_profile_drafts")
-        .insert([
-          {
-            user_id: userId,
-            form_data: draftData,
-            last_updated: now,
-            current_step: currentStep,
-            created_at: now,
-            created_by_user_id: userId,
-            updated_at: now,
-            updated_by_user_id: userId,
-            email: email,
-          },
-        ]);
+        .insert([draftNewColumns(userId, draftData, currentStep, email, now)]);
 
       if (error) {
         console.error("Error creating draft:", error);

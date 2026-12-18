@@ -16,10 +16,11 @@ import {
   extractLocation,
   formatName,
   generateUUID,
+  toCamelCaseRow,
+  toCamelKey,
 } from "../../src/services/jobseeker.helpers.js";
 import { nextEmployeeCode } from "../../src/services/jobseeker.employeeCode.js";
 import { getRequiredDocumentValidationError } from "../../src/services/jobseeker.validation.js";
-import { getRequiredDocumentValidationError as profileCopy } from "../../src/services/profile.validation.js";
 import { buildProfileUpdateData } from "../../src/services/jobseeker.updateData.js";
 import {
   mergeAiValidations,
@@ -62,6 +63,16 @@ describe("jobseeker.helpers", () => {
     expect(extractLocation({ city: "Toronto" } as any)).toBe("Toronto");
     expect(extractLocation({ province: "ON" } as any)).toBe("ON");
     expect(extractLocation({ city: "", province: "" } as any)).toBeUndefined();
+  });
+
+  it("toCamelKey and toCamelCaseRow write a column name and a whole row in camel case (the profile read and the own-profile read)", () => {
+    expect(toCamelKey("first_name")).toBe("firstName");
+    expect(toCamelKey("sin_payroll_hours_cap")).toBe("sinPayrollHoursCap");
+    expect(toCamelKey("email")).toBe("email");
+    expect(toCamelKey("already_camelCase")).toBe("alreadyCamelCase");
+    expect(
+      toCamelCaseRow({ id: 1, work_permit_uci: "x", created_at: null })
+    ).toEqual({ id: 1, workPermitUci: "x", createdAt: null });
   });
 
   it("generateUUID makes a version 4 id, a new one each time", () => {
@@ -126,7 +137,7 @@ describe("nextEmployeeCode", () => {
   });
 });
 
-describe("getRequiredDocumentValidationError (the update route's copy, and the profile route's identical one)", () => {
+describe("getRequiredDocumentValidationError (the update route and the profile submit route use this one)", () => {
   const d = (
     documentType: string,
     documentPath: string | undefined = "files/a.pdf"
@@ -228,7 +239,6 @@ describe("getRequiredDocumentValidationError (the update route's copy, and the p
     expect(getRequiredDocumentValidationError(documents, sin, light)).toBe(
       expected
     );
-    expect(profileCopy(documents, sin, light)).toBe(expected);
   });
 });
 

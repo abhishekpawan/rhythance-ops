@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { ProfileData, Document, DbJobseekerProfile } from "../types.js";
 import { supabase } from "../services/profile.client.js";
+import { toCamelKey } from "../services/jobseeker.helpers.js";
 
 export const getProfile = async (req: Request, res: Response) => {
   try {
@@ -40,10 +41,7 @@ export const getProfile = async (req: Request, res: Response) => {
         profileData.rejectionReason = value;
       } else if (key.includes("_")) {
         // Convert snake_case to camelCase
-        const camelKey = key.replace(/_([a-z])/g, (m, p1) =>
-          p1.toUpperCase()
-        ) as keyof ProfileData;
-        profileData[camelKey] = value;
+        profileData[toCamelKey(key) as keyof ProfileData] = value;
       } else {
         // For keys that are already camelCase (unlikely), pass them directly
         profileData[key as keyof ProfileData] = value;
