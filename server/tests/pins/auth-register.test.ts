@@ -180,10 +180,10 @@ describe("POST /api/auth/register", () => {
     expect(r.status).toBe(400);
   });
 
-  it("an address the portal settings call staff still becomes a jobseeker: staff come only by invitation (inbox 170)", async () => {
+  it("a company address signs up as a recruiter; a look-alike or excluded address is a jobseeker", async () => {
     try {
       const saved = await putSettings({
-        "access.staffEmailContains": "@example.staff",
+        "access.staffEmailContains": "@example.staff$",
         "access.staffEmailExcluded": SIGNUPS[4],
       });
       expect(saved.status, saved.text).toBe(200);
@@ -224,7 +224,11 @@ describe("POST /api/auth/register", () => {
         })
       );
       await pin(DIR, 17, "excluded address stored", await stored(SIGNUPS[4]));
-      for (const address of [SIGNUPS[2], SIGNUPS[3], SIGNUPS[4]]) {
+      const staff = await stored(SIGNUPS[2]);
+      expect(staff?.app_metadata.user_type).toBe("recruiter");
+      expect(staff?.app_metadata.user_role).toEqual(["recruiter"]);
+      expect(staff?.app_metadata.twofa_phone).toBe("+15555550303");
+      for (const address of [SIGNUPS[3], SIGNUPS[4]]) {
         const account = await stored(address);
         expect(account?.app_metadata.user_type, address).toBe("jobseeker");
         expect(account?.app_metadata.user_role, address).toEqual([]);

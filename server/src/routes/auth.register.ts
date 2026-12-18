@@ -3,6 +3,7 @@ import { getPortalSettingSync } from "../services/portalSettings.js";
 import { createSignInClient } from "../utils/signInClient.js";
 import { roleAppMetadata } from "../utils/trustedRoles.js";
 import { parseE164 } from "../utils/phoneNumber.js";
+import { isRecruiterEmail } from "../utils/recruiterEmail.js";
 import { supabase } from "./auth.supabase.js";
 import { registerActivity } from "./auth.register.activity.js";
 
@@ -25,8 +26,8 @@ router.post("/register", registerActivity, async (req, res) => {
     }
     const normalizedPhone = parsedPhone ?? undefined;
 
-    // Every sign-up is a jobseeker: staff accounts come only from an invitation (inbox 170)
-    const userType = "jobseeker";
+    // A company address (portal setting access.staffEmailContains) signs up as a recruiter, any other as a jobseeker
+    const userType = isRecruiterEmail(email) ? "recruiter" : "jobseeker";
 
     // Create user metadata with phoneNumber if provided
     const userMetadata: Record<string, any> = {
@@ -34,7 +35,7 @@ router.post("/register", registerActivity, async (req, res) => {
       portal_name: getPortalSettingSync("portal.name"),
       user_type: userType,
       // Ensure user_role exists for new users
-      user_role: [],
+      user_role: userType === "recruiter" ? ["recruiter"] : [],
       // Ensure hierarchy container exists for new users
       hierarchy: {
         org_id: null,
@@ -88,7 +89,13 @@ router.post("/register", registerActivity, async (req, res) => {
       try {
         await supabase.auth.admin.updateUserById(user.id, {
           user_metadata: updatedMeta,
-          app_metadata: roleAppMetadata(userType, userMetadata.user_role),
+          app_metadata: {
+            ...roleAppMetadata(userType, userMetadata.user_role),
+            // The staff phone code is sent to this number only (users cannot edit app_metadata)
+            ...(userType === "recruiter" && normalizedPhone
+              ? { twofa_phone: normalizedPhone }
+              : {}),
+          },
           ...(normalizedPhone ? { phone: normalizedPhone as any } : {}),
         });
       } catch (metaUpdateErr) {
