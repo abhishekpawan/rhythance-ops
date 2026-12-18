@@ -142,7 +142,6 @@
       "btnSubmitReopen": "Reopen ticket",
       "reopening": "Reopening...",
       "reopenedToast": "Ticket has been reopened.",
-      "agentSavedToast": "Agent controls updated successfully.",
       "closedNotice": "This ticket is closed. Please raise a new ticket if you still need help.",
       "closedNoticeTitle": "This ticket is closed.",
       "closedWithin14Days": "You can reopen it if you still need help with this issue.",
@@ -186,7 +185,14 @@
       "saving": "Saving...",
       "saveButton": "Save Changes",
       "statusHistory": "Status History",
-      "technicalDetails": "Technical Details"
+      "technicalDetails": "Technical Details",
+      "formTitle": "Reply and update the ticket",
+      "previewReply": "{{name}} gets one email with your reply.",
+      "previewReplyStatus": "{{name}} gets one email with your reply and the new status.",
+      "previewStatus": "{{name}} gets one email about the new status.",
+      "previewNone": "No email goes to {{name}}.",
+      "savedEmailed": "Saved. {{name}} was emailed.",
+      "savedNoEmail": "Saved. No email was sent."
     },
     "attachments": {
       "uploading": "Uploading...",

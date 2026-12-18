@@ -153,6 +153,13 @@ for (const language of ["en", "fr"] as const) {
         await expect(page.locator(".support-message-bubble")).toHaveCount(3);
         await expect(page.locator(".support-internal-badge")).toHaveCount(1);
         await expect(page.locator(".support-agent-panel")).toBeVisible();
+        // the agent has one form: reply or note, status, priority, hours and one Save
+        await expect(
+          page.locator(".support-reply-card #agent-status-select")
+        ).toBeVisible();
+        await expect(
+          page.locator(".support-reply-card button[type='submit']")
+        ).toBeDisabled();
         expect(await screenText(page)).toMatchSnapshot(
           snap("ticket-1-as-agent", language)
         );
@@ -331,12 +338,15 @@ for (const language of ["en", "fr"] as const) {
     test.describe("the agent", () => {
       test.use({ storageState: state("superadmin") });
 
-      test("writes an internal note, then resolves the ticket", async ({
+      test("writes an internal note and resolves the ticket, in one save", async ({
         page,
       }) => {
         const mailsBefore = supportMails().length;
         await open(page, ticketPath, language);
-        const messages = `${ticketPath.replace("/support", "/api/support/tickets")}/messages`;
+        const ticketApi = ticketPath.replace(
+          "/support",
+          "/api/support/tickets"
+        );
 
         await page
           .locator(".support-reply-card textarea")
@@ -344,25 +354,19 @@ for (const language of ["en", "fr"] as const) {
         await page
           .locator(".support-reply-card input[type='checkbox']")
           .check();
-        const note = page.waitForRequest(
-          (r) => r.method() === "POST" && r.url().endsWith(messages)
-        );
-        await page.locator(".support-reply-card button[type='submit']").click();
-        expect((await note).postDataJSON()).toEqual({
-          body: "Internal: looks like the client filter.",
-          isInternal: true,
-        });
-        await expect(page.locator(".support-internal-badge")).toHaveCount(1);
-
         await page.locator("#agent-status-select").selectOption("resolved");
         await page.locator("#agent-priority-select").selectOption("p1");
         await page.locator("#agent-effort-hours").fill("1.5");
-        const ticketApi = ticketPath.replace(
-          "/support",
-          "/api/support/tickets"
+        // an internal note plus "resolved": the requester gets the one status email
+        await expect(page.locator(".support-agent-email-preview")).toHaveText(
+          language === "en"
+            ? "Test Recruiter gets one email about the new status."
+            : "Test Recruiter reçoit un seul courriel au sujet du nouveau statut."
         );
         const saved = page.waitForRequest(
-          (r) => r.method() === "PATCH" && r.url().endsWith(ticketApi)
+          (r) =>
+            r.method() === "POST" &&
+            r.url().endsWith(`${ticketApi}/agent-update`)
         );
         // after the save the screen asks for the ticket again; read it only once that answer is in
         const reloaded = page.waitForResponse(
@@ -370,23 +374,27 @@ for (const language of ["en", "fr"] as const) {
             r.request().method() === "GET" &&
             new URL(r.url()).pathname === ticketApi
         );
-        await page
-          .locator(".support-agent-panel button.button.primary")
-          .click();
+        await page.locator(".support-reply-card button[type='submit']").click();
         expect((await saved).postDataJSON()).toEqual({
+          body: "Internal: looks like the client filter.",
+          isInternal: true,
           status: "resolved",
           priority: "p1",
           effortHours: 1.5,
         });
         await reloaded;
         await page.waitForLoadState("networkidle");
+        await expect(page.locator(".support-internal-badge")).toHaveCount(1);
+        await expect(page.locator(".support-reply-card textarea")).toHaveValue(
+          ""
+        );
         await expect(page.locator(".support-status-history-item")).toHaveCount(
           2
         );
         expect(await screenText(page, { runtime: true })).toMatchSnapshot(
           snap("agent-after-resolve", language)
         );
-        // the internal note tells nobody; "resolved" tells the requester
+        // the internal note tells nobody; "resolved" tells the requester: one email for the whole save
         const mails = await newMails(mailsBefore, 1);
         expect(mails[0].to).toEqual([staff.recruiter.email]);
       });
@@ -432,23 +440,18 @@ for (const language of ["en", "fr"] as const) {
     test.describe("the agent resolves it again", () => {
       test.use({ storageState: state("superadmin") });
 
-      test("through the panel", async ({ page }) => {
+      test("through the form", async ({ page }) => {
         const mailsBefore = supportMails().length;
         const api = ticketPath.replace("/support", "/api/support/tickets");
         await open(page, ticketPath, language);
         await page.locator("#agent-status-select").selectOption("resolved");
-        const patched = page.waitForRequest(
-          (r) => r.method() === "PATCH" && r.url().endsWith(api)
+        const saved = page.waitForRequest(
+          (r) =>
+            r.method() === "POST" && r.url().endsWith(`${api}/agent-update`)
         );
-        await page
-          .locator(".support-agent-panel button.button.primary")
-          .click();
-        // priority and hours were set by the first save and the panel loads them back
-        expect((await patched).postDataJSON()).toEqual({
-          status: "resolved",
-          priority: "p1",
-          effortHours: 1.5,
-        });
+        await page.locator(".support-reply-card button[type='submit']").click();
+        // priority and hours were set by the first save and the form loads them back: only the status changed
+        expect((await saved).postDataJSON()).toEqual({ status: "resolved" });
         await expect(page.locator("#agent-status-select")).toHaveValue(
           "resolved"
         );

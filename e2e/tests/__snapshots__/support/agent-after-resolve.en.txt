@@ -1,7 +1,7 @@
 Refresh
 Back to tickets
 SUP-NNNN: The invoice list is blank in en
-Agent controls updated successfully.
+Saved. Test Recruiter was emailed.
 SUP-NNNN
 I want a new feature
 Fixed - please confirm
@@ -25,16 +25,9 @@ Support Team
 Only you can see this
 <date>
 Internal: looks like the client filter.
-Leave a reply
+Reply and update the ticket
 Drag and drop files here, or click to browse. You can also paste images with Ctrl+V.
 Up to 5 files (PNG, JPG, WebP, GIF, PDF, TXT, CSV), up to 10 MB each.
-Internal note (only agents and admins can see this)
-Send Reply
-Agent Controls
-Time open, not counting waiting on client: <time open>
-Requester Info
-Test Recruiter
-recruiter@example.test
 Status
 Fixed - please confirm (Current status)
 Closed
@@ -44,7 +37,14 @@ P1 - Urgent
 P2 - High
 P3 - Normal
 Hours spent
+No email goes to Test Recruiter.
+Internal note (only agents and admins can see this)
 Save Changes
+Agent Controls
+Time open, not counting waiting on client: <time open>
+Requester Info
+Test Recruiter
+recruiter@example.test
 STATUS HISTORY:
 •
 <date>:

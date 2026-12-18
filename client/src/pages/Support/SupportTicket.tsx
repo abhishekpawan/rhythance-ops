@@ -6,11 +6,12 @@ import { useLanguage } from "../../contexts/language/language-provider";
 import { SupportResolutionPanel } from "./SupportResolutionPanel";
 import { SupportThread } from "./SupportThread";
 import { SupportReplyBox } from "./SupportReplyBox";
+import { SupportAgentForm } from "./SupportAgentForm";
 import { SupportAgentPanel } from "./SupportAgentPanel";
 import { SupportTicketHeaderCard } from "./SupportTicketHeaderCard";
 import { useSupportTicket } from "./useSupportTicket";
 import { useSupportTicketActions } from "./useSupportTicketActions";
-import { formatTicketNumber, getNextStatuses } from "./supportTicketHelpers";
+import { formatTicketNumber } from "./supportTicketHelpers";
 import { useSupportViewer } from "./useSupportViewer";
 import "../../styles/pages/Support.css";
 
@@ -62,12 +63,15 @@ export const SupportTicketPage: React.FC = () => {
     confirming,
     savingAgent,
     agentError,
+    agentFieldsChanged,
+    uploaderKey,
     handleSendReply,
     handleConfirmResolution,
     handleReopenTicket,
-    handleSaveAgentPanel,
+    handleAgentSave,
   } = useSupportTicketActions({
     id,
+    ticket,
     superAdmin,
     fetchTicketDetails,
     setGeneralError,
@@ -196,21 +200,42 @@ export const SupportTicketPage: React.FC = () => {
           onDownloadAttachment={handleDownloadAttachment}
         />
 
-        {/* Reply Box */}
-        <SupportReplyBox
-          canReply={canReply}
-          isSuperAdmin={superAdmin}
-          replyBody={replyBody}
-          onReplyBodyChange={setReplyBody}
-          onAttachmentsChange={setReplyAttachments}
-          replyIsUploading={replyIsUploading}
-          onUploadingChange={setReplyIsUploading}
-          replyIsInternal={replyIsInternal}
-          onReplyIsInternalChange={setReplyIsInternal}
-          sendingReply={sendingReply}
-          replyError={replyError}
-          onSendReply={handleSendReply}
-        />
+        {/* Reply Box (the agent has one form: reply or note, status, priority, hours, one Save) */}
+        {superAdmin ? (
+          <SupportAgentForm
+            ticket={ticket}
+            body={replyBody}
+            onBodyChange={setReplyBody}
+            onAttachmentsChange={setReplyAttachments}
+            uploaderKey={uploaderKey}
+            isUploading={replyIsUploading}
+            onUploadingChange={setReplyIsUploading}
+            isInternal={replyIsInternal}
+            onIsInternalChange={setReplyIsInternal}
+            agentStatus={agentStatus}
+            onAgentStatusChange={setAgentStatus}
+            agentPriority={agentPriority}
+            onAgentPriorityChange={setAgentPriority}
+            agentEffortHours={agentEffortHours}
+            onAgentEffortHoursChange={setAgentEffortHours}
+            fieldsChanged={agentFieldsChanged}
+            saving={savingAgent}
+            error={agentError}
+            onSave={handleAgentSave}
+          />
+        ) : (
+          <SupportReplyBox
+            canReply={canReply}
+            replyBody={replyBody}
+            onReplyBodyChange={setReplyBody}
+            onAttachmentsChange={setReplyAttachments}
+            replyIsUploading={replyIsUploading}
+            onUploadingChange={setReplyIsUploading}
+            sendingReply={sendingReply}
+            replyError={replyError}
+            onSendReply={handleSendReply}
+          />
+        )}
 
         {/* Agent Panel (Superadmin Only) */}
         {superAdmin && (
@@ -218,16 +243,6 @@ export const SupportTicketPage: React.FC = () => {
             ticket={ticket}
             statusEvents={statusEvents}
             elapsedMinutes={elapsedMinutes}
-            agentStatus={agentStatus}
-            onAgentStatusChange={setAgentStatus}
-            agentPriority={agentPriority}
-            onAgentPriorityChange={setAgentPriority}
-            agentEffortHours={agentEffortHours}
-            onAgentEffortHoursChange={setAgentEffortHours}
-            savingAgent={savingAgent}
-            agentError={agentError}
-            onSaveAgentPanel={handleSaveAgentPanel}
-            getNextStatuses={getNextStatuses}
           />
         )}
       </div>

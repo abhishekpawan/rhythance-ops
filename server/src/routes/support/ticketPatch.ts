@@ -8,11 +8,9 @@ import {
   STATUS_TELLS_REQUESTER,
 } from "../../services/support.patchFields.js";
 import { serializeTicket } from "../../services/support.serializers.js";
-import {
-  handleDbError,
-  notFoundResponse,
-} from "../../services/support.errors.js";
+import { notFoundResponse } from "../../services/support.errors.js";
 import { sendStatusChangedEmail } from "../../services/support.email.js";
+import { applyTicketPatch } from "../../services/support.applyPatch.js";
 
 const router = Router();
 
@@ -53,73 +51,26 @@ router.patch(
       if (!patch.ok) {
         return res.status(400).json({ success: false, error: patch.error });
       }
-      const { status, columns, effortMinutes } = patch;
-
-      // ALL validations passed. Apply mutations.
-      let currentTicket = dbTicket;
-
-      // Handle status change through support_change_status
-      if (status !== undefined && status !== dbTicket.status) {
-        const { data: statusTicket, error: statusError } = await supabase.rpc(
-          "support_change_status",
-          {
-            p_ticket_id: dbTicket.id,
-            p_to_status: status,
-            p_actor_id: req.user!.id,
-            p_actor_kind: "agent",
-            p_effort_minutes:
-              effortMinutes !== undefined ? effortMinutes : null,
+      // ALL validations passed. Apply mutations (the status email goes out as soon as the status has changed).
+      const applied = await applyTicketPatch(
+        res,
+        dbTicket,
+        patch,
+        req.user!.id,
+        (ticket, status) => {
+          // Email requester when status becomes waiting_on_client or resolved
+          if (STATUS_TELLS_REQUESTER.has(status)) {
+            sendStatusChangedEmail(ticket, status).catch((err) => {
+              console.error(
+                "Fire-and-forget sendStatusChangedEmail error:",
+                err?.message || err
+              );
+            });
           }
-        );
-
-        if (statusError) {
-          if (handleDbError(statusError, res)) return;
-          console.error("support_change_status RPC error:", statusError);
-          return res
-            .status(400)
-            .json({ success: false, error: statusError.message });
         }
-
-        currentTicket = statusTicket;
-
-        // Email requester when status becomes waiting_on_client or resolved
-        if (STATUS_TELLS_REQUESTER.has(status)) {
-          sendStatusChangedEmail(currentTicket, status).catch((err) => {
-            console.error(
-              "Fire-and-forget sendStatusChangedEmail error:",
-              err?.message || err
-            );
-          });
-        }
-      }
-
-      // Handle plain field updates. If effortHours is provided and status is undefined OR equal to the ticket's
-      // current status, effort_minutes is saved as a plain update.
-      const plainUpdates: Record<string, unknown> = { ...columns };
-      if (
-        effortMinutes !== undefined &&
-        (status === undefined || status === dbTicket.status)
-      ) {
-        plainUpdates.effort_minutes = effortMinutes;
-      }
-
-      if (Object.keys(plainUpdates).length > 0) {
-        const { data: updatedTicket, error: updateError } = await supabase
-          .from("support_tickets")
-          .update(plainUpdates)
-          .eq("id", dbTicket.id)
-          .select()
-          .single();
-
-        if (updateError) {
-          console.error("Error updating ticket fields:", updateError);
-          return res
-            .status(500)
-            .json({ success: false, error: "Failed to update ticket" });
-        }
-
-        currentTicket = updatedTicket;
-      }
+      );
+      if (!applied) return;
+      const currentTicket = applied.ticket;
 
       return res.json({
         success: true,

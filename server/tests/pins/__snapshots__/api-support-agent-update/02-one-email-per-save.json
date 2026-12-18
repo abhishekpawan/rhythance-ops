@@ -1,0 +1,527 @@
+{
+  "steps": [
+    {
+      "step": "reply only",
+      "as": "superadmin",
+      "request": "POST /api/support/tickets/<uuid>/agent-update",
+      "requestBody": {
+        "body": "We looked at it"
+      },
+      "status": 200,
+      "answer": {
+        "success": true,
+        "ticket": {
+          "id": "<uuid>",
+          "ticketNumber": "<number>",
+          "type": "bug",
+          "title": "Scene for a pin",
+          "urgency": "annoying",
+          "priority": "p2",
+          "status": "open",
+          "requesterName": "Test Sales",
+          "requesterRoles": [
+            "sales"
+          ],
+          "locale": "en",
+          "relatedTicketId": null,
+          "resolvedAt": null,
+          "closedAt": null,
+          "confirmedBy": null,
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "isOwner": false,
+          "requesterId": "00000000-0000-4000-8000-000000000007",
+          "requesterEmail": "sales@example.test",
+          "assignedTo": null,
+          "context": {},
+          "effortMinutes": null
+        },
+        "message": {
+          "id": "<uuid>",
+          "ticketId": "<uuid>",
+          "authorName": "Support Team",
+          "authorKind": "agent",
+          "body": "We looked at it",
+          "createdAt": "<timestamp>",
+          "isInternal": false,
+          "authorId": "00000000-0000-4000-8000-000000000002"
+        },
+        "emailed": "reply"
+      }
+    },
+    {
+      "step": "reply and resolved",
+      "as": "superadmin",
+      "request": "POST /api/support/tickets/<uuid>/agent-update",
+      "requestBody": {
+        "body": "We looked at it",
+        "status": "resolved"
+      },
+      "status": 200,
+      "answer": {
+        "success": true,
+        "ticket": {
+          "id": "<uuid>",
+          "ticketNumber": "<number>",
+          "type": "bug",
+          "title": "Scene for a pin",
+          "urgency": "annoying",
+          "priority": "p2",
+          "status": "resolved",
+          "requesterName": "Test Sales",
+          "requesterRoles": [
+            "sales"
+          ],
+          "locale": "en",
+          "relatedTicketId": null,
+          "resolvedAt": "<timestamp>",
+          "closedAt": null,
+          "confirmedBy": null,
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "isOwner": false,
+          "requesterId": "00000000-0000-4000-8000-000000000007",
+          "requesterEmail": "sales@example.test",
+          "assignedTo": null,
+          "context": {},
+          "effortMinutes": null
+        },
+        "message": {
+          "id": "<uuid>",
+          "ticketId": "<uuid>",
+          "authorName": "Support Team",
+          "authorKind": "agent",
+          "body": "We looked at it",
+          "createdAt": "<timestamp>",
+          "isInternal": false,
+          "authorId": "00000000-0000-4000-8000-000000000002"
+        },
+        "emailed": "reply"
+      }
+    },
+    {
+      "step": "resolved only",
+      "as": "superadmin",
+      "request": "POST /api/support/tickets/<uuid>/agent-update",
+      "requestBody": {
+        "status": "resolved"
+      },
+      "status": 200,
+      "answer": {
+        "success": true,
+        "ticket": {
+          "id": "<uuid>",
+          "ticketNumber": "<number>",
+          "type": "bug",
+          "title": "Scene for a pin",
+          "urgency": "annoying",
+          "priority": "p2",
+          "status": "resolved",
+          "requesterName": "Test Sales",
+          "requesterRoles": [
+            "sales"
+          ],
+          "locale": "en",
+          "relatedTicketId": null,
+          "resolvedAt": "<timestamp>",
+          "closedAt": null,
+          "confirmedBy": null,
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "isOwner": false,
+          "requesterId": "00000000-0000-4000-8000-000000000007",
+          "requesterEmail": "sales@example.test",
+          "assignedTo": null,
+          "context": {},
+          "effortMinutes": null
+        },
+        "message": null,
+        "emailed": "status"
+      }
+    },
+    {
+      "step": "waiting on client only",
+      "as": "superadmin",
+      "request": "POST /api/support/tickets/<uuid>/agent-update",
+      "requestBody": {
+        "status": "waiting_on_client"
+      },
+      "status": 200,
+      "answer": {
+        "success": true,
+        "ticket": {
+          "id": "<uuid>",
+          "ticketNumber": "<number>",
+          "type": "bug",
+          "title": "Scene for a pin",
+          "urgency": "annoying",
+          "priority": "p2",
+          "status": "waiting_on_client",
+          "requesterName": "Test Sales",
+          "requesterRoles": [
+            "sales"
+          ],
+          "locale": "en",
+          "relatedTicketId": null,
+          "resolvedAt": null,
+          "closedAt": null,
+          "confirmedBy": null,
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "isOwner": false,
+          "requesterId": "00000000-0000-4000-8000-000000000007",
+          "requesterEmail": "sales@example.test",
+          "assignedTo": null,
+          "context": {},
+          "effortMinutes": null
+        },
+        "message": null,
+        "emailed": "status"
+      }
+    },
+    {
+      "step": "priority and hours only",
+      "as": "superadmin",
+      "request": "POST /api/support/tickets/<uuid>/agent-update",
+      "requestBody": {
+        "priority": "p1",
+        "effortHours": 2
+      },
+      "status": 200,
+      "answer": {
+        "success": true,
+        "ticket": {
+          "id": "<uuid>",
+          "ticketNumber": "<number>",
+          "type": "bug",
+          "title": "Scene for a pin",
+          "urgency": "annoying",
+          "priority": "p1",
+          "status": "open",
+          "requesterName": "Test Sales",
+          "requesterRoles": [
+            "sales"
+          ],
+          "locale": "en",
+          "relatedTicketId": null,
+          "resolvedAt": null,
+          "closedAt": null,
+          "confirmedBy": null,
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "isOwner": false,
+          "requesterId": "00000000-0000-4000-8000-000000000007",
+          "requesterEmail": "sales@example.test",
+          "assignedTo": null,
+          "context": {},
+          "effortMinutes": 120
+        },
+        "message": null,
+        "emailed": "none"
+      }
+    },
+    {
+      "step": "internal note and resolved",
+      "as": "superadmin",
+      "request": "POST /api/support/tickets/<uuid>/agent-update",
+      "requestBody": {
+        "body": "Internal: the long note that must not reach the requester",
+        "isInternal": true,
+        "status": "resolved"
+      },
+      "status": 200,
+      "answer": {
+        "success": true,
+        "ticket": {
+          "id": "<uuid>",
+          "ticketNumber": "<number>",
+          "type": "bug",
+          "title": "Scene for a pin",
+          "urgency": "annoying",
+          "priority": "p2",
+          "status": "resolved",
+          "requesterName": "Test Sales",
+          "requesterRoles": [
+            "sales"
+          ],
+          "locale": "en",
+          "relatedTicketId": null,
+          "resolvedAt": "<timestamp>",
+          "closedAt": null,
+          "confirmedBy": null,
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "isOwner": false,
+          "requesterId": "00000000-0000-4000-8000-000000000007",
+          "requesterEmail": "sales@example.test",
+          "assignedTo": null,
+          "context": {},
+          "effortMinutes": null
+        },
+        "message": {
+          "id": "<uuid>",
+          "ticketId": "<uuid>",
+          "authorName": "Support Team",
+          "authorKind": "agent",
+          "body": "Internal: the long note that must not reach the requester",
+          "createdAt": "<timestamp>",
+          "isInternal": true,
+          "authorId": "00000000-0000-4000-8000-000000000002"
+        },
+        "emailed": "status"
+      }
+    },
+    {
+      "step": "internal note only",
+      "as": "superadmin",
+      "request": "POST /api/support/tickets/<uuid>/agent-update",
+      "requestBody": {
+        "body": "Internal: look later",
+        "isInternal": true
+      },
+      "status": 200,
+      "answer": {
+        "success": true,
+        "ticket": {
+          "id": "<uuid>",
+          "ticketNumber": "<number>",
+          "type": "bug",
+          "title": "Scene for a pin",
+          "urgency": "annoying",
+          "priority": "p2",
+          "status": "open",
+          "requesterName": "Test Sales",
+          "requesterRoles": [
+            "sales"
+          ],
+          "locale": "en",
+          "relatedTicketId": null,
+          "resolvedAt": null,
+          "closedAt": null,
+          "confirmedBy": null,
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "isOwner": false,
+          "requesterId": "00000000-0000-4000-8000-000000000007",
+          "requesterEmail": "sales@example.test",
+          "assignedTo": null,
+          "context": {},
+          "effortMinutes": null
+        },
+        "message": {
+          "id": "<uuid>",
+          "ticketId": "<uuid>",
+          "authorName": "Support Team",
+          "authorKind": "agent",
+          "body": "Internal: look later",
+          "createdAt": "<timestamp>",
+          "isInternal": true,
+          "authorId": "00000000-0000-4000-8000-000000000002"
+        },
+        "emailed": "none"
+      }
+    },
+    {
+      "step": "reply and in progress",
+      "as": "superadmin",
+      "request": "POST /api/support/tickets/<uuid>/agent-update",
+      "requestBody": {
+        "body": "We looked at it",
+        "status": "in_progress"
+      },
+      "status": 200,
+      "answer": {
+        "success": true,
+        "ticket": {
+          "id": "<uuid>",
+          "ticketNumber": "<number>",
+          "type": "bug",
+          "title": "Scene for a pin",
+          "urgency": "annoying",
+          "priority": "p2",
+          "status": "in_progress",
+          "requesterName": "Test Sales",
+          "requesterRoles": [
+            "sales"
+          ],
+          "locale": "en",
+          "relatedTicketId": null,
+          "resolvedAt": null,
+          "closedAt": null,
+          "confirmedBy": null,
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "isOwner": false,
+          "requesterId": "00000000-0000-4000-8000-000000000007",
+          "requesterEmail": "sales@example.test",
+          "assignedTo": null,
+          "context": {},
+          "effortMinutes": null
+        },
+        "message": {
+          "id": "<uuid>",
+          "ticketId": "<uuid>",
+          "authorName": "Support Team",
+          "authorKind": "agent",
+          "body": "We looked at it",
+          "createdAt": "<timestamp>",
+          "isInternal": false,
+          "authorId": "00000000-0000-4000-8000-000000000002"
+        },
+        "emailed": "reply"
+      }
+    },
+    {
+      "step": "reply, waiting on client and hours",
+      "as": "superadmin",
+      "request": "POST /api/support/tickets/<uuid>/agent-update",
+      "requestBody": {
+        "body": "We looked at it",
+        "status": "waiting_on_client",
+        "effortHours": 1.5
+      },
+      "status": 200,
+      "answer": {
+        "success": true,
+        "ticket": {
+          "id": "<uuid>",
+          "ticketNumber": "<number>",
+          "type": "bug",
+          "title": "Scene for a pin",
+          "urgency": "annoying",
+          "priority": "p2",
+          "status": "waiting_on_client",
+          "requesterName": "Test Sales",
+          "requesterRoles": [
+            "sales"
+          ],
+          "locale": "en",
+          "relatedTicketId": null,
+          "resolvedAt": null,
+          "closedAt": null,
+          "confirmedBy": null,
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "isOwner": false,
+          "requesterId": "00000000-0000-4000-8000-000000000007",
+          "requesterEmail": "sales@example.test",
+          "assignedTo": null,
+          "context": {},
+          "effortMinutes": 90
+        },
+        "message": {
+          "id": "<uuid>",
+          "ticketId": "<uuid>",
+          "authorName": "Support Team",
+          "authorKind": "agent",
+          "body": "We looked at it",
+          "createdAt": "<timestamp>",
+          "isInternal": false,
+          "authorId": "00000000-0000-4000-8000-000000000002"
+        },
+        "emailed": "reply"
+      }
+    },
+    {
+      "step": "reply, priority and title",
+      "as": "superadmin",
+      "request": "POST /api/support/tickets/<uuid>/agent-update",
+      "requestBody": {
+        "body": "We looked at it",
+        "priority": "p3",
+        "title": "A new title"
+      },
+      "status": 200,
+      "answer": {
+        "success": true,
+        "ticket": {
+          "id": "<uuid>",
+          "ticketNumber": "<number>",
+          "type": "bug",
+          "title": "A new title",
+          "urgency": "annoying",
+          "priority": "p3",
+          "status": "open",
+          "requesterName": "Test Sales",
+          "requesterRoles": [
+            "sales"
+          ],
+          "locale": "en",
+          "relatedTicketId": null,
+          "resolvedAt": null,
+          "closedAt": null,
+          "confirmedBy": null,
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "isOwner": false,
+          "requesterId": "00000000-0000-4000-8000-000000000007",
+          "requesterEmail": "sales@example.test",
+          "assignedTo": null,
+          "context": {},
+          "effortMinutes": null
+        },
+        "message": {
+          "id": "<uuid>",
+          "ticketId": "<uuid>",
+          "authorName": "Support Team",
+          "authorKind": "agent",
+          "body": "We looked at it",
+          "createdAt": "<timestamp>",
+          "isInternal": false,
+          "authorId": "00000000-0000-4000-8000-000000000002"
+        },
+        "emailed": "reply"
+      }
+    }
+  ],
+  "messagesSent": [
+    {
+      "to": [
+        "sales@example.test"
+      ],
+      "subject": "[Test Portal] SUP-<number>: Scene for a pin"
+    },
+    {
+      "to": [
+        "sales@example.test"
+      ],
+      "subject": "[Test Portal] SUP-<number>: Scene for a pin"
+    },
+    {
+      "to": [
+        "sales@example.test"
+      ],
+      "subject": "[Test Portal] SUP-<number>: Scene for a pin"
+    },
+    {
+      "to": [
+        "sales@example.test"
+      ],
+      "subject": "[Test Portal] SUP-<number>: Scene for a pin"
+    },
+    {
+      "to": [
+        "sales@example.test"
+      ],
+      "subject": "[Test Portal] SUP-<number>: Scene for a pin"
+    },
+    {
+      "to": [
+        "sales@example.test"
+      ],
+      "subject": "[Test Portal] SUP-<number>: Scene for a pin"
+    },
+    {
+      "to": [
+        "sales@example.test"
+      ],
+      "subject": "[Test Portal] SUP-<number>: Scene for a pin"
+    },
+    {
+      "to": [
+        "sales@example.test"
+      ],
+      "subject": "[Test Portal] SUP-<number>: A new title"
+    }
+  ]
+}

@@ -6,14 +6,11 @@ import { CreateAttachmentInput } from "../../types/support";
 
 interface SupportReplyBoxProps {
   canReply: boolean;
-  isSuperAdmin: boolean;
   replyBody: string;
   onReplyBodyChange: (body: string) => void;
   onAttachmentsChange: (attachments: CreateAttachmentInput[]) => void;
   replyIsUploading: boolean;
   onUploadingChange: (uploading: boolean) => void;
-  replyIsInternal: boolean;
-  onReplyIsInternalChange: (isInternal: boolean) => void;
   sendingReply: boolean;
   replyError: string | null;
   onSendReply: (e: React.FormEvent) => void;
@@ -21,14 +18,11 @@ interface SupportReplyBoxProps {
 
 export const SupportReplyBox: React.FC<SupportReplyBoxProps> = ({
   canReply,
-  isSuperAdmin,
   replyBody,
   onReplyBodyChange,
   onAttachmentsChange,
   replyIsUploading,
   onUploadingChange,
-  replyIsInternal,
-  onReplyIsInternalChange,
   sendingReply,
   replyError,
   onSendReply,
@@ -83,25 +77,7 @@ export const SupportReplyBox: React.FC<SupportReplyBoxProps> = ({
         </div>
 
         <div className="flex justify-between items-center">
-          {isSuperAdmin ? (
-            <label className="flex items-center cursor-pointer">
-              <input
-                type="checkbox"
-                className="form-checkbox"
-                checked={replyIsInternal}
-                onChange={(e) => onReplyIsInternalChange(e.target.checked)}
-                style={{ accentColor: "#d97706" }}
-              />
-              <span
-                className="checkbox-label"
-                style={{ fontSize: "13px", fontWeight: 500 }}
-              >
-                {t("support.ticket.checkboxInternalNote")}
-              </span>
-            </label>
-          ) : (
-            <div />
-          )}
+          <div />
 
           <button
             type="submit"

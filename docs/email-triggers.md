@@ -47,8 +47,8 @@ Last verified against the code: November 2026.
 | 16 | Support: new ticket | `POST /api/support/tickets` | Support notification addresses | [{PORTAL_NAME}] SUP-0001: {title} | SendGrid |
 | 17 | Support: requester adds a message | `POST /api/support/tickets/:id/messages` | Support notification addresses | same pattern | SendGrid |
 | 18 | Support: requester reopens a ticket | `POST /api/support/tickets/:id/reopen` | Support notification addresses | same pattern | SendGrid |
-| 19 | Support: agent replies (not an internal note) | `POST /api/support/tickets/:id/messages` | Ticket requester | same pattern | SendGrid |
-| 20 | Support: ticket set to waiting on client or resolved | `PATCH /api/support/tickets/:id` | Ticket requester | same pattern | SendGrid |
+| 19 | Support: agent replies (not an internal note); when the same save changed the status, the reply email tells the new status | `POST /api/support/tickets/:id/messages`, `POST /api/support/tickets/:id/agent-update` | Ticket requester | same pattern | SendGrid |
+| 20 | Support: ticket set to waiting on client or resolved (no public reply in the same save) | `PATCH /api/support/tickets/:id`, `POST /api/support/tickets/:id/agent-update` | Ticket requester | same pattern | SendGrid |
 
 ## Details
 
@@ -122,6 +122,7 @@ Last verified against the code: November 2026.
 - Files: `server/src/services/support.email.ts`, `server/src/routes/support/`. Templates: `support-*.ts`. From address: no-reply sender. Subject: `[{PORTAL_NAME}] SUP-0001: {title}`.
 - Emails to the support team (#16, #17, #18) go to the portal settings `email.supportNotifyTo` (CC `email.supportNotifyCc`); **if the "to" setting is empty nothing is sent**.
 - Emails to the requester (#19, #20) go to the requester's email. Internal notes never email the requester.
+- **One save, at most one email.** The agent's form saves through `POST /api/support/tickets/:id/agent-update` (a reply and/or status, priority, title, assignee, hours). With a public reply, the requester gets only the reply email (#19), and when the status changed in the same save it says so ("Your ticket status is now ...", plus what is asked of them for resolved and waiting on client). With no public reply, a change to waiting on client or resolved sends the status email (#20). Priority, hours, title, assignee and internal notes send nothing. The separate `PATCH` and `POST .../messages` routes keep their own emails (one each).
 - **Tickets raised from the signed-out help form** (`requester_roles` contains `signed_out`, `POST /api/support/public/tickets`): the creation email (#16) goes to the support team only, never to the typed address. #19 and #20 go to that address with **reply-to set to the first `email.supportNotifyTo` address** and, instead of the portal link and button, one sentence asking them to reply to the email (the templates take `replyByEmail`). If `email.supportNotifyTo` is empty these emails look like the normal ones. Code: `server/src/services/support.signedOut.ts`.
 - All support emails are fire-and-forget; failures are logged only. See [features/support-tickets.md](features/support-tickets.md).
 

@@ -27,16 +27,9 @@ Internal: the total is calculated in the browser; check the rounding helper.
 PDF
 internal-log.pdf
 (69 B)
-Leave a reply
+Reply and update the ticket
 Drag and drop files here, or click to browse. You can also paste images with Ctrl+V.
 Up to 5 files (PNG, JPG, WebP, GIF, PDF, TXT, CSV), up to 10 MB each.
-Internal note (only agents and admins can see this)
-Send Reply
-Agent Controls
-Time open, not counting waiting on client: <time open>
-Requester Info
-Test Recruiter
-recruiter@example.test
 Status
 In progress (Current status)
 Waiting on you
@@ -46,7 +39,14 @@ P1 - Urgent
 P2 - High
 P3 - Normal
 Hours spent
+No email goes to Test Recruiter.
+Internal note (only agents and admins can see this)
 Save Changes
+Agent Controls
+Time open, not counting waiting on client: <time open>
+Requester Info
+Test Recruiter
+recruiter@example.test
 STATUS HISTORY:
 •
 Nov 10, 2026, 09:00 a.m.:

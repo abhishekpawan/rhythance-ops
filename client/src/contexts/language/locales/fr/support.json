@@ -142,7 +142,6 @@
       "btnSubmitReopen": "Rouvrir le ticket",
       "reopening": "Réouverture en cours...",
       "reopenedToast": "Le ticket a été rouvert.",
-      "agentSavedToast": "Les paramètres de l'agent ont été mis à jour avec succès.",
       "closedNotice": "Ce ticket est fermé. Veuillez créer un nouveau ticket si vous avez encore besoin d'aide.",
       "closedNoticeTitle": "Ce ticket est fermé.",
       "closedWithin14Days": "Vous pouvez le rouvrir si vous avez encore besoin d'aide pour ce problème.",
@@ -186,7 +185,14 @@
       "saving": "Enregistrement en cours...",
       "saveButton": "Enregistrer les modifications",
       "statusHistory": "Historique des statuts",
-      "technicalDetails": "Détails techniques"
+      "technicalDetails": "Détails techniques",
+      "formTitle": "Répondre et mettre à jour le ticket",
+      "previewReply": "{{name}} reçoit un seul courriel avec votre réponse.",
+      "previewReplyStatus": "{{name}} reçoit un seul courriel avec votre réponse et le nouveau statut.",
+      "previewStatus": "{{name}} reçoit un seul courriel au sujet du nouveau statut.",
+      "previewNone": "Aucun courriel n'est envoyé à {{name}}.",
+      "savedEmailed": "Enregistré. {{name}} a reçu un courriel.",
+      "savedNoEmail": "Enregistré. Aucun courriel n'a été envoyé."
     },
     "attachments": {
       "uploading": "Téléversement en cours...",

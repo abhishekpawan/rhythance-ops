@@ -30,7 +30,7 @@ A user who is neither the owner nor an agent gets "not found" for a ticket (not 
 
 1. Requester creates a ticket (optionally with attachments) and the support team is emailed (#16).
 2. Both sides exchange messages. Agents can mark a message **internal**, which is never shown to the requester and never emailed.
-3. The agent sets `waiting_on_client` or `resolved`; the requester is emailed (#20).
+3. The agent saves one form (reply, status, priority, hours); the requester gets at most one email: the reply (#19, with the new status in it when it changed) or, with no public reply, the status email when the status becomes `waiting_on_client` or `resolved` (#20).
 4. A resolved ticket is closed when the requester confirms (`POST /tickets/:id/confirm`), or **automatically after 7 days** without a response (`support_auto_close_resolved`, run by a daily `pg_cron` job at 03:30 UTC; the record keeps who closed it: `client`, `agent` or `auto`).
 5. A resolved or closed ticket can be reopened by its owner or an agent. An owner can reopen a ticket **for 14 days after it was closed**; after that they must open a new ticket.
 
@@ -46,6 +46,7 @@ Direct upload to the private `support-attachments` Supabase Storage bucket using
 | `POST /tickets/:id/messages` | owner or agent |
 | `POST /tickets/:id/confirm` | owner, ticket must be `resolved` |
 | `POST /tickets/:id/reopen` | owner or agent |
+| `POST /tickets/:id/agent-update` | agent only; one save of an optional message (`body`, `isInternal`, `attachments`, as `POST /messages`) and the `PATCH` fields. Everything is checked before anything is written (400 for a bad field, `body must be text`, `body exceeds 10000 characters`, `attachments need a message`, a bad attachment, `nothing to save`; 409 `MESSAGE_LIMIT` when the ticket is full, `INVALID_TRANSITION` for a refused move). Then the status and fields (`server/src/services/support.applyPatch.ts`, shared with `PATCH`), then the message and its files. Answers `{ success, ticket, message, emailed: "reply" \| "status" \| "none" }`: at most one email, see the rule above |
 | `PATCH /tickets/:id` | agent only (status, priority, title, assignee, effort); who may change which field is `PATCHABLE_FIELDS` in `support.permissions.ts`, what each field accepts is the table in `support.patchFields.ts` |
 | `POST /attachments/sign`, `GET /attachments/:id/url` | requester or agent (download: ticket owner or agent) |
 
@@ -65,7 +66,7 @@ People who cannot sign in (stuck on the phone code, a broken reset link, no acce
 
 ## Emails
 
-Five emails, #16 to #20, described in [email-triggers.md](../email-triggers.md). Notifications to the support team go to the Portal Settings `email.supportNotifyTo` / `email.supportNotifyCc`; if "to" is empty, no notification is sent.
+Five emails, #16 to #20, described in [email-triggers.md](../email-triggers.md). A save through `agent-update` sends at most one of them to the requester. Notifications to the support team go to the Portal Settings `email.supportNotifyTo` / `email.supportNotifyCc`; if "to" is empty, no notification is sent.
 
 ## Code
 

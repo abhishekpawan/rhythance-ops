@@ -3,17 +3,20 @@ import {
   addTicketMessage,
   confirmTicketResolution,
   reopenTicket,
-  patchTicket,
+  agentUpdateTicket,
 } from "../../services/api/support";
 import {
+  SupportTicket,
   SupportTicketStatus,
   SupportTicketPriority,
   CreateAttachmentInput,
 } from "../../types/support";
 import { useLanguage } from "../../contexts/language/language-provider";
+import { getAgentFieldChanges } from "./supportTicketHelpers";
 
 interface SupportTicketActionsArgs {
   id: string | undefined;
+  ticket: SupportTicket | null;
   superAdmin: boolean;
   fetchTicketDetails: (isManualRefresh?: boolean) => Promise<void>;
   setGeneralError: (message: string | null) => void;
@@ -25,6 +28,7 @@ interface SupportTicketActionsArgs {
 
 export const useSupportTicketActions = ({
   id,
+  ticket,
   superAdmin,
   fetchTicketDetails,
   setGeneralError,
@@ -51,6 +55,8 @@ export const useSupportTicketActions = ({
   const [reopening, setReopening] = useState(false);
   const [confirming, setConfirming] = useState(false);
 
+  // the agent form starts its file list again (new key) after a save
+  const [uploaderKey, setUploaderKey] = useState(0);
   const [savingAgent, setSavingAgent] = useState(false);
   const [agentError, setAgentError] = useState<string | null>(null);
 
@@ -145,28 +151,62 @@ export const useSupportTicketActions = ({
     }
   };
 
-  const handleSaveAgentPanel = async () => {
-    if (!id) return;
+  // The agent's field changes against the ticket (empty when nothing differs)
+  const agentFieldChanges = ticket
+    ? getAgentFieldChanges(ticket, {
+        status: agentStatus,
+        priority: agentPriority,
+        effortHours: agentEffortHours,
+      })
+    : {};
+  const agentFieldsChanged = Object.keys(agentFieldChanges).length > 0;
+
+  // The agent's one Save: reply or note and the changed fields go in one request, at most one email follows
+  const handleAgentSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = replyBody.trim();
+    if (!id || (!text && !agentFieldsChanged)) return;
+    if (replyIsUploading) {
+      setAgentError(t("support.new.uploadInProgress"));
+      return;
+    }
+
     setSavingAgent(true);
     setAgentError(null);
 
     try {
-      const effort = agentEffortHours.trim()
-        ? parseFloat(agentEffortHours)
-        : undefined;
-      await patchTicket(id, {
-        status: agentStatus,
-        priority: agentPriority,
-        effortHours: effort,
+      const result = await agentUpdateTicket(id, {
+        ...(text
+          ? {
+              body: text,
+              isInternal: replyIsInternal,
+              attachments:
+                replyAttachments.length > 0 ? replyAttachments : undefined,
+            }
+          : {}),
+        ...agentFieldChanges,
       });
 
-      setToastMessage(t("support.ticket.agentSavedToast"));
+      setReplyBody("");
+      setReplyAttachments([]);
+      setReplyIsInternal(false);
+      setUploaderKey((k) => k + 1);
+      setToastMessage(
+        result.emailed === "none"
+          ? t("support.agent.savedNoEmail")
+          : t("support.agent.savedEmailed", {
+              name:
+                ticket?.requesterName || t("support.ticket.requesterAuthor"),
+            })
+      );
       await fetchTicketDetails(true);
     } catch (err: any) {
-      console.error("Failed to update ticket from agent panel:", err);
+      console.error("Failed to save the agent form:", err);
       if (err?.code === "INVALID_TRANSITION") {
         setAgentError(t("support.errors.invalidTransition"));
         fetchTicketDetails(true);
+      } else if (err?.code === "MESSAGE_LIMIT" || err?.status === 409) {
+        setAgentError(t("support.errors.messageLimit"));
       } else if (err?.status === 429) {
         setAgentError(t("support.errors.rateLimited"));
       } else {
@@ -195,9 +235,11 @@ export const useSupportTicketActions = ({
     confirming,
     savingAgent,
     agentError,
+    agentFieldsChanged,
+    uploaderKey,
     handleSendReply,
     handleConfirmResolution,
     handleReopenTicket,
-    handleSaveAgentPanel,
+    handleAgentSave,
   };
 };

@@ -1,0 +1,179 @@
+{
+  "steps": [
+    {
+      "step": "a reply with a file and a new status",
+      "as": "superadmin",
+      "request": "POST /api/support/tickets/<uuid>/agent-update",
+      "requestBody": {
+        "body": "See the file",
+        "attachments": [
+          {
+            "path": "pending/00000000-0000-4000-8000-000000000002/<uuid>-answer.txt",
+            "fileName": "answer.txt",
+            "mimeType": "text/plain",
+            "sizeBytes": 11
+          }
+        ],
+        "status": "resolved"
+      },
+      "status": 200,
+      "answer": {
+        "success": true,
+        "ticket": {
+          "id": "<uuid>",
+          "ticketNumber": "<number>",
+          "type": "bug",
+          "title": "Scene for a pin",
+          "urgency": "annoying",
+          "priority": "p2",
+          "status": "resolved",
+          "requesterName": "Test Sales",
+          "requesterRoles": [
+            "sales"
+          ],
+          "locale": "en",
+          "relatedTicketId": null,
+          "resolvedAt": "<timestamp>",
+          "closedAt": null,
+          "confirmedBy": null,
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "isOwner": false,
+          "requesterId": "00000000-0000-4000-8000-000000000007",
+          "requesterEmail": "sales@example.test",
+          "assignedTo": null,
+          "context": {},
+          "effortMinutes": null
+        },
+        "message": {
+          "id": "<uuid>",
+          "ticketId": "<uuid>",
+          "authorName": "Support Team",
+          "authorKind": "agent",
+          "body": "See the file",
+          "createdAt": "<timestamp>",
+          "isInternal": false,
+          "authorId": "00000000-0000-4000-8000-000000000002"
+        },
+        "emailed": "reply"
+      }
+    },
+    {
+      "step": "the ticket afterwards",
+      "as": "superadmin",
+      "request": "GET /api/support/tickets/<uuid>",
+      "status": 200,
+      "answer": {
+        "success": true,
+        "ticket": {
+          "id": "<uuid>",
+          "ticketNumber": "<number>",
+          "type": "bug",
+          "title": "Scene for a pin",
+          "urgency": "annoying",
+          "priority": "p2",
+          "status": "resolved",
+          "requesterName": "Test Sales",
+          "requesterRoles": [
+            "sales"
+          ],
+          "locale": "en",
+          "relatedTicketId": null,
+          "resolvedAt": "<timestamp>",
+          "closedAt": null,
+          "confirmedBy": null,
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "isOwner": false,
+          "requesterId": "00000000-0000-4000-8000-000000000007",
+          "requesterEmail": "sales@example.test",
+          "assignedTo": null,
+          "context": {},
+          "effortMinutes": null,
+          "messages": [
+            {
+              "id": "<uuid>",
+              "ticketId": "<uuid>",
+              "authorName": "Support Team",
+              "authorKind": "agent",
+              "body": "See the file",
+              "createdAt": "<timestamp>",
+              "isInternal": false,
+              "authorId": "00000000-0000-4000-8000-000000000002"
+            }
+          ],
+          "attachments": [
+            {
+              "id": "<uuid>",
+              "fileName": "answer.txt",
+              "mimeType": "text/plain",
+              "sizeBytes": 11,
+              "createdAt": "<timestamp>",
+              "messageId": "<uuid>"
+            }
+          ],
+          "statusEvents": [
+            {
+              "id": "<uuid>",
+              "ticketId": "<uuid>",
+              "fromStatus": "open",
+              "toStatus": "resolved",
+              "changedBy": "00000000-0000-4000-8000-000000000002",
+              "createdAt": "<timestamp>",
+              "oldStatus": "open",
+              "newStatus": "resolved",
+              "actorKind": "agent",
+              "actorName": "Test Super Admin"
+            }
+          ],
+          "elapsedMinutes": "<minutes>"
+        },
+        "messages": [
+          {
+            "id": "<uuid>",
+            "ticketId": "<uuid>",
+            "authorName": "Support Team",
+            "authorKind": "agent",
+            "body": "See the file",
+            "createdAt": "<timestamp>",
+            "isInternal": false,
+            "authorId": "00000000-0000-4000-8000-000000000002"
+          }
+        ],
+        "attachments": [
+          {
+            "id": "<uuid>",
+            "fileName": "answer.txt",
+            "mimeType": "text/plain",
+            "sizeBytes": 11,
+            "createdAt": "<timestamp>",
+            "messageId": "<uuid>"
+          }
+        ],
+        "statusEvents": [
+          {
+            "id": "<uuid>",
+            "ticketId": "<uuid>",
+            "fromStatus": "open",
+            "toStatus": "resolved",
+            "changedBy": "00000000-0000-4000-8000-000000000002",
+            "createdAt": "<timestamp>",
+            "oldStatus": "open",
+            "newStatus": "resolved",
+            "actorKind": "agent",
+            "actorName": "Test Super Admin"
+          }
+        ],
+        "elapsedMinutes": "<minutes>"
+      }
+    }
+  ],
+  "messagesSent": [
+    {
+      "to": [
+        "sales@example.test"
+      ],
+      "subject": "[Test Portal] SUP-<number>: Scene for a pin"
+    }
+  ]
+}

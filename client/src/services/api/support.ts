@@ -9,6 +9,8 @@ import {
   CreateTicketInput,
   AddMessageInput,
   PatchTicketInput,
+  AgentUpdateTicketInput,
+  AgentUpdateTicketResult,
   PendingAttachmentUpload,
 } from "../../types/support";
 
@@ -223,6 +225,26 @@ export async function patchTicket(
   try {
     const res = await api.patch<{ success: boolean; ticket: SupportTicket }>(
       `/api/support/tickets/${ticketId}`,
+      input
+    );
+    clearCacheFor("/api/support");
+    return res.data;
+  } catch (error) {
+    return handleApiError(error, "Failed to update ticket");
+  }
+}
+
+/**
+ * The agent's one save: an optional reply or internal note plus any changed ticket fields, applied together.
+ * At most one email goes to the requester. Clears the in-memory cache for /api/support.
+ */
+export async function agentUpdateTicket(
+  ticketId: string,
+  input: AgentUpdateTicketInput
+): Promise<AgentUpdateTicketResult> {
+  try {
+    const res = await api.post<AgentUpdateTicketResult>(
+      `/api/support/tickets/${ticketId}/agent-update`,
       input
     );
     clearCacheFor("/api/support");

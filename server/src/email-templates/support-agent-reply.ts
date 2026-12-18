@@ -19,7 +19,17 @@ export interface SupportAgentReplyEmailVars {
   ticketUrl: string;
   /** Signed-out requester: no portal link, they answer by replying to the email. */
   replyByEmail?: boolean;
+  /** The status the same save moved the ticket to: told in this email, so no second email goes out for it. */
+  newStatus?: string;
 }
+
+const STATUS_LABELS: Record<string, string> = {
+  open: "Open",
+  in_progress: "In Progress",
+  waiting_on_client: "Waiting on Client",
+  resolved: "Resolved",
+  closed: "Closed",
+};
 
 export function renderSupportAgentReplyEmail(vars: SupportAgentReplyEmailVars): { html: string; text: string } {
   const portalName = getPortalName();
@@ -30,6 +40,27 @@ export function renderSupportAgentReplyEmail(vars: SupportAgentReplyEmailVars): 
   const safeName = esc(vars.requesterName);
   const safeBody = esc(vars.body).replace(/\n/g, "<br>");
   const attCount = vars.attachmentCount || 0;
+  // Only with a new status: the line about it, what it asks of the requester, and the button / reply line to match.
+  const label = vars.newStatus ? (STATUS_LABELS[vars.newStatus] ?? vars.newStatus) : "";
+  const resolved = vars.newStatus === "resolved";
+  const waiting = vars.newStatus === "waiting_on_client";
+  const statusAsk = vars.replyByEmail
+    ? ""
+    : resolved
+      ? "If your issue has been resolved, please log into the portal to confirm and close the ticket. If you still need help, reply to reopen it."
+      : waiting
+        ? "Our team needs additional information or action from you to proceed."
+        : "";
+  const replyLine = resolved
+    ? "If it still isn't working, just reply to this email."
+    : waiting
+      ? "Please reply to this email with the details we asked for."
+      : "Just reply to this email if you need anything else.";
+  const buttonText = resolved ? "Confirm Resolution or Reply" : waiting ? "View and Respond to Ticket" : "View and Reply to Ticket";
+  const statusHtml = vars.newStatus
+    ? `<p style="${S.p}">Your ticket status is now <strong style="${S.strong}">${esc(label)}</strong>.${statusAsk ? " " + esc(statusAsk) : ""}</p>\n\n`
+    : "";
+  const statusText = vars.newStatus ? `Your ticket status is now ${label}.${statusAsk ? " " + statusAsk : ""}\n\n` : "";
   const attachmentNote = attCount > 0 ? `<p style="${S.muted}">Attachments: ${attCount} file(s)</p>` : "";
 
   const bodyHtml = `
@@ -43,12 +74,12 @@ export function renderSupportAgentReplyEmail(vars: SupportAgentReplyEmailVars): 
   ${attachmentNote}
 </div>
 
-${vars.replyByEmail
-  ? `<p style="${S.p}">Just reply to this email if you need anything else.</p>`
+${statusHtml}${vars.replyByEmail
+  ? `<p style="${S.p}">${replyLine}</p>`
   : `<p style="${S.p}">You can view the full discussion thread or reply directly in the portal:</p>
 
 <div style="${S.btnWrap}">
-  <a href="${vars.ticketUrl}" style="${btn}">View and Reply to Ticket</a>
+  <a href="${vars.ticketUrl}" style="${btn}">${buttonText}</a>
 </div>`}
 
 <p style="${S.pLast}">Best regards,<br><strong style="${S.strong}">The Support Team at ${portalName}</strong></p>
@@ -64,7 +95,7 @@ Support Team Response:
 ${vars.body}
 
 ${attCount > 0 ? `Attachments: ${attCount} file(s)\n` : ""}
-${vars.replyByEmail ? "Just reply to this email if you need anything else." : `View and reply to ticket: ${vars.ticketUrl}`}
+${statusText}${vars.replyByEmail ? replyLine : `View and reply to ticket: ${vars.ticketUrl}`}
 
 ${textFooter(portalName)}
 `;

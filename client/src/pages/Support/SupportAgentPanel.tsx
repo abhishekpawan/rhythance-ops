@@ -1,43 +1,18 @@
 import React, { useState } from "react";
-import { Shield, Clock, AlertCircle, ChevronDown, ChevronUp } from "lucide-react";
+import { Shield, Clock, ChevronDown, ChevronUp } from "lucide-react";
 import { useLanguage } from "../../contexts/language/language-provider";
-import {
-  SupportTicket,
-  SupportStatusEvent,
-  SupportTicketStatus,
-  SupportTicketPriority,
-} from "../../types/support";
+import { SupportTicket, SupportStatusEvent } from "../../types/support";
 
 interface SupportAgentPanelProps {
   ticket: SupportTicket;
   statusEvents: SupportStatusEvent[];
   elapsedMinutes?: number;
-  agentStatus: SupportTicketStatus;
-  onAgentStatusChange: (status: SupportTicketStatus) => void;
-  agentPriority: SupportTicketPriority;
-  onAgentPriorityChange: (priority: SupportTicketPriority) => void;
-  agentEffortHours: string;
-  onAgentEffortHoursChange: (hours: string) => void;
-  savingAgent: boolean;
-  agentError: string | null;
-  onSaveAgentPanel: () => void;
-  getNextStatuses: (current: SupportTicketStatus) => SupportTicketStatus[];
 }
 
 export const SupportAgentPanel: React.FC<SupportAgentPanelProps> = ({
   ticket,
   statusEvents,
   elapsedMinutes,
-  agentStatus,
-  onAgentStatusChange,
-  agentPriority,
-  onAgentPriorityChange,
-  agentEffortHours,
-  onAgentEffortHoursChange,
-  savingAgent,
-  agentError,
-  onSaveAgentPanel,
-  getNextStatuses,
 }) => {
   const { t } = useLanguage();
   const [techDetailsOpen, setTechDetailsOpen] = useState(false);
@@ -82,13 +57,6 @@ export const SupportAgentPanel: React.FC<SupportAgentPanelProps> = ({
         </div>
       </div>
 
-      {agentError && (
-        <div className="error-message mb-3 flex items-center gap-2" role="alert">
-          <AlertCircle size={14} />
-          <span>{agentError}</span>
-        </div>
-      )}
-
       <div className="support-agent-grid">
         <div>
           <label className="form-label" style={{ fontSize: "12px" }}>
@@ -101,71 +69,6 @@ export const SupportAgentPanel: React.FC<SupportAgentPanelProps> = ({
             {ticket.requesterEmail || "—"}
           </div>
         </div>
-
-        <div>
-          <label htmlFor="agent-status-select" className="form-label" style={{ fontSize: "12px" }}>
-            {t("support.agent.statusLabel")}
-          </label>
-          <select
-            id="agent-status-select"
-            className="form-input"
-            value={agentStatus}
-            onChange={(e) => onAgentStatusChange(e.target.value as SupportTicketStatus)}
-          >
-            <option value={ticket.status}>
-              {t(`support.status.${ticket.status}`)} ({t("support.agent.currentStatus")})
-            </option>
-            {getNextStatuses(ticket.status).map((st) => (
-              <option key={st} value={st}>
-                {t(`support.status.${st}`)}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label htmlFor="agent-priority-select" className="form-label" style={{ fontSize: "12px" }}>
-            {t("support.agent.priorityLabel")}
-          </label>
-          <select
-            id="agent-priority-select"
-            className="form-input"
-            value={agentPriority}
-            onChange={(e) => onAgentPriorityChange(e.target.value as SupportTicketPriority)}
-          >
-            <option value="p1">P1 - Urgent</option>
-            <option value="p2">P2 - High</option>
-            <option value="p3">P3 - Normal</option>
-          </select>
-        </div>
-
-        <div>
-          <label htmlFor="agent-effort-hours" className="form-label" style={{ fontSize: "12px" }}>
-            {t("support.agent.hoursSpent")}
-          </label>
-          <input
-            id="agent-effort-hours"
-            type="number"
-            step="0.1"
-            min="0"
-            max="1000"
-            className="form-input"
-            value={agentEffortHours}
-            onChange={(e) => onAgentEffortHoursChange(e.target.value)}
-            placeholder="0.00"
-          />
-        </div>
-      </div>
-
-      <div className="flex justify-end mb-4">
-        <button
-          type="button"
-          className="button primary"
-          onClick={onSaveAgentPanel}
-          disabled={savingAgent}
-        >
-          {savingAgent ? t("support.agent.saving") : t("support.agent.saveButton")}
-        </button>
       </div>
 
       {/* Status History */}

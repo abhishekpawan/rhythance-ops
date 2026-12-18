@@ -203,7 +203,8 @@ export async function sendTicketReopenedEmail(
 export async function sendAgentReplyEmail(
   ticket: DbSupportTicket | SupportTicket,
   body: string,
-  attachmentCount: number = 0
+  attachmentCount: number = 0,
+  newStatus?: string
 ): Promise<void> {
   const ticketId = ticket.id;
   const ticketNumber = "ticket_number" in ticket ? ticket.ticket_number : ticket.ticketNumber;
@@ -228,6 +229,7 @@ export async function sendAgentReplyEmail(
     attachmentCount,
     ticketUrl,
     replyByEmail,
+    newStatus,
   });
 
   const msg: sgMail.MailDataRequired = {

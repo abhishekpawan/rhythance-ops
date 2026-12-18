@@ -145,3 +145,21 @@ export interface PatchTicketInput {
   assignedTo?: string | null;
   effortHours?: number;
 }
+
+/** The agent's one form: a reply or note and any of the ticket fields, saved together (POST .../agent-update). */
+export interface AgentUpdateTicketInput {
+  body?: string;
+  isInternal?: boolean;
+  attachments?: PendingAttachmentUpload[];
+  status?: SupportTicketStatus;
+  priority?: SupportTicketPriority;
+  effortHours?: number;
+}
+
+export interface AgentUpdateTicketResult {
+  success: boolean;
+  ticket: SupportTicket;
+  message: SupportMessage | null;
+  /** which email went to the requester: the reply, the status change, or none */
+  emailed: "reply" | "status" | "none";
+}

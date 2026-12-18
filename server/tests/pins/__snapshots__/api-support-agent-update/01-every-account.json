@@ -1,0 +1,265 @@
+{
+  "steps": [
+    {
+      "step": "as admin",
+      "as": "admin",
+      "request": "POST /api/support/tickets/<uuid>/agent-update",
+      "requestBody": {
+        "body": "A reply from admin",
+        "status": "resolved"
+      },
+      "status": 404,
+      "answer": {
+        "success": false,
+        "error": "Not found"
+      }
+    },
+    {
+      "step": "as superadmin",
+      "as": "superadmin",
+      "request": "POST /api/support/tickets/<uuid>/agent-update",
+      "requestBody": {
+        "body": "A reply from superadmin",
+        "status": "resolved"
+      },
+      "status": 200,
+      "answer": {
+        "success": true,
+        "ticket": {
+          "id": "<uuid>",
+          "ticketNumber": "<number>",
+          "type": "bug",
+          "title": "Scene for a pin",
+          "urgency": "annoying",
+          "priority": "p2",
+          "status": "resolved",
+          "requesterName": "Test Sales",
+          "requesterRoles": [
+            "sales"
+          ],
+          "locale": "en",
+          "relatedTicketId": null,
+          "resolvedAt": "<timestamp>",
+          "closedAt": null,
+          "confirmedBy": null,
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "isOwner": false,
+          "requesterId": "00000000-0000-4000-8000-000000000007",
+          "requesterEmail": "sales@example.test",
+          "assignedTo": null,
+          "context": {},
+          "effortMinutes": null
+        },
+        "message": {
+          "id": "<uuid>",
+          "ticketId": "<uuid>",
+          "authorName": "Support Team",
+          "authorKind": "agent",
+          "body": "A reply from superadmin",
+          "createdAt": "<timestamp>",
+          "isInternal": false,
+          "authorId": "00000000-0000-4000-8000-000000000002"
+        },
+        "emailed": "reply"
+      }
+    },
+    {
+      "step": "as recruiter",
+      "as": "recruiter",
+      "request": "POST /api/support/tickets/<uuid>/agent-update",
+      "requestBody": {
+        "body": "A reply from recruiter",
+        "status": "resolved"
+      },
+      "status": 404,
+      "answer": {
+        "success": false,
+        "error": "Not found"
+      }
+    },
+    {
+      "step": "as bookkeeper",
+      "as": "bookkeeper",
+      "request": "POST /api/support/tickets/<uuid>/agent-update",
+      "requestBody": {
+        "body": "A reply from bookkeeper",
+        "status": "resolved"
+      },
+      "status": 404,
+      "answer": {
+        "success": false,
+        "error": "Not found"
+      }
+    },
+    {
+      "step": "as recruiter_manager",
+      "as": "recruiter_manager",
+      "request": "POST /api/support/tickets/<uuid>/agent-update",
+      "requestBody": {
+        "body": "A reply from recruiter_manager",
+        "status": "resolved"
+      },
+      "status": 404,
+      "answer": {
+        "success": false,
+        "error": "Not found"
+      }
+    },
+    {
+      "step": "as accountant_manager",
+      "as": "accountant_manager",
+      "request": "POST /api/support/tickets/<uuid>/agent-update",
+      "requestBody": {
+        "body": "A reply from accountant_manager",
+        "status": "resolved"
+      },
+      "status": 404,
+      "answer": {
+        "success": false,
+        "error": "Not found"
+      }
+    },
+    {
+      "step": "as sales",
+      "as": "sales",
+      "request": "POST /api/support/tickets/<uuid>/agent-update",
+      "requestBody": {
+        "body": "A reply from sales",
+        "status": "resolved"
+      },
+      "status": 404,
+      "answer": {
+        "success": false,
+        "error": "Not found"
+      }
+    },
+    {
+      "step": "as recruiter_director",
+      "as": "recruiter_director",
+      "request": "POST /api/support/tickets/<uuid>/agent-update",
+      "requestBody": {
+        "body": "A reply from recruiter_director",
+        "status": "resolved"
+      },
+      "status": 404,
+      "answer": {
+        "success": false,
+        "error": "Not found"
+      }
+    },
+    {
+      "step": "as jobseeker",
+      "as": "jobseeker",
+      "request": "POST /api/support/tickets/<uuid>/agent-update",
+      "requestBody": {
+        "body": "A reply from jobseeker",
+        "status": "resolved"
+      },
+      "status": 404,
+      "answer": {
+        "success": false,
+        "error": "Not found"
+      }
+    },
+    {
+      "step": "the ticket afterwards",
+      "as": "superadmin",
+      "request": "GET /api/support/tickets/<uuid>",
+      "status": 200,
+      "answer": {
+        "success": true,
+        "ticket": {
+          "id": "<uuid>",
+          "ticketNumber": "<number>",
+          "type": "bug",
+          "title": "Scene for a pin",
+          "urgency": "annoying",
+          "priority": "p2",
+          "status": "resolved",
+          "requesterName": "Test Sales",
+          "requesterRoles": [
+            "sales"
+          ],
+          "locale": "en",
+          "relatedTicketId": null,
+          "resolvedAt": "<timestamp>",
+          "closedAt": null,
+          "confirmedBy": null,
+          "createdAt": "<timestamp>",
+          "updatedAt": "<timestamp>",
+          "isOwner": false,
+          "requesterId": "00000000-0000-4000-8000-000000000007",
+          "requesterEmail": "sales@example.test",
+          "assignedTo": null,
+          "context": {},
+          "effortMinutes": null,
+          "messages": [
+            {
+              "id": "<uuid>",
+              "ticketId": "<uuid>",
+              "authorName": "Support Team",
+              "authorKind": "agent",
+              "body": "A reply from superadmin",
+              "createdAt": "<timestamp>",
+              "isInternal": false,
+              "authorId": "00000000-0000-4000-8000-000000000002"
+            }
+          ],
+          "attachments": [],
+          "statusEvents": [
+            {
+              "id": "<uuid>",
+              "ticketId": "<uuid>",
+              "fromStatus": "open",
+              "toStatus": "resolved",
+              "changedBy": "00000000-0000-4000-8000-000000000002",
+              "createdAt": "<timestamp>",
+              "oldStatus": "open",
+              "newStatus": "resolved",
+              "actorKind": "agent",
+              "actorName": "Test Super Admin"
+            }
+          ],
+          "elapsedMinutes": "<minutes>"
+        },
+        "messages": [
+          {
+            "id": "<uuid>",
+            "ticketId": "<uuid>",
+            "authorName": "Support Team",
+            "authorKind": "agent",
+            "body": "A reply from superadmin",
+            "createdAt": "<timestamp>",
+            "isInternal": false,
+            "authorId": "00000000-0000-4000-8000-000000000002"
+          }
+        ],
+        "attachments": [],
+        "statusEvents": [
+          {
+            "id": "<uuid>",
+            "ticketId": "<uuid>",
+            "fromStatus": "open",
+            "toStatus": "resolved",
+            "changedBy": "00000000-0000-4000-8000-000000000002",
+            "createdAt": "<timestamp>",
+            "oldStatus": "open",
+            "newStatus": "resolved",
+            "actorKind": "agent",
+            "actorName": "Test Super Admin"
+          }
+        ],
+        "elapsedMinutes": "<minutes>"
+      }
+    }
+  ],
+  "messagesSent": [
+    {
+      "to": [
+        "sales@example.test"
+      ],
+      "subject": "[Test Portal] SUP-<number>: Scene for a pin"
+    }
+  ]
+}

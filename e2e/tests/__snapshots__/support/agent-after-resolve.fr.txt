@@ -1,7 +1,7 @@
 Actualiser
 Retour aux tickets
 SUP-NNNN: The invoice list is blank in fr
-Les paramètres de l'agent ont été mis à jour avec succès.
+Enregistré. Test Recruiter a reçu un courriel.
 SUP-NNNN
 Je propose une amélioration
 Résolu - veuillez confirmer
@@ -25,16 +25,9 @@ It is the invoice list, not the timesheet.
 Seul vous pouvez voir ceci
 <date>
 Internal: looks like the client filter.
-Laisser une réponse
+Répondre et mettre à jour le ticket
 Glissez-déposez des fichiers ici ou cliquez pour parcourir. Vous pouvez aussi coller des images avec Ctrl+V.
 Jusqu'à 5 fichiers (PNG, JPG, WebP, GIF, PDF, TXT, CSV), 10 Mo max par fichier.
-Note interne (visible uniquement par les agents et administrateurs)
-Envoyer la réponse
-Contrôles de l'agent
-Temps ouvert (hors attente client): <time open>
-Informations du demandeur
-Test Recruiter
-recruiter@example.test
 Statut
 Résolu - veuillez confirmer (Statut actuel)
 Fermé
@@ -44,7 +37,14 @@ P1 - Urgent
 P2 - High
 P3 - Normal
 Heures consacrées
+Aucun courriel n'est envoyé à Test Recruiter.
+Note interne (visible uniquement par les agents et administrateurs)
 Enregistrer les modifications
+Contrôles de l'agent
+Temps ouvert (hors attente client): <time open>
+Informations du demandeur
+Test Recruiter
+recruiter@example.test
 HISTORIQUE DES STATUTS:
 •
 <date>:
