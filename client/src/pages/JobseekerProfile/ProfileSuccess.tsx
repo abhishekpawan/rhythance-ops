@@ -8,6 +8,7 @@ import {
 } from '../../lib/hybridPayrollSplit';
 import '../../styles/pages/JobseekerProfileStyles.css';
 import { formatCalendarDate } from '../../utils/dateUtils';
+import { jobseekerOptionLabel } from '../../utils/jobseekerDisplay';
 
 // Define a profile type based on the Supabase DB fields
 interface JobseekerProfile {
@@ -222,10 +223,10 @@ export function ProfileSuccess() {
               <div className="detail-group">
                 {renderDetailItem(t('jobSeekerProfile.workPreference'), profile.work_preference)}
                 {renderDetailItem(t('jobSeekerProfile.bio'), profile.bio)}
-                {renderDetailItem(t('jobSeekerProfile.licenseType'), profile.license_type)}
-                {renderDetailItem(t('jobSeekerProfile.experience'), profile.experience)}
-                {renderDetailItem(t('jobSeekerProfile.manualDriving'), profile.manual_driving)}
-                {renderDetailItem(t('jobSeekerProfile.availability'), profile.availability)}
+                {renderDetailItem(t('jobSeekerProfile.licenseType'), jobseekerOptionLabel('licenseType', profile.license_type, t))}
+                {renderDetailItem(t('jobSeekerProfile.experience'), jobseekerOptionLabel('experience', profile.experience, t))}
+                {renderDetailItem(t('jobSeekerProfile.manualDriving'), jobseekerOptionLabel('manualDriving', profile.manual_driving, t))}
+                {renderDetailItem(t('jobSeekerProfile.availability'), jobseekerOptionLabel('availability', profile.availability, t))}
                 {renderDetailItem(t('jobSeekerProfile.weekendAvailability'), profile.weekend_availability)}
               </div>
             </div>
@@ -233,9 +234,9 @@ export function ProfileSuccess() {
             <div className="compensation-section section-card">
               <h2 className="section-title">{t('jobSeekerProfile.compensation')}</h2>
               <div className="detail-group">
-                {renderDetailItem(t('jobSeekerProfile.payrateType'), profile.payrate_type)}
+                {renderDetailItem(t('jobSeekerProfile.payrateType'), jobseekerOptionLabel('payrateType', profile.payrate_type, t))}
                 {renderDetailItem(t('jobSeekerProfile.payRate'), profile.pay_rate)}
-                {renderDetailItem(t('jobSeekerProfile.paymentMethod'), profile.payment_method)}
+                {renderDetailItem(t('jobSeekerProfile.paymentMethod'), jobseekerOptionLabel('paymentMethod', profile.payment_method, t))}
                 {renderDetailItem(t('jobSeekerProfile.hstGst'), profile.hst_gst)}
                 {isHybridPaymentMethod(profile.payment_method) &&
                   renderDetailItem(

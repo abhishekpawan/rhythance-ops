@@ -1,3 +1,4 @@
+import { jobseekerOptionLabel } from "../../../utils/jobseekerDisplay";
 import { Clock, User } from "lucide-react";
 import {
   isHybridPaymentMethod,
@@ -154,19 +155,35 @@ export function AccountCreatedProfileTab(
                 )}
                 {renderDetailItem(
                   t("profileAccountCreated.licenseType"),
-                  state.profile.license_type
+                  jobseekerOptionLabel(
+                    "licenseType",
+                    state.profile.license_type,
+                    t
+                  )
                 )}
                 {renderDetailItem(
                   t("profileAccountCreated.experience"),
-                  state.profile.experience
+                  jobseekerOptionLabel(
+                    "experience",
+                    state.profile.experience,
+                    t
+                  )
                 )}
                 {renderDetailItem(
                   t("profileAccountCreated.manualDriving"),
-                  state.profile.manual_driving
+                  jobseekerOptionLabel(
+                    "manualDriving",
+                    state.profile.manual_driving,
+                    t
+                  )
                 )}
                 {renderDetailItem(
                   t("profileAccountCreated.availability"),
-                  state.profile.availability
+                  jobseekerOptionLabel(
+                    "availability",
+                    state.profile.availability,
+                    t
+                  )
                 )}
                 {renderDetailItem(
                   t("profileAccountCreated.weekendAvailability"),
@@ -182,7 +199,11 @@ export function AccountCreatedProfileTab(
               <div className="detail-group">
                 {renderDetailItem(
                   t("profileAccountCreated.payrateType"),
-                  state.profile.payrate_type
+                  jobseekerOptionLabel(
+                    "payrateType",
+                    state.profile.payrate_type,
+                    t
+                  )
                 )}
                 {renderDetailItem(
                   t("profileAccountCreated.billRate"),
@@ -194,7 +215,11 @@ export function AccountCreatedProfileTab(
                 )}
                 {renderDetailItem(
                   t("profileAccountCreated.paymentMethod"),
-                  state.profile.payment_method
+                  jobseekerOptionLabel(
+                    "paymentMethod",
+                    state.profile.payment_method,
+                    t
+                  )
                 )}
                 {renderDetailItem(
                   t("profileAccountCreated.hstGst"),

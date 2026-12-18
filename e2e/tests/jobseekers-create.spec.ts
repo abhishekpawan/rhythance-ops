@@ -419,6 +419,17 @@ for (const language of ["en", "fr"] as const) {
           "jobseekers",
           `account-created.${language}.txt`,
         ]);
+        // the Profile Details tab: a missing value, a yes and a no, each in its own word (R-9b step 4)
+        await page.locator(".tab-button").nth(1).click();
+        await expect(page.locator(".detail-item").first()).toBeVisible();
+        const detailsText = (await page.locator(".detail-item").allInnerTexts())
+          .map((l) => l.replace(/\s+/g, " ").trim())
+          .join("\n")
+          .replaceAll(email, "<email>");
+        expect(detailsText + "\n").toMatchSnapshot([
+          "jobseekers",
+          `account-created-details.${language}.txt`,
+        ]);
         // the draft went with the create, one welcome message was recorded for the new address
         expect(await savedDrafts()).toEqual([]);
         const sentMails = await newMails(mails, 1);
